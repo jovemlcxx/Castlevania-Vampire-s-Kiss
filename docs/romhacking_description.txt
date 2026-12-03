@@ -1,0 +1,88 @@
+Romhacking.net Submissions - Copy & Paste Texts
+
+--------------------------------------------------------------------------------
+
+1. Vampire's Kiss Uncensored
+
+Game: Castlevania - Vampire's Kiss (Europe)
+Category: Improvement
+
+Short Description (Max 255 chars):
+Removes all censorship using the Japanese data: red blood, Death's red blood, the true Cross, crosses on the Sorcerer's tombstones and Death's decapitation.
+
+Long Description:
+This patch removes all the censorship of the western release, restoring the original content of the Japanese version (Akumajou Dracula XX):
+- Red blood: the white "sweat" palette is red blood again.
+- Death's blood: the blood drops of the Death boss are red again (his crescent beam attack is red too, as in the JP).
+- True Cross: the Cross subweapon is a cross again instead of a boomerang.
+- Sorcerer's tombstones: the tombstones thrown by the Cloaked Sorcerer (alternate stage 4 boss) show crosses again instead of demonic skull faces.
+- Death's decapitation: Death's original defeat sequence is back (his head falls, blood gushes and the headless body remains) instead of the short fire explosion.
+All data comes from the Japanese ROM; Death's defeat routine was relocated to the European layout. Richter's own death is already red in the European release. The title logo is kept as "Vampire's Kiss", since it is the name of the game in Europe.
+
+Credits / Special Thanks:
+- Ellery: For the original logic research in "Richter's Death Restoration" on the USA ROM, which served as a reference for this European port. Link: https://www.romhacking.net/hacks/5958/
+
+--------------------------------------------------------------------------------
+
+2. Vampire's Kiss Tweaks
+
+Game: Castlevania - Vampire's Kiss (Europe)
+Category: Improvement / Gameplay
+
+Short Description (Max 255 chars):
+Ports modern physics enhancements (faster walking, better jumping inertia) to Vampire's Kiss.
+
+Long Description:
+This patch ports physics enhancements (walking speed, jumping inertia, and subweapon physics) to Vampire's Kiss, making Richter control much better. The modifications are based on the Japanese version and previous tweak projects, with the USA ROM used only for testing. This is a clean physics-only patch and does NOT modify level design or pits.
+
+Credits / Special Thanks:
+- Leonidomlya & JustSearchingForGoodHacks: For the original engine tweaks research in "Castlevania Dracula X (Tweaks)". Link: https://www.romhacking.net/hacks/9212/
+- DarkSamus993: For additional underlying research.
+
+--------------------------------------------------------------------------------
+
+3. Vampire's Kiss Subweapon On R
+
+Game: Castlevania - Vampire's Kiss (Europe)
+Category: Improvement / Control
+
+Short Description (Max 255 chars):
+Remaps the subweapon attack from (UP + Y) to the R button for better control on stairs.
+
+Long Description:
+This patch injects a custom assembly hook to allow throwing subweapons by pressing the R Button instead of UP + Attack, solving input issues while climbing stairs. The American ROM was used purely as a reference during development.
+
+Credits / Special Thanks:
+- Lodea: For the original concept research on the USA ROM.
+
+--------------------------------------------------------------------------------
+
+4. Vampire's Kiss NTSC 60Hz & Region Free
+
+Game: Castlevania - Vampire's Kiss (Europe)
+Category: Improvement
+
+Short Description (Max 255 chars):
+Bypasses the Region Lock and forces NTSC 60Hz VBlank timing, restoring the original Japanese gameplay speed and audio tempo.
+
+Long Description:
+Forces the European ROM to run at 60Hz NTSC and bypasses the hardware PPU region check. Because the European version was poorly optimized, running it at 60Hz natively restores the original Japanese gameplay speed and audio tempo perfectly.
+
+Credits / Special Thanks:
+- Hack created from scratch via manual Assembly patching.
+
+--------------------------------------------------------------------------------
+
+5. Vampire's Kiss Skip Splash
+
+Game: Castlevania - Vampire's Kiss (Europe)
+Category: Improvement
+
+Short Description (Max 255 chars):
+Bypasses the "LICENSED BY NINTENDO" screen at boot, going straight to the Konami logo just like in the Japanese version.
+
+Long Description:
+This patch removes the initial "LICENSED BY NINTENDO" legal splash screen. The game now boots directly to the Konami logo, providing a much faster startup experience just like in the original Japanese release (Akumajou Dracula XX).
+
+Credits / Special Thanks:
+- Hack created from scratch via manual Assembly patching.

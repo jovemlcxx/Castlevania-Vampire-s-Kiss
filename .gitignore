@@ -1,0 +1,7 @@
+*.sfc
+*.smc
+*.srm
+*.mss
+__pycache__/
+sotn_work/
+trabalho_temp/
