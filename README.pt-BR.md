@@ -4,7 +4,7 @@
 
 ![Plataforma](https://img.shields.io/badge/Plataforma-SNES-8A2BE2?style=flat-square) ![ROM](https://img.shields.io/badge/ROM-Vampire's_Kiss_(Europa)-B22222?style=flat-square) [![Licença](https://img.shields.io/badge/Licen%C3%A7a-CC_BY--NC_4.0-lightgrey?style=flat-square)](LICENSE) [![Reddit](https://img.shields.io/badge/Reddit-u%2Fjovemlcxx-FF4500?style=flat-square&logo=reddit&logoColor=white)](https://www.reddit.com/user/jovemlcxx/) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Me_apoie-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/jovemlcxx)
 
-Patches IPS para a versão europeia de *Castlevania: Vampire's Kiss* (SNES): todas as censuras ocidentais removidas, 60 Hz, tradução para português do Brasil, além da física e do Richter do *Symphony of the Night*.
+Patches IPS para a versão europeia de *Castlevania: Vampire's Kiss* (SNES): todas as censuras ocidentais removidas, 60 Hz, tradução para português do Brasil e o Richter do *Symphony of the Night*: gráficos, animações, habilidades e física.
 
 <p align="center">
   <img src="images/title-ptbr.png" width="49%"> <img src="images/stage-intro-ptbr.png" width="49%">
@@ -24,7 +24,7 @@ Todos os patches são para uma ROM **limpa e sem cabeçalho** de `Castlevania - 
 | `Vampire's Kiss Skip Splash` | Pula a tela "Licensed by Nintendo" e vai direto ao logo da Konami, como na versão japonesa. | <img src="images/skip-splash.png" width="160"> |
 | `Vampire's Kiss Subweapon On R` | Subarma no botão **R** (sem precisar de cima + ataque nas escadas). | |
 | `Vampire's Kiss Physics Tweaks` | Física do *Symphony of the Night* para o Richter: pulo, queda, andar e controle no ar. | |
-| `Richter SOTN/` | O Richter do *Symphony of the Night* (PS1). Três versões e patches opcionais. [Detalhes](#richter-sotn). | |
+| `Richter SOTN/` | O Richter do *Symphony of the Night* (PS1): gráficos, animações, habilidades e física. Três versões e patches opcionais. [Detalhes](#richter-sotn). | |
 
 ## Sem censura
 

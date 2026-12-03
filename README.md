@@ -4,7 +4,7 @@
 
 ![Platform](https://img.shields.io/badge/Platform-SNES-8A2BE2?style=flat-square) ![ROM](https://img.shields.io/badge/ROM-Vampire's_Kiss_(Europe)-B22222?style=flat-square) [![License](https://img.shields.io/badge/License-CC_BY--NC_4.0-lightgrey?style=flat-square)](LICENSE) [![Reddit](https://img.shields.io/badge/Reddit-u%2Fjovemlcxx-FF4500?style=flat-square&logo=reddit&logoColor=white)](https://www.reddit.com/user/jovemlcxx/) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support_me-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/jovemlcxx)
 
-IPS patches for the European release of *Castlevania: Vampire's Kiss* (SNES): every western censorship removed, 60 Hz, Brazilian Portuguese translation, plus *Symphony of the Night* physics and Richter.
+IPS patches for the European release of *Castlevania: Vampire's Kiss* (SNES): every western censorship removed, 60 Hz, Brazilian Portuguese translation, and Richter from *Symphony of the Night*: his graphics, animations, moves and physics.
 
 <p align="center">
   <img src="images/title-ptbr.png" width="49%"> <img src="images/stage-intro-ptbr.png" width="49%">
@@ -24,7 +24,7 @@ All patches go on a **clean, unheadered** `Castlevania - Vampire's Kiss (Europe)
 | `Vampire's Kiss Skip Splash` | Skips the "Licensed by Nintendo" screen and boots straight to the Konami logo, like the Japanese release. | <img src="images/skip-splash.png" width="160"> |
 | `Vampire's Kiss Subweapon On R` | Throws the subweapon with **R** (no more UP + attack on stairs). | |
 | `Vampire's Kiss Physics Tweaks` | *Symphony of the Night* physics for Richter: jump, fall, walk and air control. | |
-| `Richter SOTN/` | Richter from *Symphony of the Night* (PS1). Three versions plus optional patches. [Details](#richter-sotn). | |
+| `Richter SOTN/` | Richter from *Symphony of the Night* (PS1): graphics, animations, moves and physics. Three versions plus optional patches. [Details](#richter-sotn). | |
 
 ## Uncensored
 
