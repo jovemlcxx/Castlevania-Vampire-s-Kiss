@@ -10,7 +10,7 @@
 ; $0A bit $40 = facing left. Input: $9C bit0 right, bit1 left; $9D bit0 jump.
 ;
 ;                         before            after
-;   walk speed            1.0               1.25 (SOTN)
+;   walk speed            1.0               1.25 (SOTN), both directions
 ;   jump start speed      -4.5              -5.4375 (SOTN)
 ;   jump gravity          0.1875            0.21875; 0.04375 near the apex only
 ;                                           while jump is held (SOTN), so short
@@ -19,7 +19,7 @@
 ;                                           full jump needs ~11 frames of hold
 ;                                           (SOTN ~21). Releasing early scales
 ;                                           the rise speed by 0.4..1.0 (table
-;                                           at $84:E200), so height grows
+;                                           at $84:E4C0), so height grows
 ;                                           smoothly with hold time
 ;   jump X speed          +-1.3125, locked  +-1.5, steerable in the air;
 ;                                           the sprite turns with it (faster than
@@ -29,9 +29,6 @@
 ;   ledge fall            gravity 0.375     starts at 2, gravity 0.21875,
 ;                                           steer 0.75 (SOTN)
 ;   max fall speed        8                 7 (SOTN)
-;   backflip              second jump press any jump press while airborne
-;                         early in a standing (once per jump), standing or
-;                         jump only             moving jump
 ;
 ; Measured in the emulator (hold frames -> height / air time): 1->12 px/20 f,
 ; 3->20/25, 5->35/33, 7->48/41, 9->59/46, 12->71/51, held->71/54
@@ -39,28 +36,26 @@
 ; Air attack (states 58/59) runs the same gravity/cut rule: it used to keep
 ; whatever gravity the jump had when the attack started.
 ;
-; Running (SOTN RicSetWalk/RicStepRun), added 2026-12-02:
-;   hold L + direction = run (turning keeps running; releasing L walks again).
-;   double tap: a new press in the same direction up to 16 frames after the
-;   previous one = run (tracked in the joypad routine, hook at $80:E794;
-;   $0042 frame counter, RAM $1E80-$1E8B unused by the game).
-;   run speed +-2.25 (walk +-1.25); jumping or falling while running keeps 2.25.
-;   releasing after >= 40 frames of running plays the skid (28 frames).
-;   new animations $40 (run) / $41 (skid): the anim table $81:D09E is relocated
-;   to $84:E500 (reads at $84:8F6E/$84:8F76). Without the PS1 Richter patch they
-;   use the SNES walk/crouch frames; apply the PS1 Richter patch AFTER this one.
-;   hooks: $84:9066/$84:9203 (walk anim), $84:9053/$84:91B2 (idle), $84:920A.
-;   fix: walking left (state 01, $84:920A) was still 1.0; now 1.25 like right.
-;   full generator: dev_tools/create_sotn_physics_patch.py
+; Scripted scenes (scene engine $80:D1EC, called from $80:B4EB and $80:B59B; the first
+; scene of stage 1 makes Richter jump from the tower to the bridge): the game moves
+; Richter by writing fake input to $9C, which presses jump for one frame and never holds
+; it. With these physics that jump came out cut and short (12 px high instead of 54).
+; While the scene engine runs, $7E:1EF0 holds $5CE1 and every hook does what the
+; original game did: walk 1.0, jump -4.5 / +-1.3125 with gravity 0.1875, ledge fall
+; with gravity 0.375 and no steering.
 
 lorom
 
-org $84E000             ; free space (was $FF)
+org $84E000             ; free space (was $FF): hook code
     ; jump:  per-frame hook for jump states 2E/2F (variable height, SOTN gravity, steering)
     ; fall:  per-frame hook for fall states 2C/2D (gravity, steering)
+    ; atkr / atkl: air attack states 58/59, same gravity/cut rule as the jump
     ; walkr / walkl: walk speed +-1.25
+    ; jinit: end of the jump start (the 9 original bytes at $84:B26C, redone)
+    ; finit: start of the ledge fall
+    ; cenaw: runs the scene engine with $7E:1EF0 = $5CE1
 
-org $84E200             ; jump-cut table: 10 x (int, frac) Y speeds
+org $84E4C0             ; jump-cut table: 10 x (int, frac) Y speeds
 
 org $84AA6C : JSL jump : NOP #3   ; was LDA #$3000 / STA $28,X / STZ $26,X
 org $84AB4D : JSL jump : NOP #3
@@ -68,42 +63,22 @@ org $84A97A : JSL fall : NOP #3   ; was LDA #$6000 / STA $28,X / STZ $26,X
 org $84A9F3 : JSL fall : NOP #3
 org $84B83D : JSL atkr   ; air attack 58: jump gravity rule, then JML $84B9AF
 org $84B896 : JSL atkl   ; air attack 59: same, then JML $84B9E8
-org $84B21D : LDA #$0002 : STA $22,X   ; ledge fall starts at Y speed 2
+org $84B21D : JSL finit : NOP          ; was STZ $22,X / LDA #$6000; ledge fall starts at Y speed 2
 org $84B239 : dw $9000                 ; jump Y speed -5.4375 (was $FFFB.8000)
 org $84B23E : dw $FFFA
+org $84B26C : JML jinit : NOP #5       ; was STA $20,X / PLA / STA $1E,X / PLA / JMP $8F4C
 org $81D23A : dw $8000                 ; jump X speed table: +1.5
 org $81D242 : dw $8000                 ;                     -1.5
-org $84AAED : BRA +$13   ; backflip (state 40): skip the 'standing jump, early frames' check
-org $84ABCE : BRA +$13   ; same for state 41 (facing left)
 org $848708 : db $07                   ; max fall speed 7 (was 8)
 org $84870D : db $07
 org $848756 : db $07
 org $84875B : db $07
 org $84906D : JSL walkr : NOP #3       ; was LDA #$0001 / STA $1E,X / STZ $20,X
-org $8490AB : JSL walkl : NOP #3
+org $8490AB : JSL walkl : NOP #3       ; was LDA #$FFFF / STA $1E,X / STZ $20,X
+org $84920A : JSL walkl : NOP #3       ; walking left in state 01 (was still 1.0)
+org $80B4EB : JSL cenaw                ; was JSL $80D1EC (scene engine)
+org $80B59B : JSL cenaw
 
 ; Kept from the previous Tweaks patch
 org $898A2C : db $2E    ; object placement (entry $0E, type $06CC): Y low byte, was $20
 org $908216 : db $0A    ; palette: color $25F7 -> $250A
-
-; ============================================================================
-; RICHTER PS1 MOVES + AFTERIMAGE (2026-12-02)
-; Generated by dev_tools/create_sotn_physics_patch.py ("moves" block); code at $84:E800, state table at $84:F800.
-;   Slide ............... down + jump (crouching)              state $8C/$8D, anim $42
-;   Flying kick ......... jump in the first 20 frames of slide state $8E/$8F, anim $43 (bounce $47)
-;   High jump ........... down, up, jump (16 frames between)   state $90/$91, anim $44 (fall $45)
-;   Blade dash .......... up, down, down+forward, attack       state $92/$93, anim $46
-; SOTN speeds (5.5 px/frame; braking 1/8, 1/16, 0.109); the high jump rises at 7.5 for 12
-; frames (28 in SOTN, too high for the SNES screen) and stops before the top of the screen.
-; Damage = $10 (same as the whip), through the whip collision routine ($83:DAC7) with a
-; fake entity at $1EC0.
-; Afterimage (like SOTN's InitRicAfterImage/DrawRicAfterImage): every 3 frames it stores position
-; and facing (6 entries, 18 frames of life); every frame it shows half of them (3, alternating
-; even/odd) in slots $0A20/$0A80/$0AE0 (never used), which the drawer ($80:91DC) visits right before
-; Richter (so they stay behind him). The OAM list is copied at draw time (no garbage). Color: palette 6
-; holding Richter's palette tinted blue (R x0.4, G x0.45, B x1.6+4), only if palette 6 is empty in the
-; buffer $7E:D3C0; if the game uses it (stages 2, 3, 9), the afterimage keeps the normal colors. The pose
-; is the current one (older poses would need 72 free tiles in VRAM). Shown while running and during moves.
-; Hooks: $84:805E (before the state dispatch; state table copied to $84:F800)
-; and $80:91DC (drawer order). RAM $1E8C-$1EFF (cleared the first time; marker $C5A7 at $1EFE).
-; The Richter PS1 patch replaces animations $42-$47 with the PS1 frames (apply it AFTER).
