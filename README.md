@@ -7,7 +7,7 @@
 IPS patches for the European release of *Castlevania: Vampire's Kiss* (SNES): every western censorship removed, 60 Hz, Brazilian Portuguese translation, and Richter from *Symphony of the Night*: his graphics, animations, moves and physics.
 
 <p align="center">
-  <img src="images/title-ptbr.png" width="49%"> <img src="images/stage-intro-ptbr.png" width="49%">
+  <img src="images/logo.png" alt="Castlevania: Vampire's Kiss">
 </p>
 
 [Patches](#patches) · [Uncensored](#uncensored) · [Richter SOTN](#richter-sotn) · [How to apply](#how-to-apply) · [Compatibility](#compatibility)
@@ -19,7 +19,7 @@ All patches go on a **clean, unheadered** `Castlevania - Vampire's Kiss (Europe)
 | Patch | What it does | |
 |---|---|---|
 | `Vampire's Kiss Uncensored` | Removes **all** the censorship: red blood, Death's red blood, the true Cross, crosses on the Sorcerer's tombstones and Death's decapitation. [Details](#uncensored). | |
-| `Vampire's Kiss PT-BR` | Brazilian Portuguese translation (port of the ByFTR translation of *Dracula X* to the European ROM), shown at the top of this page. | |
+| `Vampire's Kiss PT-BR` | Brazilian Portuguese translation (port of the ByFTR translation of *Dracula X* to the European ROM). | <img src="images/title-ptbr.png" width="160"> |
 | `Vampire's Kiss NTSC 60Hz` | 60 Hz instead of 50 Hz, original speed and music tempo, no region lock. | |
 | `Vampire's Kiss Skip Splash` | Skips the "Licensed by Nintendo" screen and boots straight to the Konami logo, like the Japanese release. | <img src="images/skip-splash.png" width="160"> |
 | `Vampire's Kiss Subweapon On R` | Throws the subweapon with **R** (no more UP + attack on stairs). | |
@@ -47,7 +47,7 @@ Richter with his *Symphony of the Night* graphics and animations (body and whip)
 | Version | Physics | New moves | Afterimage | Whip color | |
 |---|---|---|---|---|---|
 | `Vampire's Kiss Richter SOTN` | SOTN, with running | ✅ | ✅ | ✅ | see [Moves](#moves) |
-| `Vampire's Kiss Richter SOTN Vanilla Plus` | SOTN (same as Physics Tweaks) | — | — | ✅ | <img src="images/richter-vanilla-plus.png" width="200"> |
+| `Vampire's Kiss Richter SOTN Vanilla Plus` | SOTN | — | — | ✅ | <img src="images/richter-vanilla-plus.png" width="200"> |
 | `Vampire's Kiss Richter SOTN Vanilla` | Original game | — | — | ✅ | <img src="images/richter-vanilla.png" width="200"> |
 
 Every version already includes its physics: **do not apply Physics Tweaks** together with them. *Vanilla Plus* changes the physics but adds nothing the original game doesn't have. *Vanilla* only changes how Richter looks.
