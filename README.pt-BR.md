@@ -57,8 +57,7 @@ Cada versão já traz a sua física: **não aplique o Physics Tweaks** junto. A 
 | Opcional | Tira | Para | |
 |---|---|---|---|
 | `No Whip Color` | o brilho colorido na ponta do chicote | as três versões | |
-| `No Afterimage` | o vulto em tudo | Richter SOTN | <img src="images/move-run-no-afterimage.png" width="200"> |
-| `No Afterimage on Run` / `on Slide` / `on Flying Kick` / `on High Jump` / `on Blade Dash` | o vulto de um golpe só (corrida / rasteira / voadora / pulo alto / avançada cortante) | Richter SOTN | |
+| `No Afterimage` | o vulto | Richter SOTN | <img src="images/move-run-no-afterimage.png" width="200"> |
 
 ### Golpes
 
@@ -91,7 +90,7 @@ Nenhuma ROM é distribuída aqui.
 | Richter SOTN (qualquer versão) + os opcionais dela | ✅ menos o Physics Tweaks |
 
 - ✅ Conferido byte a byte (dois patches nunca escrevem no mesmo lugar) e testado no emulador Mesen.
-- As 64 combinações dos opcionais do Richter SOTN foram conferidas.
+- Todas as combinações dos opcionais do Richter SOTN foram conferidas.
 - Ainda não testado em console de verdade.
 
 A pasta [`docs/`](docs) tem a documentação completa, em inglês: [censuras](docs/UNCENSORED.md). A maioria dos patches em `releases/` também vem com o código assembly comentado (`.asm`).
