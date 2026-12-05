@@ -57,8 +57,7 @@ Every version already includes its physics: **do not apply Physics Tweaks** toge
 | Optional | Removes | For | |
 |---|---|---|---|
 | `No Whip Color` | the color flash on the tip of the whip | all three versions | |
-| `No Afterimage` | the afterimage everywhere | Richter SOTN | <img src="images/move-run-no-afterimage.png" width="200"> |
-| `No Afterimage on Run` / `on Slide` / `on Flying Kick` / `on High Jump` / `on Blade Dash` | the afterimage of one move only (run / slide / flying kick / high jump / blade dash) | Richter SOTN | |
+| `No Afterimage` | the afterimage | Richter SOTN | <img src="images/move-run-no-afterimage.png" width="200"> |
 
 ### Moves
 
@@ -91,7 +90,7 @@ No ROMs are distributed here.
 | Richter SOTN (any version) + its optional patches | ✅ except Physics Tweaks |
 
 - ✅ Checked byte by byte (no two patches write to the same place) and tested in the Mesen emulator.
-- All 64 combinations of the Richter SOTN optional patches were checked.
+- All combinations of the Richter SOTN optional patches were checked.
 - Not tested on real hardware yet.
 
 The [`docs/`](docs) folder has the full documentation: [censorship](docs/UNCENSORED.md). Most patches in `releases/` also come with their commented assembly source (`.asm`).
