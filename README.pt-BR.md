@@ -23,7 +23,7 @@ Todos os patches são para uma ROM **limpa e sem cabeçalho** de `Castlevania - 
 | `Vampire's Kiss NTSC 60Hz` | 60 Hz em vez de 50 Hz, com a velocidade e o ritmo da música originais, sem trava de região. | |
 | `Vampire's Kiss Skip Splash` | Pula a tela "Licensed by Nintendo" e vai direto ao logo da Konami, como na versão japonesa. | <img src="images/skip-splash.png" width="160"> |
 | `Vampire's Kiss Subweapon On R` | Subarma no botão **R** (sem precisar de cima + ataque nas escadas). | |
-| `Vampire's Kiss Physics Tweaks` | Física do *Symphony of the Night* para o Richter: pulo, queda, andar e controle no ar. | |
+| `Vampire's Kiss Physics Tweaks` | Física do *Symphony of the Night* para o Richter: pulo, queda e controle no ar. O andar continua na velocidade original. | |
 | `Richter SOTN/` | O Richter do *Symphony of the Night* (PS1): gráficos, animações, habilidades e física. Três versões e patches opcionais. [Detalhes](#richter-sotn). | |
 | `Maria SOTN/` | A Maria do *Symphony of the Night* (PSP) jogável no lugar do Richter: gráficos, animações, golpes, vozes e física. [Detalhes](#maria-sotn). | |
 
@@ -94,7 +94,7 @@ A Maria Renard do *Symphony of the Night* (versão do PSP) jogável no lugar do 
 - **Subarma** no botão **A** e **item crash** no **X** (configuração de botões padrão). ↑ + ataque é um golpe comum.
 - O avanço para o lado contrário ao que ela olha é um recuo, só no chão. No ar, o avanço e a investida gastam o pulo duplo.
 - ↓ + pulo apertado no ar, pouco antes de pousar, sai como rasteira no pouso.
-- Ela anda na velocidade do Richter SOTN e não corre. A rasteira é só o deslize, sem a voadora.
+- Ela anda na velocidade do jogo original e não corre. A rasteira é só o deslize, sem a voadora.
 - Nas escadas ela usa a animação de caminhada: o *Symphony of the Night* não tem escadas.
 
 ## Como aplicar

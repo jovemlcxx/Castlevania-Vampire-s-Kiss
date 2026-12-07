@@ -23,7 +23,7 @@ All patches go on a **clean, unheadered** `Castlevania - Vampire's Kiss (Europe)
 | `Vampire's Kiss NTSC 60Hz` | 60 Hz instead of 50 Hz, original speed and music tempo, no region lock. | |
 | `Vampire's Kiss Skip Splash` | Skips the "Licensed by Nintendo" screen and boots straight to the Konami logo, like the Japanese release. | <img src="images/skip-splash.png" width="160"> |
 | `Vampire's Kiss Subweapon On R` | Throws the subweapon with **R** (no more UP + attack on stairs). | |
-| `Vampire's Kiss Physics Tweaks` | *Symphony of the Night* physics for Richter: jump, fall, walk and air control. | |
+| `Vampire's Kiss Physics Tweaks` | *Symphony of the Night* physics for Richter: jump, fall and air control. Walking keeps the original speed. | |
 | `Richter SOTN/` | Richter from *Symphony of the Night* (PS1): graphics, animations, moves and physics. Three versions plus optional patches. [Details](#richter-sotn). | |
 | `Maria SOTN/` | Maria from *Symphony of the Night* (PSP), playable in Richter's place: graphics, animations, moves, voices and physics. [Details](#maria-sotn). | |
 
@@ -94,7 +94,7 @@ It is a single patch, `Vampire's Kiss Maria SOTN`, and it already includes its p
 - **Subweapon** on **A** and **item crash** on **X** (default button layout). UP + attack is a plain attack.
 - A dash away from the side she faces is a backdash, on the ground only. In the air, the dash and the lunge use up the double jump.
 - ↓ + jump pressed in the air, shortly before landing, comes out as a slide when she lands.
-- She walks at Richter SOTN's speed and does not run. The slide has no flying kick.
+- She walks at the original game's speed and does not run. The slide has no flying kick.
 - On stairs she uses her walking animation: *Symphony of the Night* has no stairs.
 
 ## How to apply
