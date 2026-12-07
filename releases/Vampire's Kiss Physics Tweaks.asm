@@ -47,15 +47,604 @@
 lorom
 
 org $84E000             ; free space (was $FF): hook code
-    ; jump:  per-frame hook for jump states 2E/2F (variable height, SOTN gravity, steering)
-    ; fall:  per-frame hook for fall states 2C/2D (gravity, steering)
-    ; atkr / atkl: air attack states 58/59, same gravity/cut rule as the jump
-    ; walkr / walkl: walk speed +-1.25
-    ; jinit: end of the jump start (the 9 original bytes at $84:B26C, redone)
-    ; finit: start of the ledge fall
-    ; cenaw: runs the scene engine with $7E:1EF0 = $5CE1
+; jump states 2E/2F: variable height, SOTN gravity, steering
+jump:
+    LDA  $7E1EF0
+    CMP  #$5CE1
+    BNE  l84E011
+    LDA  #$3000
+    STA  $28,X
+    STZ  $26,X
+    RTL
+l84E011:
+    JSR  l84E138
+    LDA  $7E1E82
+    AND  #$0001
+    BEQ  l84E020
+    JMP  l84E095
+l84E020:
+    LDA  $9C
+    AND  #$0003
+    CMP  #$0001
+    BNE  l84E043
+    LDA  #$8000
+    STA  $20,X
+    LDA  #$0001
+    STA  $1E,X
+    LDA  $18,X
+    AND  #$FFFE
+    STA  $18,X
+    LDA  $0A,X
+    AND  #$FFBF
+    STA  $0A,X
+    RTL
+l84E043:
+    CMP  #$0002
+    BNE  l84E061
+    LDA  #$8000
+    STA  $20,X
+    LDA  #$FFFE
+    STA  $1E,X
+    LDA  $18,X
+    ORA  #$0001
+    STA  $18,X
+    LDA  $0A,X
+    ORA  #$0040
+    STA  $0A,X
+    RTL
+l84E061:
+    LDA  $1E,X
+    BMI  l84E07F
+    ORA  $20,X
+    BEQ  l84E07E
+    SEC
+    LDA  $20,X
+    SBC  #$1000
+    STA  $20,X
+    LDA  $1E,X
+    SBC  #$0000
+    STA  $1E,X
+    BPL  l84E07E
+    STZ  $1E,X
+    STZ  $20,X
+l84E07E:
+    RTL
+l84E07F:
+    CLC
+    LDA  $20,X
+    ADC  #$1000
+    STA  $20,X
+    LDA  $1E,X
+    ADC  #$0000
+    STA  $1E,X
+    BMI  l84E094
+    STZ  $1E,X
+    STZ  $20,X
+l84E094:
+    RTL
+l84E095:
+    LDA  $9C
+    AND  #$0003
+    CMP  #$0001
+    BNE  l84E0B8
+    LDA  #$4000
+    STA  $20,X
+    LDA  #$0002
+    STA  $1E,X
+    LDA  $18,X
+    AND  #$FFFE
+    STA  $18,X
+    LDA  $0A,X
+    AND  #$FFBF
+    STA  $0A,X
+    RTL
+l84E0B8:
+    CMP  #$0002
+    BNE  l84E0D6
+    LDA  #$C000
+    STA  $20,X
+    LDA  #$FFFD
+    STA  $1E,X
+    LDA  $18,X
+    ORA  #$0001
+    STA  $18,X
+    LDA  $0A,X
+    ORA  #$0040
+    STA  $0A,X
+    RTL
+l84E0D6:
+    LDA  $1E,X
+    BMI  l84E0F4
+    ORA  $20,X
+    BEQ  l84E0F3
+    SEC
+    LDA  $20,X
+    SBC  #$1000
+    STA  $20,X
+    LDA  $1E,X
+    SBC  #$0000
+    STA  $1E,X
+    BPL  l84E0F3
+    STZ  $1E,X
+    STZ  $20,X
+l84E0F3:
+    RTL
+l84E0F4:
+    CLC
+    LDA  $20,X
+    ADC  #$1000
+    STA  $20,X
+    LDA  $1E,X
+    ADC  #$0000
+    STA  $1E,X
+    BMI  l84E109
+    STZ  $1E,X
+    STZ  $20,X
+l84E109:
+    RTL
 
-org $84E4C0             ; jump-cut table: 10 x (int, frac) Y speeds
+; air attack 58: jump gravity rule, then the original code at $84:B9AF
+atkr:
+    PHA
+    LDA  $7E1EF0
+    CMP  #$5CE1
+    BNE  l84E119
+    PLA
+    JML  $84B9AF
+l84E119:
+    PLA
+    JSR  l84E138
+    JML  $84B9AF
+
+; air attack 59: same, then $84:B9E8
+atkl:
+    PHA
+    LDA  $7E1EF0
+    CMP  #$5CE1
+    BNE  l84E130
+    PLA
+    JML  $84B9E8
+l84E130:
+    PLA
+    JSR  l84E138
+    JML  $84B9E8
+l84E138:
+    LDA  $9D
+    AND  #$0001
+    BNE  l84E18B
+    LDA  $22,X
+    BPL  l84E18B
+    CMP  #$FFFC
+    BCC  l84E151
+    BNE  l84E18B
+    LDA  $24,X
+    CMP  #$C000
+    BCS  l84E18B
+l84E151:
+    PHY
+    SEP  #$20
+    LDA  $22,X
+    XBA
+    LDA  $25,X
+    REP  #$20
+    SEC
+    SBC  #$FA90
+    LDY  #$0000
+l84E162:
+    CMP  #$0038
+    BCC  l84E173
+    SBC  #$0038
+    INY
+    INY
+    INY
+    INY
+    CPY  #$0024
+    BCC  l84E162
+l84E173:
+    PHX
+    TYX
+    LDA  $84E4C0,X
+    STA  $00
+    LDA  $84E4C2,X
+    STA  $02
+    PLX
+    PLY
+    LDA  $00
+    STA  $22,X
+    LDA  $02
+    STA  $24,X
+l84E18B:
+    LDA  $9D
+    AND  #$0001
+    BEQ  l84E1B0
+    LDA  $22,X
+    BEQ  l84E1A4
+    CMP  #$FFFF
+    BNE  l84E1B0
+    LDA  $24,X
+    CMP  #$E001
+    BCC  l84E1B0
+    BRA  l84E1AB
+l84E1A4:
+    LDA  $24,X
+    CMP  #$6000
+    BCS  l84E1B0
+l84E1AB:
+    LDA  #$0B33
+    BRA  l84E1B3
+l84E1B0:
+    LDA  #$3800
+l84E1B3:
+    STA  $28,X
+    STZ  $26,X
+    RTS
+
+; fall states 2C/2D: gravity and steering
+fall:
+    LDA  $7E1EF0
+    CMP  #$5CE1
+    BNE  l84E1C9
+    LDA  #$6000
+    STA  $28,X
+    STZ  $26,X
+    RTL
+l84E1C9:
+    LDA  #$3800
+    STA  $28,X
+    STZ  $26,X
+    LDA  $7E1E82
+    AND  #$0001
+    BEQ  l84E1DC
+    JMP  l84E251
+l84E1DC:
+    LDA  $9C
+    AND  #$0003
+    CMP  #$0001
+    BNE  l84E1FF
+    LDA  #$C000
+    STA  $20,X
+    LDA  #$0000
+    STA  $1E,X
+    LDA  $18,X
+    AND  #$FFFE
+    STA  $18,X
+    LDA  $0A,X
+    AND  #$FFBF
+    STA  $0A,X
+    RTL
+l84E1FF:
+    CMP  #$0002
+    BNE  l84E21D
+    LDA  #$4000
+    STA  $20,X
+    LDA  #$FFFF
+    STA  $1E,X
+    LDA  $18,X
+    ORA  #$0001
+    STA  $18,X
+    LDA  $0A,X
+    ORA  #$0040
+    STA  $0A,X
+    RTL
+l84E21D:
+    LDA  $1E,X
+    BMI  l84E23B
+    ORA  $20,X
+    BEQ  l84E23A
+    SEC
+    LDA  $20,X
+    SBC  #$1000
+    STA  $20,X
+    LDA  $1E,X
+    SBC  #$0000
+    STA  $1E,X
+    BPL  l84E23A
+    STZ  $1E,X
+    STZ  $20,X
+l84E23A:
+    RTL
+l84E23B:
+    CLC
+    LDA  $20,X
+    ADC  #$1000
+    STA  $20,X
+    LDA  $1E,X
+    ADC  #$0000
+    STA  $1E,X
+    BMI  l84E250
+    STZ  $1E,X
+    STZ  $20,X
+l84E250:
+    RTL
+l84E251:
+    LDA  $9C
+    AND  #$0003
+    CMP  #$0001
+    BNE  l84E274
+    LDA  #$4000
+    STA  $20,X
+    LDA  #$0002
+    STA  $1E,X
+    LDA  $18,X
+    AND  #$FFFE
+    STA  $18,X
+    LDA  $0A,X
+    AND  #$FFBF
+    STA  $0A,X
+    RTL
+l84E274:
+    CMP  #$0002
+    BNE  l84E292
+    LDA  #$C000
+    STA  $20,X
+    LDA  #$FFFD
+    STA  $1E,X
+    LDA  $18,X
+    ORA  #$0001
+    STA  $18,X
+    LDA  $0A,X
+    ORA  #$0040
+    STA  $0A,X
+    RTL
+l84E292:
+    LDA  $1E,X
+    BMI  l84E2B0
+    ORA  $20,X
+    BEQ  l84E2AF
+    SEC
+    LDA  $20,X
+    SBC  #$1000
+    STA  $20,X
+    LDA  $1E,X
+    SBC  #$0000
+    STA  $1E,X
+    BPL  l84E2AF
+    STZ  $1E,X
+    STZ  $20,X
+l84E2AF:
+    RTL
+l84E2B0:
+    CLC
+    LDA  $20,X
+    ADC  #$1000
+    STA  $20,X
+    LDA  $1E,X
+    ADC  #$0000
+    STA  $1E,X
+    BMI  l84E2C5
+    STZ  $1E,X
+    STZ  $20,X
+l84E2C5:
+    RTL
+
+; walk speed +1.25
+walkr:
+    LDA  $7E1EF0
+    CMP  #$5CE1
+    BNE  l84E2D7
+    LDA  #$0001
+    STA  $1E,X
+    STZ  $20,X
+    RTL
+l84E2D7:
+    LDA  $7E1E82
+    AND  #$0001
+    BNE  l84E2EB
+    LDA  #$0001
+    STA  $1E,X
+    LDA  #$4000
+    STA  $20,X
+    RTL
+l84E2EB:
+    LDA  #$0002
+    STA  $1E,X
+    LDA  #$4000
+    STA  $20,X
+    RTL
+
+; walk speed -1.25
+walkl:
+    LDA  $7E1EF0
+    CMP  #$5CE1
+    BNE  l84E307
+    LDA  #$FFFF
+    STA  $1E,X
+    STZ  $20,X
+    RTL
+l84E307:
+    LDA  $7E1E82
+    AND  #$0001
+    BNE  l84E31B
+    LDA  #$FFFE
+    STA  $1E,X
+    LDA  #$C000
+    STA  $20,X
+    RTL
+l84E31B:
+    LDA  #$FFFD
+    STA  $1E,X
+    LDA  #$C000
+    STA  $20,X
+    RTL
+    ORA  $00
+    STA  $9C
+    LDA  $29
+    AND  #$0003
+    BEQ  l84E35E
+    CMP  $7E1E88
+    BNE  l84E352
+    LDA  $7E0042
+    SEC
+    SBC  $7E1E80
+    CMP  #$0010
+    BCS  l84E34D
+    LDA  $7E0042
+    STA  $7E1E8A
+l84E34D:
+    LDA  $29
+    AND  #$0003
+l84E352:
+    STA  $7E1E88
+    LDA  $7E0042
+    STA  $7E1E80
+l84E35E:
+    RTL
+    LDA  $7E1EF0
+    CMP  #$5CE1
+    BNE  l84E36F
+    LDA  #$0002
+    JML  $848F48
+l84E36F:
+    LDA  $7E0042
+    SEC
+    SBC  $7E1E8A
+    CMP  #$0003
+    BCS  l84E3A1
+    LDA  $7E0042
+    SEC
+    SBC  #$0100
+    STA  $7E1E8A
+    LDA  $7E1E82
+    AND  #$0001
+    BNE  l84E3A1
+    LDA  #$0001
+    STA  $7E1E82
+    LDA  $7E0042
+    STA  $7E1E84
+l84E3A1:
+    LDA  $7E1E82
+    AND  #$0001
+    BEQ  l84E3B9
+    LDA  $7E0042
+    STA  $7E1EE0
+    LDA  #$0040
+    JML  $848F48
+l84E3B9:
+    LDA  #$0002
+    JML  $848F48
+    LDA  $7E1EF0
+    CMP  #$5CE1
+    BNE  l84E3D7
+    LDA  #$0000
+    STA  $7E1E82
+    LDA  #$0001
+    JML  $848F48
+l84E3D7:
+    LDA  $7E1E82
+    AND  #$0001
+    BEQ  l84E428
+    LDA  #$0000
+    STA  $7E1E82
+    LDA  $18,X
+    AND  #$0001
+    INC
+    STA  $7E1E88
+    LDA  $7E0042
+    SEC
+    SBC  #$0008
+    STA  $7E1E80
+    LDA  $7E0042
+    SEC
+    SBC  $7E1E84
+    CMP  #$0028
+    BCC  l84E428
+    LDA  $7E0042
+    SEC
+    SBC  $7E1EE0
+    CMP  #$0003
+    BCS  l84E428
+    LDA  #$0004
+    STA  $7E1E82
+    LDA  $7E0042
+    STA  $7E1E86
+l84E428:
+    LDA  $7E1E82
+    AND  #$0004
+    BEQ  l84E44D
+    LDA  $7E0042
+    SEC
+    SBC  $7E1E86
+    CMP  #$001C
+    BCS  l84E446
+    LDA  #$0041
+    JML  $848F48
+l84E446:
+    LDA  #$0000
+    STA  $7E1E82
+l84E44D:
+    LDA  #$0001
+    JML  $848F48
+
+; end of the jump start (the 9 original bytes at $84:B26C, redone)
+jinit:
+    STA  $20,X
+    PLA
+    STA  $1E,X
+    PLA
+    PHA
+    LDA  $7E1EF0
+    CMP  #$5CE1
+    BNE  l84E480
+    LDA  #$8000
+    STA  $24,X
+    LDA  #$FFFB
+    STA  $22,X
+    LDA  $1E,X
+    BEQ  l84E480
+    BMI  l84E47B
+    LDA  #$5000
+    STA  $20,X
+    BRA  l84E480
+l84E47B:
+    LDA  #$B000
+    STA  $20,X
+l84E480:
+    PLA
+    JML  $848F4C
+
+; start of the ledge fall: Y speed 2
+finit:
+    LDA  $7E1EF0
+    CMP  #$5CE1
+    BEQ  l84E494
+    LDA  #$0002
+    STA  $22,X
+    RTL
+l84E494:
+    STZ  $22,X
+    LDA  #$6000
+    RTL
+
+; runs the scene engine with $7E:1EF0 = $5CE1
+cenaw:
+    PHP
+    REP  #$20
+    PHA
+    LDA  #$5CE1
+    STA  $7E1EF0
+    PLA
+    PLP
+    JSL  $80D1EC
+    PHP
+    REP  #$20
+    PHA
+    LDA  #$0000
+    STA  $7E1EF0
+    PLA
+    PLP
+    RTL
+
+org $84E4C0             ; jump-cut table: 10 x (int, frac) Y speeds, scale 0.4 .. 1.0
+    dw $FFFD, $D333
+    dw $FFFD, $9971
+    dw $FFFD, $6666
+    dw $FFFD, $3A14
+    dw $FFFD, $147B
+    dw $FFFC, $F59A
+    dw $FFFC, $DD71
+    dw $FFFC, $CC00
+    dw $FFFC, $C148
+    dw $FFFC, $BD48
 
 org $84AA6C : JSL jump : NOP #3   ; was LDA #$3000 / STA $28,X / STZ $26,X
 org $84AB4D : JSL jump : NOP #3
