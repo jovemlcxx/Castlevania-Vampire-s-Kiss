@@ -10,7 +10,8 @@
 ; $0A bit $40 = facing left. Input: $9C bit0 right, bit1 left; $9D bit0 jump.
 ;
 ;                         before            after
-;   walk speed            1.0               1.25 (SOTN), both directions
+;   walk speed            1.0               1.0, unchanged (also walking left in
+;                                           state 01, which goes through the hook)
 ;   jump start speed      -4.5              -5.4375 (SOTN)
 ;   jump gravity          0.1875            0.21875; 0.04375 near the apex only
 ;                                           while jump is held (SOTN), so short
@@ -417,7 +418,7 @@ l84E2B0:
 l84E2C5:
     RTL
 
-; walk speed +1.25
+; walk speed +1.0 (the original speed; the run of Richter SOTN goes through here too)
 walkr:
     LDA  $7E1EF0
     CMP  #$5CE1
@@ -432,7 +433,7 @@ l84E2D7:
     BNE  l84E2EB
     LDA  #$0001
     STA  $1E,X
-    LDA  #$4000
+    LDA  #$0000
     STA  $20,X
     RTL
 l84E2EB:
@@ -442,7 +443,7 @@ l84E2EB:
     STA  $20,X
     RTL
 
-; walk speed -1.25
+; walk speed -1.0
 walkl:
     LDA  $7E1EF0
     CMP  #$5CE1
@@ -455,9 +456,9 @@ l84E307:
     LDA  $7E1E82
     AND  #$0001
     BNE  l84E31B
-    LDA  #$FFFE
+    LDA  #$FFFF
     STA  $1E,X
-    LDA  #$C000
+    LDA  #$0000
     STA  $20,X
     RTL
 l84E31B:
