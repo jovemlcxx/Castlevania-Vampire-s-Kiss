@@ -106,6 +106,7 @@ O Alucard do *Symphony of the Night* (PS1), jogável no lugar do Richter: gráfi
 - **Subarma** no botão **R**. Ele não tem pulo duplo.
 - A Espada familiar voa ao lado dele e ataca sozinha por 20 segundos (8 de dano por acerto).
 - Nas escadas ele usa a animação de caminhada: o *Symphony of the Night* não tem escadas.
+- Ele anda 25% mais rápido que no jogo original, como no *Symphony of the Night*.
 
 ## Corações
 
