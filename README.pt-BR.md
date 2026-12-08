@@ -149,8 +149,6 @@ A pasta [`docs/`](docs) tem a documentação completa, em inglês: [censuras](do
 **Agradecimentos:**
 - **ByFTR**, pela tradução em português do *Castlevania: Dracula X*, portada aqui para a ROM europeia.
 - **Lodea**, autor do hack *R Button Sub-Weapon* para o *Dracula X* ([romhacking.net](https://www.romhacking.net/hacks/9664/)).
-- **Ellery**, autor do *Richter's Death Restoration* para o *Dracula X* ([romhacking.net](https://www.romhacking.net/hacks/5958/)).
-- **Leonidomlya & JustSearchingForGoodHacks**, autores do *Castlevania Dracula X (Tweaks)* ([romhacking.net](https://www.romhacking.net/hacks/9212/)).
 - **[sotn-decomp](https://github.com/Xeeynamo/sotn-decomp)** e **[SOTN Ultimate](https://github.com/renanbianchi/sotn-ultimate)**, as referências para a física, os golpes e as animações do Richter, da Maria e do Alucard no *Symphony of the Night*.
 
 *Castlevania*, *Vampire's Kiss*, *Akumajou Dracula XX* e *Symphony of the Night* são © Konami. Este é um projeto de fã, sem fins comerciais.

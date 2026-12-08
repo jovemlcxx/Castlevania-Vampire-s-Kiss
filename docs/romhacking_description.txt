@@ -20,7 +20,7 @@ This patch removes all the censorship of the western release, restoring the orig
 All data comes from the Japanese ROM; Death's defeat routine was relocated to the European layout. Richter's own death is already red in the European release. The title logo is kept as "Vampire's Kiss", since it is the name of the game in Europe.
 
 Credits / Special Thanks:
-- Ellery: For the original logic research in "Richter's Death Restoration" on the USA ROM, which served as a reference for this European port. Link: https://www.romhacking.net/hacks/5958/
+- Hack created from scratch via manual Assembly patching.
 
 --------------------------------------------------------------------------------
 
@@ -36,8 +36,6 @@ Long Description:
 This patch gives Richter the physics of Symphony of the Night (jump, fall and air control) and his Symphony of the Night graphics and animations (body and whip). It adds no moves: walking keeps the original speed and the level design is untouched. The "No Afterimage" version is the same patch without the color flash on the whip.
 
 Credits / Special Thanks:
-- Leonidomlya & JustSearchingForGoodHacks: For the original engine tweaks research in "Castlevania Dracula X (Tweaks)". Link: https://www.romhacking.net/hacks/9212/
-- DarkSamus993: For additional underlying research.
 - sotn-decomp (https://github.com/Xeeynamo/sotn-decomp): reference for the Symphony of the Night physics and animations.
 
 --------------------------------------------------------------------------------
