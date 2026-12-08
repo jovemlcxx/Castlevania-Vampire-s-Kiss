@@ -1,0 +1,35 @@
+Vampire's Kiss Uncensored - romhacking.net
+
+Title: Vampire's Kiss Uncensored
+Game: Castlevania: Vampire's Kiss (Europe)
+Platform: Super Nintendo (SNES)
+Category: Improvement
+Download (GitHub): https://github.com/jovemlcxx/Castlevania-Vampire-s-Kiss/raw/main/releases/Uncensored/Vampire%27s%20Kiss%20Uncensored.zip
+Patch files: Vampire's Kiss Uncensored.asm, Vampire's Kiss Uncensored.ips
+Commented assembly source included (.asm).
+
+ROM / ISO information:
+- Castlevania - Vampire's Kiss (Europe).sfc, no header
+- Size: 2,097,152 bytes
+- CRC32: 4EE9EE99
+- MD5: a62d08afd924004f11341f06a80d5f4a
+- SHA-1: b80f7179d73482e944a4f3c2f030b38bd91a74b8
+
+Description:
+Removes all the censorship of the western release of Castlevania: Vampire's Kiss, restoring the content of the Japanese version (Akumajou Dracula XX):
+- Red blood: the white "sweat" palette is red blood again.
+- Death's blood: the blood drops of the Death boss are red again (his crescent beam attack is red too, as in the Japanese version).
+- True Cross: the Cross subweapon is a cross again instead of a boomerang.
+- Sorcerer's tombstones: the tombstones thrown by the Cloaked Sorcerer (alternate stage 4 boss) show crosses again instead of demonic skull faces.
+- Death's decapitation: Death's original defeat sequence is back (his head falls off, blood gushes out and the headless body remains) instead of the short fire explosion.
+
+All data comes from the Japanese ROM; Death's defeat routine was relocated to the European layout. Richter's own death is already red in the European release. The title logo stays "Vampire's Kiss", since that is the name of the game in Europe.
+
+Works with all the other patches of this set. Maria SOTN and Alucard SOTN must be applied after it.
+
+How to apply: use Floating IPS (FLIPS) or Lunar IPS on a clean, unheadered ROM. Suggested order: Uncensored > PT-BR > NTSC 60Hz > Skip Splash > Subweapon On R > one character patch (SOTN Physics, Richter SOTN, Maria SOTN or Alucard SOTN).
+
+Credits:
+- jovemlcxx: research and patch.
+
+Project page: https://github.com/jovemlcxx/Castlevania-Vampire-s-Kiss

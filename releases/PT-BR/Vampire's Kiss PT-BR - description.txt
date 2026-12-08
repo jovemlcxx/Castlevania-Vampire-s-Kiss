@@ -1,0 +1,30 @@
+Vampire's Kiss PT-BR - romhacking.net
+
+Title: Vampire's Kiss PT-BR
+Game: Castlevania: Vampire's Kiss (Europe)
+Platform: Super Nintendo (SNES)
+Category: Translation (Portuguese - Brazil)
+Download (GitHub): https://github.com/jovemlcxx/Castlevania-Vampire-s-Kiss/raw/main/releases/PT-BR/Vampire%27s%20Kiss%20PT-BR.ips
+Patch files: Vampire's Kiss PT-BR.ips
+
+ROM / ISO information:
+- Castlevania - Vampire's Kiss (Europe).sfc, no header
+- Size: 2,097,152 bytes
+- CRC32: 4EE9EE99
+- MD5: a62d08afd924004f11341f06a80d5f4a
+- SHA-1: b80f7179d73482e944a4f3c2f030b38bd91a74b8
+
+Description:
+Brazilian Portuguese translation of Castlevania: Vampire's Kiss (Europe).
+
+This is ByFTR's Brazilian Portuguese translation of Castlevania: Dracula X, version 3.0, ported to the European ROM, with the title screen in Portuguese.
+
+Works with all the other patches of this set (Uncensored, NTSC 60Hz, Skip Splash, Subweapon On R and the character patches).
+
+How to apply: use Floating IPS (FLIPS) or Lunar IPS on a clean, unheadered ROM. Suggested order: Uncensored > PT-BR > NTSC 60Hz > Skip Splash > Subweapon On R > one character patch (SOTN Physics, Richter SOTN, Maria SOTN or Alucard SOTN).
+
+Credits:
+- ByFTR: original Brazilian Portuguese translation of Castlevania: Dracula X.
+- jovemlcxx: port to the European ROM.
+
+Project page: https://github.com/jovemlcxx/Castlevania-Vampire-s-Kiss

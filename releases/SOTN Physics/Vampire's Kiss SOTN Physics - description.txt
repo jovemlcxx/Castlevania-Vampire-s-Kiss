@@ -1,0 +1,36 @@
+Vampire's Kiss SOTN Physics - romhacking.net
+
+Title: Vampire's Kiss SOTN Physics
+Game: Castlevania: Vampire's Kiss (Europe)
+Platform: Super Nintendo (SNES)
+Category: Improvement
+Download (GitHub): https://github.com/jovemlcxx/Castlevania-Vampire-s-Kiss/raw/main/releases/SOTN%20Physics/Vampire%27s%20Kiss%20SOTN%20Physics.zip
+Patch files: Vampire's Kiss SOTN Physics No Afterimage.ips, Vampire's Kiss SOTN Physics.ips
+
+ROM / ISO information:
+- Castlevania - Vampire's Kiss (Europe).sfc, no header
+- Size: 2,097,152 bytes
+- CRC32: 4EE9EE99
+- MD5: a62d08afd924004f11341f06a80d5f4a
+- SHA-1: b80f7179d73482e944a4f3c2f030b38bd91a74b8
+
+Description:
+Symphony of the Night physics and Richter's Symphony of the Night graphics for Castlevania: Vampire's Kiss.
+
+- Physics: jump, fall and air control work like in Symphony of the Night.
+- Graphics: Richter has his Symphony of the Night graphics and animations (body and whip, with the color flash on the tip of the whip).
+- No new moves: walking keeps the original speed and the level design is untouched.
+
+Files: two versions, apply only ONE of them:
+- Vampire's Kiss SOTN Physics.ips: the complete version.
+- Vampire's Kiss SOTN Physics No Afterimage.ips: the same patch without the color flash on the whip (SOTN Physics has no afterimages).
+
+It already includes the SOTN physics: do not apply it together with another character patch (SOTN Physics, Richter SOTN, Maria SOTN or Alucard SOTN). It works with Uncensored, PT-BR, NTSC 60Hz, Skip Splash and Subweapon On R; suggested order: Uncensored > PT-BR > NTSC 60Hz > Skip Splash > Subweapon On R > one character patch (SOTN Physics, Richter SOTN, Maria SOTN or Alucard SOTN).
+
+How to apply: use Floating IPS (FLIPS) or Lunar IPS on a clean, unheadered ROM. Suggested order: Uncensored > PT-BR > NTSC 60Hz > Skip Splash > Subweapon On R > one character patch (SOTN Physics, Richter SOTN, Maria SOTN or Alucard SOTN).
+
+Credits:
+- sotn-decomp (https://github.com/Xeeynamo/sotn-decomp) and SOTN Ultimate (https://github.com/renanbianchi/sotn-ultimate): references for the Symphony of the Night physics and animations.
+- jovemlcxx: research and patch.
+
+Project page: https://github.com/jovemlcxx/Castlevania-Vampire-s-Kiss

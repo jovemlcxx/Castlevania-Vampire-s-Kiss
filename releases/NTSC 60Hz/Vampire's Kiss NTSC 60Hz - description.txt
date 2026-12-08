@@ -1,0 +1,30 @@
+Vampire's Kiss NTSC 60Hz - romhacking.net
+
+Title: Vampire's Kiss NTSC 60Hz
+Game: Castlevania: Vampire's Kiss (Europe)
+Platform: Super Nintendo (SNES)
+Category: Improvement
+Download (GitHub): https://github.com/jovemlcxx/Castlevania-Vampire-s-Kiss/raw/main/releases/NTSC%2060Hz/Vampire%27s%20Kiss%20NTSC%2060Hz.zip
+Patch files: Vampire's Kiss NTSC 60Hz.asm, Vampire's Kiss NTSC 60Hz.ips
+Commented assembly source included (.asm).
+
+ROM / ISO information:
+- Castlevania - Vampire's Kiss (Europe).sfc, no header
+- Size: 2,097,152 bytes
+- CRC32: 4EE9EE99
+- MD5: a62d08afd924004f11341f06a80d5f4a
+- SHA-1: b80f7179d73482e944a4f3c2f030b38bd91a74b8
+
+Description:
+Makes the European ROM run at 60 Hz (NTSC) instead of 50 Hz and removes the region lock.
+
+The European release runs slower at 50 Hz; at 60 Hz it gets back the original gameplay speed and music tempo of the Japanese and American versions.
+
+Works with all the other patches of this set.
+
+How to apply: use Floating IPS (FLIPS) or Lunar IPS on a clean, unheadered ROM. Suggested order: Uncensored > PT-BR > NTSC 60Hz > Skip Splash > Subweapon On R > one character patch (SOTN Physics, Richter SOTN, Maria SOTN or Alucard SOTN).
+
+Credits:
+- jovemlcxx: patch, made from scratch.
+
+Project page: https://github.com/jovemlcxx/Castlevania-Vampire-s-Kiss

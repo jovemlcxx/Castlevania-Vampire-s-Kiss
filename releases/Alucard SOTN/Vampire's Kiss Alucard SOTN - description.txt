@@ -1,0 +1,49 @@
+Vampire's Kiss Alucard SOTN - romhacking.net
+
+Title: Vampire's Kiss Alucard SOTN
+Game: Castlevania: Vampire's Kiss (Europe)
+Platform: Super Nintendo (SNES)
+Category: Improvement
+Download (GitHub): https://github.com/jovemlcxx/Castlevania-Vampire-s-Kiss/raw/main/releases/Alucard%20SOTN/Vampire%27s%20Kiss%20Alucard%20SOTN.zip
+Patch files: Vampire's Kiss Alucard SOTN No Afterimage.ips, Vampire's Kiss Alucard SOTN.ips
+
+ROM / ISO information:
+- Castlevania - Vampire's Kiss (Europe).sfc, no header
+- Size: 2,097,152 bytes
+- CRC32: 4EE9EE99
+- MD5: a62d08afd924004f11341f06a80d5f4a
+- SHA-1: b80f7179d73482e944a4f3c2f030b38bd91a74b8
+
+Description:
+Alucard from Symphony of the Night (PS1), playable in Richter's place in Castlevania: Vampire's Kiss: graphics, animations, moves, voices and physics. He fights with his sword.
+
+Moves (input / hearts / invulnerable):
+- Sword: Y / free / no
+- Backdash: X / free / no
+- Shield: hold A / free / blocks from the front
+- High jump: down, up, jump / 8 / while rising
+- Lunge: up, down, forward (or down-forward), attack / 8 / while advancing
+- Sword Familiar: back, up, forward, attack / 30 / no. The sword flies at his side and attacks by itself for 20 seconds (8 damage per hit).
+- Item crash: L / as in the original game
+
+Notes:
+- Subweapon on R. He has no double jump.
+- On stairs he uses his walking animation: Symphony of the Night has no stairs.
+- The sword stays blue in both versions: the blue is the blade itself, not an effect.
+
+Hearts: the new moves cost hearts, measured against the original game (each stage starts with 10 hearts, a small heart gives 1 and a big one 5, a subweapon throw costs 1 to 5 and an item crash 10 to 20), so none of them is worth using all the time. Moves that only move the character are free. Health, the damage the player takes, subweapons and item crashes are the same as in the original game.
+
+Files: two versions, apply only ONE of them:
+- Vampire's Kiss Alucard SOTN.ips: the complete version.
+- Vampire's Kiss Alucard SOTN No Afterimage.ips: the same patch without the afterimages.
+
+It already includes the SOTN physics: do not apply it together with another character patch (SOTN Physics, Richter SOTN, Maria SOTN or Alucard SOTN). It works with Uncensored, PT-BR, NTSC 60Hz, Skip Splash and Subweapon On R; suggested order: Uncensored > PT-BR > NTSC 60Hz > Skip Splash > Subweapon On R > one character patch (SOTN Physics, Richter SOTN, Maria SOTN or Alucard SOTN).
+Apply it LAST: it rewrites, with the character's colors, the damage palette that Uncensored turns red (it stays red, with or without Uncensored), and it replaces the Subweapon On R hook.
+
+How to apply: use Floating IPS (FLIPS) or Lunar IPS on a clean, unheadered ROM. Suggested order: Uncensored > PT-BR > NTSC 60Hz > Skip Splash > Subweapon On R > one character patch (SOTN Physics, Richter SOTN, Maria SOTN or Alucard SOTN).
+
+Credits:
+- sotn-decomp (https://github.com/Xeeynamo/sotn-decomp) and SOTN Ultimate (https://github.com/renanbianchi/sotn-ultimate): references for the Symphony of the Night physics, moves and animations.
+- jovemlcxx: research and patch.
+
+Project page: https://github.com/jovemlcxx/Castlevania-Vampire-s-Kiss
