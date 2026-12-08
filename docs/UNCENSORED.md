@@ -1,6 +1,6 @@
 # Vampire's Kiss Uncensored — everything the patch removes
 
-Patch: `releases/Vampire's Kiss Uncensored.ips` (commented source in `releases/Vampire's Kiss Uncensored.asm`).
+Patch: `releases/Uncensored/Vampire's Kiss Uncensored.ips` (commented source in `releases/Uncensored/Vampire's Kiss Uncensored.asm`).
 It applies to a clean, unheadered `Castlevania - Vampire's Kiss (Europe).sfc`.
 
 The patch removes **the 5 censorships** the western release made relative to the Japanese one (*Akumajou Dracula XX*):
