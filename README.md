@@ -1,4 +1,4 @@
-# Castlevania: Vampire's Kiss — Definitive Edition Patches
+# Castlevania: Vampire's Kiss Definitive Edition
 
 **EN** · [BR](README.pt-BR.md)
 
