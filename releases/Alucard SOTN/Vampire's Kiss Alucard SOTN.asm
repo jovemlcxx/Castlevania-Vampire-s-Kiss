@@ -349,6 +349,18 @@ org $84ADE2
 org $84AE08
     JMP stjl
 
+org $84AFF9
+    JML lndr
+    NOP
+    NOP
+    NOP
+
+org $84B012
+    JML lndl
+    NOP
+    NOP
+    NOP
+
 org $84B11E
     db $02
 
@@ -797,7 +809,7 @@ wrn:
     BNE wrr
     LDA.w #$0001
     STA.b $1E,x
-    LDA.w #$0000
+    LDA.w #$4000
     STA.b $20,x
     RTL
 wrr:
@@ -818,9 +830,9 @@ wln:
     LDA.l $7E1E82
     AND.w #$0001
     BNE wrl
-    LDA.w #$FFFF
+    LDA.w #$FFFE
     STA.b $1E,x
-    LDA.w #$0000
+    LDA.w #$C000
     STA.b $20,x
     RTL
 wrl:
@@ -2790,6 +2802,30 @@ nfdone:
     JML $8090E2
 nf9108:
     JML $809108
+lndr:
+    LDA.b $9C
+    AND.w #$0030
+    BEQ lndrn
+    LDA.w #$0000
+    JSL $84866C
+    JML $848FBF
+lndrn:
+    LDA.b $0A,x
+    AND.w #$0001
+    STA.b $0A,x
+    JML $84B000
+lndl:
+    LDA.b $9C
+    AND.w #$0030
+    BEQ lndln
+    LDA.w #$0001
+    JSL $84866C
+    JML $84911E
+lndln:
+    LDA.b $0A,x
+    ORA.w #$0040
+    STA.b $0A,x
+    JML $84B019
 
 org $84F800
     db $BF,$8F,$1E,$91,$7D,$92,$EB,$92,$59,$93,$FD,$93,$A1,$94,$08,$95

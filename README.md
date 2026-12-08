@@ -106,6 +106,7 @@ Alucard from *Symphony of the Night* (PS1), playable in Richter's place: graphic
 - **Subweapon** on **R**. He has no double jump.
 - The Sword Familiar flies at his side and attacks by itself for 20 seconds (8 damage per hit).
 - On stairs he uses his walking animation: *Symphony of the Night* has no stairs.
+- He walks 25% faster than in the original game, as in *Symphony of the Night*.
 
 ## Hearts
 

@@ -322,6 +322,18 @@ org $84ADF6
 org $84AE08
     JMP stjl
 
+org $84AFF9
+    JML lndr
+    NOP
+    NOP
+    NOP
+
+org $84B012
+    JML lndl
+    NOP
+    NOP
+    NOP
+
 org $84B11E
     db $02
 
@@ -3326,9 +3338,33 @@ nfdone:
     JML $8090E2
 nf9108:
     JML $809108
+lndr:
+    LDA.b $9C
+    AND.w #$0030
+    BEQ lndrn
+    LDA.w #$0000
+    JSL $84866C
+    JML $848FBF
+lndrn:
+    LDA.b $0A,x
+    AND.w #$0001
+    STA.b $0A,x
+    JML $84B000
+lndl:
+    LDA.b $9C
+    AND.w #$0030
+    BEQ lndln
+    LDA.w #$0001
+    JSL $84866C
+    JML $84911E
+lndln:
+    LDA.b $0A,x
+    ORA.w #$0040
+    STA.b $0A,x
+    JML $84B019
 
-org $84F5FB
-hitcore_84F5FB:
+org $84F635
+hitcore_84F635:
     JMP hitcore_84E9FE
 mhj:
     LDA.b $18,x
@@ -3354,7 +3390,7 @@ jfd:
     JMP $8501
 jhok:
     LDA.b $1A,x
-    BNE jrun_84F64A
+    BNE jrun_84F684
     INC.b $1A,x
     STZ.w $1E94
     STZ.b $1C,x
@@ -3367,7 +3403,7 @@ jhok:
     STZ.b $28,x
     LDA.w #$0044
     JSL $848F48
-jrun_84F64A:
+jrun_84F684:
     INC.w $1E94
 if !afterimage
     LDA.w #$0003
@@ -3398,7 +3434,7 @@ jxs:
     STA.b $1C
     LDA.w #$0018
     STA.b $1E
-    JSR hitcore_84F5FB
+    JSR hitcore_84F635
     JSL $848718
     LDA.b $1C,x
     BNE jp1
@@ -3485,7 +3521,7 @@ jys:
     STA.b $1C
     LDA.w #$0018
     STA.b $1E
-    JSR hitcore_84F5FB
+    JSR hitcore_84F635
     LDA.b $9D
     LSR
     BCS jg5
@@ -3540,8 +3576,8 @@ org $84F800
     db $AE,$BF,$00,$C0,$52,$C0,$A2,$C0,$52,$C0,$A2,$C0,$DC,$C0,$F5,$C0
     db $0E,$C1,$27,$C1,$40,$C1,$CA,$C1,$54,$C2,$AE,$C2,$8E,$C3,$FA,$C4
     db $66,$C6,$A0,$C6,$08,$C3,$4B,$C3,$4C,$EE,$4C,$EE,$B7,$EF,$B7,$EF
-    db $FE,$F5,$FE,$F5,$8E,$E6,$8E,$E6
-    db $9B,$FD,$9B,$FD,$9B,$FD,$9B,$FD
+    db $38,$F6,$38,$F6,$8E,$E6,$8E,$E6
+    db $B4,$FD,$B4,$FD,$B4,$FD,$B4,$FD
 
 org $84F930
 gotoh:
@@ -4049,6 +4085,16 @@ mt1:
     LDA.b $9C
     AND.w #$FF9F
     STA.b $9C
+    LDA.b $18,x
+    AND.w #$FFFE
+    CMP.w #$0032
+    BNE mt2
+    LDA.b $18,x
+    AND.w #$0001
+    JSR setst_84FA21
+    LDA.w #$0001
+    JSL $848F48
+mt2:
     LDA.b $18,x
     CMP.w #$0046
     BCS cowl
