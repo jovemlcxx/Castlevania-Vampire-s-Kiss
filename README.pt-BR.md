@@ -142,7 +142,7 @@ Nenhuma ROM é distribuída aqui.
 - A Maria SOTN e o Alucard SOTN são a exceção e por isso vão **por último**: eles regravam com as cores deles a paleta de dano que o Uncensored deixa vermelha (continua vermelha, com ou sem o Uncensored) e substituem o gancho do Subweapon On R: o **R** é o avanço da Maria (a subarma dela fica no **A**), e o Alucard mantém a subarma no **R**.
 - Ainda não testado em console de verdade.
 
-A pasta [`docs/`](docs) tem a documentação completa, em inglês: [censuras](docs/UNCENSORED.md). A maioria dos patches em `releases/` também vem com o código assembly comentado (`.asm`).
+A pasta [`docs/`](docs) tem a documentação completa, em inglês: [censuras](docs/UNCENSORED.md). Todos os patches em `releases/` também vêm com o código assembly (`.asm`).
 
 ## Créditos e licença
 
