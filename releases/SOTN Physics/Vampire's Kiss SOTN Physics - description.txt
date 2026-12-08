@@ -1,18 +1,56 @@
 Vampire's Kiss SOTN Physics - romhacking.net
+(one block per field of the submission form, in the same order)
 
-Title: Vampire's Kiss SOTN Physics
-Game: Castlevania: Vampire's Kiss (Europe)
-Platform: Super Nintendo (SNES)
-Category: Improvement
-Download (GitHub): https://github.com/jovemlcxx/Castlevania-Vampire-s-Kiss/raw/main/releases/SOTN%20Physics/Vampire%27s%20Kiss%20SOTN%20Physics.zip
-Patch files: Vampire's Kiss SOTN Physics No Afterimage.ips, Vampire's Kiss SOTN Physics.ips
+===== General Information =====
 
-ROM / ISO information:
-- Castlevania - Vampire's Kiss (Europe).sfc, no header
-- Size: 2,097,152 bytes
-- CRC32: 4EE9EE99
-- MD5: a62d08afd924004f11341f06a80d5f4a
-- SHA-1: b80f7179d73482e944a4f3c2f030b38bd91a74b8
+Title:
+Vampire's Kiss SOTN Physics
+
+Category:
+Improvement
+
+Platform:
+Super Nintendo
+
+Game:
+Castlevania: Vampire's Kiss (if it is not listed, Castlevania: Dracula X)
+
+Language:
+English
+
+Author:
+jovemlcxx
+
+Version:
+1.0
+
+Release Date:
+07/12/2026
+
+Download Link:
+https://github.com/jovemlcxx/Castlevania-Vampire-s-Kiss/raw/main/releases/SOTN%20Physics/Vampire%27s%20Kiss%20SOTN%20Physics.zip
+
+===== Media =====
+
+YouTube Share URL:
+
+
+Title Image:
+
+
+Image1:
+https://raw.githubusercontent.com/jovemlcxx/Castlevania-Vampire-s-Kiss/main/images/sotn-physics/sotn-physics.png
+
+Image2:
+
+
+Image3:
+
+
+Image4:
+
+
+===== Description =====
 
 Description:
 Symphony of the Night physics and Richter's Symphony of the Night graphics for Castlevania: Vampire's Kiss.
@@ -34,3 +72,10 @@ Credits:
 - jovemlcxx: research and patch.
 
 Project page: https://github.com/jovemlcxx/Castlevania-Vampire-s-Kiss
+
+ROM / ISO Information:
+Castlevania Vampire's Kiss (Europe).sfc, no header
+Size: 2,097,152 bytes
+CRC32: 4EE9EE99
+MD5: a62d08afd924004f11341f06a80d5f4a
+SHA-1: b80f7179d73482e944a4f3c2f030b38bd91a74b8

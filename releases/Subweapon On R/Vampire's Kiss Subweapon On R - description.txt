@@ -1,19 +1,56 @@
 Vampire's Kiss Subweapon On R - romhacking.net
+(one block per field of the submission form, in the same order)
 
-Title: Vampire's Kiss Subweapon On R
-Game: Castlevania: Vampire's Kiss (Europe)
-Platform: Super Nintendo (SNES)
-Category: Improvement
-Download (GitHub): https://github.com/jovemlcxx/Castlevania-Vampire-s-Kiss/raw/main/releases/Subweapon%20On%20R/Vampire%27s%20Kiss%20Subweapon%20On%20R.zip
-Patch files: Vampire's Kiss Subweapon On R.asm, Vampire's Kiss Subweapon On R.ips
-Commented assembly source included (.asm).
+===== General Information =====
 
-ROM / ISO information:
-- Castlevania - Vampire's Kiss (Europe).sfc, no header
-- Size: 2,097,152 bytes
-- CRC32: 4EE9EE99
-- MD5: a62d08afd924004f11341f06a80d5f4a
-- SHA-1: b80f7179d73482e944a4f3c2f030b38bd91a74b8
+Title:
+Vampire's Kiss Subweapon On R
+
+Category:
+Improvement
+
+Platform:
+Super Nintendo
+
+Game:
+Castlevania: Vampire's Kiss (if it is not listed, Castlevania: Dracula X)
+
+Language:
+English
+
+Author:
+jovemlcxx
+
+Version:
+1.0
+
+Release Date:
+07/12/2026
+
+Download Link:
+https://github.com/jovemlcxx/Castlevania-Vampire-s-Kiss/raw/main/releases/Subweapon%20On%20R/Vampire%27s%20Kiss%20Subweapon%20On%20R.zip
+
+===== Media =====
+
+YouTube Share URL:
+
+
+Title Image:
+
+
+Image1:
+
+
+Image2:
+
+
+Image3:
+
+
+Image4:
+
+
+===== Description =====
 
 Description:
 Throws the subweapon with the R button.
@@ -23,9 +60,17 @@ UP + attack becomes a plain attack, so the whip can be used on stairs without th
 Works with all the other patches of this set. Maria SOTN and Alucard SOTN replace this hook with their own controls (Maria's dash is on R and her subweapon on A; Alucard keeps the subweapon on R).
 
 How to apply: use Floating IPS (FLIPS) or Lunar IPS on a clean, unheadered ROM. Suggested order: Uncensored > PT-BR > NTSC 60Hz > Skip Splash > Subweapon On R > one character patch (SOTN Physics, Richter SOTN, Maria SOTN or Alucard SOTN).
+Commented assembly source included (.asm).
 
 Credits:
 - Lodea: author of the "R Button Sub-Weapon" hack for Castlevania: Dracula X (https://www.romhacking.net/hacks/9664/), the idea this port is based on.
 - jovemlcxx: port to the European ROM.
 
 Project page: https://github.com/jovemlcxx/Castlevania-Vampire-s-Kiss
+
+ROM / ISO Information:
+Castlevania Vampire's Kiss (Europe).sfc, no header
+Size: 2,097,152 bytes
+CRC32: 4EE9EE99
+MD5: a62d08afd924004f11341f06a80d5f4a
+SHA-1: b80f7179d73482e944a4f3c2f030b38bd91a74b8
