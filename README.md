@@ -14,14 +14,14 @@ IPS patches for the European release of *Castlevania: Vampire's Kiss* (SNES): ev
 
 ## Patches
 
-All patches go on a **clean, unheadered** `Castlevania - Vampire's Kiss (Europe).sfc`, in the [`releases/`](releases) folder.
+All patches go on a **clean, unheadered** `Castlevania - Vampire's Kiss (Europe).sfc`. Each one has its own folder in [`releases/`](releases), and its screenshots are in the folder of the same name in [`images/`](images).
 
 | Patch | What it does | |
 |---|---|---|
 | `Vampire's Kiss Uncensored` | Removes **all** the censorship: red blood, Death's red blood, the true Cross, crosses on the Sorcerer's tombstones and Death's decapitation. [Details](#uncensored). | |
-| `Vampire's Kiss PT-BR` | Brazilian Portuguese translation (port of the ByFTR translation of *Dracula X* to the European ROM). | <img src="images/title-ptbr.png" width="160"> |
+| `Vampire's Kiss PT-BR` | Brazilian Portuguese translation (port of the ByFTR translation of *Dracula X* to the European ROM). | <img src="images/pt-br/title-ptbr.png" width="160"> |
 | `Vampire's Kiss NTSC 60Hz` | 60 Hz instead of 50 Hz, original speed and music tempo, no region lock. | |
-| `Vampire's Kiss Skip Splash` | Skips the "Licensed by Nintendo" screen and boots straight to the Konami logo, like the Japanese release. | <img src="images/skip-splash.png" width="160"> |
+| `Vampire's Kiss Skip Splash` | Skips the "Licensed by Nintendo" screen and boots straight to the Konami logo, like the Japanese release. | <img src="images/skip-splash/skip-splash.png" width="160"> |
 | `Vampire's Kiss Subweapon On R` | Throws the subweapon with **R** (no more UP + attack on stairs). | |
 | Characters | *Symphony of the Night* physics and characters: SOTN Physics, Richter SOTN, Maria SOTN or Alucard SOTN. Pick **one**. [Details](#characters). | |
 
@@ -31,11 +31,11 @@ Everything comes from the Japanese release (*Akumajou Dracula XX*). Full list wi
 
 | Censored in the west | Restored | |
 |---|---|---|
-| White/pink "sweat" | **Red blood** | <img src="images/blood.png" width="240"> |
-| White/pink blood on the Death boss | **Red blood** (his crescent beam is red too, as in the JP) | <img src="images/death-blood.png" width="240"> |
-| Cross subweapon drawn as a boomerang | **The real Cross** | <img src="images/cross.png" width="240"> |
-| Skull faces on the tombstones thrown by the Cloaked Sorcerer (alternate stage 4 boss) | **Crosses on the tombstones** | <img src="images/tombstones-uncensored.png" width="240"> |
-| Death explodes in fire when defeated | **Decapitation**: his head falls off, blood gushes out and the headless body remains | <img src="images/death-decapitation.png" width="240"> |
+| White/pink "sweat" | **Red blood** | <img src="images/uncensored/blood.png" width="240"> |
+| White/pink blood on the Death boss | **Red blood** (his crescent beam is red too, as in the JP) | <img src="images/uncensored/death-blood.png" width="240"> |
+| Cross subweapon drawn as a boomerang | **The real Cross** | <img src="images/uncensored/cross.png" width="240"> |
+| Skull faces on the tombstones thrown by the Cloaked Sorcerer (alternate stage 4 boss) | **Crosses on the tombstones** | <img src="images/uncensored/tombstones-uncensored.png" width="240"> |
+| Death explodes in fire when defeated | **Decapitation**: his head falls off, blood gushes out and the headless body remains | <img src="images/uncensored/death-decapitation.png" width="240"> |
 
 Richter's own death is already red in the European release. The title logo stays "Vampire's Kiss", since that is the name of the game in Europe.
 
@@ -45,10 +45,10 @@ Pick **one** of these patches, in **one** of its two versions. Each already incl
 
 | Patch | Character | Physics | New moves | Afterimage | Weapon effect | |
 |---|---|---|---|---|---|---|
-| `Vampire's Kiss SOTN Physics` | Richter with SOTN graphics | SOTN | — | — | whip color | <img src="images/sotn-physics.png" width="200"> |
-| `Richter SOTN/` | Richter from SOTN (PS1) | SOTN, with running | [moves](#richter-sotn) | ✅ | whip color | <img src="images/move-run.png" width="200"> |
-| `Maria SOTN/` | Maria from SOTN (PSP) | SOTN | [moves](#maria-sotn) | ✅ | — | <img src="images/maria-owl.png" width="200"> |
-| `Alucard SOTN/` | Alucard from SOTN (PS1) | SOTN | [moves](#alucard-sotn) | ✅ | — | <img src="images/alucard-sword.png" width="200"> |
+| `SOTN Physics/` | Richter with SOTN graphics | SOTN | — | — | whip color | <img src="images/sotn-physics/sotn-physics.png" width="200"> |
+| `Richter SOTN/` | Richter from SOTN (PS1) | SOTN, with running | [moves](#richter-sotn) | ✅ | whip color | <img src="images/richter-sotn/move-run.png" width="200"> |
+| `Maria SOTN/` | Maria from SOTN (PSP) | SOTN | [moves](#maria-sotn) | ✅ | — | <img src="images/maria-sotn/maria-owl.png" width="200"> |
+| `Alucard SOTN/` | Alucard from SOTN (PS1) | SOTN | [moves](#alucard-sotn) | ✅ | — | <img src="images/alucard-sotn/alucard-sword.png" width="200"> |
 
 Every patch also comes as a **`No Afterimage`** version (for example `Vampire's Kiss Richter SOTN No Afterimage`): the same patch without the afterimages and without the color flash on the whip. SOTN Physics never had afterimages, so its No Afterimage version only removes the whip color. Alucard's sword stays blue in both: the blue is the blade itself, not an effect.
 
@@ -60,12 +60,13 @@ Richter with his *Symphony of the Night* graphics, animations (body and whip), m
 
 | Move | Input | Hearts | Invulnerable | |
 |---|---|---|---|---|
-| Run | double tap ← / → | — | — | <img src="images/move-run.png" width="200"> |
-| Slide | ↓ + jump | 2 | while sliding | <img src="images/move-slide.png" width="200"> |
-| Flying kick | jump during the slide | 5 | whole move | <img src="images/move-flying-kick.png" width="200"> |
-| High jump | ↓, ↑, jump | 8 | while rising | <img src="images/move-high-jump.png" width="200"> |
-| Blade dash | ↑, ↓, → or ↘ (forward), attack | 8 | while advancing | <img src="images/move-blade-dash.png" width="200"> |
-| Backflip | jump twice quickly (original move) | — | — | <img src="images/move-backflip.png" width="200"> |
+| Run | double tap ← / → | — | — | <img src="images/richter-sotn/move-run.png" width="200"> |
+| Slide | ↓ + jump | 2 | while sliding | <img src="images/richter-sotn/move-slide.png" width="200"> |
+| Flying kick | jump during the slide | 5 | whole move | <img src="images/richter-sotn/move-flying-kick.png" width="200"> |
+| High jump | ↓, ↑, jump | 8 | while rising | <img src="images/richter-sotn/move-high-jump.png" width="200"> |
+| Blade dash | ↑, ↓, → or ↘ (forward), attack | 8 | while advancing | <img src="images/richter-sotn/move-blade-dash.png" width="200"> |
+| Backflip | jump twice quickly (original move) | — | — | <img src="images/richter-sotn/move-backflip.png" width="200"> |
+| Item crash | as in the original game (**X** with Subweapon On R) | as in the original game | ✅ | <img src="images/richter-sotn/richter-crash.png" width="200"> |
 
 ## Maria SOTN
 
@@ -73,13 +74,14 @@ Maria Renard from *Symphony of the Night* (the PSP version), playable in Richter
 
 | Move | Input | Hearts | Invulnerable | |
 |---|---|---|---|---|
-| Owl | attack | — | — | <img src="images/maria-owl.png" width="200"> |
-| Double jump | jump in the air | — | — | <img src="images/maria-double-jump.png" width="200"> |
-| Dash | **R** (right) / **L** (left) | — | — | <img src="images/maria-dash.png" width="200"> |
-| Slide | ↓ + jump | 2 | while sliding | <img src="images/maria-slide.png" width="200"> |
-| High jump | ↓, ↑, jump | 8 | at the start of the rise | <img src="images/maria-high-jump.png" width="200"> |
-| Glide | hold jump after the high jump | — | — | <img src="images/maria-glide.png" width="200"> |
-| Lunge | ↑, ↓, → or ↘ (forward), attack | 8 | while advancing | <img src="images/maria-lunge.png" width="200"> |
+| Owl | attack | — | — | <img src="images/maria-sotn/maria-owl.png" width="200"> |
+| Double jump | jump in the air | — | — | <img src="images/maria-sotn/maria-double-jump.png" width="200"> |
+| Dash | **R** (right) / **L** (left) | — | — | <img src="images/maria-sotn/maria-dash.png" width="200"> |
+| Slide | ↓ + jump | 2 | while sliding | <img src="images/maria-sotn/maria-slide.png" width="200"> |
+| High jump | ↓, ↑, jump | 8 | at the start of the rise | <img src="images/maria-sotn/maria-high-jump.png" width="200"> |
+| Glide | hold jump after the high jump | — | — | <img src="images/maria-sotn/maria-glide.png" width="200"> |
+| Lunge | ↑, ↓, → or ↘ (forward), attack | 8 | while advancing | <img src="images/maria-sotn/maria-lunge.png" width="200"> |
+| Item crash | **X** | as in the original game | ✅ | <img src="images/maria-sotn/maria-crash.png" width="200"> |
 
 - **Subweapon** on **A** and **item crash** on **X** (default button layout). UP + attack is a plain attack.
 - A dash away from the side she faces is a backdash, on the ground only. In the air, the dash and the lunge use up the double jump.
@@ -93,13 +95,13 @@ Alucard from *Symphony of the Night* (PS1), playable in Richter's place: graphic
 
 | Move | Input | Hearts | Invulnerable | |
 |---|---|---|---|---|
-| Sword | **Y** | — | — | <img src="images/alucard-sword.png" width="200"> |
-| Backdash | **X** | — | — | <img src="images/alucard-backdash.png" width="200"> |
-| Shield | hold **A** | — | blocks from the front | <img src="images/alucard-shield.png" width="200"> |
-| High jump | ↓, ↑, jump | 8 | while rising | <img src="images/alucard-high-jump.png" width="200"> |
-| Lunge | ↑, ↓, → or ↘ (forward), attack | 8 | while advancing | <img src="images/alucard-lunge.png" width="200"> |
-| Sword Familiar | ← (back), ↑, → (forward), attack | 30 | — | <img src="images/alucard-familiar.png" width="200"> |
-| Item crash | **L** | as in the original game | ✅ | <img src="images/alucard-crash.png" width="200"> |
+| Sword | **Y** | — | — | <img src="images/alucard-sotn/alucard-sword.png" width="200"> |
+| Backdash | **X** | — | — | <img src="images/alucard-sotn/alucard-backdash.png" width="200"> |
+| Shield | hold **A** | — | blocks from the front | <img src="images/alucard-sotn/alucard-shield.png" width="200"> |
+| High jump | ↓, ↑, jump | 8 | while rising | <img src="images/alucard-sotn/alucard-high-jump.png" width="200"> |
+| Lunge | ↑, ↓, → or ↘ (forward), attack | 8 | while advancing | <img src="images/alucard-sotn/alucard-lunge.png" width="200"> |
+| Sword Familiar | ← (back), ↑, → (forward), attack | 30 | — | <img src="images/alucard-sotn/alucard-familiar.png" width="200"> |
+| Item crash | **L** | as in the original game | ✅ | <img src="images/alucard-sotn/alucard-crash.png" width="200"> |
 
 - **Subweapon** on **R**. He has no double jump.
 - The Sword Familiar flies at his side and attacks by itself for 20 seconds (8 damage per hit).
