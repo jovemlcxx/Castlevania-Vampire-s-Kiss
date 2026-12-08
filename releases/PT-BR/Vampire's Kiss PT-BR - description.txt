@@ -68,7 +68,7 @@ Credits:
 Project page: https://github.com/jovemlcxx/Castlevania-Vampire-s-Kiss
 
 ROM / ISO Information:
-Castlevania Vampire's Kiss (Europe).sfc, no header
+Castlevania - Vampire's Kiss (Europe).sfc, no header
 Size: 2,097,152 bytes
 CRC32: 4EE9EE99
 MD5: a62d08afd924004f11341f06a80d5f4a
