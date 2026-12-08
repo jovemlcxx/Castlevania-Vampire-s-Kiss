@@ -142,7 +142,7 @@ No ROMs are distributed here.
 - Maria SOTN and Alucard SOTN are the exception, which is why they go **last**: they rewrite, with their colors, the damage palette that Uncensored turns red (it stays red, with or without Uncensored), and they replace the Subweapon On R hook: **R** is Maria's dash (her subweapon is on **A**), while Alucard keeps his subweapon on **R**.
 - Not tested on real hardware yet.
 
-The [`docs/`](docs) folder has the full documentation: [censorship](docs/UNCENSORED.md). Most patches in `releases/` also come with their commented assembly source (`.asm`).
+The [`docs/`](docs) folder has the full documentation: [censorship](docs/UNCENSORED.md). Every patch in `releases/` also comes with its assembly source (`.asm`).
 
 ## Credits and license
 
