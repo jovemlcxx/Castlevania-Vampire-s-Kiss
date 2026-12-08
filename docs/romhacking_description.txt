@@ -24,20 +24,21 @@ Credits / Special Thanks:
 
 --------------------------------------------------------------------------------
 
-2. Vampire's Kiss Tweaks
+2. Vampire's Kiss SOTN Physics
 
 Game: Castlevania - Vampire's Kiss (Europe)
 Category: Improvement / Gameplay
 
 Short Description (Max 255 chars):
-Ports modern physics enhancements (faster walking, better jumping inertia) to Vampire's Kiss.
+Symphony of the Night physics (jump, fall and air control) and Richter's Symphony of the Night graphics, with no new moves. Also comes without the whip color flash.
 
 Long Description:
-This patch ports physics enhancements (walking speed, jumping inertia, and subweapon physics) to Vampire's Kiss, making Richter control much better. The modifications are based on the Japanese version and previous tweak projects, with the USA ROM used only for testing. This is a clean physics-only patch and does NOT modify level design or pits.
+This patch gives Richter the physics of Symphony of the Night (jump, fall and air control) and his Symphony of the Night graphics and animations (body and whip). It adds no moves: walking keeps the original speed and the level design is untouched. The "No Afterimage" version is the same patch without the color flash on the whip.
 
 Credits / Special Thanks:
 - Leonidomlya & JustSearchingForGoodHacks: For the original engine tweaks research in "Castlevania Dracula X (Tweaks)". Link: https://www.romhacking.net/hacks/9212/
 - DarkSamus993: For additional underlying research.
+- sotn-decomp (https://github.com/Xeeynamo/sotn-decomp): reference for the Symphony of the Night physics and animations.
 
 --------------------------------------------------------------------------------
 
