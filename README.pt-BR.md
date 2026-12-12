@@ -4,7 +4,7 @@
 
 ![Plataforma](https://img.shields.io/badge/Plataforma-SNES-8A2BE2?style=flat-square) ![ROM](https://img.shields.io/badge/ROM-Vampire's_Kiss_(Europa)-B22222?style=flat-square) [![Licença](https://img.shields.io/badge/Licen%C3%A7a-CC_BY--NC_4.0-lightgrey?style=flat-square)](LICENSE) [![Reddit](https://img.shields.io/badge/Reddit-u%2Fjovemlcxx-FF4500?style=flat-square&logo=reddit&logoColor=white)](https://www.reddit.com/user/jovemlcxx/) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Me_apoie-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/jovemlcxx)
 
-Patches IPS para a versão europeia de *Castlevania: Vampire's Kiss* (SNES): todas as censuras ocidentais removidas, 60 Hz, tradução para português do Brasil e o Richter, a Maria e o Alucard do *Symphony of the Night*: gráficos, animações, habilidades e física.
+Patches IPS para a versão europeia de *Castlevania: Vampire's Kiss* (SNES): todas as censuras ocidentais removidas, 60 Hz, tradução para português do Brasil e o Richter, a Maria e o Alucard do *Symphony of the Night*: gráficos, animações, habilidades e física. Comece pelo [**Ultimate**](#ultimate), o jogo original melhorado num patch só.
 
 <p align="center">
   <img src="images/logo.png" alt="Castlevania: Vampire's Kiss">
@@ -18,7 +18,7 @@ Todos os patches são para uma ROM **limpa e sem cabeçalho** de `Castlevania - 
 
 | Patch | O que faz | |
 |---|---|---|
-| `Vampire's Kiss Ultimate` | Todas as melhorias de base num patch só: SOTN Physics, Uncensored, NTSC 60Hz, Skip Splash e Subweapon On R. [Detalhes](#ultimate). | <img src="images/ultimate/ultimate.png" width="160"> |
+| `Vampire's Kiss Ultimate` | **O jogo original no seu melhor**: Richter e controle do *Symphony of the Night*, sem censura, 60 Hz, abertura direta e subarma no R. [Detalhes](#ultimate). | <img src="images/ultimate/ultimate.png" width="160"> |
 | `Vampire's Kiss Uncensored` | Remove **todas** as censuras: sangue vermelho, sangue vermelho do Death, a Cruz verdadeira, cruzes nas lápides do Feiticeiro e a decapitação do Death. [Detalhes](#sem-censura). | |
 | `Vampire's Kiss PT-BR` | Tradução para português do Brasil (port da tradução do ByFTR do *Dracula X* para a ROM europeia). | <img src="images/pt-br/title-ptbr.png" width="160"> |
 | `Vampire's Kiss NTSC 60Hz` | 60 Hz em vez de 50 Hz, com a velocidade e o ritmo da música originais, sem trava de região. | |
@@ -28,19 +28,18 @@ Todos os patches são para uma ROM **limpa e sem cabeçalho** de `Castlevania - 
 
 ## Ultimate
 
-O jogo original, melhorado, num patch só. Sem golpes novos, sem outro personagem e sem tradução.
+O jogo original no seu melhor. O Richter tem o visual e o controle do *Symphony of the Night*, tudo o que a versão ocidental censurou está de volta, e o jogo roda na velocidade cheia. Um patch e é só jogar.
 
-| Incluído | O que você ganha |
-|---|---|
-| SOTN Physics | pulo, queda e controle no ar do *Symphony of the Night*, com os gráficos e animações do Richter do *Symphony of the Night*; o pulo corta a chicotada, e pulo ou ataque cortam o pouso forte |
-| Uncensored | [todas as censuras removidas](#sem-censura) |
-| NTSC 60Hz | 60 Hz, velocidade e ritmo da música originais, sem trava de região |
-| Skip Splash | vai direto ao logo da Konami |
-| Subweapon On R | subarma no **R** |
+| Melhoria | O que você ganha | |
+|---|---|---|
+| **Richter do *Symphony of the Night*** | gráficos e animações novos, no corpo e no chicote | <img src="images/sotn-physics/sotn-physics.png" width="240"> |
+| **Controle do *Symphony of the Night*** | o pulo, a queda e o controle no ar dele; saia da chicotada pulando e levante na hora do pouso forte | <img src="images/ultimate/ultimate.png" width="240"> |
+| **Sem censura** | sangue vermelho, a Cruz verdadeira, cruzes nas lápides e a decapitação do Death. [Detalhes](#sem-censura). | <img src="images/uncensored/death-decapitation.png" width="240"> |
+| **60 Hz** | a velocidade e o ritmo da música originais, sem trava de região |  |
+| **Direto ao jogo** | abre já no logo da Konami | <img src="images/skip-splash/skip-splash.png" width="240"> |
+| **Subarma no R** | chicoteie à vontade nas escadas sem gastar corações | <img src="images/uncensored/cross.png" width="240"> |
 
-<img src="images/ultimate/ultimate.png" width="200">
-
-Por cima dele ainda dá para aplicar **um** patch de personagem (Richter SOTN, Maria SOTN ou Alucard SOTN) e a tradução PT-BR. Não aplique os cinco patches que ele já inclui.
+Quer jogar com outro personagem? Richter SOTN, Maria SOTN e Alucard SOTN vão direto por cima dele, e a tradução PT-BR também.
 
 ## Sem censura
 
@@ -150,7 +149,7 @@ Os golpes novos custam corações, medidos contra o jogo original para que nenhu
 2. Use o [Floating IPS (FLIPS)](https://www.romhacking.net/utilities/1040/) ou o [Lunar IPS](https://www.romhacking.net/utilities/240/).
 3. Aplique os patches que quiser da pasta `releases/`. Ordem sugerida: Uncensored → PT-BR → NTSC 60Hz → Skip Splash → Subweapon On R → **um** patch de personagem (SOTN Physics, Richter SOTN, Maria SOTN ou Alucard SOTN, normal ou No Afterimage).
 
-   Ou o caminho curto: **Ultimate** → **um** patch de personagem, se quiser (Richter SOTN, Maria SOTN ou Alucard SOTN) → PT-BR, se quiser.
+   O jeito mais fácil: **Ultimate** → **um** patch de personagem, se quiser (Richter SOTN, Maria SOTN ou Alucard SOTN) → PT-BR, se quiser.
 4. Jogue num emulador preciso (Mesen, bsnes, Snes9x) ou num flashcart.
 
 Nenhuma ROM é distribuída aqui.

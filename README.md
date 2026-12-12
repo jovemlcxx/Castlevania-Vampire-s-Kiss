@@ -4,7 +4,7 @@
 
 ![Platform](https://img.shields.io/badge/Platform-SNES-8A2BE2?style=flat-square) ![ROM](https://img.shields.io/badge/ROM-Vampire's_Kiss_(Europe)-B22222?style=flat-square) [![License](https://img.shields.io/badge/License-CC_BY--NC_4.0-lightgrey?style=flat-square)](LICENSE) [![Reddit](https://img.shields.io/badge/Reddit-u%2Fjovemlcxx-FF4500?style=flat-square&logo=reddit&logoColor=white)](https://www.reddit.com/user/jovemlcxx/) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support_me-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/jovemlcxx)
 
-IPS patches for the European release of *Castlevania: Vampire's Kiss* (SNES): every western censorship removed, 60 Hz, Brazilian Portuguese translation, and Richter, Maria and Alucard from *Symphony of the Night*: their graphics, animations, moves and physics.
+IPS patches for the European release of *Castlevania: Vampire's Kiss* (SNES): every western censorship removed, 60 Hz, Brazilian Portuguese translation, and Richter, Maria and Alucard from *Symphony of the Night*: their graphics, animations, moves and physics. Start with [**Ultimate**](#ultimate), the original game improved in a single patch.
 
 <p align="center">
   <img src="images/logo.png" alt="Castlevania: Vampire's Kiss">
@@ -18,7 +18,7 @@ All patches go on a **clean, unheadered** `Castlevania - Vampire's Kiss (Europe)
 
 | Patch | What it does | |
 |---|---|---|
-| `Vampire's Kiss Ultimate` | Every base improvement in one patch: SOTN Physics, Uncensored, NTSC 60Hz, Skip Splash and Subweapon On R. [Details](#ultimate). | <img src="images/ultimate/ultimate.png" width="160"> |
+| `Vampire's Kiss Ultimate` | **The original game at its best**: *Symphony of the Night* Richter and control, uncensored, 60 Hz, straight boot and subweapon on R. [Details](#ultimate). | <img src="images/ultimate/ultimate.png" width="160"> |
 | `Vampire's Kiss Uncensored` | Removes **all** the censorship: red blood, Death's red blood, the true Cross, crosses on the Sorcerer's tombstones and Death's decapitation. [Details](#uncensored). | |
 | `Vampire's Kiss PT-BR` | Brazilian Portuguese translation (port of the ByFTR translation of *Dracula X* to the European ROM). | <img src="images/pt-br/title-ptbr.png" width="160"> |
 | `Vampire's Kiss NTSC 60Hz` | 60 Hz instead of 50 Hz, original speed and music tempo, no region lock. | |
@@ -28,19 +28,18 @@ All patches go on a **clean, unheadered** `Castlevania - Vampire's Kiss (Europe)
 
 ## Ultimate
 
-The original game, improved, in a single patch. No new moves, no other character and no translation.
+The original game at its best. Richter looks and moves as in *Symphony of the Night*, everything the western release censored is back, and it runs at full speed. One patch and you are ready to play.
 
-| Included | What you get |
-|---|---|
-| SOTN Physics | *Symphony of the Night* jump, fall and air control, with Richter's *Symphony of the Night* graphics and animations; jump cancels the whip, and jump or attack cancels the hard landing |
-| Uncensored | [all the censorship removed](#uncensored) |
-| NTSC 60Hz | 60 Hz, original speed and music tempo, no region lock |
-| Skip Splash | boots straight to the Konami logo |
-| Subweapon On R | subweapon on **R** |
+| Improvement | What you get | |
+|---|---|---|
+| **Richter from *Symphony of the Night*** | new graphics and animations, body and whip | <img src="images/sotn-physics/sotn-physics.png" width="240"> |
+| **Symphony of the Night control** | its jump, fall and air control; jump right out of a whip swing and spring back up from a hard landing | <img src="images/ultimate/ultimate.png" width="240"> |
+| **Uncensored** | red blood, the true Cross, crosses on the tombstones and Death's decapitation. [Details](#uncensored). | <img src="images/uncensored/death-decapitation.png" width="240"> |
+| **60 Hz** | the original speed and music tempo, with no region lock |  |
+| **Straight to the game** | boots right to the Konami logo | <img src="images/skip-splash/skip-splash.png" width="240"> |
+| **Subweapon on R** | whip freely on the stairs without spending hearts | <img src="images/uncensored/cross.png" width="240"> |
 
-<img src="images/ultimate/ultimate.png" width="200">
-
-On top of it you can still apply **one** character patch (Richter SOTN, Maria SOTN or Alucard SOTN) and the PT-BR translation. Do not apply the five patches it already includes.
+Want to play as someone else? Richter SOTN, Maria SOTN and Alucard SOTN go right on top of it, and so does the PT-BR translation.
 
 ## Uncensored
 
@@ -150,7 +149,7 @@ The new moves cost hearts, measured against the original game so that none of th
 2. Use [Floating IPS (FLIPS)](https://www.romhacking.net/utilities/1040/) or [Lunar IPS](https://www.romhacking.net/utilities/240/).
 3. Apply the patches you want from `releases/`. A suggested order: Uncensored → PT-BR → NTSC 60Hz → Skip Splash → Subweapon On R → **one** character patch (SOTN Physics, Richter SOTN, Maria SOTN or Alucard SOTN, normal or No Afterimage).
 
-   Or the short way: **Ultimate** → **one** character patch, if you want one (Richter SOTN, Maria SOTN or Alucard SOTN) → PT-BR, if you want it.
+   The easiest way: **Ultimate** → **one** character patch, if you want one (Richter SOTN, Maria SOTN or Alucard SOTN) → PT-BR, if you want it.
 4. Play on an accurate emulator (Mesen, bsnes, Snes9x) or on a flashcart.
 
 No ROMs are distributed here.
