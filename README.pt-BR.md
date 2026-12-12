@@ -34,7 +34,7 @@ O jogo original no seu melhor. O Richter tem o visual e o controle do *Symphony 
 |---|---|---|
 | **Richter do *Symphony of the Night*** | gráficos e animações novos, no corpo e no chicote | <img src="images/ultimate/whip.gif" width="256"> |
 | **Controle do *Symphony of the Night*** | o pulo, a queda e o controle no ar dele; saia da chicotada pulando e levante na hora do pouso forte | <img src="images/ultimate/jump.gif" width="256"> |
-| **Sem censura** | sangue vermelho, a Cruz verdadeira, cruzes nas lápides e a decapitação do Death. [Detalhes](#sem-censura). | <img src="images/uncensored/death-decapitation.png" width="240"> |
+| **Sem censura** | sangue vermelho, a Cruz verdadeira, cruzes nas lápides e a decapitação do Death. [Detalhes](#sem-censura). | <img src="images/uncensored/death-decapitation.gif" width="256"> |
 | **60 Hz** | a velocidade e o ritmo da música originais, sem trava de região |  |
 | **Direto ao jogo** | abre já no logo da Konami | <img src="images/skip-splash/skip-splash.png" width="240"> |
 | **Subarma no R** | lance com um botão só, sem precisar de cima + ataque | <img src="images/uncensored/cross.gif" width="256"> |
@@ -51,7 +51,7 @@ Tudo vem da versão japonesa (*Akumajou Dracula XX*). A lista completa, com ende
 | Sangue branco/rosado do chefe Death | **Sangue vermelho** (o feixe em lua crescente dele também fica vermelho, como na JP) | <img src="images/uncensored/death-blood.png" width="240"> |
 | Subarma Cruz desenhada como bumerangue | **A Cruz verdadeira** | <img src="images/uncensored/cross.gif" width="256"> |
 | Rostos de caveira nas lápides que o Feiticeiro Encapuzado arremessa (chefe da Fase 4 alternativa) | **Cruzes nas lápides** | <img src="images/uncensored/tombstones-uncensored.png" width="240"> |
-| O Death explode em fogo ao ser derrotado | **Decapitação**: a cabeça cai, sai um jato de sangue e o corpo fica sem cabeça | <img src="images/uncensored/death-decapitation.png" width="240"> |
+| O Death explode em fogo ao ser derrotado | **Decapitação**: a cabeça cai, sai um jato de sangue e o corpo fica sem cabeça | <img src="images/uncensored/death-decapitation.gif" width="256"> |
 
 A morte do próprio Richter já é vermelha na versão europeia. O logo do título continua "Vampire's Kiss", porque é o nome do jogo na Europa.
 

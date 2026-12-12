@@ -34,7 +34,7 @@ The original game at its best. Richter looks and moves as in *Symphony of the Ni
 |---|---|---|
 | **Richter from *Symphony of the Night*** | new graphics and animations, body and whip | <img src="images/ultimate/whip.gif" width="256"> |
 | ***Symphony of the Night* control** | its jump, fall and air control; jump right out of a whip swing and spring back up from a hard landing | <img src="images/ultimate/jump.gif" width="256"> |
-| **Uncensored** | red blood, the true Cross, crosses on the tombstones and Death's decapitation. [Details](#uncensored). | <img src="images/uncensored/death-decapitation.png" width="240"> |
+| **Uncensored** | red blood, the true Cross, crosses on the tombstones and Death's decapitation. [Details](#uncensored). | <img src="images/uncensored/death-decapitation.gif" width="256"> |
 | **60 Hz** | the original speed and music tempo, with no region lock |  |
 | **Straight to the game** | boots right to the Konami logo | <img src="images/skip-splash/skip-splash.png" width="240"> |
 | **Subweapon on R** | throw it with a single button, no more UP + attack | <img src="images/uncensored/cross.gif" width="256"> |
@@ -51,7 +51,7 @@ Everything comes from the Japanese release (*Akumajou Dracula XX*). Full list wi
 | White/pink blood on the Death boss | **Red blood** (his crescent beam is red too, as in the JP) | <img src="images/uncensored/death-blood.png" width="240"> |
 | Cross subweapon drawn as a boomerang | **The real Cross** | <img src="images/uncensored/cross.gif" width="256"> |
 | Skull faces on the tombstones thrown by the Cloaked Sorcerer (alternate stage 4 boss) | **Crosses on the tombstones** | <img src="images/uncensored/tombstones-uncensored.png" width="240"> |
-| Death explodes in fire when defeated | **Decapitation**: his head falls off, blood gushes out and the headless body remains | <img src="images/uncensored/death-decapitation.png" width="240"> |
+| Death explodes in fire when defeated | **Decapitation**: his head falls off, blood gushes out and the headless body remains | <img src="images/uncensored/death-decapitation.gif" width="256"> |
 
 Richter's own death is already red in the European release. The title logo stays "Vampire's Kiss", since that is the name of the game in Europe.
 
