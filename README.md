@@ -21,7 +21,7 @@ All patches go on a **clean, unheadered** `Castlevania - Vampire's Kiss (Europe)
 | `Vampire's Kiss Ultimate` | **The original game at its best**: *Symphony of the Night* Richter and control, uncensored, 60 Hz, straight boot and subweapon on R. [Details](#ultimate). | <img src="images/ultimate/whip.gif" width="320"> |
 | `Vampire's Kiss Uncensored` | Removes **all** the censorship: red blood, Death's red blood, the true Cross, crosses on the Sorcerer's tombstones and Death's decapitation. [Details](#uncensored). | <img src="images/uncensored/death-decapitation.gif" width="320"> |
 | `Vampire's Kiss PT-BR` | Brazilian Portuguese translation (port of the ByFTR translation of *Dracula X* to the European ROM). | <img src="images/pt-br/menu.gif" width="320"> |
-| `Vampire's Kiss NTSC 60Hz` | 60 Hz instead of 50 Hz, original speed and music tempo, no region lock. | <img src="images/ntsc-60hz/50-vs-60.gif" width="320"> |
+| `Vampire's Kiss NTSC 60Hz` | 60 Hz instead of 50 Hz, original speed and music tempo, no region lock. | <img src="images/ntsc-60hz/50-vs-60-fps.gif" width="320"> |
 | `Vampire's Kiss Skip Splash` | Skips the "Licensed by Nintendo" screen and boots straight to the Konami logo, like the Japanese release. | <img src="images/skip-splash/boot.gif" width="320"> |
 | `Vampire's Kiss Subweapon On R` | Throws the subweapon with **R** (no more UP + attack on stairs). | <img src="images/uncensored/cross.gif" width="320"> |
 | Characters | *Symphony of the Night* physics and characters: SOTN Physics, Richter SOTN, Maria SOTN or Alucard SOTN. Pick **one**. [Details](#characters). | <img src="images/richter-sotn/move-blade-dash.gif" width="320"> |
@@ -35,7 +35,7 @@ The original game at its best. Richter looks and moves as in *Symphony of the Ni
 | **Richter from *Symphony of the Night*** | new graphics and animations, body and whip | <img src="images/ultimate/whip.gif" width="320"> |
 | ***Symphony of the Night* control** | its jump, fall and air control; jump right out of a whip swing and spring back up from a hard landing | <img src="images/ultimate/jump.gif" width="320"> |
 | **Uncensored** | red blood, the true Cross, crosses on the tombstones and Death's decapitation. [Details](#uncensored). | <img src="images/uncensored/death-decapitation.gif" width="320"> |
-| **60 Hz** | the original speed and music tempo, with no region lock | <img src="images/ntsc-60hz/50-vs-60.gif" width="320"> |
+| **60 Hz** | the original speed and music tempo, with no region lock | <img src="images/ntsc-60hz/50-vs-60-fps.gif" width="320"> |
 | **Straight to the game** | boots right to the Konami logo | <img src="images/skip-splash/boot.gif" width="320"> |
 | **Subweapon on R** | throw it with a single button, no more UP + attack | <img src="images/uncensored/cross.gif" width="320"> |
 

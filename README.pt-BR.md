@@ -21,7 +21,7 @@ Todos os patches são para uma ROM **limpa e sem cabeçalho** de `Castlevania - 
 | `Vampire's Kiss Ultimate` | **O jogo original no seu melhor**: Richter e controle do *Symphony of the Night*, sem censura, 60 Hz, abertura direta e subarma no R. [Detalhes](#ultimate). | <img src="images/ultimate/whip.gif" width="320"> |
 | `Vampire's Kiss Uncensored` | Remove **todas** as censuras: sangue vermelho, sangue vermelho do Death, a Cruz verdadeira, cruzes nas lápides do Feiticeiro e a decapitação do Death. [Detalhes](#sem-censura). | <img src="images/uncensored/death-decapitation.gif" width="320"> |
 | `Vampire's Kiss PT-BR` | Tradução para português do Brasil (port da tradução do ByFTR do *Dracula X* para a ROM europeia). | <img src="images/pt-br/menu.gif" width="320"> |
-| `Vampire's Kiss NTSC 60Hz` | 60 Hz em vez de 50 Hz, com a velocidade e o ritmo da música originais, sem trava de região. | <img src="images/ntsc-60hz/50-vs-60.gif" width="320"> |
+| `Vampire's Kiss NTSC 60Hz` | 60 Hz em vez de 50 Hz, com a velocidade e o ritmo da música originais, sem trava de região. | <img src="images/ntsc-60hz/50-vs-60-fps.gif" width="320"> |
 | `Vampire's Kiss Skip Splash` | Pula a tela "Licensed by Nintendo" e vai direto ao logo da Konami, como na versão japonesa. | <img src="images/skip-splash/boot.gif" width="320"> |
 | `Vampire's Kiss Subweapon On R` | Subarma no botão **R** (sem precisar de cima + ataque nas escadas). | <img src="images/uncensored/cross.gif" width="320"> |
 | Personagens | Física e personagens do *Symphony of the Night*: SOTN Physics, Richter SOTN, Maria SOTN ou Alucard SOTN. Escolha **um**. [Detalhes](#personagens). | <img src="images/richter-sotn/move-blade-dash.gif" width="320"> |
@@ -35,7 +35,7 @@ O jogo original no seu melhor. O Richter tem o visual e o controle do *Symphony 
 | **Richter do *Symphony of the Night*** | gráficos e animações novos, no corpo e no chicote | <img src="images/ultimate/whip.gif" width="320"> |
 | **Controle do *Symphony of the Night*** | o pulo, a queda e o controle no ar dele; saia da chicotada pulando e levante na hora do pouso forte | <img src="images/ultimate/jump.gif" width="320"> |
 | **Sem censura** | sangue vermelho, a Cruz verdadeira, cruzes nas lápides e a decapitação do Death. [Detalhes](#sem-censura). | <img src="images/uncensored/death-decapitation.gif" width="320"> |
-| **60 Hz** | a velocidade e o ritmo da música originais, sem trava de região | <img src="images/ntsc-60hz/50-vs-60.gif" width="320"> |
+| **60 Hz** | a velocidade e o ritmo da música originais, sem trava de região | <img src="images/ntsc-60hz/50-vs-60-fps.gif" width="320"> |
 | **Direto ao jogo** | abre já no logo da Konami | <img src="images/skip-splash/boot.gif" width="320"> |
 | **Subarma no R** | lance com um botão só, sem precisar de cima + ataque | <img src="images/uncensored/cross.gif" width="320"> |
 
