@@ -49,7 +49,7 @@ Everything comes from the Japanese release (*Akumajou Dracula XX*). Full list wi
 |---|---|---|
 | White/pink "sweat" | **Red blood** | <img src="images/uncensored/blood.gif" width="320"> |
 | White/pink blood on the Death boss | **Red blood** (his crescent beam is red too, as in the JP) | <img src="images/uncensored/death-blood.gif" width="320"> |
-| Cross subweapon drawn as a boomerang | **The real Cross** | <img src="images/uncensored/cross.gif" width="320"> |
+| Cross subweapon drawn as a boomerang | **The real Cross** | <img src="images/uncensored/cross-item.gif" width="320"> |
 | Skull faces on the tombstones thrown by the Cloaked Sorcerer (alternate stage 4 boss) | **Crosses on the tombstones** | <img src="images/uncensored/tombstones-uncensored.gif" width="320"> |
 | Death explodes in fire when defeated | **Decapitation**: his head falls off, blood gushes out and the headless body remains | <img src="images/uncensored/death-decapitation.gif" width="320"> |
 

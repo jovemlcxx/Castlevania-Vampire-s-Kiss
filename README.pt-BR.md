@@ -49,7 +49,7 @@ Tudo vem da versão japonesa (*Akumajou Dracula XX*). A lista completa, com ende
 |---|---|---|
 | "Suor" branco/rosado | **Sangue vermelho** | <img src="images/uncensored/blood.gif" width="320"> |
 | Sangue branco/rosado do chefe Death | **Sangue vermelho** (o feixe em lua crescente dele também fica vermelho, como na JP) | <img src="images/uncensored/death-blood.gif" width="320"> |
-| Subarma Cruz desenhada como bumerangue | **A Cruz verdadeira** | <img src="images/uncensored/cross.gif" width="320"> |
+| Subarma Cruz desenhada como bumerangue | **A Cruz verdadeira** | <img src="images/uncensored/cross-item.gif" width="320"> |
 | Rostos de caveira nas lápides que o Feiticeiro Encapuzado arremessa (chefe da Fase 4 alternativa) | **Cruzes nas lápides** | <img src="images/uncensored/tombstones-uncensored.gif" width="320"> |
 | O Death explode em fogo ao ser derrotado | **Decapitação**: a cabeça cai, sai um jato de sangue e o corpo fica sem cabeça | <img src="images/uncensored/death-decapitation.gif" width="320"> |
 
