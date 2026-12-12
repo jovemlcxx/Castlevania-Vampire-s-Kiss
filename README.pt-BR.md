@@ -32,12 +32,12 @@ O jogo original no seu melhor. O Richter tem o visual e o controle do *Symphony 
 
 | Melhoria | O que você ganha | |
 |---|---|---|
-| **Richter do *Symphony of the Night*** | gráficos e animações novos, no corpo e no chicote | <img src="images/ultimate/whip.gif" width="288"> |
-| **Controle do *Symphony of the Night*** | o pulo, a queda e o controle no ar dele; saia da chicotada pulando e levante na hora do pouso forte | <img src="images/ultimate/jump.png" width="288"> |
+| **Richter do *Symphony of the Night*** | gráficos e animações novos, no corpo e no chicote | <img src="images/ultimate/whip.gif" width="256"> |
+| **Controle do *Symphony of the Night*** | o pulo, a queda e o controle no ar dele; saia da chicotada pulando e levante na hora do pouso forte | <img src="images/ultimate/jump.gif" width="256"> |
 | **Sem censura** | sangue vermelho, a Cruz verdadeira, cruzes nas lápides e a decapitação do Death. [Detalhes](#sem-censura). | <img src="images/uncensored/death-decapitation.png" width="240"> |
 | **60 Hz** | a velocidade e o ritmo da música originais, sem trava de região |  |
 | **Direto ao jogo** | abre já no logo da Konami | <img src="images/skip-splash/skip-splash.png" width="240"> |
-| **Subarma no R** | lance com um botão só, sem precisar de cima + ataque | <img src="images/uncensored/cross.png" width="240"> |
+| **Subarma no R** | lance com um botão só, sem precisar de cima + ataque | <img src="images/uncensored/cross.gif" width="256"> |
 
 Quer jogar com outro personagem? Richter SOTN, Maria SOTN e Alucard SOTN vão direto por cima dele, e a tradução PT-BR também.
 
@@ -49,7 +49,7 @@ Tudo vem da versão japonesa (*Akumajou Dracula XX*). A lista completa, com ende
 |---|---|---|
 | "Suor" branco/rosado | **Sangue vermelho** | <img src="images/uncensored/blood.png" width="240"> |
 | Sangue branco/rosado do chefe Death | **Sangue vermelho** (o feixe em lua crescente dele também fica vermelho, como na JP) | <img src="images/uncensored/death-blood.png" width="240"> |
-| Subarma Cruz desenhada como bumerangue | **A Cruz verdadeira** | <img src="images/uncensored/cross.png" width="240"> |
+| Subarma Cruz desenhada como bumerangue | **A Cruz verdadeira** | <img src="images/uncensored/cross.gif" width="256"> |
 | Rostos de caveira nas lápides que o Feiticeiro Encapuzado arremessa (chefe da Fase 4 alternativa) | **Cruzes nas lápides** | <img src="images/uncensored/tombstones-uncensored.png" width="240"> |
 | O Death explode em fogo ao ser derrotado | **Decapitação**: a cabeça cai, sai um jato de sangue e o corpo fica sem cabeça | <img src="images/uncensored/death-decapitation.png" width="240"> |
 
@@ -61,10 +61,10 @@ Escolha **um** destes patches, em **uma** das duas versões. Cada um já traz a 
 
 | Patch | Personagem | Física | Golpes novos | Vulto | Efeito na arma | |
 |---|---|---|---|---|---|---|
-| `SOTN Physics/` | Richter com os gráficos do SOTN | SOTN | — | — | cor do chicote | <img src="images/sotn-physics/sotn-physics.png" width="200"> |
-| `Richter SOTN/` | Richter do SOTN (PS1) | SOTN, com corrida | [golpes](#richter-sotn) | ✅ | cor do chicote | <img src="images/richter-sotn/move-run.png" width="200"> |
-| `Maria SOTN/` | Maria do SOTN (PSP) | SOTN | [golpes](#maria-sotn) | ✅ | — | <img src="images/maria-sotn/maria-owl.png" width="200"> |
-| `Alucard SOTN/` | Alucard do SOTN (PS1) | SOTN | [golpes](#alucard-sotn) | ✅ | — | <img src="images/alucard-sotn/alucard-sword.png" width="200"> |
+| `SOTN Physics/` | Richter com os gráficos do SOTN | SOTN | — | — | cor do chicote | <img src="images/ultimate/jump.gif" width="256"> |
+| `Richter SOTN/` | Richter do SOTN (PS1) | SOTN, com corrida | [golpes](#richter-sotn) | ✅ | cor do chicote | <img src="images/richter-sotn/move-run.gif" width="256"> |
+| `Maria SOTN/` | Maria do SOTN (PSP) | SOTN | [golpes](#maria-sotn) | ✅ | — | <img src="images/maria-sotn/maria-owl.gif" width="256"> |
+| `Alucard SOTN/` | Alucard do SOTN (PS1) | SOTN | [golpes](#alucard-sotn) | ✅ | — | <img src="images/alucard-sotn/alucard-sword.gif" width="256"> |
 
 Todos os patches também vêm numa versão **`No Afterimage`** (por exemplo `Vampire's Kiss Richter SOTN No Afterimage`): o mesmo patch sem os vultos e sem o brilho colorido do chicote. O SOTN Physics nunca teve vulto, então a versão No Afterimage dele só tira a cor do chicote. A espada do Alucard continua azul nas duas: o azul é a própria lâmina, não um efeito.
 
@@ -76,13 +76,13 @@ O Richter com os gráficos, as animações (corpo e chicote), os golpes e a fís
 
 | Golpe | Comando | Corações | Invencível | |
 |---|---|---|---|---|
-| Corrida | toque duplo ← / → | — | — | <img src="images/richter-sotn/move-run.png" width="200"> |
-| Rasteira | ↓ + pulo | 2 | no deslize | <img src="images/richter-sotn/move-slide.png" width="200"> |
-| Voadora | pulo durante a rasteira | 5 | o golpe inteiro | <img src="images/richter-sotn/move-flying-kick.png" width="200"> |
-| Pulo alto | ↓, ↑, pulo | 8 | na subida | <img src="images/richter-sotn/move-high-jump.png" width="200"> |
-| Avançada cortante | ↑, ↓, → ou ↘ (para a frente), ataque | 8 | no avanço | <img src="images/richter-sotn/move-blade-dash.png" width="200"> |
-| Mortal para trás | pulo duas vezes rápido (golpe original) | — | — | <img src="images/richter-sotn/move-backflip.png" width="200"> |
-| Item crash | como no jogo original (**X** com o Subweapon On R) | como no jogo original | ✅ | <img src="images/richter-sotn/richter-crash.png" width="200"> |
+| Corrida | toque duplo ← / → | — | — | <img src="images/richter-sotn/move-run.gif" width="256"> |
+| Rasteira | ↓ + pulo | 2 | no deslize | <img src="images/richter-sotn/move-slide.gif" width="256"> |
+| Voadora | pulo durante a rasteira | 5 | o golpe inteiro | <img src="images/richter-sotn/move-flying-kick.gif" width="256"> |
+| Pulo alto | ↓, ↑, pulo | 8 | na subida | <img src="images/richter-sotn/move-high-jump.gif" width="256"> |
+| Avançada cortante | ↑, ↓, → ou ↘ (para a frente), ataque | 8 | no avanço | <img src="images/richter-sotn/move-blade-dash.gif" width="256"> |
+| Mortal para trás | pulo duas vezes rápido (golpe original) | — | — | <img src="images/richter-sotn/move-backflip.gif" width="256"> |
+| Item crash | como no jogo original (**X** com o Subweapon On R) | como no jogo original | ✅ | <img src="images/richter-sotn/richter-crash.gif" width="256"> |
 
 - Pulo ou ataque o levantam do pouso forte.
 
@@ -92,14 +92,14 @@ A Maria Renard do *Symphony of the Night* (versão de PSP), jogável no lugar do
 
 | Golpe | Comando | Corações | Invencível | |
 |---|---|---|---|---|
-| Coruja | ataque | — | — | <img src="images/maria-sotn/maria-owl.png" width="200"> |
-| Pulo duplo | pulo no ar | — | — | <img src="images/maria-sotn/maria-double-jump.png" width="200"> |
-| Avanço | **R** (direita) / **L** (esquerda) | — | — | <img src="images/maria-sotn/maria-dash.png" width="200"> |
-| Rasteira | ↓ + pulo | 2 | no deslize | <img src="images/maria-sotn/maria-slide.png" width="200"> |
-| Pulo alto | ↓, ↑, pulo | 8 | no começo da subida | <img src="images/maria-sotn/maria-high-jump.png" width="200"> |
-| Planeio | segurar o pulo depois do pulo alto | — | — | <img src="images/maria-sotn/maria-glide.png" width="200"> |
-| Investida | ↑, ↓, → ou ↘ (para a frente), ataque | 8 | no avanço | <img src="images/maria-sotn/maria-lunge.png" width="200"> |
-| Item crash | **X** | como no jogo original | ✅ | <img src="images/maria-sotn/maria-crash.png" width="200"> |
+| Coruja | ataque | — | — | <img src="images/maria-sotn/maria-owl.gif" width="256"> |
+| Pulo duplo | pulo no ar | — | — | <img src="images/maria-sotn/maria-double-jump.gif" width="256"> |
+| Avanço | **R** (direita) / **L** (esquerda) | — | — | <img src="images/maria-sotn/maria-dash.gif" width="256"> |
+| Rasteira | ↓ + pulo | 2 | no deslize | <img src="images/maria-sotn/maria-slide.gif" width="256"> |
+| Pulo alto | ↓, ↑, pulo | 8 | no começo da subida | <img src="images/maria-sotn/maria-high-jump.gif" width="256"> |
+| Planeio | segurar o pulo depois do pulo alto | — | — | <img src="images/maria-sotn/maria-glide.gif" width="256"> |
+| Investida | ↑, ↓, → ou ↘ (para a frente), ataque | 8 | no avanço | <img src="images/maria-sotn/maria-lunge.gif" width="256"> |
+| Item crash | **X** | como no jogo original | ✅ | <img src="images/maria-sotn/maria-crash.gif" width="256"> |
 
 - **Subarma** no botão **A** e **item crash** no **X** (configuração de botões padrão). ↑ + ataque é um golpe comum.
 - O avanço para o lado contrário ao que ela olha é um recuo, só no chão. No ar, o avanço e a investida gastam o pulo duplo.
@@ -114,13 +114,13 @@ O Alucard do *Symphony of the Night* (PS1), jogável no lugar do Richter: gráfi
 
 | Golpe | Comando | Corações | Invencível | |
 |---|---|---|---|---|
-| Espada | **Y** | — | — | <img src="images/alucard-sotn/alucard-sword.png" width="200"> |
-| Esquiva para trás | **X** | — | — | <img src="images/alucard-sotn/alucard-backdash.png" width="200"> |
-| Escudo | segurar **A** | — | bloqueia de frente | <img src="images/alucard-sotn/alucard-shield.png" width="200"> |
-| Pulo alto | ↓, ↑, pulo | 8 | na subida | <img src="images/alucard-sotn/alucard-high-jump.png" width="200"> |
-| Investida | ↑, ↓, → ou ↘ (para a frente), ataque | 8 | no avanço | <img src="images/alucard-sotn/alucard-lunge.png" width="200"> |
-| Espada familiar | ← (para trás), ↑, → (para a frente), ataque | 30 | — | <img src="images/alucard-sotn/alucard-familiar.png" width="200"> |
-| Item crash | **L** | como no jogo original | ✅ | <img src="images/alucard-sotn/alucard-crash.png" width="200"> |
+| Espada | **Y** | — | — | <img src="images/alucard-sotn/alucard-sword.gif" width="256"> |
+| Esquiva para trás | **X** | — | — | <img src="images/alucard-sotn/alucard-backdash.gif" width="256"> |
+| Escudo | segurar **A** | — | bloqueia de frente | <img src="images/alucard-sotn/alucard-shield.gif" width="256"> |
+| Pulo alto | ↓, ↑, pulo | 8 | na subida | <img src="images/alucard-sotn/alucard-high-jump.gif" width="256"> |
+| Investida | ↑, ↓, → ou ↘ (para a frente), ataque | 8 | no avanço | <img src="images/alucard-sotn/alucard-lunge.gif" width="256"> |
+| Espada familiar | ← (para trás), ↑, → (para a frente), ataque | 30 | — | <img src="images/alucard-sotn/alucard-familiar.gif" width="256"> |
+| Item crash | **L** | como no jogo original | ✅ | <img src="images/alucard-sotn/alucard-crash.gif" width="256"> |
 
 - **Subarma** no botão **R**. Ele não tem pulo duplo.
 - A Espada familiar voa ao lado dele e ataca sozinha por 20 segundos (8 de dano por acerto).
