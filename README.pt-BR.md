@@ -163,7 +163,7 @@ Nenhuma ROM é distribuída aqui.
 | SOTN Physics, Richter SOTN, Maria SOTN, Alucard SOTN | ✅ com todos os de cima; só **um** deles, numa versão |
 | Ultimate | ✅ com PT-BR e com Richter SOTN, Maria SOTN ou Alucard SOTN por cima; os outros patches já estão dentro dele |
 
-- ✅ Conferido byte a byte (dois patches nunca escrevem no mesmo lugar) e testado no emulador Mesen.
+- ✅ Conferido byte a byte e testado no emulador Mesen: dois patches separados nunca escrevem no mesmo lugar, e um personagem por cima do Ultimate dá a mesma ROM que esse personagem com Uncensored, NTSC 60Hz, Skip Splash e Subweapon On R.
 - A Maria SOTN e o Alucard SOTN são a exceção e por isso vão **por último**: eles regravam com as cores deles a paleta de dano que o Uncensored deixa vermelha (continua vermelha, com ou sem o Uncensored) e substituem o gancho do Subweapon On R: o **R** é o avanço da Maria (a subarma dela fica no **A**), e o Alucard mantém a subarma no **R**.
 - Ainda não testado em console de verdade.
 
