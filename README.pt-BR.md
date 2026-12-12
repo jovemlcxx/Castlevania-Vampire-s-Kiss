@@ -10,7 +10,7 @@ Patches IPS para a versão europeia de *Castlevania: Vampire's Kiss* (SNES): tod
   <img src="images/logo.png" alt="Castlevania: Vampire's Kiss">
 </p>
 
-[Patches](#patches) · [Sem censura](#sem-censura) · [Personagens](#personagens) · [Richter SOTN](#richter-sotn) · [Maria SOTN](#maria-sotn) · [Alucard SOTN](#alucard-sotn) · [Corações](#corações) · [Como aplicar](#como-aplicar) · [Compatibilidade](#compatibilidade)
+[Patches](#patches) · [Ultimate](#ultimate) · [Sem censura](#sem-censura) · [Personagens](#personagens) · [Richter SOTN](#richter-sotn) · [Maria SOTN](#maria-sotn) · [Alucard SOTN](#alucard-sotn) · [Corações](#corações) · [Como aplicar](#como-aplicar) · [Compatibilidade](#compatibilidade)
 
 ## Patches
 
@@ -18,12 +18,29 @@ Todos os patches são para uma ROM **limpa e sem cabeçalho** de `Castlevania - 
 
 | Patch | O que faz | |
 |---|---|---|
+| `Vampire's Kiss Ultimate` | Todas as melhorias de base num patch só: SOTN Physics, Uncensored, NTSC 60Hz, Skip Splash e Subweapon On R. [Detalhes](#ultimate). | <img src="images/ultimate/ultimate.png" width="160"> |
 | `Vampire's Kiss Uncensored` | Remove **todas** as censuras: sangue vermelho, sangue vermelho do Death, a Cruz verdadeira, cruzes nas lápides do Feiticeiro e a decapitação do Death. [Detalhes](#sem-censura). | |
 | `Vampire's Kiss PT-BR` | Tradução para português do Brasil (port da tradução do ByFTR do *Dracula X* para a ROM europeia). | <img src="images/pt-br/title-ptbr.png" width="160"> |
 | `Vampire's Kiss NTSC 60Hz` | 60 Hz em vez de 50 Hz, com a velocidade e o ritmo da música originais, sem trava de região. | |
 | `Vampire's Kiss Skip Splash` | Pula a tela "Licensed by Nintendo" e vai direto ao logo da Konami, como na versão japonesa. | <img src="images/skip-splash/skip-splash.png" width="160"> |
 | `Vampire's Kiss Subweapon On R` | Subarma no botão **R** (sem precisar de cima + ataque nas escadas). | |
 | Personagens | Física e personagens do *Symphony of the Night*: SOTN Physics, Richter SOTN, Maria SOTN ou Alucard SOTN. Escolha **um**. [Detalhes](#personagens). | |
+
+## Ultimate
+
+O jogo original, melhorado, num patch só. Sem golpes novos, sem outro personagem e sem tradução.
+
+| Incluído | O que você ganha |
+|---|---|
+| SOTN Physics | pulo, queda e controle no ar do *Symphony of the Night*, com os gráficos e animações do Richter do *Symphony of the Night*; o pulo corta a chicotada, e pulo ou ataque cortam o pouso forte |
+| Uncensored | [todas as censuras removidas](#sem-censura) |
+| NTSC 60Hz | 60 Hz, velocidade e ritmo da música originais, sem trava de região |
+| Skip Splash | vai direto ao logo da Konami |
+| Subweapon On R | subarma no **R** |
+
+<img src="images/ultimate/ultimate.png" width="200">
+
+Por cima dele ainda dá para aplicar **um** patch de personagem (Richter SOTN, Maria SOTN ou Alucard SOTN) e a tradução PT-BR. Não aplique os cinco patches que ele já inclui.
 
 ## Sem censura
 
@@ -52,7 +69,7 @@ Escolha **um** destes patches, em **uma** das duas versões. Cada um já traz a 
 
 Todos os patches também vêm numa versão **`No Afterimage`** (por exemplo `Vampire's Kiss Richter SOTN No Afterimage`): o mesmo patch sem os vultos e sem o brilho colorido do chicote. O SOTN Physics nunca teve vulto, então a versão No Afterimage dele só tira a cor do chicote. A espada do Alucard continua azul nas duas: o azul é a própria lâmina, não um efeito.
 
-O **SOTN Physics** é o jogo original com a física do *Symphony of the Night* (pulo, queda e controle no ar) e os gráficos e animações do Richter do *Symphony of the Night*. Não acrescenta golpes: o andar continua na velocidade original.
+O **SOTN Physics** é o jogo original com a física do *Symphony of the Night* (pulo, queda e controle no ar) e os gráficos e animações do Richter do *Symphony of the Night*. Não acrescenta golpes: o andar continua na velocidade original. O pulo corta a chicotada, e pulo ou ataque o levantam do pouso forte.
 
 ## Richter SOTN
 
@@ -67,6 +84,8 @@ O Richter com os gráficos, as animações (corpo e chicote), os golpes e a fís
 | Avançada cortante | ↑, ↓, → ou ↘ (para a frente), ataque | 8 | no avanço | <img src="images/richter-sotn/move-blade-dash.png" width="200"> |
 | Mortal para trás | pulo duas vezes rápido (golpe original) | — | — | <img src="images/richter-sotn/move-backflip.png" width="200"> |
 | Item crash | como no jogo original (**X** com o Subweapon On R) | como no jogo original | ✅ | <img src="images/richter-sotn/richter-crash.png" width="200"> |
+
+- Pulo ou ataque o levantam do pouso forte.
 
 ## Maria SOTN
 
@@ -88,6 +107,7 @@ A Maria Renard do *Symphony of the Night* (versão de PSP), jogável no lugar do
 - ↓ + pulo apertado no ar, pouco antes de pousar, sai como rasteira no pouso.
 - Ela anda na velocidade do jogo original e não corre. A rasteira é só o deslize, sem a voadora.
 - Nas escadas ela usa a animação de caminhada: o *Symphony of the Night* não tem escadas.
+- Pulo ou ataque a levantam do pouso forte.
 
 ## Alucard SOTN
 
@@ -107,6 +127,7 @@ O Alucard do *Symphony of the Night* (PS1), jogável no lugar do Richter: gráfi
 - A Espada familiar voa ao lado dele e ataca sozinha por 20 segundos (8 de dano por acerto).
 - Nas escadas ele usa a animação de caminhada: o *Symphony of the Night* não tem escadas.
 - Ele anda 25% mais rápido que no jogo original, como no *Symphony of the Night*.
+- O pulo corta o golpe de espada, e pulo ou ataque o levantam do pouso forte.
 
 ## Corações
 
@@ -128,6 +149,8 @@ Os golpes novos custam corações, medidos contra o jogo original para que nenhu
 1. Tenha uma ROM **limpa e sem cabeçalho** de *Castlevania - Vampire's Kiss (Europe)*.
 2. Use o [Floating IPS (FLIPS)](https://www.romhacking.net/utilities/1040/) ou o [Lunar IPS](https://www.romhacking.net/utilities/240/).
 3. Aplique os patches que quiser da pasta `releases/`. Ordem sugerida: Uncensored → PT-BR → NTSC 60Hz → Skip Splash → Subweapon On R → **um** patch de personagem (SOTN Physics, Richter SOTN, Maria SOTN ou Alucard SOTN, normal ou No Afterimage).
+
+   Ou o caminho curto: **Ultimate** → **um** patch de personagem, se quiser (Richter SOTN, Maria SOTN ou Alucard SOTN) → PT-BR, se quiser.
 4. Jogue num emulador preciso (Mesen, bsnes, Snes9x) ou num flashcart.
 
 Nenhuma ROM é distribuída aqui.
@@ -138,6 +161,7 @@ Nenhuma ROM é distribuída aqui.
 |---|---|
 | Uncensored, PT-BR, NTSC 60Hz, Skip Splash, Subweapon On R | ✅ |
 | SOTN Physics, Richter SOTN, Maria SOTN, Alucard SOTN | ✅ com todos os de cima; só **um** deles, numa versão |
+| Ultimate | ✅ com PT-BR e com Richter SOTN, Maria SOTN ou Alucard SOTN por cima; os outros patches já estão dentro dele |
 
 - ✅ Conferido byte a byte (dois patches nunca escrevem no mesmo lugar) e testado no emulador Mesen.
 - A Maria SOTN e o Alucard SOTN são a exceção e por isso vão **por último**: eles regravam com as cores deles a paleta de dano que o Uncensored deixa vermelha (continua vermelha, com ou sem o Uncensored) e substituem o gancho do Subweapon On R: o **R** é o avanço da Maria (a subarma dela fica no **A**), e o Alucard mantém a subarma no **R**.
