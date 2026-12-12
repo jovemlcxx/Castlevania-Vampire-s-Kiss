@@ -63,7 +63,7 @@ Source of the bytes: **all data comes from the Japanese ROM**. The only part tha
 
 ## Already the same as the JP (no patch needed)
 
-- **Richter's death:** Richter's death blood is already red in the EUR. Tested on Stage 1.
+- **Richter's death:** Richter's death blood uses the palette of #1: white/blue in the EUR, red with the patch. Tested on Stage 1.
 
 ## Still different from the JP, and why it is not censorship
 

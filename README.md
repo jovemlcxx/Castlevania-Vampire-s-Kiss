@@ -53,7 +53,7 @@ Everything comes from the Japanese release (*Akumajou Dracula XX*). Full list wi
 | Skull faces on the tombstones thrown by the Cloaked Sorcerer (alternate stage 4 boss) | **Crosses on the tombstones** | <img src="images/uncensored/tombstones-uncensored.gif" width="320"> |
 | Death explodes in fire when defeated | **Decapitation**: his head falls off, blood gushes out and the headless body remains | <img src="images/uncensored/death-decapitation.gif" width="320"> |
 
-Richter's own death is already red in the European release. The title logo stays "Vampire's Kiss", since that is the name of the game in Europe.
+The title logo stays "Vampire's Kiss", since that is the name of the game in Europe.
 
 ## Characters
 

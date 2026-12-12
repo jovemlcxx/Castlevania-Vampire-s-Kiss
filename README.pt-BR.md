@@ -53,7 +53,7 @@ Tudo vem da versão japonesa (*Akumajou Dracula XX*). A lista completa, com ende
 | Rostos de caveira nas lápides que o Feiticeiro Encapuzado arremessa (chefe da Fase 4 alternativa) | **Cruzes nas lápides** | <img src="images/uncensored/tombstones-uncensored.gif" width="320"> |
 | O Death explode em fogo ao ser derrotado | **Decapitação**: a cabeça cai, sai um jato de sangue e o corpo fica sem cabeça | <img src="images/uncensored/death-decapitation.gif" width="320"> |
 
-A morte do próprio Richter já é vermelha na versão europeia. O logo do título continua "Vampire's Kiss", porque é o nome do jogo na Europa.
+O logo do título continua "Vampire's Kiss", porque é o nome do jogo na Europa.
 
 ## Personagens
 
