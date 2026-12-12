@@ -4,7 +4,7 @@
 
 ![Platform](https://img.shields.io/badge/Platform-SNES-8A2BE2?style=flat-square) ![ROM](https://img.shields.io/badge/ROM-Vampire's_Kiss_(Europe)-B22222?style=flat-square) [![License](https://img.shields.io/badge/License-CC_BY--NC_4.0-lightgrey?style=flat-square)](LICENSE) [![Reddit](https://img.shields.io/badge/Reddit-u%2Fjovemlcxx-FF4500?style=flat-square&logo=reddit&logoColor=white)](https://www.reddit.com/user/jovemlcxx/) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support_me-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/jovemlcxx)
 
-IPS patches for the European release of *Castlevania: Vampire's Kiss* (SNES): every western censorship removed, 60 Hz, Brazilian Portuguese translation, and Richter, Maria and Alucard from *Symphony of the Night*: their graphics, animations, moves and physics. Start with [**Ultimate**](#ultimate), the original game improved in a single patch.
+IPS patches for the European release of *Castlevania: Vampire's Kiss* (SNES): every western censorship removed, 60 Hz, Brazilian Portuguese translation, and Richter, Maria and Alucard from *Symphony of the Night*: their graphics, animations, moves and physics. Start with [**Ultimate**](#ultimate), the original game improved in a single patch, or pick a [character](#characters): one patch already brings everything.
 
 <p align="center">
   <img src="images/logo.png" alt="Castlevania: Vampire's Kiss">
@@ -39,7 +39,7 @@ The original game at its best. Richter looks and moves as in *Symphony of the Ni
 | **Straight to the game** | boots right to the Konami logo | <img src="images/skip-splash/boot.gif" width="320"> |
 | **Subweapon on R** | throw it with a single button, no more UP + attack | <img src="images/uncensored/cross.gif" width="320"> |
 
-Want to play as someone else? Richter SOTN, Maria SOTN and Alucard SOTN go right on top of it, and so does the PT-BR translation.
+Want to play as someone else? [Richter SOTN, Maria SOTN and Alucard SOTN](#characters) already come with all of this, in English or Portuguese.
 
 ## Uncensored
 
@@ -57,7 +57,7 @@ The title logo stays "Vampire's Kiss", since that is the name of the game in Eur
 
 ## Characters
 
-Pick **one** of these patches, in **one** of its two versions. Each already includes its physics, so they are never applied together.
+**Richter SOTN**, **Maria SOTN** and **Alucard SOTN** are ready to play: apply **one** `.ips` to the clean European ROM and it already brings everything in [Ultimate](#ultimate) (uncensored, 60 Hz, straight boot, subweapon on R and the SOTN physics). The title screen footer reads **©KONAMI  JOVEMLCXX**.
 
 | Patch | Character | Physics | New moves | Afterimage | Weapon effect | |
 |---|---|---|---|---|---|---|
@@ -66,7 +66,16 @@ Pick **one** of these patches, in **one** of its two versions. Each already incl
 | `Maria SOTN/` | Maria from SOTN (PSP) | SOTN | [moves](#maria-sotn) | ✅ | — | <img src="images/maria-sotn/maria-owl.gif" width="320"> |
 | `Alucard SOTN/` | Alucard from SOTN (PS1) | SOTN | [moves](#alucard-sotn) | ✅ | — | <img src="images/alucard-sotn/alucard-sword.gif" width="320"> |
 
-Every patch also comes as a **`No Afterimage`** version (for example `Vampire's Kiss Richter SOTN No Afterimage`): the same patch without the afterimages and without the color flash on the whip. SOTN Physics never had afterimages, so its No Afterimage version only removes the whip color. Alucard's sword stays blue in both: the blue is the blade itself, not an effect.
+Each character `.zip` has four patches. Pick **one**:
+
+| File | Language | Afterimage |
+|---|---|---|
+| `... [EN-US].ips` | English | ✅ |
+| `... No Afterimage [EN-US].ips` | English | — |
+| `... [PT-BR].ips` | Brazilian Portuguese | ✅ |
+| `... No Afterimage [PT-BR].ips` | Brazilian Portuguese | — |
+
+No Afterimage removes the afterimages and the color flash on the whip. Alucard's sword stays blue in both: the blue is the blade itself, not an effect. SOTN Physics also has a No Afterimage version, which only removes the whip color.
 
 **SOTN Physics** is the original game with *Symphony of the Night* physics (jump, fall and air control) and Richter's *Symphony of the Night* graphics and animations. It adds no moves: walking keeps the original speed. Jump cuts a whip swing, and jump or attack gets him up from a hard landing.
 
@@ -82,7 +91,7 @@ Richter with his *Symphony of the Night* graphics, animations (body and whip), m
 | High jump | ↓, ↑, jump | 8 | while rising | <img src="images/richter-sotn/move-high-jump.gif" width="320"> |
 | Blade dash | ↑, ↓, → or ↘ (forward), attack | 8 | while advancing | <img src="images/richter-sotn/move-blade-dash.gif" width="320"> |
 | Backflip | jump twice quickly (original move) | — | — | <img src="images/richter-sotn/move-backflip.gif" width="320"> |
-| Item crash | as in the original game (**X** with Subweapon On R) | as in the original game | ✅ | <img src="images/richter-sotn/richter-crash.gif" width="320"> |
+| Item crash | **X** | as in the original game | ✅ | <img src="images/richter-sotn/richter-crash.gif" width="320"> |
 
 - Jump or attack gets him up from a hard landing.
 
@@ -160,23 +169,23 @@ The new moves cost hearts, measured against the original game so that none of th
 
 1. Get a **clean, unheadered** ROM of *Castlevania - Vampire's Kiss (Europe)*.
 2. Use [Floating IPS (FLIPS)](https://www.romhacking.net/utilities/1040/) or [Lunar IPS](https://www.romhacking.net/utilities/240/).
-3. Apply the patches you want from `releases/`. A suggested order: Uncensored → PT-BR → NTSC 60Hz → Skip Splash → Subweapon On R → **one** character patch (SOTN Physics, Richter SOTN, Maria SOTN or Alucard SOTN, normal or No Afterimage).
+3. To play as a character, apply **one** `.ips` from the Richter SOTN, Maria SOTN or Alucard SOTN `.zip`. Nothing else.
 
-   The easiest way: **Ultimate** → **one** character patch, if you want one (Richter SOTN, Maria SOTN or Alucard SOTN) → PT-BR, if you want it.
+   Otherwise apply **Ultimate**, or the separate patches you want, in this order: Uncensored → PT-BR → NTSC 60Hz → Skip Splash → Subweapon On R → SOTN Physics.
 4. Play on an accurate emulator (Mesen, bsnes, Snes9x) or on a flashcart.
 
 No ROMs are distributed here.
 
 ## Compatibility
 
-| | Works together with everything else |
+| Patch | How to combine |
 |---|---|
-| Uncensored, PT-BR, NTSC 60Hz, Skip Splash, Subweapon On R | ✅ |
-| SOTN Physics, Richter SOTN, Maria SOTN, Alucard SOTN | ✅ with all of the above; only **one** of them, in one version |
-| Ultimate | ✅ with PT-BR and with Richter SOTN, Maria SOTN or Alucard SOTN on top; the other patches are already inside it |
+| Uncensored, PT-BR, NTSC 60Hz, Skip Splash, Subweapon On R, SOTN Physics | ✅ with each other |
+| Ultimate | ✅ with PT-BR; the other separate patches are already inside it |
+| Richter SOTN, Maria SOTN, Alucard SOTN | complete on their own: apply only one, on the clean ROM |
 
-- ✅ Checked byte by byte and tested in the Mesen emulator: no two of the separate patches write to the same place, and a character on top of Ultimate gives the same ROM as that character with Uncensored, NTSC 60Hz, Skip Splash and Subweapon On R.
-- Maria SOTN and Alucard SOTN are the exception, which is why they go **last**: they rewrite, with their colors, the damage palette that Uncensored turns red (it stays red, with or without Uncensored), and they replace the Subweapon On R hook: **R** is Maria's dash (her subweapon is on **A**), while Alucard keeps his subweapon on **R**.
+- ✅ Checked byte by byte and tested in the Mesen emulator.
+- **Maria SOTN** uses her own buttons: **R** is her dash and the subweapon is on **A**.
 - Not tested on real hardware yet.
 
 The [`docs/`](docs) folder has the full documentation: [censorship](docs/UNCENSORED.md). Every patch in `releases/` also comes with its assembly source (`.asm`).

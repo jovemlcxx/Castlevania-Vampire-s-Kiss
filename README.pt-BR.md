@@ -39,7 +39,7 @@ O jogo original no seu melhor. O Richter tem o visual e o controle do *Symphony 
 | **Direto ao jogo** | abre já no logo da Konami | <img src="images/skip-splash/boot.gif" width="320"> |
 | **Subarma no R** | lance com um botão só, sem precisar de cima + ataque | <img src="images/uncensored/cross.gif" width="320"> |
 
-Quer jogar com outro personagem? Richter SOTN, Maria SOTN e Alucard SOTN vão direto por cima dele, e a tradução PT-BR também.
+Quer jogar com outro personagem? [Richter SOTN, Maria SOTN e Alucard SOTN](#personagens) já vêm com tudo isso, em inglês ou português.
 
 ## Sem censura
 
@@ -57,7 +57,7 @@ O logo do título continua "Vampire's Kiss", porque é o nome do jogo na Europa.
 
 ## Personagens
 
-Escolha **um** destes patches, em **uma** das duas versões. Cada um já traz a sua física, por isso nunca se aplicam juntos.
+**Richter SOTN**, **Maria SOTN** e **Alucard SOTN** vêm prontos: aplique **um** `.ips` na ROM europeia limpa e ele já traz tudo do [Ultimate](#ultimate) (sem censura, 60 Hz, abertura direta, subarma no R e a física do SOTN). O rodapé da tela de título mostra **©KONAMI  JOVEMLCXX**.
 
 | Patch | Personagem | Física | Golpes novos | Vulto | Efeito na arma | |
 |---|---|---|---|---|---|---|
@@ -66,7 +66,16 @@ Escolha **um** destes patches, em **uma** das duas versões. Cada um já traz a 
 | `Maria SOTN/` | Maria do SOTN (PSP) | SOTN | [golpes](#maria-sotn) | ✅ | — | <img src="images/maria-sotn/maria-owl.gif" width="320"> |
 | `Alucard SOTN/` | Alucard do SOTN (PS1) | SOTN | [golpes](#alucard-sotn) | ✅ | — | <img src="images/alucard-sotn/alucard-sword.gif" width="320"> |
 
-Todos os patches também vêm numa versão **`No Afterimage`** (por exemplo `Vampire's Kiss Richter SOTN No Afterimage`): o mesmo patch sem os vultos e sem o brilho colorido do chicote. O SOTN Physics nunca teve vulto, então a versão No Afterimage dele só tira a cor do chicote. A espada do Alucard continua azul nas duas: o azul é a própria lâmina, não um efeito.
+O `.zip` de cada personagem tem quatro patches. Escolha **um**:
+
+| Arquivo | Idioma | Vultos |
+|---|---|---|
+| `... [EN-US].ips` | inglês | ✅ |
+| `... No Afterimage [EN-US].ips` | inglês | — |
+| `... [PT-BR].ips` | português do Brasil | ✅ |
+| `... No Afterimage [PT-BR].ips` | português do Brasil | — |
+
+A versão No Afterimage tira os vultos e o brilho colorido do chicote. A espada do Alucard continua azul nas duas: o azul é a própria lâmina, não um efeito. O SOTN Physics também tem uma versão No Afterimage, que só tira a cor do chicote.
 
 O **SOTN Physics** é o jogo original com a física do *Symphony of the Night* (pulo, queda e controle no ar) e os gráficos e animações do Richter do *Symphony of the Night*. Não acrescenta golpes: o andar continua na velocidade original. O pulo corta a chicotada, e pulo ou ataque o levantam do pouso forte.
 
@@ -82,7 +91,7 @@ O Richter com os gráficos, as animações (corpo e chicote), os golpes e a fís
 | Pulo alto | ↓, ↑, pulo | 8 | na subida | <img src="images/richter-sotn/move-high-jump.gif" width="320"> |
 | Avançada cortante | ↑, ↓, → ou ↘ (para a frente), ataque | 8 | no avanço | <img src="images/richter-sotn/move-blade-dash.gif" width="320"> |
 | Mortal para trás | pulo duas vezes rápido (golpe original) | — | — | <img src="images/richter-sotn/move-backflip.gif" width="320"> |
-| Item crash | como no jogo original (**X** com o Subweapon On R) | como no jogo original | ✅ | <img src="images/richter-sotn/richter-crash.gif" width="320"> |
+| Item crash | **X** | como no jogo original | ✅ | <img src="images/richter-sotn/richter-crash.gif" width="320"> |
 
 - Pulo ou ataque o levantam do pouso forte.
 
@@ -160,23 +169,23 @@ Os golpes novos custam corações, medidos contra o jogo original para que nenhu
 
 1. Tenha uma ROM **limpa e sem cabeçalho** de *Castlevania - Vampire's Kiss (Europe)*.
 2. Use o [Floating IPS (FLIPS)](https://www.romhacking.net/utilities/1040/) ou o [Lunar IPS](https://www.romhacking.net/utilities/240/).
-3. Aplique os patches que quiser da pasta `releases/`. Ordem sugerida: Uncensored → PT-BR → NTSC 60Hz → Skip Splash → Subweapon On R → **um** patch de personagem (SOTN Physics, Richter SOTN, Maria SOTN ou Alucard SOTN, normal ou No Afterimage).
+3. Para jogar com um personagem, aplique **um** `.ips` do `.zip` do Richter SOTN, da Maria SOTN ou do Alucard SOTN. Mais nada.
 
-   O jeito mais fácil: **Ultimate** → **um** patch de personagem, se quiser (Richter SOTN, Maria SOTN ou Alucard SOTN) → PT-BR, se quiser.
+   Se não, aplique o **Ultimate**, ou os patches separados que quiser, nesta ordem: Uncensored → PT-BR → NTSC 60Hz → Skip Splash → Subweapon On R → SOTN Physics.
 4. Jogue num emulador preciso (Mesen, bsnes, Snes9x) ou num flashcart.
 
 Nenhuma ROM é distribuída aqui.
 
 ## Compatibilidade
 
-| | Funciona junto com todos os outros |
+| Patch | Como combinar |
 |---|---|
-| Uncensored, PT-BR, NTSC 60Hz, Skip Splash, Subweapon On R | ✅ |
-| SOTN Physics, Richter SOTN, Maria SOTN, Alucard SOTN | ✅ com todos os de cima; só **um** deles, numa versão |
-| Ultimate | ✅ com PT-BR e com Richter SOTN, Maria SOTN ou Alucard SOTN por cima; os outros patches já estão dentro dele |
+| Uncensored, PT-BR, NTSC 60Hz, Skip Splash, Subweapon On R, SOTN Physics | ✅ entre si |
+| Ultimate | ✅ com PT-BR; os outros patches separados já estão dentro dele |
+| Richter SOTN, Maria SOTN, Alucard SOTN | completos sozinhos: aplique só um, na ROM limpa |
 
-- ✅ Conferido byte a byte e testado no emulador Mesen: dois patches separados nunca escrevem no mesmo lugar, e um personagem por cima do Ultimate dá a mesma ROM que esse personagem com Uncensored, NTSC 60Hz, Skip Splash e Subweapon On R.
-- A Maria SOTN e o Alucard SOTN são a exceção e por isso vão **por último**: eles regravam com as cores deles a paleta de dano que o Uncensored deixa vermelha (continua vermelha, com ou sem o Uncensored) e substituem o gancho do Subweapon On R: o **R** é o avanço da Maria (a subarma dela fica no **A**), e o Alucard mantém a subarma no **R**.
+- ✅ Conferido byte a byte e testado no emulador Mesen.
+- A **Maria SOTN** usa os botões dela: o **R** é o avanço e a subarma fica no **A**.
 - Ainda não testado em console de verdade.
 
 A pasta [`docs/`](docs) tem a documentação completa, em inglês: [censuras](docs/UNCENSORED.md). Todos os patches em `releases/` também vêm com o código assembly (`.asm`).
