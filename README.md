@@ -18,13 +18,13 @@ All patches go on a **clean, unheadered** `Castlevania - Vampire's Kiss (Europe)
 
 | Patch | What it does | |
 |---|---|---|
-| `Vampire's Kiss Ultimate` | **The original game at its best**: *Symphony of the Night* Richter and control, uncensored, 60 Hz, straight boot and subweapon on R. [Details](#ultimate). | <img src="images/ultimate/ultimate.png" width="160"> |
-| `Vampire's Kiss Uncensored` | Removes **all** the censorship: red blood, Death's red blood, the true Cross, crosses on the Sorcerer's tombstones and Death's decapitation. [Details](#uncensored). | |
-| `Vampire's Kiss PT-BR` | Brazilian Portuguese translation (port of the ByFTR translation of *Dracula X* to the European ROM). | <img src="images/pt-br/title-ptbr.png" width="160"> |
+| `Vampire's Kiss Ultimate` | **The original game at its best**: *Symphony of the Night* Richter and control, uncensored, 60 Hz, straight boot and subweapon on R. [Details](#ultimate). | <img src="images/ultimate/whip.gif" width="320"> |
+| `Vampire's Kiss Uncensored` | Removes **all** the censorship: red blood, Death's red blood, the true Cross, crosses on the Sorcerer's tombstones and Death's decapitation. [Details](#uncensored). | <img src="images/uncensored/death-decapitation.gif" width="320"> |
+| `Vampire's Kiss PT-BR` | Brazilian Portuguese translation (port of the ByFTR translation of *Dracula X* to the European ROM). | <img src="images/pt-br/menu.gif" width="320"> |
 | `Vampire's Kiss NTSC 60Hz` | 60 Hz instead of 50 Hz, original speed and music tempo, no region lock. | |
-| `Vampire's Kiss Skip Splash` | Skips the "Licensed by Nintendo" screen and boots straight to the Konami logo, like the Japanese release. | <img src="images/skip-splash/skip-splash.png" width="160"> |
-| `Vampire's Kiss Subweapon On R` | Throws the subweapon with **R** (no more UP + attack on stairs). | |
-| Characters | *Symphony of the Night* physics and characters: SOTN Physics, Richter SOTN, Maria SOTN or Alucard SOTN. Pick **one**. [Details](#characters). | |
+| `Vampire's Kiss Skip Splash` | Skips the "Licensed by Nintendo" screen and boots straight to the Konami logo, like the Japanese release. | <img src="images/skip-splash/boot.gif" width="320"> |
+| `Vampire's Kiss Subweapon On R` | Throws the subweapon with **R** (no more UP + attack on stairs). | <img src="images/uncensored/cross.gif" width="320"> |
+| Characters | *Symphony of the Night* physics and characters: SOTN Physics, Richter SOTN, Maria SOTN or Alucard SOTN. Pick **one**. [Details](#characters). | <img src="images/richter-sotn/move-blade-dash.gif" width="320"> |
 
 ## Ultimate
 
@@ -47,10 +47,10 @@ Everything comes from the Japanese release (*Akumajou Dracula XX*). Full list wi
 
 | Censored in the west | Restored | |
 |---|---|---|
-| White/pink "sweat" | **Red blood** | <img src="images/uncensored/blood.png" width="240"> |
-| White/pink blood on the Death boss | **Red blood** (his crescent beam is red too, as in the JP) | <img src="images/uncensored/death-blood.png" width="240"> |
+| White/pink "sweat" | **Red blood** | <img src="images/uncensored/blood.gif" width="320"> |
+| White/pink blood on the Death boss | **Red blood** (his crescent beam is red too, as in the JP) | <img src="images/uncensored/death-blood.gif" width="320"> |
 | Cross subweapon drawn as a boomerang | **The real Cross** | <img src="images/uncensored/cross.gif" width="320"> |
-| Skull faces on the tombstones thrown by the Cloaked Sorcerer (alternate stage 4 boss) | **Crosses on the tombstones** | <img src="images/uncensored/tombstones-uncensored.png" width="240"> |
+| Skull faces on the tombstones thrown by the Cloaked Sorcerer (alternate stage 4 boss) | **Crosses on the tombstones** | <img src="images/uncensored/tombstones-uncensored.gif" width="320"> |
 | Death explodes in fire when defeated | **Decapitation**: his head falls off, blood gushes out and the headless body remains | <img src="images/uncensored/death-decapitation.gif" width="320"> |
 
 Richter's own death is already red in the European release. The title logo stays "Vampire's Kiss", since that is the name of the game in Europe.

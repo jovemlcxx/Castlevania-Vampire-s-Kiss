@@ -18,13 +18,13 @@ Todos os patches são para uma ROM **limpa e sem cabeçalho** de `Castlevania - 
 
 | Patch | O que faz | |
 |---|---|---|
-| `Vampire's Kiss Ultimate` | **O jogo original no seu melhor**: Richter e controle do *Symphony of the Night*, sem censura, 60 Hz, abertura direta e subarma no R. [Detalhes](#ultimate). | <img src="images/ultimate/ultimate.png" width="160"> |
-| `Vampire's Kiss Uncensored` | Remove **todas** as censuras: sangue vermelho, sangue vermelho do Death, a Cruz verdadeira, cruzes nas lápides do Feiticeiro e a decapitação do Death. [Detalhes](#sem-censura). | |
-| `Vampire's Kiss PT-BR` | Tradução para português do Brasil (port da tradução do ByFTR do *Dracula X* para a ROM europeia). | <img src="images/pt-br/title-ptbr.png" width="160"> |
+| `Vampire's Kiss Ultimate` | **O jogo original no seu melhor**: Richter e controle do *Symphony of the Night*, sem censura, 60 Hz, abertura direta e subarma no R. [Detalhes](#ultimate). | <img src="images/ultimate/whip.gif" width="320"> |
+| `Vampire's Kiss Uncensored` | Remove **todas** as censuras: sangue vermelho, sangue vermelho do Death, a Cruz verdadeira, cruzes nas lápides do Feiticeiro e a decapitação do Death. [Detalhes](#sem-censura). | <img src="images/uncensored/death-decapitation.gif" width="320"> |
+| `Vampire's Kiss PT-BR` | Tradução para português do Brasil (port da tradução do ByFTR do *Dracula X* para a ROM europeia). | <img src="images/pt-br/menu.gif" width="320"> |
 | `Vampire's Kiss NTSC 60Hz` | 60 Hz em vez de 50 Hz, com a velocidade e o ritmo da música originais, sem trava de região. | |
-| `Vampire's Kiss Skip Splash` | Pula a tela "Licensed by Nintendo" e vai direto ao logo da Konami, como na versão japonesa. | <img src="images/skip-splash/skip-splash.png" width="160"> |
-| `Vampire's Kiss Subweapon On R` | Subarma no botão **R** (sem precisar de cima + ataque nas escadas). | |
-| Personagens | Física e personagens do *Symphony of the Night*: SOTN Physics, Richter SOTN, Maria SOTN ou Alucard SOTN. Escolha **um**. [Detalhes](#personagens). | |
+| `Vampire's Kiss Skip Splash` | Pula a tela "Licensed by Nintendo" e vai direto ao logo da Konami, como na versão japonesa. | <img src="images/skip-splash/boot.gif" width="320"> |
+| `Vampire's Kiss Subweapon On R` | Subarma no botão **R** (sem precisar de cima + ataque nas escadas). | <img src="images/uncensored/cross.gif" width="320"> |
+| Personagens | Física e personagens do *Symphony of the Night*: SOTN Physics, Richter SOTN, Maria SOTN ou Alucard SOTN. Escolha **um**. [Detalhes](#personagens). | <img src="images/richter-sotn/move-blade-dash.gif" width="320"> |
 
 ## Ultimate
 
@@ -47,10 +47,10 @@ Tudo vem da versão japonesa (*Akumajou Dracula XX*). A lista completa, com ende
 
 | Censurado no ocidente | Restaurado | |
 |---|---|---|
-| "Suor" branco/rosado | **Sangue vermelho** | <img src="images/uncensored/blood.png" width="240"> |
-| Sangue branco/rosado do chefe Death | **Sangue vermelho** (o feixe em lua crescente dele também fica vermelho, como na JP) | <img src="images/uncensored/death-blood.png" width="240"> |
+| "Suor" branco/rosado | **Sangue vermelho** | <img src="images/uncensored/blood.gif" width="320"> |
+| Sangue branco/rosado do chefe Death | **Sangue vermelho** (o feixe em lua crescente dele também fica vermelho, como na JP) | <img src="images/uncensored/death-blood.gif" width="320"> |
 | Subarma Cruz desenhada como bumerangue | **A Cruz verdadeira** | <img src="images/uncensored/cross.gif" width="320"> |
-| Rostos de caveira nas lápides que o Feiticeiro Encapuzado arremessa (chefe da Fase 4 alternativa) | **Cruzes nas lápides** | <img src="images/uncensored/tombstones-uncensored.png" width="240"> |
+| Rostos de caveira nas lápides que o Feiticeiro Encapuzado arremessa (chefe da Fase 4 alternativa) | **Cruzes nas lápides** | <img src="images/uncensored/tombstones-uncensored.gif" width="320"> |
 | O Death explode em fogo ao ser derrotado | **Decapitação**: a cabeça cai, sai um jato de sangue e o corpo fica sem cabeça | <img src="images/uncensored/death-decapitation.gif" width="320"> |
 
 A morte do próprio Richter já é vermelha na versão europeia. O logo do título continua "Vampire's Kiss", porque é o nome do jogo na Europa.
