@@ -33,11 +33,11 @@ O jogo original no seu melhor. O Richter tem o visual e o controle do *Symphony 
 | Melhoria | O que você ganha | |
 |---|---|---|
 | **Richter do *Symphony of the Night*** | gráficos e animações novos, no corpo e no chicote | <img src="images/sotn-physics/sotn-physics.png" width="240"> |
-| **Controle do *Symphony of the Night*** | o pulo, a queda e o controle no ar dele; saia da chicotada pulando e levante na hora do pouso forte | <img src="images/ultimate/ultimate.png" width="240"> |
+| **Controle do *Symphony of the Night*** | o pulo, a queda e o controle no ar dele; saia da chicotada pulando e levante na hora do pouso forte | <img src="images/ultimate/jump.png" width="288"> |
 | **Sem censura** | sangue vermelho, a Cruz verdadeira, cruzes nas lápides e a decapitação do Death. [Detalhes](#sem-censura). | <img src="images/uncensored/death-decapitation.png" width="240"> |
 | **60 Hz** | a velocidade e o ritmo da música originais, sem trava de região |  |
 | **Direto ao jogo** | abre já no logo da Konami | <img src="images/skip-splash/skip-splash.png" width="240"> |
-| **Subarma no R** | chicoteie à vontade nas escadas sem gastar corações | <img src="images/uncensored/cross.png" width="240"> |
+| **Subarma no R** | lance com um botão só, sem precisar de cima + ataque | <img src="images/uncensored/cross.png" width="240"> |
 
 Quer jogar com outro personagem? Richter SOTN, Maria SOTN e Alucard SOTN vão direto por cima dele, e a tradução PT-BR também.
 

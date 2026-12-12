@@ -33,11 +33,11 @@ The original game at its best. Richter looks and moves as in *Symphony of the Ni
 | Improvement | What you get | |
 |---|---|---|
 | **Richter from *Symphony of the Night*** | new graphics and animations, body and whip | <img src="images/sotn-physics/sotn-physics.png" width="240"> |
-| **Symphony of the Night control** | its jump, fall and air control; jump right out of a whip swing and spring back up from a hard landing | <img src="images/ultimate/ultimate.png" width="240"> |
+| ***Symphony of the Night* control** | its jump, fall and air control; jump right out of a whip swing and spring back up from a hard landing | <img src="images/ultimate/jump.png" width="288"> |
 | **Uncensored** | red blood, the true Cross, crosses on the tombstones and Death's decapitation. [Details](#uncensored). | <img src="images/uncensored/death-decapitation.png" width="240"> |
 | **60 Hz** | the original speed and music tempo, with no region lock |  |
 | **Straight to the game** | boots right to the Konami logo | <img src="images/skip-splash/skip-splash.png" width="240"> |
-| **Subweapon on R** | whip freely on the stairs without spending hearts | <img src="images/uncensored/cross.png" width="240"> |
+| **Subweapon on R** | throw it with a single button, no more UP + attack | <img src="images/uncensored/cross.png" width="240"> |
 
 Want to play as someone else? Richter SOTN, Maria SOTN and Alucard SOTN go right on top of it, and so does the PT-BR translation.
 
