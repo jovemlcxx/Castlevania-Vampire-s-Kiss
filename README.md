@@ -32,7 +32,7 @@ The original game at its best. Richter looks and moves as in *Symphony of the Ni
 
 | Improvement | What you get | |
 |---|---|---|
-| **Richter from *Symphony of the Night*** | new graphics and animations, body and whip | <img src="images/sotn-physics/sotn-physics.png" width="240"> |
+| **Richter from *Symphony of the Night*** | new graphics and animations, body and whip | <img src="images/ultimate/whip.gif" width="288"> |
 | ***Symphony of the Night* control** | its jump, fall and air control; jump right out of a whip swing and spring back up from a hard landing | <img src="images/ultimate/jump.png" width="288"> |
 | **Uncensored** | red blood, the true Cross, crosses on the tombstones and Death's decapitation. [Details](#uncensored). | <img src="images/uncensored/death-decapitation.png" width="240"> |
 | **60 Hz** | the original speed and music tempo, with no region lock |  |
