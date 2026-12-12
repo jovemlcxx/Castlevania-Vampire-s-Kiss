@@ -1,16 +1,6 @@
-; ========================================================
 ; Vampire's Kiss Maria SOTN
-; ========================================================
-; Maria Renard from Symphony of the Night (PSP version), playable in Richter's place: graphics,
-; animations, moves, voices and physics.
-; 
-; Code is written as instructions, with its routine names; graphics, sounds and tables are db data.
-;
-; Assemble with asar on a copy of the clean, unheadered "Castlevania - Vampire's Kiss (Europe).sfc":
-;   asar --fix-checksum=off "Vampire's Kiss Maria SOTN.asm" rom.sfc
-; and for "Vampire's Kiss Maria SOTN No Afterimage":
-;   asar -Dafterimage=0 --fix-checksum=off "Vampire's Kiss Maria SOTN.asm" rom.sfc
-; The result is identical, byte for byte, to applying the .ips.
+; asar --fix-checksum=off "Vampire's Kiss Maria SOTN.asm" rom.sfc
+; No Afterimage: add -Dafterimage=0
 
 lorom
 
@@ -57,6 +47,237 @@ org $81D23A
 
 org $81D242
     db $00,$80
+
+org $81D90F
+    db $00,$80,$A0,$D5,$92
+
+org $81D915
+    db $19,$80,$A0,$E5,$92
+
+org $81D91B
+    db $32,$80,$A0,$F5,$92
+
+org $81D921
+    db $4B,$80,$A0,$05,$93
+
+org $81D928
+    db $80,$A0,$15,$93
+
+org $81D92D
+    db $7D,$80,$A0,$25,$93
+
+org $81D933
+    db $8A,$80,$A0,$35,$93
+
+org $81D939
+    db $9B,$80,$A0,$45,$93
+
+org $81D93F
+    db $B4,$80,$A0,$55,$93
+
+org $81D945
+    db $C9,$80,$A0,$73,$93
+
+org $81D94B
+    db $D6,$80,$A0,$91,$93
+
+org $81D951
+    db $EF,$80,$A0,$AF,$93
+
+org $81D957
+    db $08,$81,$A0,$CD,$93
+
+org $81D95D
+    db $1D,$81,$A0,$DD,$93
+
+org $81D963
+    db $2A,$81,$A0,$ED,$93
+
+org $81D969
+    db $43,$81,$A0,$FD,$93
+
+org $81D96F
+    db $5C,$81,$A0,$1B,$94
+
+org $81D975
+    db $69,$81,$A0,$39,$94
+
+org $81D97B
+    db $76,$81,$A0,$57,$94
+
+org $81D981
+    db $8F,$81,$A0,$75,$94
+
+org $81D987
+    db $A4,$81,$A0,$93,$94
+
+org $81D98D
+    db $B1,$81,$A0,$B1,$94
+
+org $81D993
+    db $BE,$81,$A0,$C1,$94
+
+org $81D999
+    db $CB,$81,$A0,$DF,$94
+
+org $81D99F
+    db $E0,$81,$A0,$FD,$94
+
+org $81D9A5
+    db $ED,$81,$A0,$1B,$95
+
+org $81D9AB
+    db $FA,$81,$A0,$39,$95
+
+org $81D9B1
+    db $07,$82,$A0,$57,$95
+
+org $81D9B7
+    db $20,$82,$A0,$75,$95
+
+org $81D9BD
+    db $35,$82,$A0,$93,$95
+
+org $81D9C3
+    db $52,$82,$A0,$A3,$95
+
+org $81D9C9
+    db $63,$82,$A0,$B3,$95
+
+org $81D9CF
+    db $74,$82,$A0,$D1,$95
+
+org $81D9D5
+    db $8D,$82,$A0,$E1,$95
+
+org $81D9DB
+    db $A2,$82,$A0,$F1,$95
+
+org $81D9E1
+    db $91,$88,$A0,$A3,$95
+
+org $81D9E7
+    db $74,$88,$A0,$93,$95
+
+org $81D9ED
+    db $B7,$82,$A0,$0F,$96
+
+org $81D9F3
+    db $96,$87,$A0,$30,$9A
+
+org $81D9F9
+    db $B8,$87,$A0,$5E,$9A
+
+org $81D9FF
+    db $CD,$87,$A0,$6E,$9A
+
+org $81DA05
+    db $14,$88,$A0,$BA,$9A
+
+org $81DA77
+    db $DC,$82,$A0,$1F,$96
+
+org $81DA7D
+    db $FD,$82,$A0,$2F,$96
+
+org $81DA83
+    db $22,$83,$A0,$3F,$96
+
+org $81DA89
+    db $4B,$83,$A0,$4F,$96
+
+org $81DA8F
+    db $70,$83,$A0,$5F,$96
+
+org $81DA95
+    db $91,$83,$A0,$6F,$96,$06,$B6,$83,$A0,$7F,$96
+
+org $81DAA1
+    db $D7,$83,$A0,$8F,$96
+
+org $81DAA7
+    db $EC,$83,$A0,$AD,$96
+
+org $81DAAD
+    db $05,$84,$A0,$CB,$96
+
+org $81DAB3
+    db $16,$84,$A0,$E9,$96
+
+org $81DAB9
+    db $2B,$84,$A0,$07,$97,$03,$48,$84,$A0,$17,$97
+
+org $81DAC5
+    db $1C,$85,$A0,$F9,$97
+
+org $81DACB
+    db $39,$85,$A0,$17,$98
+
+org $81DAD1
+    db $56,$85,$A0,$35,$98
+
+org $81DAD7
+    db $73,$85,$A0,$53,$98
+
+org $81DADD
+    db $94,$85,$A0,$71,$98
+
+org $81DAE4
+    db $85,$A0,$8F,$98,$06,$D2,$85,$A0,$AD,$98
+
+org $81DAEF
+    db $65,$84,$A0,$27,$97
+
+org $81DAF5
+    db $7E,$84,$A0,$45,$97
+
+org $81DAFB
+    db $97,$84,$A0,$63,$97
+
+org $81DB01
+    db $B0,$84,$A0,$81,$97
+
+org $81DB07
+    db $C5,$84,$A0,$9F,$97
+
+org $81DB0D
+    db $E6,$84,$A0,$BD,$97,$06,$03,$85,$A0,$DB,$97
+
+org $81DB19
+    db $F3,$85,$A0,$CB,$98
+
+org $81DB1F
+    db $14,$86,$A0,$F0,$98
+
+org $81DB25
+    db $35,$86,$A0,$0E,$99
+
+org $81DB2B
+    db $56,$86,$A0,$2C,$99
+
+org $81DB31
+    db $7B,$86,$A0,$4A,$99
+
+org $81DB37
+    db $98,$86,$A0,$5A,$99
+
+org $81DB3D
+    db $B9,$86,$A0,$78,$99
+
+org $81DB43
+    db $D6,$86,$A0,$88,$99
+
+org $81DB49
+    db $F7,$86,$A0,$A6,$99
+
+org $81DB4F
+    db $0C,$87,$A0,$C4,$99
+
+org $81DB55
+    db $19,$87,$A0,$D4,$99
+
+org $81DB5B
+    db $32,$87,$A0,$D4,$99
 
 org $81DB61
     db $F9,$FF,$88,$20,$C8
@@ -150,6 +371,33 @@ org $81DC0F
 
 org $81DC15
     db $F9,$FF,$88,$20,$C8
+
+org $81DC1B
+    db $4B,$87,$A0,$E4,$99
+
+org $81DC21
+    db $5F,$88,$A0,$F8,$9A
+
+org $81DC27
+    db $64,$87,$A0,$F4,$99
+
+org $81DC2D
+    db $81,$87,$A0,$12,$9A
+
+org $81DC33
+    db $96,$87,$A0,$30,$9A
+
+org $81DC39
+    db $35,$88,$A0,$CA,$9A
+
+org $81DC3F
+    db $4A,$88,$A0,$DA,$9A
+
+org $81DC45
+    db $EA,$87,$A0,$8C,$9A
+
+org $81DC4B
+    db $FF,$87,$A0,$9C,$9A
 
 org $82900A
     db $4D,$9C,$8B
@@ -6537,6 +6785,7 @@ org $888500
     db $04,$D0,$FC,$00,$10,$E0,$FC,$02,$10,$F0,$F4,$04,$10,$F0,$04,$06
     db $00
     db $01,$00,$00,$37,$00
+    db $FF,$FF
 
 org $898A2C
     db $2E

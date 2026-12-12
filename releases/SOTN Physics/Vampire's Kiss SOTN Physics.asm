@@ -1,16 +1,6 @@
-; ========================================================
 ; Vampire's Kiss SOTN Physics
-; ========================================================
-; Symphony of the Night physics (jump, fall and air control) and Richter's Symphony of the Night
-; graphics and animations. No new moves.
-; 
-; Code is written as instructions, with its routine names; graphics, sounds and tables are db data.
-;
-; Assemble with asar on a copy of the clean, unheadered "Castlevania - Vampire's Kiss (Europe).sfc":
-;   asar --fix-checksum=off "Vampire's Kiss SOTN Physics.asm" rom.sfc
-; and for "Vampire's Kiss SOTN Physics No Afterimage":
-;   asar -Dafterimage=0 --fix-checksum=off "Vampire's Kiss SOTN Physics.asm" rom.sfc
-; The result is identical, byte for byte, to applying the .ips.
+; asar --fix-checksum=off "Vampire's Kiss SOTN Physics.asm" rom.sfc
+; No Afterimage: add -Dafterimage=0
 
 lorom
 
@@ -448,6 +438,18 @@ org $84ADE2
 
 org $84AE08
     JMP stjl
+
+org $84AFF9
+    JML lndr
+    NOP
+    NOP
+    NOP
+
+org $84B012
+    JML lndl
+    NOP
+    NOP
+    NOP
 
 org $84B21D
     JSL finit
@@ -1258,6 +1260,19 @@ doslide:
     JSR setst
 disp:
     LDA.b $18,x
+    AND.w #$FFFE
+    CMP.w #$0046
+    BEQ cgo
+    CMP.w #$0048
+    BNE cg9
+cgo:
+    LDA.b $9C
+    AND.w #$0010
+    BEQ cg9
+    LDA.w #$0000
+    JSR setst
+cg9:
+    LDA.b $18,x
     ASL
     TAX
     LDA.l $84F800,x
@@ -1506,7 +1521,7 @@ pz:
     LDX.w #$001E
 pcp:
     db $BF
-    db $12,$EC,$84
+    db $2E,$EC,$84
     STA.l $7ED3C0,x
     DEX
     DEX
@@ -1597,7 +1612,7 @@ wfsel:
     LDY.w #$0000
 wfcp:
     db $BF
-    db $E8,$EC,$84
+    db $04,$ED,$84
     STA [$00],y
     INX
     INX
@@ -1619,7 +1634,7 @@ wfoff:
     LDX.w #$0008
 wfrs:
     db $BF
-    db $10,$ED,$84
+    db $2C,$ED,$84
     STA.l $7ED3C2,x
     DEX
     DEX
@@ -2580,7 +2595,7 @@ qt1:
 qt2:
     TYX
     db $BF
-    db $12,$EC,$84
+    db $2E,$EC,$84
     STA [$04],y
     DEY
     DEY
@@ -2703,7 +2718,7 @@ nfl:
     LDA.w $D300,y
     STA.l $7FE900,x
     db $BF
-    db $12,$EC,$84
+    db $2E,$EC,$84
     STA.w $D300,y
     DEY
     DEY
@@ -2719,6 +2734,30 @@ nfdone:
     JML $8090E2
 nf9108:
     JML $809108
+lndr:
+    LDA.b $9C
+    AND.w #$0030
+    BEQ lndrn
+    LDA.w #$0000
+    JSL $84866C
+    JML $848FBF
+lndrn:
+    LDA.b $0A,x
+    AND.w #$0001
+    STA.b $0A,x
+    JML $84B000
+lndl:
+    LDA.b $9C
+    AND.w #$0030
+    BEQ lndln
+    LDA.w #$0001
+    JSL $84866C
+    JML $84911E
+lndln:
+    LDA.b $0A,x
+    ORA.w #$0040
+    STA.b $0A,x
+    JML $84B019
 
 org $84F800
     db $BF,$8F,$1E,$91,$7D,$92,$EB,$92,$59,$93,$FD,$93,$A1,$94,$08,$95
@@ -2738,8 +2777,8 @@ org $84F800
     db $3C,$C0,$8C,$C0,$9F,$BF,$F1,$BF,$43,$C0,$93,$C0,$43,$C0,$93,$C0
     db $AE,$BF,$00,$C0,$52,$C0,$A2,$C0,$52,$C0,$A2,$C0,$DC,$C0,$F5,$C0
     db $0E,$C1,$27,$C1,$40,$C1,$CA,$C1,$54,$C2,$AE,$C2,$8E,$C3,$FA,$C4
-    db $66,$C6,$A0,$C6,$08,$C3,$4B,$C3,$1D,$EE,$1D,$EE,$88,$EF,$88,$EF
-    db $D3,$F0,$D3,$F0,$A9,$F1,$A9,$F1
+    db $66,$C6,$A0,$C6,$08,$C3,$4B,$C3,$39,$EE,$39,$EE,$A4,$EF,$A4,$EF
+    db $EF,$F0,$EF,$F0,$C5,$F1,$C5,$F1
 
 org $84FF40
 stjr:
