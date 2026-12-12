@@ -1,15 +1,6 @@
-; ========================================================
 ; Vampire's Kiss Richter SOTN
-; ========================================================
-; Richter with his Symphony of the Night graphics, animations (body and whip), moves and physics.
-; 
-; Code is written as instructions, with its routine names; graphics, sounds and tables are db data.
-;
-; Assemble with asar on a copy of the clean, unheadered "Castlevania - Vampire's Kiss (Europe).sfc":
-;   asar --fix-checksum=off "Vampire's Kiss Richter SOTN.asm" rom.sfc
-; and for "Vampire's Kiss Richter SOTN No Afterimage":
-;   asar -Dafterimage=0 --fix-checksum=off "Vampire's Kiss Richter SOTN.asm" rom.sfc
-; The result is identical, byte for byte, to applying the .ips.
+; asar --fix-checksum=off "Vampire's Kiss Richter SOTN.asm" rom.sfc
+; No Afterimage: add -Dafterimage=0
 
 lorom
 

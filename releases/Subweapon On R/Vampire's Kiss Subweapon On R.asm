@@ -1,36 +1,23 @@
-
-; ========================================================
 ; Vampire's Kiss Subweapon On R
-; ========================================================
-; Throws the subweapon with the R button and turns UP + attack into a plain
-; attack, so the whip can be used on stairs without spending hearts.
-; Port of Lodea's "R Button Sub-Weapon" hack (Castlevania: Dracula X) to the
-; European ROM.
-;
-; The routine at $84:8679 turns the action buttons in $9C into an action index:
-;   index = ($9C >> 3) & $1E, capped at $10
-; $0C is "throw the subweapon" (UP + attack) and $04 is a plain attack.
-; The patch replaces that routine: R returns $0C right away, and a $0C that
-; came from UP + attack is returned as $04.
-;
-; Joypad words written by $80:8B40 (controllers 1 and 2 combined):
-;   $26 = buttons held, $2E = buttons pressed on this frame.
-;   Bits: $0010 = R, $4000 = Y, $0800 = UP.
+; asar --fix-checksum=off "Vampire's Kiss Subweapon On R.asm" rom.sfc
+
+; $84:8679 (replaced): action index = ($9C >> 3) & $1E, max $10; $0C = subweapon, $04 = attack
+; $26 = buttons held, $2E = pressed this frame: $0010 = R, $4000 = Y, $0800 = UP
 
 lorom
 
-org $848679  ; PC $020679 (was: LDA $9C : LSR : LSR)
+org $848679
     JML subweapon_on_r
 
-org $93D538  ; PC $09D538, free space
+org $93D538
     db $53,$54,$41,$52   ; "STAR": RATS tag for the 54 bytes of code below
     dw $0035, $FFCA
 
-subweapon_on_r:          ; $93:D540
+subweapon_on_r:
     LDA $2E
     BIT #$0010           ; R pressed?
     BNE .subweapon
-    LDA $9C              ; the original calculation
+    LDA $9C
     LSR
     LSR
     LSR

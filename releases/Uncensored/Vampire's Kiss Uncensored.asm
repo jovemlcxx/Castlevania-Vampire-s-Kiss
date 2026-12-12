@@ -1,22 +1,10 @@
-
-; ========================================================
-; Vampire's Kiss Uncensored (Blood + Death Boss Blood + True Cross +
-;                             Sorcerer Tombstones + Death Decapitation)
-; ========================================================
-; Removes all western censorship, using data from Akumajou Dracula XX (JP):
-;   1. red blood palette (was white "sweat");
-;   2. red blood of the Death boss;
-;   3. the original Cross subweapon sprite (was a boomerang);
-;   4. crosses on the Cloaked Sorcerer's tombstones (were skull faces);
-;   5. Death's decapitation defeat sequence (was a fire explosion) --
-;      the "Death Restoration" section at the end of this file.
-; Full list (in Portuguese): docs/UNCENSORED.md
+; Vampire's Kiss Uncensored
+; asar --fix-checksum=off "Vampire's Kiss Uncensored.asm" rom.sfc
 
 lorom
 
-; --- BLOOD PALETTE (generic, ground splatter) ---
-; 15-bit BGR palette data from the JP version, replacing the white "sweat".
-org $908D20  ; PC $080D20
+; Red blood
+org $908D20
     db $00,$00,$08,$00,$EC,$18,$77,$2D,$3D,$46,$3F,$67,$28,$6C,$08,$18
     db $34,$00,$DF,$04,$9F,$21,$1F,$32,$BF,$42,$1E,$01,$08,$48,$1F,$00
     db $00,$00,$10,$00,$74,$08,$FF,$1C,$BF,$35,$BF,$56,$10,$5C,$10,$08
@@ -24,74 +12,53 @@ org $908D20  ; PC $080D20
     db $00,$00,$18,$00,$1C,$00,$7F,$0C,$3F,$25,$3F,$46,$18,$4C,$18,$00
     db $1F,$00,$1F,$00,$9F,$00,$1F,$11,$BF,$21,$1F,$00,$18,$28,$1F,$00
 
-; --- TRUE CROSS SPRITE ---
-; Tiles of the Cross subweapon from the JP version (the EUR one draws a
-; boomerang). Only the bytes that differ are written.
-org $93F886  ; PC $09F886
+; True Cross
+org $93F886
     db $01,$00,$02,$00,$E3,$01,$FD,$61,$EF,$6B
-org $93F897  ; PC $09F897
+org $93F897
     db $00,$01,$01,$01,$01,$03,$63,$72,$7B,$00,$00,$00,$00,$00,$00,$80
     db $00
-org $93F8A9  ; PC $09F8A9
+org $93F8A9
     db $80,$C0,$80,$40,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
     db $80,$00,$80
-org $93F8BD  ; PC $09F8BD
+org $93F8BD
     db $80
-org $93F8BF  ; PC $09F8BF
+org $93F8BF
     db $00
-org $93FA80  ; PC $09FA80
+org $93FA80
     db $FB,$3B,$3E,$0E,$1A,$02,$14,$07,$16,$04,$2A
-org $93FA8C  ; PC $09FA8C
+org $93FA8C
     db $2C,$08,$3C,$00,$1E,$3F,$07,$0F,$05,$07
-org $93FA97  ; PC $09FA97
+org $93FA97
     db $0F
-org $93FA99  ; PC $09FA99
+org $93FA99
     db $0C
-org $93FA9C  ; PC $09FA9C
+org $93FA9C
     db $10,$18
-org $93FA9F  ; PC $09FA9F
+org $93FA9F
     db $00,$80,$00,$E0,$80,$38,$20,$AE,$A8,$FB,$3A,$3F,$0F,$0F,$02,$03
-org $93FAB0  ; PC $09FAB0
+org $93FAB0
     db $00,$00,$00,$80,$C0,$E0,$70,$F8,$1C,$3E,$06,$0F
-org $93FABD  ; PC $09FABD
+org $93FABD
     db $02
 
-; --- DEATH BOSS BLOOD PALETTE ---
-; The Death boss uses its own sprite palette (slot 5, CGRAM $D0) for the
-; blood particles it emits in combat, separate from the generic blood
-; palette above. Confirmed via live CGRAM dump in Mesen: colors 11 and 15
-; of this table are white/pink (0x7B9F) in EUR vs. pure red (0x001F) in
-; the JP original; every visible blob tile uses color index 11.
-org $909236  ; PC $081236
+; Death's red blood
+org $909236
     dw  $001F   ; color index 11 -> pure red (was 0x7B9F)
-org $90923E  ; PC $08123E
+org $90923E
     dw  $001F   ; color index 15 -> pure red (was 0x7B9F)
-    ; NOTE: this palette slot is shared with the boss' crescent light-beam
-    ; attack, which is also predominantly red in the JP original (confirmed
-    ; against reference footage) -- so the beam turning red too is correct,
-    ; not a side effect.
+    ; same slot as the boss' crescent beam, which is red in the JP too
 
-; --- JP RED IN THE TWO PRECEDING PALETTES ---
-; Color 15 of the two palettes right before the one above is also pure red
-; in the JP original. With these, $081000-$0813FF matches JP byte for byte.
-org $9091FE  ; PC $0811FE
+; color 15 of the two preceding palettes
+org $9091FE
     dw  $001F   ; was 0x7B9F
-org $90921E  ; PC $08121E
+org $90921E
     dw  $001F   ; was 0x7B9F
 
-; --- CLOAKED SORCERER TOMBSTONES (alternate stage 4 boss) ---
-; The headstones thrown by the sorcerer show crosses in the JP original; the
-; western releases redrew 10 sprite tiles ($085,$086,$08B,$08C,$093-$096,
-; $099,$09A of the boss set) as demonic skull faces. The metasprites and the
-; animation script are identical in both versions; only the graphics block
-; differs. The JP compressed block $A3:BA87-$A3:CDC8 is restored in place:
-; it is 7 bytes shorter than the EUR one, and the next block ($A3:CDD0,
-; referenced from $82:8B1B) keeps its address.
-; Verified in emulator: after the fix, all 512 sprite tiles in VRAM during
-; the fight match the JP version byte for byte.
-org $A3BA87  ; PC $11BA87, 1 byte from Akumajou Dracula XX $A3:BA87
+; Crosses on the Sorcerer's tombstones
+org $A3BA87
     db $42
-org $A3C8BC  ; PC $11C8BC, 1293 bytes from Akumajou Dracula XX $A3:C8BC-$A3:CDC8
+org $A3C8BC
     db $82,$88,$D6,$08,$26,$C0,$40,$9A,$DE,$D6,$80,$88,$16,$4A,$42,$42
     db $5F,$1F,$5F,$C9,$D7,$DF,$9F,$9F,$A9,$FF,$FF,$77,$E9,$B5,$FD,$FD
     db $10,$68,$0A,$87,$9A,$02,$03,$79,$69,$02,$12,$68,$51,$42,$43,$FB
@@ -174,178 +141,162 @@ org $A3C8BC  ; PC $11C8BC, 1293 bytes from Akumajou Dracula XX $A3:C8BC-$A3:CDC8
     db $35,$96,$46,$00,$07,$33,$4E,$1D,$93,$B2,$52,$15,$A1,$06,$07,$14
     db $D6,$82,$68,$10,$0A,$E3,$E0,$83,$98,$F0,$E0,$2C,$25
 
-
-; ========================================================
-; Vampire's Kiss Death Restoration
-; ========================================================
-; Restores the original Japanese defeat sequence of the Death boss
-; (decapitation, blood fountain, headless body), which the western releases
-; replaced with a short fire explosion.
-;
-; Everything is taken from Akumajou Dracula XX (JP) and relocated to the EUR
-; layout. The EUR ROM still contains the animation scripts ($81:E0B1), the DMA
-; lists ($87:A1B9-$A1E2), the metasprites ($A0:D5F5...) and the helper
-; routines; only the main state machine at $85:8583 was cut, plus one DMA list
-; and one metasprite, which are restored below.
-
-; --- Hook: jump from the censored EUR routine to the restored one ---
+; Death's decapitation
 org $858583
     JMP $CB03
 
-; --- Restored state machine (JP $85:8583-$8681, relocated) ---
+; restored state machine (JP $85:8583)
 org $85CB03
 death_restored:
-    LDA $22,X             ; $85:CB03
-    BNE .lCB74             ; $85:CB05
-    PHX                   ; $85:CB07
-    LDY $38,X             ; $85:CB08
-    TYX                   ; $85:CB0A
-    JSL $83833B           ; $85:CB0B
-    PLX                   ; $85:CB0F
-    LDA #$D5F5            ; $85:CB10
-    STA $02,X             ; $85:CB13
-    LDA #$A1B9            ; $85:CB15  ; JP $A1AD -> EUR $87:A1B9 (DMA list, +$0C)
-    STA $06,X             ; $85:CB18
-    LDA #$010A            ; $85:CB1A
-    JSL $838648           ; $85:CB1D
-    JSL $838BDE           ; $85:CB21
-    LDA $16,X             ; $85:CB25
-    SEC                   ; $85:CB27
-    SBC #$0020            ; $85:CB28
-    STA $0016,Y           ; $85:CB2B
-    LDA $0A,X             ; $85:CB2E
-    AND #$0040            ; $85:CB30
-    BNE .lCB3A             ; $85:CB33
-    LDA #$0008            ; $85:CB35
-    BNE .lCB3D             ; $85:CB38
+    LDA $22,X
+    BNE .lCB74
+    PHX
+    LDY $38,X
+    TYX
+    JSL $83833B
+    PLX
+    LDA #$D5F5
+    STA $02,X
+    LDA #$A1B9  ; JP $A1AD -> EUR $87:A1B9 (DMA list)
+    STA $06,X
+    LDA #$010A
+    JSL $838648
+    JSL $838BDE
+    LDA $16,X
+    SEC
+    SBC #$0020
+    STA $0016,Y
+    LDA $0A,X
+    AND #$0040
+    BNE .lCB3A
+    LDA #$0008
+    BNE .lCB3D
 .lCB3A
-    LDA #$FFF8            ; $85:CB3A
+    LDA #$FFF8
 .lCB3D
-    CLC                   ; $85:CB3D
-    ADC $12,X             ; $85:CB3E
-    STA $0012,Y           ; $85:CB40
-    TYA                   ; $85:CB43
-    STA $38,X             ; $85:CB44
-    LDA #$010C            ; $85:CB46
-    JSL $838648           ; $85:CB49
-    JSL $838BDE           ; $85:CB4D
-    LDA $16,X             ; $85:CB51
-    SEC                   ; $85:CB53
-    SBC #$0010            ; $85:CB54
-    STA $0016,Y           ; $85:CB57
-    TYA                   ; $85:CB5A
-    STA $44,X             ; $85:CB5B
-    STZ $3E,X             ; $85:CB5D
-    STZ $42,X             ; $85:CB5F
-    LDA #$0080            ; $85:CB61
-    STA $40,X             ; $85:CB64
-    STZ $34,X             ; $85:CB66
-    STZ $2C,X             ; $85:CB68
-    LDA #$0021            ; $85:CB6A
-    JSL $80A791           ; $85:CB6D  ; sound $21 (JP JSL $80A781)
-    INC $22,X             ; $85:CB71
-    RTL                   ; $85:CB73
+    CLC
+    ADC $12,X
+    STA $0012,Y
+    TYA
+    STA $38,X
+    LDA #$010C
+    JSL $838648
+    JSL $838BDE
+    LDA $16,X
+    SEC
+    SBC #$0010
+    STA $0016,Y
+    TYA
+    STA $44,X
+    STZ $3E,X
+    STZ $42,X
+    LDA #$0080
+    STA $40,X
+    STZ $34,X
+    STZ $2C,X
+    LDA #$0021
+    JSL $80A791  ; sound $21 (JP JSL $80A781)
+    INC $22,X
+    RTL
 .lCB74
-    DEC                   ; $85:CB74
-    BNE .lCB9C             ; $85:CB75
-    INC $42,X             ; $85:CB77
-    LDA $42,X             ; $85:CB79
-    CMP #$0040            ; $85:CB7B
-    BNE .lCB87             ; $85:CB7E
-    LDA #$0025            ; $85:CB80
-    JSL $80A791           ; $85:CB83  ; sound $25 (JP JSL $80A781)
+    DEC
+    BNE .lCB9C
+    INC $42,X
+    LDA $42,X
+    CMP #$0040
+    BNE .lCB87
+    LDA #$0025
+    JSL $80A791  ; sound $25 (JP JSL $80A781)
 .lCB87
-    LDY $44,X             ; $85:CB87
-    LDA $0016,Y           ; $85:CB89
-    CMP #$03C8            ; $85:CB8C
-    BCC .lCB9B             ; $85:CB8F
-    LDY $38,X             ; $85:CB91
-    LDA #$0001            ; $85:CB93
-    STA $0020,Y           ; $85:CB96
-    INC $22,X             ; $85:CB99
+    LDY $44,X
+    LDA $0016,Y
+    CMP #$03C8
+    BCC .lCB9B
+    LDY $38,X
+    LDA #$0001
+    STA $0020,Y
+    INC $22,X
 .lCB9B
-    RTL                   ; $85:CB9B
+    RTL
 .lCB9C
-    DEC                   ; $85:CB9C
-    BNE .lCBC4             ; $85:CB9D
-    LDA $42               ; $85:CB9F
-    AND #$0007            ; $85:CBA1
-    BNE .lCBBD             ; $85:CBA4
-    LDA #$0114            ; $85:CBA6
-    JSL $838615           ; $85:CBA9
-    LDA $16,X             ; $85:CBAD
-    SEC                   ; $85:CBAF
-    SBC #$0020            ; $85:CBB0
-    STA $0016,Y           ; $85:CBB3
-    LDA $3E,X             ; $85:CBB6
-    STA $0032,Y           ; $85:CBB8
-    INC $3E,X             ; $85:CBBB
+    DEC
+    BNE .lCBC4
+    LDA $42
+    AND #$0007
+    BNE .lCBBD
+    LDA #$0114
+    JSL $838615
+    LDA $16,X
+    SEC
+    SBC #$0020
+    STA $0016,Y
+    LDA $3E,X
+    STA $0032,Y
+    INC $3E,X
 .lCBBD
-    DEC $40,X             ; $85:CBBD
-    BNE .lCBC3             ; $85:CBBF
-    INC $22,X             ; $85:CBC1
+    DEC $40,X
+    BNE .lCBC3
+    INC $22,X
 .lCBC3
-    RTL                   ; $85:CBC3
+    RTL
 .lCBC4
-    DEC                   ; $85:CBC4
-    BNE .lCBEE             ; $85:CBC5
-    LDY $E0B1             ; $85:CBC7  ; script ptr (JP $81:E03F, +$72)
-    JSR $8642             ; $85:CBCA  ; script player (JP JSR $8688, -$46)
-    LDA $34,X             ; $85:CBCD
-    ORA $2C,X             ; $85:CBCF
-    BNE .lCBC3             ; $85:CBD1
-    INC $22,X             ; $85:CBD3
-    LDA #$6400            ; $85:CBD5
-    LDY #$0028            ; $85:CBD8
-    JSL $8A8000           ; $85:CBDB
-    LDA #$B1C0            ; $85:CBDF  ; final DMA list (restored from JP $87:A9FF)
-    STA $06,X             ; $85:CBE2
-    LDA #$E093            ; $85:CBE4  ; final metasprite (restored from JP $A0:E093)
-    STA $02,X             ; $85:CBE7
-    JSL $838BF3           ; $85:CBE9
+    DEC
+    BNE .lCBEE
+    LDY $E0B1  ; script ptr (JP $81:E03F, +$72)
+    JSR $8642  ; script player (JP JSR $8688, -$46)
+    LDA $34,X
+    ORA $2C,X
+    BNE .lCBC3
+    INC $22,X
+    LDA #$6400
+    LDY #$0028
+    JSL $8A8000
+    LDA #$B1C0  ; final DMA list (restored from JP $87:A9FF)
+    STA $06,X
+    LDA #$E093  ; final metasprite (restored from JP $A0:E093)
+    STA $02,X
+    JSL $838BF3
 .lCBED
-    RTL                   ; $85:CBED
+    RTL
 .lCBEE
-    LDA #$B1C0            ; $85:CBEE  ; final DMA list
-    STA $06,X             ; $85:CBF1
-    JSL $8A801F           ; $85:CBF3
-    LDA $1B88             ; $85:CBF7
-    BEQ .lCBED             ; $85:CBFA
-    INC $BC               ; $85:CBFC
-    JML $83833B           ; $85:CBFE
+    LDA #$B1C0  ; final DMA list
+    STA $06,X
+    JSL $8A801F
+    LDA $1B88
+    BEQ .lCBED
+    INC $BC
+    JML $83833B
 
-; --- Final-frame DMA list (JP $87:A9FF) ---
+; final-frame DMA list
 org $87B1C0
     db $00,$94,$7E,$80,$6A,$00,$04   ; $7E:9400 -> VRAM $6A80, $0400 bytes
     db $00,$98,$7E,$00,$6D,$00,$01   ; $7E:9800 -> VRAM $6D00, $0100 bytes
     dw $FFFF
 
-; --- Final-frame metasprite (JP $A0:E093, 24 sprites, 97 bytes) ---
-; Overwrites the EUR metasprite at the same address, which only the
-; censored routine used.
+; final-frame metasprite: count, then x, y, tile, attr
 org $A0E093
-    db $18                          ; 24 sprites
-    db $D0,$ED,$AA,$48         ; x, y, tile, attr
-    db $CB,$14,$B5,$48         ; x, y, tile, attr
-    db $EF,$0F,$D6,$48         ; x, y, tile, attr
-    db $E7,$0F,$C6,$48         ; x, y, tile, attr
-    db $F7,$02,$BD,$48         ; x, y, tile, attr
-    db $F7,$FA,$BC,$48         ; x, y, tile, attr
-    db $FF,$F2,$D5,$08         ; x, y, tile, attr
-    db $FF,$EA,$D4,$08         ; x, y, tile, attr
-    db $F7,$F2,$C5,$08         ; x, y, tile, attr
-    db $F7,$EA,$C4,$08         ; x, y, tile, attr
-    db $E2,$FC,$BF,$48         ; x, y, tile, attr
-    db $E2,$04,$C7,$48         ; x, y, tile, attr
-    db $DB,$0F,$B3,$48         ; x, y, tile, attr
-    db $E7,$FF,$AC,$58         ; x, y, tile, attr
-    db $E7,$EF,$AE,$58         ; x, y, tile, attr
-    db $DB,$17,$B2,$48         ; x, y, tile, attr
-    db $D3,$0F,$B1,$48         ; x, y, tile, attr
-    db $D3,$17,$B0,$48         ; x, y, tile, attr
-    db $D4,$0C,$C7,$48         ; x, y, tile, attr
-    db $F7,$0A,$C4,$58         ; x, y, tile, attr
-    db $D2,$FC,$C2,$58         ; x, y, tile, attr
-    db $D8,$ED,$C0,$58         ; x, y, tile, attr
-    db $D2,$F4,$D7,$48         ; x, y, tile, attr
-    db $DA,$F4,$B4,$48         ; x, y, tile, attr
+    db $18
+    db $D0,$ED,$AA,$48
+    db $CB,$14,$B5,$48
+    db $EF,$0F,$D6,$48
+    db $E7,$0F,$C6,$48
+    db $F7,$02,$BD,$48
+    db $F7,$FA,$BC,$48
+    db $FF,$F2,$D5,$08
+    db $FF,$EA,$D4,$08
+    db $F7,$F2,$C5,$08
+    db $F7,$EA,$C4,$08
+    db $E2,$FC,$BF,$48
+    db $E2,$04,$C7,$48
+    db $DB,$0F,$B3,$48
+    db $E7,$FF,$AC,$58
+    db $E7,$EF,$AE,$58
+    db $DB,$17,$B2,$48
+    db $D3,$0F,$B1,$48
+    db $D3,$17,$B0,$48
+    db $D4,$0C,$C7,$48
+    db $F7,$0A,$C4,$58
+    db $D2,$FC,$C2,$58
+    db $D8,$ED,$C0,$58
+    db $D2,$F4,$D7,$48
+    db $DA,$F4,$B4,$48

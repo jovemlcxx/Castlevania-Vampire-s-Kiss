@@ -1,12 +1,8 @@
-
-; ========================================================
 ; Vampire's Kiss Skip Splash
-; ========================================================
-; Bypasses the "Nintendo Presents" / "ESRB" splash screen 
-; at boot by NOP-ing the subroutine call introduced in the 
-; Western releases.
+; asar --fix-checksum=off "Vampire's Kiss Skip Splash.asm" rom.sfc
 
-org $008057  ; (PC Offset: $57)
+; no splash screen call
+org $008057
     nop
     nop
     nop
