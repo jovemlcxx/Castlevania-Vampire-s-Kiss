@@ -110,20 +110,28 @@ A Maria Renard do *Symphony of the Night* (versão de PSP), jogável no lugar do
 
 ## Alucard SOTN
 
-O Alucard do *Symphony of the Night* (PS1), jogável no lugar do Richter: gráficos, animações, golpes, vozes e física. Ele luta com a espada.
+O Alucard do *Symphony of the Night* (PS1), jogável no lugar do Richter: gráficos, animações, golpes, vozes e física. Ele luta com a espada e lança as magias dele.
 
 | Golpe | Comando | Corações | Invencível | |
 |---|---|---|---|---|
 | Espada | **Y** | — | — | <img src="images/alucard-sotn/alucard-sword.gif" width="320"> |
-| Esquiva para trás | **X** | — | — | <img src="images/alucard-sotn/alucard-backdash.gif" width="320"> |
+| Esquiva para trás, cancelável | **X** | — | — | <img src="images/alucard-sotn/alucard-backdash-cancel.gif" width="320"> |
 | Escudo | segurar **A** | — | bloqueia de frente | <img src="images/alucard-sotn/alucard-shield.gif" width="320"> |
 | Pulo alto | ↓, ↑, pulo | 8 | na subida | <img src="images/alucard-sotn/alucard-high-jump.gif" width="320"> |
-| Investida | ↑, ↓, → ou ↘ (para a frente), ataque | 8 | no avanço | <img src="images/alucard-sotn/alucard-lunge.gif" width="320"> |
+| Investida | ↓, → ou ↘ (para a frente), ataque | 8 | no avanço | <img src="images/alucard-sotn/alucard-lunge.gif" width="320"> |
+| Hellfire | ↑, ↓, → (para a frente), ataque | 8 | — | <img src="images/alucard-sotn/alucard-hellfire.gif" width="320"> |
+| Summon Spirit | ← (para trás), → (para a frente), ↑, ↓, ataque | 5 | — | <img src="images/alucard-sotn/alucard-summon-spirit.gif" width="320"> |
+| Tetra Spirit | ↑, → (para a frente), ↓, ataque | 12 | — | <img src="images/alucard-sotn/alucard-tetra-spirit.gif" width="320"> |
+| Soul Steal | ← (para trás), → (para a frente), ↓, ← (para trás), → (para a frente), ataque | 30 | — | <img src="images/alucard-sotn/alucard-soul-steal.gif" width="320"> |
 | Espada familiar | ← (para trás), ↑, → (para a frente), ataque | 30 | — | <img src="images/alucard-sotn/alucard-familiar.gif" width="320"> |
+| Sword Brothers | ↓, ↑, ataque (com a Espada em campo) | 10 | — | <img src="images/alucard-sotn/alucard-sword-brothers.gif" width="320"> |
 | Item crash | **L** | como no jogo original | ✅ | <img src="images/alucard-sotn/alucard-crash.gif" width="320"> |
 
+- As direções valem com o Alucard virado para a direita; aperte uma de cada vez e depois o **Y**.
 - **Subarma** no botão **R**. Ele não tem pulo duplo.
-- A Espada familiar voa ao lado dele e ataca sozinha por 20 segundos (8 de dano por acerto).
+- A esquiva é cancelada por pulo, espada, subarma, item crash e golpes especiais. Apertar **X** de novo quando ela perde velocidade encadeia, o que é mais rápido que andar; uma direção também devolve o controle.
+- O **Hellfire** lança três bolas de fogo; o **Summon Spirit** manda um espírito e o **Tetra Spirit**, quatro; o **Soul Steal** acerta tudo o que está na tela e devolve vida.
+- A **Espada familiar** voa ao lado dele e ataca sozinha por 20 segundos (8 de dano por acerto). O **Sword Brothers** a transforma num círculo giratório de quatro espadas em volta dele.
 - Nas escadas ele usa a animação de caminhada: o *Symphony of the Night* não tem escadas.
 - Ele anda 25% mais rápido que no jogo original, como no *Symphony of the Night*.
 - O pulo corta o golpe de espada, e pulo ou ataque o levantam do pouso forte.
@@ -139,6 +147,11 @@ Os golpes novos custam corações, medidos contra o jogo original para que nenhu
 | Pulo alto | 8 | 8 | 8 |
 | Avançada / investida | 8 | 8 | 8 |
 | Espada familiar | — | — | 30 |
+| Hellfire | — | — | 8 |
+| Summon Spirit | — | — | 5 |
+| Tetra Spirit | — | — | 12 |
+| Soul Steal | — | — | 30 |
+| Sword Brothers | — | — | 10 |
 
 - Golpes que só deslocam o personagem são de graça: corrida, pulo duplo, planeio, avanço, esquiva e escudo.
 - Vida (64), dano recebido, subarmas e item crash são os mesmos do jogo original.

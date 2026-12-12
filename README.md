@@ -110,20 +110,28 @@ Maria Renard from *Symphony of the Night* (the PSP version), playable in Richter
 
 ## Alucard SOTN
 
-Alucard from *Symphony of the Night* (PS1), playable in Richter's place: graphics, animations, moves, voices and physics. He fights with his sword.
+Alucard from *Symphony of the Night* (PS1), playable in Richter's place: graphics, animations, moves, voices and physics. He fights with his sword and casts his spells.
 
 | Move | Input | Hearts | Invulnerable | |
 |---|---|---|---|---|
 | Sword | **Y** | — | — | <img src="images/alucard-sotn/alucard-sword.gif" width="320"> |
-| Backdash | **X** | — | — | <img src="images/alucard-sotn/alucard-backdash.gif" width="320"> |
+| Backdash, cancellable | **X** | — | — | <img src="images/alucard-sotn/alucard-backdash-cancel.gif" width="320"> |
 | Shield | hold **A** | — | blocks from the front | <img src="images/alucard-sotn/alucard-shield.gif" width="320"> |
 | High jump | ↓, ↑, jump | 8 | while rising | <img src="images/alucard-sotn/alucard-high-jump.gif" width="320"> |
-| Lunge | ↑, ↓, → or ↘ (forward), attack | 8 | while advancing | <img src="images/alucard-sotn/alucard-lunge.gif" width="320"> |
+| Lunge | ↓, → or ↘ (forward), attack | 8 | while advancing | <img src="images/alucard-sotn/alucard-lunge.gif" width="320"> |
+| Hellfire | ↑, ↓, → (forward), attack | 8 | — | <img src="images/alucard-sotn/alucard-hellfire.gif" width="320"> |
+| Summon Spirit | ← (back), → (forward), ↑, ↓, attack | 5 | — | <img src="images/alucard-sotn/alucard-summon-spirit.gif" width="320"> |
+| Tetra Spirit | ↑, → (forward), ↓, attack | 12 | — | <img src="images/alucard-sotn/alucard-tetra-spirit.gif" width="320"> |
+| Soul Steal | ← (back), → (forward), ↓, ← (back), → (forward), attack | 30 | — | <img src="images/alucard-sotn/alucard-soul-steal.gif" width="320"> |
 | Sword Familiar | ← (back), ↑, → (forward), attack | 30 | — | <img src="images/alucard-sotn/alucard-familiar.gif" width="320"> |
+| Sword Brothers | ↓, ↑, attack (Familiar out) | 10 | — | <img src="images/alucard-sotn/alucard-sword-brothers.gif" width="320"> |
 | Item crash | **L** | as in the original game | ✅ | <img src="images/alucard-sotn/alucard-crash.gif" width="320"> |
 
+- Directions are for Alucard facing right; press them one after the other, then **Y**.
 - **Subweapon** on **R**. He has no double jump.
-- The Sword Familiar flies at his side and attacks by itself for 20 seconds (8 damage per hit).
+- The backdash is cancelled by jump, sword, subweapon, item crash and the special moves. Press **X** again as it slows down to chain it, which is faster than walking; a direction also gives control back.
+- **Hellfire** throws three fireballs; **Summon Spirit** sends one spirit and **Tetra Spirit** four; **Soul Steal** hits everything on screen and gives health back.
+- The **Sword Familiar** flies at his side and attacks by itself for 20 seconds (8 damage per hit). **Sword Brothers** turns it into a spinning ring of four swords around him.
 - On stairs he uses his walking animation: *Symphony of the Night* has no stairs.
 - He walks 25% faster than in the original game, as in *Symphony of the Night*.
 - Jump cuts a sword swing, and jump or attack gets him up from a hard landing.
@@ -139,6 +147,11 @@ The new moves cost hearts, measured against the original game so that none of th
 | High jump | 8 | 8 | 8 |
 | Blade dash / lunge | 8 | 8 | 8 |
 | Sword Familiar | — | — | 30 |
+| Hellfire | — | — | 8 |
+| Summon Spirit | — | — | 5 |
+| Tetra Spirit | — | — | 12 |
+| Soul Steal | — | — | 30 |
+| Sword Brothers | — | — | 10 |
 
 - Moves that only move the character are free: run, double jump, glide, dash, backdash and shield.
 - Health (64), the damage the player takes, subweapons and item crashes are the same as in the original game.
