@@ -57,7 +57,7 @@ The title logo stays "Vampire's Kiss", since that is the name of the game in Eur
 
 ## Characters
 
-**Richter SOTN**, **Maria SOTN** and **Alucard SOTN** are ready to play: apply **one** `.ips` to the clean European ROM and it already brings everything in [Ultimate](#ultimate) (uncensored, 60 Hz, straight boot, subweapon on R and the SOTN physics). The title screen footer reads **©KONAMI  JOVEMLCXX**.
+**Richter SOTN**, **Maria SOTN** and **Alucard SOTN** are ready to play: apply **one** `.ips` to the clean European ROM and it already brings everything in [Ultimate](#ultimate) (uncensored, 60 Hz, straight boot, subweapon on R and the SOTN physics). The title screen footer reads **© JOVEMLCXX 2026**.
 
 | Patch | Character | Physics | New moves | Afterimage | Weapon effect | |
 |---|---|---|---|---|---|---|

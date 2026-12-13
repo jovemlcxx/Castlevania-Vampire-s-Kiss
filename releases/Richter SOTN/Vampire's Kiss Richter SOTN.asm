@@ -13977,11 +13977,11 @@ org $908216
     db $0A
 namespace off
 
-; title screen footer (row 25, column 6): "(c)KONAMI  JOVEMLCXX", both original copies of the text
+; title screen footer (row 25, column 8): "(c) JOVEMLCXX 2026", both original copies of the text
 org $818A55
-    dw $4B26 : db "@KONAMI",$00,$00,"JOVEMLCXX",$FF
+    dw $4B28 : db "@",$00,"JOVEMLCXX",$00,"2026",$FF
 org $818A7C
-    dw $4B26 : db "@KONAMI",$00,$00,"JOVEMLCXX",$FF
+    dw $4B28 : db "@",$00,"JOVEMLCXX",$00,"2026",$FF
 
 if !ptbr
 
