@@ -21886,12 +21886,6 @@ org $909182
     db $2E,$00,$32,$00,$62,$18,$E6,$10,$A4,$38,$A4,$0C,$48,$15
 namespace off
 
-; title screen footer (row 25, column 8): "(c) JOVEMLCXX 2026", both original copies of the text
-org $818A55
-    dw $4B28 : db "@",$00,"JOVEMLCXX",$00,"2026",$FF
-org $818A7C
-    dw $4B28 : db "@",$00,"JOVEMLCXX",$00,"2026",$FF
-
 if !ptbr
 
 namespace ptbr

@@ -57,7 +57,7 @@ O logo do título continua "Vampire's Kiss", porque é o nome do jogo na Europa.
 
 ## Personagens
 
-**Richter SOTN**, **Maria SOTN** e **Alucard SOTN** vêm prontos: aplique **um** `.ips` na ROM europeia limpa e ele já traz tudo do [Ultimate](#ultimate) (sem censura, 60 Hz, abertura direta, subarma no R e a física do SOTN). O rodapé da tela de título mostra **© JOVEMLCXX 2026**.
+**Richter SOTN**, **Maria SOTN** e **Alucard SOTN** vêm prontos: aplique **um** `.ips` na ROM europeia limpa e ele já traz tudo do [Ultimate](#ultimate) (sem censura, 60 Hz, abertura direta, subarma no R e a física do SOTN).
 
 | Patch | Personagem | Física | Golpes novos | Vulto | Efeito na arma | |
 |---|---|---|---|---|---|---|
