@@ -17,22 +17,22 @@ org $808195
 
 org $80B4EB
     db $22
-    db $9A,$E4,$84
+    db $36,$E4,$84
 
 org $80B59B
     db $22
-    db $9A,$E4,$84
+    db $36,$E4,$84
 
 org $80FFD9
     db $01
 
 org $81D23A
     db $00
-    db $80
+    db $40
 
 org $81D242
     db $00
-    db $80
+    db $C0
 
 org $81D90F
     db $C0,$86,$88,$00,$C0
@@ -42,30 +42,22 @@ org $81D915
 
 org $81D91B
     db $82,$8A,$88,$20,$C0
-
-org $81D921
+    db $06
     db $63,$8C,$88,$30,$C0
-
-org $81D927
+    db $05
     db $64
     db $8E,$88,$40,$C0
-
-org $81D92D
+    db $04
     db $FD,$8F,$88,$50,$C0
-
-org $81D933
+    db $05
     db $F6,$91,$88,$60,$C0
-
-org $81D939
+    db $06
     db $4F,$94,$88,$70,$C0
-
-org $81D93F
+    db $05
     db $34,$96,$88,$80,$C0
-
-org $81D945
+    db $04
     db $D5,$97,$88,$90,$C0
-
-org $81D94B
+    db $05
     db $8E,$99,$88,$A0,$C0
 
 org $81D951
@@ -130,23 +122,17 @@ org $81D9C3
 
 org $81D9C9
     db $61,$9E,$88,$D0,$C0
-
-org $81D9CF
+    db $07
     db $87,$A9,$88,$30,$C1
-
-org $81D9D5
+    db $07
     db $36,$A0,$88,$E0,$C0
-
-org $81D9DB
+    db $02
     db $CB,$A1,$88,$F0,$C0
-
-org $81D9E1
+    db $04
     db $44,$A3,$88,$00,$C1
-
-org $81D9E7
+    db $02
     db $19,$A5,$88,$10,$C1
-
-org $81D9ED
+    db $05
     db $6E,$A7,$88,$20,$C1
 
 org $81D9F3
@@ -434,11 +420,17 @@ org $84A97A
     NOP
     NOP
 
+org $84A9A6
+    db $07
+
 org $84A9F3
     JSL fall
     NOP
     NOP
     NOP
+
+org $84AA1F
+    db $07
 
 org $84AA6C
     db $22
@@ -450,9 +442,15 @@ org $84AB4D
     db $00
     db $E0,$84,$EA,$EA,$EA
 
+org $84ADD3
+    db $07
+
 org $84ADE2
     db $4C
     db $40,$FF
+
+org $84ADF9
+    db $07
 
 org $84AE08
     db $4C
@@ -492,12 +490,12 @@ org $84B26C
 
 org $84B83D
     db $22
-    db $0A,$E1
+    db $18,$E1
     db $84
 
 org $84B896
     db $22
-    db $21,$E1
+    db $2F,$E1
     db $84
 
 org $84B9B6
@@ -519,6 +517,12 @@ jump:
     RTL
 jnorm:
     JSR phys
+    LDA.b $9C
+    AND.w #$0003
+    BNE jsegue
+    LDA.w #$0000
+    STA.l $7E1E82
+jsegue:
     LDA.l $7E1E82
     AND.w #$0001
     BEQ jn
@@ -528,7 +532,7 @@ jn:
     AND.w #$0003
     CMP.w #$0001
     BNE jnr
-    LDA.w #$8000
+    LDA.w #$4000
     STA.b $20,x
     LDA.w #$0001
     STA.b $1E,x
@@ -542,7 +546,7 @@ jn:
 jnr:
     CMP.w #$0002
     BNE jdec
-    LDA.w #$8000
+    LDA.w #$C000
     STA.b $20,x
     LDA.w #$FFFE
     STA.b $1E,x
@@ -671,45 +675,23 @@ phys:
     BNE grav
     LDA.b $22,x
     BPL grav
-    CMP.w #$FFFC
-    BCC cut
-    BNE grav
-    LDA.b $24,x
-    CMP.w #$C000
+    CMP.w #$FFFF
     BCS grav
-cut:
-    PHY
-    SEP #$20
-    LDA.b $22,x
-    XBA
-    LDA.b $25,x
-    REP #$20
-    SEC
-    SBC.w #$FA90
-    LDY.w #$0000
-kloop:
-    CMP.w #$0038
-    BCC kdone
-    SBC.w #$0038
-    INY
-    INY
-    INY
-    INY
-    CPY.w #$0024
-    BCC kloop
-kdone:
-    PHX
-    TYX
-    LDA.l $84E4C0,x
-    STA.b $00
-    LDA.l $84E4C2,x
-    STA.b $02
-    PLX
-    PLY
-    LDA.b $00
+    LDA.w #$FFFF
     STA.b $22,x
-    LDA.b $02
-    STA.b $24,x
+    STZ.b $24,x
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
 grav:
     LDA.b $9D
     AND.w #$0001
@@ -747,11 +729,23 @@ fnorm:
     LDA.w #$3800
     STA.b $28,x
     STZ.b $26,x
-    LDA.l $7E1E82
+    LDA.l $7E0042
+    SEC
+    SBC.l $7E1EF2
+    CMP.w #$0008
+    BCS fsem
+    LDA.b $9D
     AND.w #$0001
-    BEQ fn
-    JMP frun
-fn:
+    BEQ fsem
+    LDA.w #$0000
+    STA.l $7E1EF2
+    STZ.b $1A,x
+    LDA.b $18,x
+    AND.w #$0001
+    ORA.w #$002E
+    STA.b $18,x
+    RTL
+fsem:
     LDA.b $9C
     AND.w #$0003
     CMP.w #$0001
@@ -811,66 +805,6 @@ fneg:
     STZ.b $20,x
 fok2:
     RTL
-frun:
-    LDA.b $9C
-    AND.w #$0003
-    CMP.w #$0001
-    BNE frnr
-    LDA.w #$4000
-    STA.b $20,x
-    LDA.w #$0002
-    STA.b $1E,x
-    LDA.b $18,x
-    AND.w #$FFFE
-    STA.b $18,x
-    LDA.b $0A,x
-    AND.w #$FFBF
-    STA.b $0A,x
-    RTL
-frnr:
-    CMP.w #$0002
-    BNE frdec
-    LDA.w #$C000
-    STA.b $20,x
-    LDA.w #$FFFD
-    STA.b $1E,x
-    LDA.b $18,x
-    ORA.w #$0001
-    STA.b $18,x
-    LDA.b $0A,x
-    ORA.w #$0040
-    STA.b $0A,x
-    RTL
-frdec:
-    LDA.b $1E,x
-    BMI frneg
-    ORA.b $20,x
-    BEQ frok
-    SEC
-    LDA.b $20,x
-    SBC.w #$1000
-    STA.b $20,x
-    LDA.b $1E,x
-    SBC.w #$0000
-    STA.b $1E,x
-    BPL frok
-    STZ.b $1E,x
-    STZ.b $20,x
-frok:
-    RTL
-frneg:
-    CLC
-    LDA.b $20,x
-    ADC.w #$1000
-    STA.b $20,x
-    LDA.b $1E,x
-    ADC.w #$0000
-    STA.b $1E,x
-    BMI frok2
-    STZ.b $1E,x
-    STZ.b $20,x
-frok2:
-    RTL
 walkr:
     LDA.l $7E1EF0
     CMP.w #$5CE1
@@ -885,7 +819,7 @@ wrn:
     BNE wrr
     LDA.w #$0001
     STA.b $1E,x
-    LDA.w #$0000
+    LDA.w #$4000
     STA.b $20,x
     RTL
 wrr:
@@ -906,9 +840,9 @@ wln:
     LDA.l $7E1E82
     AND.w #$0001
     BNE wrl
-    LDA.w #$FFFF
+    LDA.w #$FFFE
     STA.b $1E,x
-    LDA.w #$0000
+    LDA.w #$C000
     STA.b $20,x
     RTL
 wrl:
@@ -1057,6 +991,14 @@ finit:
     LDA.l $7E1EF0
     CMP.w #$5CE1
     BEQ fic
+    LDA.w #$0000
+    STA.l $7E1EF2
+    LDA.b $9D
+    AND.w #$0001
+    BNE fsj
+    LDA.l $7E0042
+    STA.l $7E1EF2
+fsj:
     LDA.w #$0002
     STA.b $22,x
     RTL
@@ -1081,29 +1023,6 @@ cenaw:
     PLA
     PLP
     RTL
-
-org $84E4C0
-    db $FD
-    db $FF
-    db $33,$D3,$FD
-    db $FF
-    db $71,$99,$FD
-    db $FF
-    db $66,$66,$FD
-    db $FF
-    db $14,$3A,$FD
-    db $FF
-    db $7B,$14,$FC
-    db $FF
-    db $9A,$F5,$FC
-    db $FF
-    db $71,$DD,$FC
-    db $FF
-    db $00,$CC,$FC
-    db $FF
-    db $48,$C1,$FC
-    db $FF
-    db $48,$BD
 
 org $84E5C0
     db $16,$BC,$89
@@ -2467,14 +2386,14 @@ qs0:
     LDA.w #$0000
     STA.b $00
     STA.b $02
-    STA.b $08
-    STA.b $0A
-    STA.b $0C
-    STA.b $0E
-    STA.b $10
-    STA.b $12
-    STA.b $14
-    STA.b $16
+    db $85,$08
+    db $85,$0A
+    db $85,$0C
+    db $85,$0E
+    db $85,$10
+    db $85,$12
+    db $85,$14
+    db $85,$16
     LDA.w #$007E
     STA.b $02
     TSC
@@ -6386,9 +6305,9 @@ org $899A20
     db $00,$E1,$02,$16,$00,$E9,$02,$07,$00,$F9,$F2,$17,$00
     db $A2,$C0,$A8,$C0,$AE,$C0,$B4,$C0,$BA,$C0,$C0,$C0,$C6,$C0
     db $FF,$FF
-    db $02,$16,$D1,$88,$60,$C2,$01,$58,$BE,$89,$A0,$C5,$02,$75,$C0,$89
-    db $B0,$C5,$03,$58,$BE,$89,$A0,$C5,$04,$75,$C0,$89,$B0,$C5,$0C,$58
-    db $BE,$89,$A0,$C5,$04,$4B,$9B,$88,$B0,$C0
+    db $01,$16,$D1,$88,$60,$C2,$00,$58,$BE,$89,$A0,$C5,$01,$75,$C0,$89
+    db $B0,$C5,$02,$58,$BE,$89,$A0,$C5,$03,$75,$C0,$89,$B0,$C5,$0B,$58
+    db $BE,$89,$A0,$C5,$03,$4B,$9B,$88,$B0,$C0
     db $00,$00,$00,$00,$00,$00,$00,$04,$00,$02,$18,$09,$12,$3D,$F8,$15
     db $00,$00,$00,$00,$00,$00,$04,$04,$06,$03,$03,$1D,$03,$3D,$03,$FD
     db $00,$00,$30,$30,$F8,$F8,$7C,$7C,$F6,$F2,$6A,$E2,$7C,$70,$06,$5E
@@ -6623,10 +6542,10 @@ org $899A20
     db $B0,$CB,$B6,$CB,$BC,$CB,$C2,$CB,$C8,$CB,$CE,$CB,$D4,$CB,$DA,$CB
     db $E0,$CB,$E6,$CB
     db $FF,$FF
-    db $02,$6E,$A7,$88,$20,$C1,$02,$CC,$C2,$89,$C0,$C5,$02,$E9,$C4,$89
-    db $D0,$C5,$01,$86,$C6,$89,$E0,$C5,$08,$5F,$C8,$89,$F0,$C5,$10,$14
-    db $CA,$89,$00,$C6,$08,$5F,$C8,$89,$F0,$C5,$02,$86,$C6,$89,$E0,$C5
-    db $02,$85,$CB,$89,$10,$C6,$02,$E8,$9C,$88,$C0,$C0
+    db $01,$6E,$A7,$88,$20,$C1,$01,$CC,$C2,$89,$C0,$C5,$01,$E9,$C4,$89
+    db $D0,$C5,$00,$86,$C6,$89,$E0,$C5,$07,$5F,$C8,$89,$F0,$C5,$0F,$14
+    db $CA,$89,$00,$C6,$07,$5F,$C8,$89,$F0,$C5,$01,$86,$C6,$89,$E0,$C5
+    db $01,$85,$CB,$89,$10,$C6,$01,$E8,$9C,$88,$C0,$C0
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$03,$06
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$02,$02,$06,$05
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$A0,$E1,$E3,$0E
@@ -6724,7 +6643,7 @@ org $899A20
     db $00,$F8,$08,$16,$00,$F8,$10,$07,$00,$F8,$18,$17,$00
     db $20,$D0,$26,$D0
     db $FF,$FF
-    db $16,$EC,$CD,$89,$20,$C6,$80,$FD,$CF,$89,$30,$C6
+    db $15,$EC,$CD,$89,$20,$C6,$7F,$FD,$CF,$89,$30,$C6
     db $00,$00,$00,$00,$00,$00,$01,$01,$01,$00,$02,$00,$06,$08,$0C,$10
     db $00,$00,$00,$00,$01,$00,$02,$00,$02,$00,$04,$00,$04,$0C,$00,$10
     db $30,$00,$70,$00,$38,$00,$98,$00,$18,$00,$10,$00,$10,$00,$10,$00
@@ -6820,11 +6739,11 @@ org $899A20
     db $10,$D0,$0A,$08,$00,$D8,$0A,$18,$00,$E0,$0A,$09,$00
     db $0A,$D5,$10,$D5,$16,$D5
     db $FF,$FF
-    db $01,$6C,$D2,$89,$40,$C6,$01,$E5,$D4,$89,$50,$C6,$10,$6C,$D2,$89
+    db $00,$6C,$D2,$89,$40,$C6,$00,$E5,$D4,$89,$50,$C6,$0F,$6C,$D2,$89
     db $40,$C6
     db $24,$D5,$2A,$D5,$30,$D5
     db $FF,$FF
-    db $02,$36,$A0,$88,$E0,$C0,$06,$19,$A5,$88,$10,$C1,$50,$6E,$A7,$88
+    db $01,$36,$A0,$88,$E0,$C0,$05,$19,$A5,$88,$10,$C1,$4F,$6E,$A7,$88
     db $20,$C1
     db $00,$00,$00,$00,$3C,$3C,$3F,$3F,$3A,$32,$79,$77,$32,$3C,$08,$44
     db $00,$00,$00,$00,$3C,$00,$3F,$00,$2E,$00,$31,$0E,$30,$0E,$40,$3C
@@ -7162,16 +7081,16 @@ org $899A20
     db $6C,$E5,$72,$E5,$78,$E5,$7E,$E5,$84,$E5,$8A,$E5,$90,$E5,$96,$E5
     db $9C,$E5
     db $FF,$FF
-    db $01,$63,$8C,$88,$30,$C0,$01,$76,$D7,$89,$60,$C6,$01,$6F,$D9,$89
-    db $70,$C6,$01,$74,$DC,$89,$80,$C6,$01,$74,$DC,$89,$80,$C6,$01,$41
-    db $DF,$89,$90,$C6,$01,$92,$E1,$89,$A0,$C6,$01,$B3,$E4,$89,$B0,$C6
-    db $01,$74,$DC,$89,$80,$C6,$01,$41,$DF,$89,$90,$C6,$01,$92,$E1,$89
-    db $A0,$C6,$01,$B3,$E4,$89,$B0,$C6,$01,$74,$DC,$89,$80,$C6,$01,$74
-    db $DC,$89,$80,$C6,$01,$41,$DF,$89,$90,$C6,$01,$92,$E1,$89,$A0,$C6
-    db $01,$B3,$E4,$89,$B0,$C6,$10,$6F,$D9,$89,$70,$C6,$02,$16,$D1,$88
-    db $60,$C2,$01,$58,$BE,$89,$A0,$C5,$02,$75,$C0,$89,$B0,$C5,$03,$58
-    db $BE,$89,$A0,$C5,$04,$75,$C0,$89,$B0,$C5,$0C,$58,$BE,$89,$A0,$C5
-    db $04,$4B,$9B,$88,$B0,$C0
+    db $00,$63,$8C,$88,$30,$C0,$00,$76,$D7,$89,$60,$C6,$00,$6F,$D9,$89
+    db $70,$C6,$00,$74,$DC,$89,$80,$C6,$00,$74,$DC,$89,$80,$C6,$00,$41
+    db $DF,$89,$90,$C6,$00,$92,$E1,$89,$A0,$C6,$00,$B3,$E4,$89,$B0,$C6
+    db $00,$74,$DC,$89,$80,$C6,$00,$41,$DF,$89,$90,$C6,$00,$92,$E1,$89
+    db $A0,$C6,$00,$B3,$E4,$89,$B0,$C6,$00,$74,$DC,$89,$80,$C6,$00,$74
+    db $DC,$89,$80,$C6,$00,$41,$DF,$89,$90,$C6,$00,$92,$E1,$89,$A0,$C6
+    db $00,$B3,$E4,$89,$B0,$C6,$0F,$6F,$D9,$89,$70,$C6,$01,$16,$D1,$88
+    db $60,$C2,$00,$58,$BE,$89,$A0,$C5,$01,$75,$C0,$89,$B0,$C5,$02,$58
+    db $BE,$89,$A0,$C5,$03,$75,$C0,$89,$B0,$C5,$0B,$58,$BE,$89,$A0,$C5
+    db $03,$4B,$9B,$88,$B0,$C0
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$03
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$03,$02
     db $00,$00,$00,$00,$00,$00,$00,$03,$0B,$03,$04,$33,$E2,$FD,$00,$FE
@@ -7289,8 +7208,8 @@ org $899A20
     db $00,$ED,$02,$16,$00
     db $97,$EB,$9D,$EB,$A3,$EB,$A9,$EB
     db $FF,$FF
-    db $03,$82,$E7,$89,$C0,$C6,$03,$9B,$E9,$89,$D0,$C6,$03,$78,$EB,$89
-    db $E0,$C6,$30,$6E,$A7,$88,$20,$C1
+    db $02,$82,$E7,$89,$C0,$C6,$02,$9B,$E9,$89,$D0,$C6,$02,$78,$EB,$89
+    db $E0,$C6,$2F,$6E,$A7,$88,$20,$C1
 
 org $908216
     db $0A
@@ -7534,6 +7453,9 @@ org $80B59B
 org $80C94B
     db $C9,$05,$00
 
+org $80DC27
+    JSL novo
+
 org $80E794
     JML inhook
     NOP
@@ -7614,29 +7536,23 @@ org $81D915
 
 org $81D91B
     db $32,$80,$A0,$F5,$92
-
-org $81D921
+    db $06
     db $4B,$80,$A0,$05,$93
+    db $05
 
 org $81D928
     db $80,$A0,$15,$93
-
-org $81D92D
+    db $04
     db $7D,$80,$A0,$25,$93
-
-org $81D933
+    db $05
     db $8A,$80,$A0,$35,$93
-
-org $81D939
+    db $06
     db $9B,$80,$A0,$45,$93
-
-org $81D93F
+    db $05
     db $B4,$80,$A0,$55,$93
-
-org $81D945
+    db $04
     db $C9,$80,$A0,$73,$93
-
-org $81D94B
+    db $05
     db $D6,$80,$A0,$91,$93
 
 org $81D951
@@ -7701,23 +7617,17 @@ org $81D9C3
 
 org $81D9C9
     db $63,$82,$A0,$B3,$95
-
-org $81D9CF
+    db $07
     db $74,$82,$A0,$D1,$95
-
-org $81D9D5
+    db $07
     db $8D,$82,$A0,$E1,$95
-
-org $81D9DB
+    db $02
     db $A2,$82,$A0,$F1,$95
-
-org $81D9E1
+    db $04
     db $91,$88,$A0,$A3,$95
-
-org $81D9E7
+    db $02
     db $74,$88,$A0,$93,$95
-
-org $81D9ED
+    db $05
     db $B7,$82,$A0,$0F,$96
 
 org $81D9F3
@@ -8074,11 +7984,17 @@ org $84A97A
     NOP
     NOP
 
+org $84A9A6
+    db $07
+
 org $84A9F3
     JSL fall
     NOP
     NOP
     NOP
+
+org $84AA1F
+    db $07
 
 org $84AA6C
     JSL jump
@@ -8092,8 +8008,14 @@ org $84AB4D
     NOP
     NOP
 
+org $84ADD3
+    db $07
+
 org $84ADE2
     JMP stjr
+
+org $84ADF9
+    db $07
 
 org $84AE08
     JMP stjl
@@ -8127,10 +8049,10 @@ org $84B21D
     NOP
 
 org $84B239
-    db $00,$90
+    db $00,$20
 
 org $84B23E
-    db $FA,$FF
+    db $FB,$FF
 
 org $84B26C
     JML jinit
@@ -8182,7 +8104,7 @@ orbh:
     JSL orbhL
     RTS
 hf:
-    JML hf_8AF1D9
+    JML hf_8AF1E9
 
 org $84E000
 jump:
@@ -8195,6 +8117,12 @@ jump:
     RTL
 jnorm:
     JSR phys
+    LDA.b $9C
+    AND.w #$0003
+    BNE jsegue
+    LDA.w #$0000
+    STA.l $7E1E82
+jsegue:
     LDA.l $7E1E82
     AND.w #$0001
     BEQ jn
@@ -8264,9 +8192,9 @@ jrun:
     AND.w #$0003
     CMP.w #$0001
     BNE jrnr
-    LDA.w #$8000
+    LDA.w #$4000
     STA.b $20,x
-    LDA.w #$0001
+    LDA.w #$0002
     STA.b $1E,x
     LDA.b $18,x
     AND.w #$FFFE
@@ -8278,9 +8206,9 @@ jrun:
 jrnr:
     CMP.w #$0002
     BNE jrdec
-    LDA.w #$8000
+    LDA.w #$C000
     STA.b $20,x
-    LDA.w #$FFFE
+    LDA.w #$FFFD
     STA.b $1E,x
     LDA.b $18,x
     ORA.w #$0001
@@ -8347,45 +8275,23 @@ phys:
     BNE grav
     LDA.b $22,x
     BPL grav
-    CMP.w #$FFFC
-    BCC cut
-    BNE grav
-    LDA.b $24,x
-    CMP.w #$C000
+    CMP.w #$FFFF
     BCS grav
-cut:
-    PHY
-    SEP #$20
-    LDA.b $22,x
-    XBA
-    LDA.b $25,x
-    REP #$20
-    SEC
-    SBC.w #$FA90
-    LDY.w #$0000
-kloop:
-    CMP.w #$0038
-    BCC kdone
-    SBC.w #$0038
-    INY
-    INY
-    INY
-    INY
-    CPY.w #$0024
-    BCC kloop
-kdone:
-    PHX
-    TYX
-    LDA.l $84E4C0,x
-    STA.b $00
-    LDA.l $84E4C2,x
-    STA.b $02
-    PLX
-    PLY
-    LDA.b $00
+    LDA.w #$FFFF
     STA.b $22,x
-    LDA.b $02
-    STA.b $24,x
+    STZ.b $24,x
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
 grav:
     LDA.b $9D
     AND.w #$0001
@@ -8403,10 +8309,10 @@ gpos:
     CMP.w #$6000
     BCS gnorm
 gleve:
-    LDA.w #$0B33
+    LDA.w #$08CD
     BRA gset
 gnorm:
-    LDA.w #$3800
+    LDA.w #$2C00
 gset:
     STA.b $28,x
     STZ.b $26,x
@@ -8420,14 +8326,26 @@ fall:
     STZ.b $26,x
     RTL
 fnorm:
-    LDA.w #$3800
+    LDA.w #$2C00
     STA.b $28,x
     STZ.b $26,x
-    LDA.l $7E1E82
+    LDA.l $7E0042
+    SEC
+    SBC.l $7E1EF2
+    CMP.w #$0008
+    BCS fsem
+    LDA.b $9D
     AND.w #$0001
-    BEQ fn
-    JMP frun
-fn:
+    BEQ fsem
+    LDA.w #$0000
+    STA.l $7E1EF2
+    STZ.b $1A,x
+    LDA.b $18,x
+    AND.w #$0001
+    ORA.w #$002E
+    STA.b $18,x
+    RTL
+fsem:
     LDA.b $9C
     AND.w #$0003
     CMP.w #$0001
@@ -8487,66 +8405,6 @@ fneg:
     STZ.b $20,x
 fok2:
     RTL
-frun:
-    LDA.b $9C
-    AND.w #$0003
-    CMP.w #$0001
-    BNE frnr
-    LDA.w #$8000
-    STA.b $20,x
-    LDA.w #$0001
-    STA.b $1E,x
-    LDA.b $18,x
-    AND.w #$FFFE
-    STA.b $18,x
-    LDA.b $0A,x
-    AND.w #$FFBF
-    STA.b $0A,x
-    RTL
-frnr:
-    CMP.w #$0002
-    BNE frdec
-    LDA.w #$8000
-    STA.b $20,x
-    LDA.w #$FFFE
-    STA.b $1E,x
-    LDA.b $18,x
-    ORA.w #$0001
-    STA.b $18,x
-    LDA.b $0A,x
-    ORA.w #$0040
-    STA.b $0A,x
-    RTL
-frdec:
-    LDA.b $1E,x
-    BMI frneg
-    ORA.b $20,x
-    BEQ frok
-    SEC
-    LDA.b $20,x
-    SBC.w #$1000
-    STA.b $20,x
-    LDA.b $1E,x
-    SBC.w #$0000
-    STA.b $1E,x
-    BPL frok
-    STZ.b $1E,x
-    STZ.b $20,x
-frok:
-    RTL
-frneg:
-    CLC
-    LDA.b $20,x
-    ADC.w #$1000
-    STA.b $20,x
-    LDA.b $1E,x
-    ADC.w #$0000
-    STA.b $1E,x
-    BMI frok2
-    STZ.b $1E,x
-    STZ.b $20,x
-frok2:
-    RTL
 walkr:
     LDA.l $7E1EF0
     CMP.w #$5CE1
@@ -8561,13 +8419,13 @@ wrn:
     BNE wrr
     LDA.w #$0001
     STA.b $1E,x
-    LDA.w #$4000
+    LDA.w #$8000
     STA.b $20,x
     RTL
 wrr:
-    LDA.w #$0001
+    LDA.w #$0002
     STA.b $1E,x
-    LDA.w #$8000
+    LDA.w #$4000
     STA.b $20,x
     RTL
 walkl:
@@ -8584,13 +8442,13 @@ wln:
     BNE wrl
     LDA.w #$FFFE
     STA.b $1E,x
-    LDA.w #$C000
+    LDA.w #$8000
     STA.b $20,x
     RTL
 wrl:
-    LDA.w #$FFFE
+    LDA.w #$FFFD
     STA.b $1E,x
-    LDA.w #$8000
+    LDA.w #$C000
     STA.b $20,x
     RTL
 inhook:
@@ -8624,7 +8482,7 @@ runanim:
     LDA.w #$0002
     JML $848F48
 rann:
-    db $4C,$B9,$E3,$7E
+    db $4C,$3F,$E3,$7E
     SEC
     SBC.l $7E1E8A
     CMP.w #$0003
@@ -8733,6 +8591,14 @@ finit:
     LDA.l $7E1EF0
     CMP.w #$5CE1
     BEQ fic
+    LDA.w #$0000
+    STA.l $7E1EF2
+    LDA.b $9D
+    AND.w #$0001
+    BNE fsj
+    LDA.l $7E0042
+    STA.l $7E1EF2
+fsj:
     LDA.w #$0002
     STA.b $22,x
     RTL
@@ -8757,11 +8623,6 @@ cenaw:
     PLA
     PLP
     RTL
-
-org $84E4C0
-    db $FD,$FF,$33,$D3,$FD,$FF,$71,$99,$FD,$FF,$66,$66,$FD,$FF,$14,$3A
-    db $FD,$FF,$7B,$14,$FC,$FF,$9A,$F5,$FC,$FF,$71,$DD,$FC,$FF,$00,$CC
-    db $FC,$FF,$48,$C1,$FC,$FF,$48,$BD
 
 org $84E500
     db $00,$00,$00
@@ -10252,14 +10113,14 @@ qs0:
     LDA.w #$0000
     STA.b $00
     STA.b $02
-    STA.b $08
-    STA.b $0A
-    STA.b $0C
-    STA.b $0E
-    STA.b $10
-    STA.b $12
-    STA.b $14
-    STA.b $16
+    db $85,$08
+    db $85,$0A
+    db $85,$0C
+    db $85,$0E
+    db $85,$10
+    db $85,$12
+    db $85,$14
+    db $85,$16
     LDA.w #$007E
     STA.b $02
     TSC
@@ -12128,9 +11989,9 @@ org $888500
     db $07,$CB,$FD,$00,$10,$D3,$F5,$02,$10,$E3,$ED,$04,$10,$E3,$FD,$06
     db $10,$F3,$FD,$08,$10,$DB,$05,$0A,$00,$F3,$F5,$1A,$00
     db $87,$A1,$8D,$A1,$93,$A1,$99,$A1,$9F,$A1,$A5,$A1,$AB,$A1,$B1,$A1
-    db $FE,$FF,$03,$E9,$8E,$88,$30,$C0,$03,$CE,$91,$88,$40,$C0,$03,$4B
-    db $94,$88,$50,$C0,$03,$D4,$96,$88,$60,$C0,$03,$91,$99,$88,$70,$C0
-    db $03,$16,$9C,$88,$80,$C0,$03,$73,$9E,$88,$90,$C0,$03,$58,$A1,$88
+    db $FE,$FF,$05,$E9,$8E,$88,$30,$C0,$04,$CE,$91,$88,$40,$C0,$05,$4B
+    db $94,$88,$50,$C0,$06,$D4,$96,$88,$60,$C0,$05,$91,$99,$88,$70,$C0
+    db $04,$16,$9C,$88,$80,$C0,$05,$73,$9E,$88,$90,$C0,$06,$58,$A1,$88
     db $A0,$C0
     db $00,$00,$7F,$00,$0F,$F0,$F1,$0E,$00,$01,$00,$00,$00,$00,$00,$00
     db $00,$00,$00,$00,$00,$00,$00,$F0,$00,$00,$00,$00,$00,$00,$00,$00
@@ -12428,8 +12289,8 @@ org $888500
     db $50,$50,$50,$50,$20,$20,$20,$20,$00,$00,$00,$00,$00,$00,$00,$00
     db $06,$D3,$F0,$00,$10,$D3,$00,$02,$10,$E3,$F0,$04,$10,$E3,$00,$06
     db $10,$F3,$F0,$08,$10,$F3,$00,$0A,$00
-    db $FD,$B3,$03,$B4,$09,$B4,$0F,$B4,$FF,$FF,$03,$58,$A1,$88,$A0,$C0
-    db $03,$1D,$B1,$88,$10,$C1,$02,$73,$9E,$88,$90,$C0,$01,$DA,$B3,$88
+    db $FD,$B3,$03,$B4,$09,$B4,$0F,$B4,$FF,$FF,$06,$58,$A1,$88,$A0,$C0
+    db $05,$1D,$B1,$88,$10,$C1,$02,$73,$9E,$88,$90,$C0,$01,$DA,$B3,$88
     db $20,$C1
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$07,$03,$0F,$04,$1E
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00
@@ -12697,10 +12558,10 @@ org $888500
     db $10,$F3,$FB,$08,$10,$EB,$E3,$0A,$00,$F3,$F3,$1A,$00,$FB,$0B,$0B
     db $00
     db $59,$C4,$5F,$C4,$65,$C4,$6B,$C4,$FF,$FF,$02,$CE,$91,$88,$40,$C0
-    db $02,$2D,$C1,$88,$70,$C1,$03,$E9,$8E,$88,$30,$C0,$03,$2E,$C4,$88
+    db $02,$2D,$C1,$88,$70,$C1,$04,$E9,$8E,$88,$30,$C0,$05,$2E,$C4,$88
     db $80,$C1
-    db $7B,$C4,$81,$C4,$87,$C4,$8D,$C4,$FF,$FF,$03,$58,$A1,$88,$A0,$C0
-    db $03,$1D,$B1,$88,$10,$C1,$02,$73,$9E,$88,$90,$C0,$01,$DA,$B3,$88
+    db $7B,$C4,$81,$C4,$87,$C4,$8D,$C4,$FF,$FF,$06,$58,$A1,$88,$A0,$C0
+    db $05,$1D,$B1,$88,$10,$C1,$02,$73,$9E,$88,$90,$C0,$01,$DA,$B3,$88
     db $20,$C1
     db $9D,$C4,$A3,$C4,$A9,$C4,$AF,$C4,$FF,$FF,$02,$16,$9C,$88,$80,$C0
     db $02,$75,$B6,$88,$30,$C1,$02,$91,$99,$88,$70,$C0,$01,$D2,$B8,$88
@@ -12709,7 +12570,7 @@ org $888500
     db $02,$8D,$BB,$88,$50,$C1,$02,$4B,$94,$88,$50,$C0,$01,$0E,$BE,$88
     db $60,$C1
     db $E1,$C4,$E7,$C4,$ED,$C4,$F3,$C4,$FF,$FF,$02,$CE,$91,$88,$40,$C0
-    db $02,$2D,$C1,$88,$70,$C1,$03,$E9,$8E,$88,$30,$C0,$03,$2E,$C4,$88
+    db $02,$2D,$C1,$88,$70,$C1,$04,$E9,$8E,$88,$30,$C0,$05,$2E,$C4,$88
     db $80,$C1
     db $FD,$C4,$FF,$FF,$00,$58,$A1,$88,$A0,$C0
     db $07,$C5,$FF,$FF,$00,$58,$A1,$88,$A0,$C0
@@ -16699,15 +16560,23 @@ org $8A8200
 
 org $8AF000
 cmdL:
-    JSR cmd_8AF00C
+    JSR cmd_8AF01C
     RTL
 fbsL:
-    JSR fbs_8AF6B9
+    JSR fbs_8AF6C9
     RTL
 orbhL:
-    JSR orbh_8AF595
+    JSR orbh_8AF5A5
     RTL
-cmd_8AF00C:
+novo:
+    STZ.w $00AC
+    STZ.w $00AE
+    PHA
+    LDA.w #$0000
+    STA.l $7E1EEC
+    PLA
+    RTL
+cmd_8AF01C:
     LDA.w $1EEC
     BEQ cfm9
     JSR ffm
@@ -16738,7 +16607,7 @@ cfm9:
 cl:
     STX.b $00
     db $BF
-    db $9A,$F2,$8A
+    db $AA,$F2,$8A
     STA.b $02
     LDA.w $0CC4,x
     BNE cl1
@@ -16757,10 +16626,10 @@ cl2:
     ASL
     CLC
     db $7F
-    db $A6,$F2,$8A
+    db $B6,$F2,$8A
     TAX
     db $BF
-    db $B2,$F2,$8A
+    db $C2,$F2,$8A
     LDX.b $00
     STA.b $04
     LDA.b $08
@@ -16799,7 +16668,7 @@ cnx:
     LDX.w #$0480
     LDA.b $9C
     AND.w #$0020
-    BEQ cret_8AF10E
+    BEQ cret_8AF11E
     LDA.w $0CCA
     AND.w #$00FF
     CMP.w #$0005
@@ -16824,27 +16693,27 @@ cnx:
     AND.w #$00FF
     CMP.w #$0002
     BEQ ck4
-cret_8AF10E:
+cret_8AF11E:
     RTS
 ck3:
     LDA.w #$0006
-    BRA cgo_8AF12D
+    BRA cgo_8AF13D
 ck1:
     LDA.w #$0002
-    BRA cgo_8AF12D
+    BRA cgo_8AF13D
 ck0:
     LDA.w #$0000
-    BRA cgo_8AF12D
+    BRA cgo_8AF13D
 ck2:
     LDA.w #$0004
-    BRA cgo_8AF12D
+    BRA cgo_8AF13D
 ck5:
     LDA.w #$000A
-    BRA cgo_8AF12D
+    BRA cgo_8AF13D
 ck4:
     LDA.w #$0008
-    BRA cgo_8AF12D
-cgo_8AF12D:
+    BRA cgo_8AF13D
+cgo_8AF13D:
     STA.w $0CC2
     STZ.w $0CC4
     STZ.w $0CC6
@@ -16858,7 +16727,7 @@ cgo_8AF12D:
     LDA.b $18,x
     AND.w #$FFFE
     CMP.w #$0096
-    BNE cret_8AF10E
+    BNE cret_8AF11E
 cok:
     STZ.b $1E,x
     STZ.b $20,x
@@ -16901,7 +16770,7 @@ cpay:
     PHX
     LDX.w $0CC2
     db $BF
-    db $8E,$F2,$8A
+    db $9E,$F2,$8A
     PLX
     JSL $84DA84
     BNE cr9
@@ -16925,7 +16794,7 @@ he1:
     STA.b $A8
 he9:
     RTS
-hf_8AF1D9:
+hf_8AF1E9:
     LDA.b $38,x
     BEQ hf0
     LDA.b $18,x
@@ -16940,7 +16809,7 @@ hf0:
     PHX
     LDX.w $0CC2
     db $BF
-    db $6A,$F2,$8A
+    db $7A,$F2,$8A
     PLX
     JSL $848F48
 hf1:
@@ -16951,7 +16820,7 @@ hf1:
     PHX
     LDX.w $0CC2
     db $BF
-    db $76,$F2,$8A
+    db $86,$F2,$8A
     PLX
     CMP.w $0D1C
     BNE hf2
@@ -16961,7 +16830,7 @@ hf2:
     PHX
     LDX.w $0CC2
     db $BF
-    db $82,$F2,$8A
+    db $92,$F2,$8A
     PLX
     CMP.w $0D1C
     BEQ hfe
@@ -17068,10 +16937,10 @@ fs1:
     LDA.w $0D00
     TAX
     db $BF
-    db $73,$F3,$8A
+    db $83,$F3,$8A
     STA.w $001A,y
     db $BF
-    db $79,$F3,$8A
+    db $89,$F3,$8A
     STA.w $001E,y
     PLX
     INC.w $0D00
@@ -17271,10 +17140,10 @@ rpos:
     PHX
     TAX
     db $BF
-    db $9B,$FE,$8A
+    db $AB,$FE,$8A
     STA.b $08
     db $BF
-    db $9D,$FE,$8A
+    db $AD,$FE,$8A
     STA.b $0A
     PLX
     LDA.b $08
@@ -17360,7 +17229,7 @@ slh:
     JSL $83DAC7
     LDX.w #$0480
     RTS
-orbh_8AF595:
+orbh_8AF5A5:
     LDA.w $0028,y
     AND.w #$4000
     BEQ ob0
@@ -17392,12 +17261,12 @@ ob2:
     STA.b $16,x
     LDA.w #$0000
     STA.b $0A,x
-    STA.b $10,x
-    STA.b $14,x
-    STA.b $18,x
-    STA.b $1C,x
-    STA.b $1E,x
-    STA.b $20,x
+    db $95,$10
+    db $95,$14
+    db $95,$18
+    db $95,$1C
+    db $95,$1E
+    db $95,$20
     LDA.w #$00C0
     STA.b $1A,x
     LDA.w #$0002
@@ -17505,7 +17374,7 @@ sw2:
     LDA.w #$0032
     STA.w $0024,y
     RTS
-fbs_8AF6B9:
+fbs_8AF6C9:
     STZ.w $0CDC
     LDA.w $0D1E
     INC
@@ -17600,10 +17469,10 @@ fbv:
     PHX
     LDX.b $00
     db $BF
-    db $1B,$FF,$8A
+    db $2B,$FF,$8A
     STA.b $02
     db $BF
-    db $5D,$FF,$8A
+    db $6D,$FF,$8A
     PLX
     STA.b $06,x
     LDA.b $02
@@ -17617,7 +17486,7 @@ fbv:
 fbh:
     CMP.w #$0005
     BNE fbh4
-    JSR gh_8AFA7A
+    JSR gh_8AFA8A
     BRA fb9
 fbh4:
     JSR hm
@@ -17950,10 +17819,10 @@ hmv:
     PHX
     TAX
     db $BF
-    db $9B,$FE,$8A
+    db $AB,$FE,$8A
     STA.b $08
     db $BF
-    db $9D,$FE,$8A
+    db $AD,$FE,$8A
     STA.b $0A
     PLX
     LDA.b $08
@@ -17995,7 +17864,7 @@ hv2:
     LDA.w #$0020
     STA.b $1C
     JMP hitf
-gh_8AFA7A:
+gh_8AFA8A:
     JSR ffm
     BCC gh9
     LDA.w $0018,y
@@ -18349,7 +18218,7 @@ steer:
     CLC
     ADC.w #$0008
     CMP.w #$0010
-    BCC st9_8AFD2B
+    BCC st9_8AFD3B
 st8:
     LDA.b $04
     CMP.w #$8000
@@ -18360,7 +18229,7 @@ st8:
     ROR
     STA.b $06
     BRA steer
-st9_8AFD2B:
+st9_8AFD3B:
     ASL
     ASL
     ASL
@@ -18373,7 +18242,7 @@ st9_8AFD2B:
     PHX
     TAX
     db $BF
-    db $9B,$FD,$8A
+    db $AB,$FD,$8A
     PLX
     AND.w #$001F
     ASL

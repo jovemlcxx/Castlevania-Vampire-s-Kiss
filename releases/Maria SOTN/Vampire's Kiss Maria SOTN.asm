@@ -17,22 +17,22 @@ org $808195
 
 org $80B4EB
     db $22
-    db $9A,$E4,$84
+    db $36,$E4,$84
 
 org $80B59B
     db $22
-    db $9A,$E4,$84
+    db $36,$E4,$84
 
 org $80FFD9
     db $01
 
 org $81D23A
     db $00
-    db $80
+    db $40
 
 org $81D242
     db $00
-    db $80
+    db $C0
 
 org $81D90F
     db $C0,$86,$88,$00,$C0
@@ -42,30 +42,22 @@ org $81D915
 
 org $81D91B
     db $82,$8A,$88,$20,$C0
-
-org $81D921
+    db $06
     db $63,$8C,$88,$30,$C0
-
-org $81D927
+    db $05
     db $64
     db $8E,$88,$40,$C0
-
-org $81D92D
+    db $04
     db $FD,$8F,$88,$50,$C0
-
-org $81D933
+    db $05
     db $F6,$91,$88,$60,$C0
-
-org $81D939
+    db $06
     db $4F,$94,$88,$70,$C0
-
-org $81D93F
+    db $05
     db $34,$96,$88,$80,$C0
-
-org $81D945
+    db $04
     db $D5,$97,$88,$90,$C0
-
-org $81D94B
+    db $05
     db $8E,$99,$88,$A0,$C0
 
 org $81D951
@@ -130,23 +122,17 @@ org $81D9C3
 
 org $81D9C9
     db $61,$9E,$88,$D0,$C0
-
-org $81D9CF
+    db $07
     db $87,$A9,$88,$30,$C1
-
-org $81D9D5
+    db $07
     db $36,$A0,$88,$E0,$C0
-
-org $81D9DB
+    db $02
     db $CB,$A1,$88,$F0,$C0
-
-org $81D9E1
+    db $04
     db $44,$A3,$88,$00,$C1
-
-org $81D9E7
+    db $02
     db $19,$A5,$88,$10,$C1
-
-org $81D9ED
+    db $05
     db $6E,$A7,$88,$20,$C1
 
 org $81D9F3
@@ -434,11 +420,17 @@ org $84A97A
     NOP
     NOP
 
+org $84A9A6
+    db $07
+
 org $84A9F3
     JSL fall
     NOP
     NOP
     NOP
+
+org $84AA1F
+    db $07
 
 org $84AA6C
     db $22
@@ -450,9 +442,15 @@ org $84AB4D
     db $00
     db $E0,$84,$EA,$EA,$EA
 
+org $84ADD3
+    db $07
+
 org $84ADE2
     db $4C
     db $40,$FF
+
+org $84ADF9
+    db $07
 
 org $84AE08
     db $4C
@@ -492,12 +490,12 @@ org $84B26C
 
 org $84B83D
     db $22
-    db $0A,$E1
+    db $18,$E1
     db $84
 
 org $84B896
     db $22
-    db $21,$E1
+    db $2F,$E1
     db $84
 
 org $84B9B6
@@ -519,6 +517,12 @@ jump:
     RTL
 jnorm:
     JSR phys
+    LDA.b $9C
+    AND.w #$0003
+    BNE jsegue
+    LDA.w #$0000
+    STA.l $7E1E82
+jsegue:
     LDA.l $7E1E82
     AND.w #$0001
     BEQ jn
@@ -528,7 +532,7 @@ jn:
     AND.w #$0003
     CMP.w #$0001
     BNE jnr
-    LDA.w #$8000
+    LDA.w #$4000
     STA.b $20,x
     LDA.w #$0001
     STA.b $1E,x
@@ -542,7 +546,7 @@ jn:
 jnr:
     CMP.w #$0002
     BNE jdec
-    LDA.w #$8000
+    LDA.w #$C000
     STA.b $20,x
     LDA.w #$FFFE
     STA.b $1E,x
@@ -671,45 +675,23 @@ phys:
     BNE grav
     LDA.b $22,x
     BPL grav
-    CMP.w #$FFFC
-    BCC cut
-    BNE grav
-    LDA.b $24,x
-    CMP.w #$C000
+    CMP.w #$FFFF
     BCS grav
-cut:
-    PHY
-    SEP #$20
-    LDA.b $22,x
-    XBA
-    LDA.b $25,x
-    REP #$20
-    SEC
-    SBC.w #$FA90
-    LDY.w #$0000
-kloop:
-    CMP.w #$0038
-    BCC kdone
-    SBC.w #$0038
-    INY
-    INY
-    INY
-    INY
-    CPY.w #$0024
-    BCC kloop
-kdone:
-    PHX
-    TYX
-    LDA.l $84E4C0,x
-    STA.b $00
-    LDA.l $84E4C2,x
-    STA.b $02
-    PLX
-    PLY
-    LDA.b $00
+    LDA.w #$FFFF
     STA.b $22,x
-    LDA.b $02
-    STA.b $24,x
+    STZ.b $24,x
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
 grav:
     LDA.b $9D
     AND.w #$0001
@@ -747,11 +729,23 @@ fnorm:
     LDA.w #$3800
     STA.b $28,x
     STZ.b $26,x
-    LDA.l $7E1E82
+    LDA.l $7E0042
+    SEC
+    SBC.l $7E1EF2
+    CMP.w #$0008
+    BCS fsem
+    LDA.b $9D
     AND.w #$0001
-    BEQ fn
-    JMP frun
-fn:
+    BEQ fsem
+    LDA.w #$0000
+    STA.l $7E1EF2
+    STZ.b $1A,x
+    LDA.b $18,x
+    AND.w #$0001
+    ORA.w #$002E
+    STA.b $18,x
+    RTL
+fsem:
     LDA.b $9C
     AND.w #$0003
     CMP.w #$0001
@@ -811,66 +805,6 @@ fneg:
     STZ.b $20,x
 fok2:
     RTL
-frun:
-    LDA.b $9C
-    AND.w #$0003
-    CMP.w #$0001
-    BNE frnr
-    LDA.w #$4000
-    STA.b $20,x
-    LDA.w #$0002
-    STA.b $1E,x
-    LDA.b $18,x
-    AND.w #$FFFE
-    STA.b $18,x
-    LDA.b $0A,x
-    AND.w #$FFBF
-    STA.b $0A,x
-    RTL
-frnr:
-    CMP.w #$0002
-    BNE frdec
-    LDA.w #$C000
-    STA.b $20,x
-    LDA.w #$FFFD
-    STA.b $1E,x
-    LDA.b $18,x
-    ORA.w #$0001
-    STA.b $18,x
-    LDA.b $0A,x
-    ORA.w #$0040
-    STA.b $0A,x
-    RTL
-frdec:
-    LDA.b $1E,x
-    BMI frneg
-    ORA.b $20,x
-    BEQ frok
-    SEC
-    LDA.b $20,x
-    SBC.w #$1000
-    STA.b $20,x
-    LDA.b $1E,x
-    SBC.w #$0000
-    STA.b $1E,x
-    BPL frok
-    STZ.b $1E,x
-    STZ.b $20,x
-frok:
-    RTL
-frneg:
-    CLC
-    LDA.b $20,x
-    ADC.w #$1000
-    STA.b $20,x
-    LDA.b $1E,x
-    ADC.w #$0000
-    STA.b $1E,x
-    BMI frok2
-    STZ.b $1E,x
-    STZ.b $20,x
-frok2:
-    RTL
 walkr:
     LDA.l $7E1EF0
     CMP.w #$5CE1
@@ -885,7 +819,7 @@ wrn:
     BNE wrr
     LDA.w #$0001
     STA.b $1E,x
-    LDA.w #$0000
+    LDA.w #$4000
     STA.b $20,x
     RTL
 wrr:
@@ -906,9 +840,9 @@ wln:
     LDA.l $7E1E82
     AND.w #$0001
     BNE wrl
-    LDA.w #$FFFF
+    LDA.w #$FFFE
     STA.b $1E,x
-    LDA.w #$0000
+    LDA.w #$C000
     STA.b $20,x
     RTL
 wrl:
@@ -1057,6 +991,14 @@ finit:
     LDA.l $7E1EF0
     CMP.w #$5CE1
     BEQ fic
+    LDA.w #$0000
+    STA.l $7E1EF2
+    LDA.b $9D
+    AND.w #$0001
+    BNE fsj
+    LDA.l $7E0042
+    STA.l $7E1EF2
+fsj:
     LDA.w #$0002
     STA.b $22,x
     RTL
@@ -1081,29 +1023,6 @@ cenaw:
     PLA
     PLP
     RTL
-
-org $84E4C0
-    db $FD
-    db $FF
-    db $33,$D3,$FD
-    db $FF
-    db $71,$99,$FD
-    db $FF
-    db $66,$66,$FD
-    db $FF
-    db $14,$3A,$FD
-    db $FF
-    db $7B,$14,$FC
-    db $FF
-    db $9A,$F5,$FC
-    db $FF
-    db $71,$DD,$FC
-    db $FF
-    db $00,$CC,$FC
-    db $FF
-    db $48,$C1,$FC
-    db $FF
-    db $48,$BD
 
 org $84E5C0
     db $16,$BC,$89
@@ -2467,14 +2386,14 @@ qs0:
     LDA.w #$0000
     STA.b $00
     STA.b $02
-    STA.b $08
-    STA.b $0A
-    STA.b $0C
-    STA.b $0E
-    STA.b $10
-    STA.b $12
-    STA.b $14
-    STA.b $16
+    db $85,$08
+    db $85,$0A
+    db $85,$0C
+    db $85,$0E
+    db $85,$10
+    db $85,$12
+    db $85,$14
+    db $85,$16
     LDA.w #$007E
     STA.b $02
     TSC
@@ -6386,9 +6305,9 @@ org $899A20
     db $00,$E1,$02,$16,$00,$E9,$02,$07,$00,$F9,$F2,$17,$00
     db $A2,$C0,$A8,$C0,$AE,$C0,$B4,$C0,$BA,$C0,$C0,$C0,$C6,$C0
     db $FF,$FF
-    db $02,$16,$D1,$88,$60,$C2,$01,$58,$BE,$89,$A0,$C5,$02,$75,$C0,$89
-    db $B0,$C5,$03,$58,$BE,$89,$A0,$C5,$04,$75,$C0,$89,$B0,$C5,$0C,$58
-    db $BE,$89,$A0,$C5,$04,$4B,$9B,$88,$B0,$C0
+    db $01,$16,$D1,$88,$60,$C2,$00,$58,$BE,$89,$A0,$C5,$01,$75,$C0,$89
+    db $B0,$C5,$02,$58,$BE,$89,$A0,$C5,$03,$75,$C0,$89,$B0,$C5,$0B,$58
+    db $BE,$89,$A0,$C5,$03,$4B,$9B,$88,$B0,$C0
     db $00,$00,$00,$00,$00,$00,$00,$04,$00,$02,$18,$09,$12,$3D,$F8,$15
     db $00,$00,$00,$00,$00,$00,$04,$04,$06,$03,$03,$1D,$03,$3D,$03,$FD
     db $00,$00,$30,$30,$F8,$F8,$7C,$7C,$F6,$F2,$6A,$E2,$7C,$70,$06,$5E
@@ -6623,10 +6542,10 @@ org $899A20
     db $B0,$CB,$B6,$CB,$BC,$CB,$C2,$CB,$C8,$CB,$CE,$CB,$D4,$CB,$DA,$CB
     db $E0,$CB,$E6,$CB
     db $FF,$FF
-    db $02,$6E,$A7,$88,$20,$C1,$02,$CC,$C2,$89,$C0,$C5,$02,$E9,$C4,$89
-    db $D0,$C5,$01,$86,$C6,$89,$E0,$C5,$08,$5F,$C8,$89,$F0,$C5,$10,$14
-    db $CA,$89,$00,$C6,$08,$5F,$C8,$89,$F0,$C5,$02,$86,$C6,$89,$E0,$C5
-    db $02,$85,$CB,$89,$10,$C6,$02,$E8,$9C,$88,$C0,$C0
+    db $01,$6E,$A7,$88,$20,$C1,$01,$CC,$C2,$89,$C0,$C5,$01,$E9,$C4,$89
+    db $D0,$C5,$00,$86,$C6,$89,$E0,$C5,$07,$5F,$C8,$89,$F0,$C5,$0F,$14
+    db $CA,$89,$00,$C6,$07,$5F,$C8,$89,$F0,$C5,$01,$86,$C6,$89,$E0,$C5
+    db $01,$85,$CB,$89,$10,$C6,$01,$E8,$9C,$88,$C0,$C0
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$03,$06
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$02,$02,$06,$05
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$A0,$E1,$E3,$0E
@@ -6724,7 +6643,7 @@ org $899A20
     db $00,$F8,$08,$16,$00,$F8,$10,$07,$00,$F8,$18,$17,$00
     db $20,$D0,$26,$D0
     db $FF,$FF
-    db $16,$EC,$CD,$89,$20,$C6,$80,$FD,$CF,$89,$30,$C6
+    db $15,$EC,$CD,$89,$20,$C6,$7F,$FD,$CF,$89,$30,$C6
     db $00,$00,$00,$00,$00,$00,$01,$01,$01,$00,$02,$00,$06,$08,$0C,$10
     db $00,$00,$00,$00,$01,$00,$02,$00,$02,$00,$04,$00,$04,$0C,$00,$10
     db $30,$00,$70,$00,$38,$00,$98,$00,$18,$00,$10,$00,$10,$00,$10,$00
@@ -6820,11 +6739,11 @@ org $899A20
     db $10,$D0,$0A,$08,$00,$D8,$0A,$18,$00,$E0,$0A,$09,$00
     db $0A,$D5,$10,$D5,$16,$D5
     db $FF,$FF
-    db $01,$6C,$D2,$89,$40,$C6,$01,$E5,$D4,$89,$50,$C6,$10,$6C,$D2,$89
+    db $00,$6C,$D2,$89,$40,$C6,$00,$E5,$D4,$89,$50,$C6,$0F,$6C,$D2,$89
     db $40,$C6
     db $24,$D5,$2A,$D5,$30,$D5
     db $FF,$FF
-    db $02,$36,$A0,$88,$E0,$C0,$06,$19,$A5,$88,$10,$C1,$50,$6E,$A7,$88
+    db $01,$36,$A0,$88,$E0,$C0,$05,$19,$A5,$88,$10,$C1,$4F,$6E,$A7,$88
     db $20,$C1
     db $00,$00,$00,$00,$3C,$3C,$3F,$3F,$3A,$32,$79,$77,$32,$3C,$08,$44
     db $00,$00,$00,$00,$3C,$00,$3F,$00,$2E,$00,$31,$0E,$30,$0E,$40,$3C
@@ -7162,16 +7081,16 @@ org $899A20
     db $6C,$E5,$72,$E5,$78,$E5,$7E,$E5,$84,$E5,$8A,$E5,$90,$E5,$96,$E5
     db $9C,$E5
     db $FF,$FF
-    db $01,$63,$8C,$88,$30,$C0,$01,$76,$D7,$89,$60,$C6,$01,$6F,$D9,$89
-    db $70,$C6,$01,$74,$DC,$89,$80,$C6,$01,$74,$DC,$89,$80,$C6,$01,$41
-    db $DF,$89,$90,$C6,$01,$92,$E1,$89,$A0,$C6,$01,$B3,$E4,$89,$B0,$C6
-    db $01,$74,$DC,$89,$80,$C6,$01,$41,$DF,$89,$90,$C6,$01,$92,$E1,$89
-    db $A0,$C6,$01,$B3,$E4,$89,$B0,$C6,$01,$74,$DC,$89,$80,$C6,$01,$74
-    db $DC,$89,$80,$C6,$01,$41,$DF,$89,$90,$C6,$01,$92,$E1,$89,$A0,$C6
-    db $01,$B3,$E4,$89,$B0,$C6,$10,$6F,$D9,$89,$70,$C6,$02,$16,$D1,$88
-    db $60,$C2,$01,$58,$BE,$89,$A0,$C5,$02,$75,$C0,$89,$B0,$C5,$03,$58
-    db $BE,$89,$A0,$C5,$04,$75,$C0,$89,$B0,$C5,$0C,$58,$BE,$89,$A0,$C5
-    db $04,$4B,$9B,$88,$B0,$C0
+    db $00,$63,$8C,$88,$30,$C0,$00,$76,$D7,$89,$60,$C6,$00,$6F,$D9,$89
+    db $70,$C6,$00,$74,$DC,$89,$80,$C6,$00,$74,$DC,$89,$80,$C6,$00,$41
+    db $DF,$89,$90,$C6,$00,$92,$E1,$89,$A0,$C6,$00,$B3,$E4,$89,$B0,$C6
+    db $00,$74,$DC,$89,$80,$C6,$00,$41,$DF,$89,$90,$C6,$00,$92,$E1,$89
+    db $A0,$C6,$00,$B3,$E4,$89,$B0,$C6,$00,$74,$DC,$89,$80,$C6,$00,$74
+    db $DC,$89,$80,$C6,$00,$41,$DF,$89,$90,$C6,$00,$92,$E1,$89,$A0,$C6
+    db $00,$B3,$E4,$89,$B0,$C6,$0F,$6F,$D9,$89,$70,$C6,$01,$16,$D1,$88
+    db $60,$C2,$00,$58,$BE,$89,$A0,$C5,$01,$75,$C0,$89,$B0,$C5,$02,$58
+    db $BE,$89,$A0,$C5,$03,$75,$C0,$89,$B0,$C5,$0B,$58,$BE,$89,$A0,$C5
+    db $03,$4B,$9B,$88,$B0,$C0
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$03
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$03,$02
     db $00,$00,$00,$00,$00,$00,$00,$03,$0B,$03,$04,$33,$E2,$FD,$00,$FE
@@ -7289,8 +7208,8 @@ org $899A20
     db $00,$ED,$02,$16,$00
     db $97,$EB,$9D,$EB,$A3,$EB,$A9,$EB
     db $FF,$FF
-    db $03,$82,$E7,$89,$C0,$C6,$03,$9B,$E9,$89,$D0,$C6,$03,$78,$EB,$89
-    db $E0,$C6,$30,$6E,$A7,$88,$20,$C1
+    db $02,$82,$E7,$89,$C0,$C6,$02,$9B,$E9,$89,$D0,$C6,$02,$78,$EB,$89
+    db $E0,$C6,$2F,$6E,$A7,$88,$20,$C1
 
 org $908216
     db $0A
@@ -7509,12 +7428,29 @@ if not(defined("afterimage"))
     !afterimage = 1
 endif
 
+org $80811C
+    JSL flush
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+
 org $80812F
     JSL $80A92A
     JSL $80A678
 
+org $808152
+    JSL poda
+
 org $8090DE
     JML nmifix
+
+org $809152
+    JML icone
 
 org $8091DC
     JML gnext
@@ -7524,6 +7460,9 @@ org $80A798
 
 org $80B4EB
     JSL cenaw
+
+org $80B569
+    JSL pega
 
 org $80B59B
     JSL cenaw
@@ -7543,11 +7482,19 @@ org $80E840
     JML inhook
     NOP
 
-org $81D23A
+org $80F36F
+    JSL roleta
+
+org $81D238
+    db $01,$00
     db $00,$80
 
-org $81D242
+org $81D240
+    db $FE,$FF
     db $00,$80
+
+org $81D292
+    db $1F
 
 org $81D90F
     db $00,$80,$A0,$D5,$92
@@ -7557,29 +7504,23 @@ org $81D915
 
 org $81D91B
     db $32,$80,$A0,$F5,$92
-
-org $81D921
+    db $06
     db $4B,$80,$A0,$05,$93
+    db $05
 
 org $81D928
     db $80,$A0,$15,$93
-
-org $81D92D
+    db $04
     db $7D,$80,$A0,$25,$93
-
-org $81D933
+    db $05
     db $8A,$80,$A0,$35,$93
-
-org $81D939
+    db $06
     db $9B,$80,$A0,$45,$93
-
-org $81D93F
+    db $05
     db $B4,$80,$A0,$55,$93
-
-org $81D945
+    db $04
     db $C9,$80,$A0,$73,$93
-
-org $81D94B
+    db $05
     db $D6,$80,$A0,$91,$93
 
 org $81D951
@@ -7644,23 +7585,17 @@ org $81D9C3
 
 org $81D9C9
     db $63,$82,$A0,$B3,$95
-
-org $81D9CF
+    db $07
     db $74,$82,$A0,$D1,$95
-
-org $81D9D5
+    db $07
     db $8D,$82,$A0,$E1,$95
-
-org $81D9DB
+    db $02
     db $A2,$82,$A0,$F1,$95
-
-org $81D9E1
+    db $04
     db $91,$88,$A0,$A3,$95
-
-org $81D9E7
+    db $02
     db $74,$88,$A0,$93,$95
-
-org $81D9ED
+    db $05
     db $B7,$82,$A0,$0F,$96
 
 org $81D9F3
@@ -7932,6 +7867,10 @@ org $8290AC
     db $00,$FB,$E0,$30,$7B,$7D,$7F,$FF,$75,$33,$EA,$80,$FC,$FF,$00,$FB
     db $E0,$26,$F5,$7D,$7F,$FF
 
+org $83D902
+    JML escudo
+    NOP
+
 org $83DB49
     JSL hith
 
@@ -8029,8 +7968,10 @@ org $84A97A
 
 org $84A9A3
     JSR hardq
-    NOP
-    NOP
+
+org $84A9A6
+    db $EA
+    db $EA
 
 org $84A9F3
     JSL fall
@@ -8040,8 +7981,10 @@ org $84A9F3
 
 org $84AA1C
     JSR hardq
-    NOP
-    NOP
+
+org $84AA1F
+    db $EA
+    db $EA
 
 org $84AA6C
     JSL jump
@@ -8057,16 +8000,20 @@ org $84AB4D
 
 org $84ADD0
     JSR hardq
-    NOP
-    NOP
+
+org $84ADD3
+    db $EA
+    db $EA
 
 org $84ADE2
     JMP stjr
 
 org $84ADF6
     JSR hardq
-    NOP
-    NOP
+
+org $84ADF9
+    db $EA
+    db $EA
 
 org $84AE08
     JMP stjl
@@ -8125,11 +8072,17 @@ org $84B9B6
 org $84B9EF
     JMP stal
 
+org $84C3C2
+    db $0C,$C4,$0C,$C4,$0C,$C4,$0C,$C4,$0C,$C4,$0C,$C4,$0C,$C4
+
 org $84C42C
     db $A9,$00,$00
 
 org $84C435
     db $A9,$00,$00
+
+org $84C52E
+    db $78,$C5,$78,$C5,$78,$C5,$78,$C5,$78,$C5,$78,$C5,$78,$C5
 
 org $84C598
     db $A9,$00,$00
@@ -8137,17 +8090,40 @@ org $84C598
 org $84C5A1
     db $A9,$00,$00
 
+org $84C6DA
+    JML solta
+
+org $84C963
+    JML gc
+
 org $84CA71
     JML owlfb
 
+org $84CAEB
+    JML pode
+    NOP
+    NOP
+
 org $84CB86
     db $A9,$28,$00,$8D,$10,$0D,$EA
+
+org $84CBCE
+    JML podeh
 
 org $84DA80
 spawn:
     LDA.w $0CE8
     BNE spx
+    LDA.w $0DE0
+    CMP.w #$0014
+    BEQ spx
     LDY.w #$0B40
+    LDA.w $0D80
+    CMP.w #$0001
+    BNE spl
+    LDA.w #$000E
+    STA.w $0CE8
+    JMP spg
 spl:
     LDA.w $0000,y
     BEQ spf
@@ -8157,6 +8133,12 @@ spl:
     TAY
     CPY.w #$0CC0
     BCC spl
+    LDA.w $0D80
+    BEQ spx
+    LDA.w $0D20
+    BNE spx
+    LDY.w #$0D20
+    BRA spf
 spx:
     RTS
 spf:
@@ -8211,6 +8193,7 @@ sps:
     ADC.w #$FFDC
 spy:
     STA.w $0016,y
+spg:
     PHX
     PHY
     LDA.w #$000B
@@ -8264,15 +8247,31 @@ owlfb:
 owls:
     LDX.w $0CEE
     db $BF
-    db $9C,$DD,$84
+    db $FF,$DD,$84
     AND.w #$00FF
+    STA.b $00
+    LDA.w $0D80
+    BEQ ows
+    CMP.w #$0003
+    BNE owc
+    LDA.w $0D98
+    CMP.w #$0003
+    BEQ ows
+owc:
+    LDA.w #$0028
+    CLC
+    ADC.b $00
+    BRA owd
+ows:
+    LDA.b $00
+owd:
     STA.w $0CF6
     TAX
     db $BF
-    db $BC,$DD,$84
+    db $1F,$DE,$84
     STA.w $0CF2
     db $BF
-    db $BE,$DD,$84
+    db $21,$DE,$84
     STA.w $0CF4
     STZ.w $0CF8
     LDX.w #$0B40
@@ -8280,7 +8279,7 @@ ow1:
     LDA.b $00,x
     BEQ ow2
     INC.w $0CF8
-    JSR owl
+    JSR ent
 ow2:
     TXA
     CLC
@@ -8288,6 +8287,13 @@ ow2:
     TAX
     CPX.w #$0CC0
     BCC ow1
+    LDX.w #$0D20
+    LDA.b $00,x
+    CMP.w #$0001
+    BNE ow21
+    INC.w $0CF8
+    JSR ent
+ow21:
     LDA.w $0CF8
     BNE ow3
     STZ.w $0CEE
@@ -8305,7 +8311,14 @@ ow4:
 ow5:
     LDX.w #$0480
     RTS
-owl:
+ent:
+    CMP.w #$0010
+    BCC ent1
+    RTS
+ent1:
+    LDA.b $0A,x
+    AND.w #$FFFE
+    STA.b $0A,x
     LDA.w $0CF2
     STA.b $02,x
     LDA.w #$008F
@@ -8455,7 +8468,7 @@ o9:
     ORA.b $00
     PHX
     TAX
-    LDA.l $8F8F52,x
+    LDA.l $8F956C,x
     PLX
     AND.w #$00FF
     SEC
@@ -8488,9 +8501,9 @@ o12:
     ASL
     PHX
     TAX
-    LDA.l $8F9052,x
+    LDA.l $8F966C,x
     STA.b $08
-    LDA.l $8F9054,x
+    LDA.l $8F966E,x
     STA.b $0A
     PLX
     LDA.b $08
@@ -8556,27 +8569,47 @@ oclk:
     db $00,$00,$00,$00,$00,$04,$08,$0C,$10,$10,$10,$14,$14,$14,$18,$18
     db $1C,$1C,$1C,$1C,$18,$18,$20,$20,$20,$24,$24,$24,$0C,$08,$04,$00
 ofr:
-    db $00,$8F
+    CPY.b #$94
 ofr2:
     AND.b #$C8
-    db $0D,$8F
+    db $CD,$94
     db $39,$C8
-    db $1A,$8F
+    db $DA,$94
     EOR.b #$C8
-    AND [$8F]
+    SBC [$94]
     db $59,$C8
-    BIT.b $8F,x
+    db $F4,$94
     ADC.b #$C8
-    db $39,$8F
+    db $F9,$94
     db $79,$C8
-    db $3E,$8F
+    db $FE,$94
     BIT.b #$C8
-    EOR $8F,s
+    ORA $95,s
     db $99,$C8
-    db $48,$8F
+    db $08,$95
     LDA.b #$C8
-    db $4D,$8F
+    db $0D,$95
     db $B9,$C8
+    ORA ($95)
+    CMP.b #$C8
+    db $1F,$95
+    db $D9,$C8
+    BIT.b $95,x
+    SBC.b #$C8
+    EOR ($95,x)
+    db $F9,$C8
+    db $4E,$95
+    ORA.b #$C9
+    EOR ($95,s),y
+    db $19,$C9
+    db $58,$95
+    AND.b #$C9
+    db $5D,$95
+    db $39,$C9
+    db $62,$95
+    EOR.b #$C9
+    ADC [$95]
+    db $59,$C9
 
 org $84E000
 jump:
@@ -8589,16 +8622,22 @@ jump:
     RTL
 jnorm:
     JSR phys
+    LDA.b $9C
+    AND.w #$0003
+    BNE jsegue
+    LDA.w #$0000
+    STA.l $7E1E82
+jsegue:
     LDA.l $7E1E82
     AND.w #$0001
     BEQ jn
     JMP jrun
 jn:
-    LDA.b $9C
-    AND.w #$0003
+    db $4C,$A3
+    CPX.w #$0003
     CMP.w #$0001
     BNE jnr
-    LDA.w #$8000
+    LDA.w #$4000
     STA.b $20,x
     LDA.w #$0001
     STA.b $1E,x
@@ -8612,7 +8651,7 @@ jn:
 jnr:
     CMP.w #$0002
     BNE jdec
-    LDA.w #$8000
+    LDA.w #$C000
     STA.b $20,x
     LDA.w #$FFFE
     STA.b $1E,x
@@ -8743,43 +8782,15 @@ phys:
     TSB.b $0D
     db $90,$10,$B5
     db $22,$10
-    db $0C,$C9
-    db $FF,$FF
-    db $B0,$07,$A9
-    db $FF,$FF
-cut:
-    db $95
-    db $22,$74
-    BIT.b $4C
-    PHB
-    SBC ($25,x)
-    REP #$20
-    SEC
-    SBC.w #$FA90
-    LDY.w #$0000
-kloop:
-    CMP.w #$0038
-    BCC kdone
-    SBC.w #$0038
-    INY
-    INY
-    INY
-    INY
-    CPY.w #$0024
-    BCC kloop
-kdone:
-    PHX
-    TYX
-    LDA.l $84E4C0,x
-    STA.b $00
-    LDA.l $84E4C2,x
-    STA.b $02
-    PLX
-    PLY
-    LDA.b $00
-    STA.b $22,x
-    LDA.b $02
-    STA.b $24,x
+    TSB.w $FFC9
+    db $FF,$B0
+    ORA [$A9]
+    SBC.l $2295FF,x
+    STZ.b $24,x
+    JMP grav
+    NOP
+    NOP
+    NOP
 grav:
     LDA.b $9D
     AND.w #$0001
@@ -8817,11 +8828,23 @@ fnorm:
     LDA.w #$3800
     STA.b $28,x
     STZ.b $26,x
-    LDA.l $7E1E82
+    LDA.l $7E0042
+    SEC
+    SBC.l $7E1EF2
+    CMP.w #$0008
+    BCS fsem
+    LDA.b $9D
     AND.w #$0001
-    BEQ fn
-    JMP frun
-fn:
+    BEQ fsem
+    LDA.w #$0000
+    STA.l $7E1EF2
+    STZ.b $1A,x
+    LDA.b $18,x
+    AND.w #$0001
+    ORA.w #$002E
+    STA.b $18,x
+    RTL
+fsem:
     LDA.b $9C
     AND.w #$0003
     CMP.w #$0001
@@ -8881,66 +8904,6 @@ fneg:
     STZ.b $20,x
 fok2:
     RTL
-frun:
-    LDA.b $9C
-    AND.w #$0003
-    CMP.w #$0001
-    BNE frnr
-    LDA.w #$8000
-    STA.b $20,x
-    LDA.w #$0001
-    STA.b $1E,x
-    LDA.b $18,x
-    AND.w #$FFFE
-    STA.b $18,x
-    LDA.b $0A,x
-    AND.w #$FFBF
-    STA.b $0A,x
-    RTL
-frnr:
-    CMP.w #$0002
-    BNE frdec
-    LDA.w #$8000
-    STA.b $20,x
-    LDA.w #$FFFE
-    STA.b $1E,x
-    LDA.b $18,x
-    ORA.w #$0001
-    STA.b $18,x
-    LDA.b $0A,x
-    ORA.w #$0040
-    STA.b $0A,x
-    RTL
-frdec:
-    LDA.b $1E,x
-    BMI frneg
-    ORA.b $20,x
-    BEQ frok
-    SEC
-    LDA.b $20,x
-    SBC.w #$1000
-    STA.b $20,x
-    LDA.b $1E,x
-    SBC.w #$0000
-    STA.b $1E,x
-    BPL frok
-    STZ.b $1E,x
-    STZ.b $20,x
-frok:
-    RTL
-frneg:
-    CLC
-    LDA.b $20,x
-    ADC.w #$1000
-    STA.b $20,x
-    LDA.b $1E,x
-    ADC.w #$0000
-    STA.b $1E,x
-    BMI frok2
-    STZ.b $1E,x
-    STZ.b $20,x
-frok2:
-    RTL
 walkr:
     LDA.l $7E1EF0
     CMP.w #$5CE1
@@ -8950,12 +8913,12 @@ walkr:
     STZ.b $20,x
     RTL
 wrn:
-    LDA.l $7E1E82
+    db $80,$12,$1E,$7E
     AND.w #$0001
     BNE wrr
     LDA.w #$0001
     STA.b $1E,x
-    LDA.w #$0000
+    LDA.w #$4000
     STA.b $20,x
     RTL
 wrr:
@@ -8973,12 +8936,12 @@ walkl:
     STZ.b $20,x
     RTL
 wln:
-    LDA.l $7E1E82
+    db $80,$12,$1E,$7E
     AND.w #$0001
     BNE wrl
-    LDA.w #$FFFF
+    LDA.w #$FFFE
     STA.b $1E,x
-    LDA.w #$0000
+    LDA.w #$C000
     STA.b $20,x
     RTL
 wrl:
@@ -9018,7 +8981,7 @@ runanim:
     LDA.w #$0002
     JML $848F48
 rann:
-    db $4C,$B9,$E3,$7E
+    db $4C,$3F,$E3,$7E
     SEC
     SBC.l $7E1E8A
     CMP.w #$0003
@@ -9127,6 +9090,14 @@ finit:
     LDA.l $7E1EF0
     CMP.w #$5CE1
     BEQ fic
+    LDA.w #$0000
+    STA.l $7E1EF2
+    LDA.b $9D
+    AND.w #$0001
+    BNE fsj
+    LDA.l $7E0042
+    STA.l $7E1EF2
+fsj:
     LDA.w #$0002
     STA.b $22,x
     RTL
@@ -9151,11 +9122,6 @@ cenaw:
     PLA
     PLP
     RTL
-
-org $84E4C0
-    db $FD,$FF,$33,$D3,$FD,$FF,$71,$99,$FD,$FF,$66,$66,$FD,$FF,$14,$3A
-    db $FD,$FF,$7B,$14,$FC,$FF,$9A,$F5,$FC,$FF,$71,$DD,$FC,$FF,$00,$CC
-    db $FC,$FF,$48,$C1,$FC,$FF,$48,$BD
 
 org $84E500
     db $00,$00,$00
@@ -9195,8 +9161,8 @@ org $84E524
     db $99,$DF,$88
     db $48,$C9,$8E
     db $36,$D7,$81,$46,$D7,$81,$56,$D7,$81,$66,$D7,$81,$76,$D7,$81
-    db $0C,$D4,$8E
-    db $27,$DC,$8E
+    db $7C,$D3,$8E
+    db $97,$DB,$8E
     db $14,$E2,$88
     db $17,$E4,$88
     db $7A,$E6,$88
@@ -9206,19 +9172,19 @@ org $84E524
     db $81,$74,$D8,$81,$78,$D8,$81,$82,$D8,$81
     db $C6,$E6,$88
     db $A6,$D8,$81
-    db $C1,$D1,$8E
+    db $31,$D1,$8E
     db $B0,$D8,$81,$DE,$D8,$81,$EC,$D8,$81,$02,$D9,$81
-    db $48,$E8,$8E
-    db $CA,$E8,$8E
-    db $B6,$ED,$8E
-    db $D8,$ED,$8E
-    db $37,$FA,$8E
-    db $69,$FA,$8E
-    db $8B,$FA,$8E
-    db $2D,$FB,$8E
-    db $69,$DC,$8E
-    db $47,$E5,$8E
-    db $E6,$E7,$8E
+    db $B8,$E7,$8E
+    db $3A,$E8,$8E
+    db $26,$ED,$8E
+    db $48,$ED,$8E
+    db $A7,$F9,$8E
+    db $D9,$F9,$8E
+    db $FB,$F9,$8E
+    db $9D,$FA,$8E
+    db $D9,$DB,$8E
+    db $B7,$E4,$8E
+    db $56,$E7,$8E
 
 org $84E600
     db $12,$E6,$18,$E6,$1E,$E6,$24,$E6,$2A,$E6,$30,$E6,$36,$E6,$3C,$E6
@@ -10781,14 +10747,14 @@ qs0:
     LDA.w #$0000
     STA.b $00
     STA.b $02
-    STA.b $08
-    STA.b $0A
-    STA.b $0C
-    STA.b $0E
-    STA.b $10
-    STA.b $12
-    STA.b $14
-    STA.b $16
+    db $85,$08
+    db $85,$0A
+    db $85,$0C
+    db $85,$0E
+    db $85,$10
+    db $85,$12
+    db $85,$14
+    db $85,$16
     LDA.w #$007E
     STA.b $02
     TSC
@@ -11326,7 +11292,7 @@ org $84F800
     db $0E,$C1,$27,$C1,$40,$C1,$CA,$C1,$54,$C2,$AE,$C2,$8E,$C3,$FA,$C4
     db $66,$C6,$A0,$C6,$08,$C3,$4B,$C3,$4C,$EE,$4C,$EE,$B7,$EF,$B7,$EF
     db $38,$F6,$38,$F6,$8E,$E6,$8E,$E6
-    db $B4,$FD,$B4,$FD,$B4,$FD,$B4,$FD
+    db $DB,$FD,$DB,$FD,$DB,$FD,$DB,$FD
 
 org $84F930
 gotoh:
@@ -11444,7 +11410,7 @@ cpre:
     LDA.w $1EFE
     CMP.w #$C5A7
     BEQ c0
-    LDX.w #$01DE
+    LDX.w #$041E
 cz:
     STZ.w $0B40,x
     DEX
@@ -11539,6 +11505,7 @@ m2:
     BNE m3
     JMP cowl
 m3:
+    JSL trava
     LDA.b $74
     ASL
     TAX
@@ -11565,7 +11532,7 @@ sw2:
     BCS mg0
     STZ.w $0CEC
     STZ.w $0D0C
-    LDA.w #$0003
+    LDA.w #$0001
     STA.w $0D04
 mg0:
     LDA.b $18,x
@@ -11614,6 +11581,17 @@ ma1c:
     LDA.b $9C
     AND.w #$FFEF
     STA.b $9C
+    LDA.b $18,x
+    AND.w #$FFFE
+    CMP.w #$002C
+    BNE mbe
+    LDA.l $7E0042
+    SEC
+    SBC.l $7E1EF2
+    CMP.w #$0008
+    BCS mbe
+    JMP mdv
+mbe:
     LDA.w $0CEC
     BNE ma2
     INC.w $0CEC
@@ -11850,6 +11828,8 @@ mt2:
     JSR spawn
 cowl:
     JSR owls
+    JSL suma
+    JSL arma
     JML pre
 dash:
     LDA.b $18,x
@@ -12119,6 +12099,2917 @@ stdown:
     STA.b $16,x
     RTS
 
+org $85CD00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $40,$00,$00,$00,$3F,$00,$0C,$00,$3B,$00,$18,$00,$35,$00,$24,$00
+    db $2D,$00,$2D,$00,$24,$00,$35,$00,$18,$00,$3B,$00,$0C,$00,$3F,$00
+    db $00,$00,$40,$00,$F4,$FF,$3F,$00,$E8,$FF,$3B,$00,$DC,$FF,$35,$00
+    db $D3,$FF,$2D,$00,$CB,$FF,$24,$00,$C5,$FF,$18,$00,$C1,$FF,$0C,$00
+    db $C0,$FF,$00,$00,$C1,$FF,$F4,$FF,$C5,$FF,$E8,$FF,$CB,$FF,$DC,$FF
+    db $D3,$FF,$D3,$FF,$DC,$FF,$CB,$FF,$E8,$FF,$C5,$FF,$F4,$FF,$C1,$FF
+    db $00,$00,$C0,$FF,$0C,$00,$C1,$FF,$18,$00,$C5,$FF,$24,$00,$CB,$FF
+    db $2D,$00,$D3,$FF,$35,$00,$DC,$FF,$3B,$00,$E8,$FF,$3F,$00,$F4,$FF
+    db $80,$00,$00,$00,$7E,$00,$19,$00,$76,$00,$31,$00,$6A,$00,$47,$00
+    db $5B,$00,$5B,$00,$47,$00,$6A,$00,$31,$00,$76,$00,$19,$00,$7E,$00
+    db $00,$00,$80,$00,$E7,$FF,$7E,$00,$CF,$FF,$76,$00,$B9,$FF,$6A,$00
+    db $A5,$FF,$5B,$00,$96,$FF,$47,$00,$8A,$FF,$31,$00,$82,$FF,$19,$00
+    db $80,$FF,$00,$00,$82,$FF,$E7,$FF,$8A,$FF,$CF,$FF,$96,$FF,$B9,$FF
+    db $A5,$FF,$A5,$FF,$B9,$FF,$96,$FF,$CF,$FF,$8A,$FF,$E7,$FF,$82,$FF
+    db $00,$00,$80,$FF,$19,$00,$82,$FF,$31,$00,$8A,$FF,$47,$00,$96,$FF
+    db $5B,$00,$A5,$FF,$6A,$00,$B9,$FF,$76,$00,$CF,$FF,$7E,$00,$E7,$FF
+    db $C0,$00,$00,$00,$BC,$00,$25,$00,$B1,$00,$49,$00,$A0,$00,$6B,$00
+    db $88,$00,$88,$00,$6B,$00,$A0,$00,$49,$00,$B1,$00,$25,$00,$BC,$00
+    db $00,$00,$C0,$00,$DB,$FF,$BC,$00,$B7,$FF,$B1,$00,$95,$FF,$A0,$00
+    db $78,$FF,$88,$00,$60,$FF,$6B,$00,$4F,$FF,$49,$00,$44,$FF,$25,$00
+    db $40,$FF,$00,$00,$44,$FF,$DB,$FF,$4F,$FF,$B7,$FF,$60,$FF,$95,$FF
+    db $78,$FF,$78,$FF,$95,$FF,$60,$FF,$B7,$FF,$4F,$FF,$DB,$FF,$44,$FF
+    db $00,$00,$40,$FF,$25,$00,$44,$FF,$49,$00,$4F,$FF,$6B,$00,$60,$FF
+    db $88,$00,$78,$FF,$A0,$00,$95,$FF,$B1,$00,$B7,$FF,$BC,$00,$DB,$FF
+    db $00,$01,$00,$00,$FB,$00,$32,$00,$ED,$00,$62,$00,$D5,$00,$8E,$00
+    db $B5,$00,$B5,$00,$8E,$00,$D5,$00,$62,$00,$ED,$00,$32,$00,$FB,$00
+    db $00,$00,$00,$01,$CE,$FF,$FB,$00,$9E,$FF,$ED,$00,$72,$FF,$D5,$00
+    db $4B,$FF,$B5,$00,$2B,$FF,$8E,$00,$13,$FF,$62,$00,$05,$FF,$32,$00
+    db $00,$FF,$00,$00,$05,$FF,$CE,$FF,$13,$FF,$9E,$FF,$2B,$FF,$72,$FF
+    db $4B,$FF,$4B,$FF,$72,$FF,$2B,$FF,$9E,$FF,$13,$FF,$CE,$FF,$05,$FF
+    db $00,$00,$00,$FF,$32,$00,$05,$FF,$62,$00,$13,$FF,$8E,$00,$2B,$FF
+    db $B5,$00,$4B,$FF,$D5,$00,$72,$FF,$ED,$00,$9E,$FF,$FB,$00,$CE,$FF
+    db $40,$01,$00,$00,$3A,$01,$3E,$00,$28,$01,$7A,$00,$0A,$01,$B2,$00
+    db $E2,$00,$E2,$00,$B2,$00,$0A,$01,$7A,$00,$28,$01,$3E,$00,$3A,$01
+    db $00,$00,$40,$01,$C2,$FF,$3A,$01,$86,$FF,$28,$01,$4E,$FF,$0A,$01
+    db $1E,$FF,$E2,$00,$F6,$FE,$B2,$00,$D8,$FE,$7A,$00,$C6,$FE,$3E,$00
+    db $C0,$FE,$00,$00,$C6,$FE,$C2,$FF,$D8,$FE,$86,$FF,$F6,$FE,$4E,$FF
+    db $1E,$FF,$1E,$FF,$4E,$FF,$F6,$FE,$86,$FF,$D8,$FE,$C2,$FF,$C6,$FE
+    db $00,$00,$C0,$FE,$3E,$00,$C6,$FE,$7A,$00,$D8,$FE,$B2,$00,$F6,$FE
+    db $E2,$00,$1E,$FF,$0A,$01,$4E,$FF,$28,$01,$86,$FF,$3A,$01,$C2,$FF
+    db $80,$01,$00,$00,$79,$01,$4B,$00,$63,$01,$93,$00,$3F,$01,$D5,$00
+    db $10,$01,$10,$01,$D5,$00,$3F,$01,$93,$00,$63,$01,$4B,$00,$79,$01
+    db $00,$00,$80,$01,$B5,$FF,$79,$01,$6D,$FF,$63,$01,$2B,$FF,$3F,$01
+    db $F0,$FE,$10,$01,$C1,$FE,$D5,$00,$9D,$FE,$93,$00,$87,$FE,$4B,$00
+    db $80,$FE,$00,$00,$87,$FE,$B5,$FF,$9D,$FE,$6D,$FF,$C1,$FE,$2B,$FF
+    db $F0,$FE,$F0,$FE,$2B,$FF,$C1,$FE,$6D,$FF,$9D,$FE,$B5,$FF,$87,$FE
+    db $00,$00,$80,$FE,$4B,$00,$87,$FE,$93,$00,$9D,$FE,$D5,$00,$C1,$FE
+    db $10,$01,$F0,$FE,$3F,$01,$2B,$FF,$63,$01,$6D,$FF,$79,$01,$B5,$FF
+    db $C0,$01,$00,$00,$B7,$01,$57,$00,$9E,$01,$AB,$00,$74,$01,$F9,$00
+    db $3D,$01,$3D,$01,$F9,$00,$74,$01,$AB,$00,$9E,$01,$57,$00,$B7,$01
+    db $00,$00,$C0,$01,$A9,$FF,$B7,$01,$55,$FF,$9E,$01,$07,$FF,$74,$01
+    db $C3,$FE,$3D,$01,$8C,$FE,$F9,$00,$62,$FE,$AB,$00,$49,$FE,$57,$00
+    db $40,$FE,$00,$00,$49,$FE,$A9,$FF,$62,$FE,$55,$FF,$8C,$FE,$07,$FF
+    db $C3,$FE,$C3,$FE,$07,$FF,$8C,$FE,$55,$FF,$62,$FE,$A9,$FF,$49,$FE
+    db $00,$00,$40,$FE,$57,$00,$49,$FE,$AB,$00,$62,$FE,$F9,$00,$8C,$FE
+    db $3D,$01,$C3,$FE,$74,$01,$07,$FF,$9E,$01,$55,$FF,$B7,$01,$A9,$FF
+    db $00,$02,$00,$00,$F6,$01,$64,$00,$D9,$01,$C4,$00,$AA,$01,$1C,$01
+    db $6A,$01,$6A,$01,$1C,$01,$AA,$01,$C4,$00,$D9,$01,$64,$00,$F6,$01
+    db $00,$00,$00,$02,$9C,$FF,$F6,$01,$3C,$FF,$D9,$01,$E4,$FE,$AA,$01
+    db $96,$FE,$6A,$01,$56,$FE,$1C,$01,$27,$FE,$C4,$00,$0A,$FE,$64,$00
+    db $00,$FE,$00,$00,$0A,$FE,$9C,$FF,$27,$FE,$3C,$FF,$56,$FE,$E4,$FE
+    db $96,$FE,$96,$FE,$E4,$FE,$56,$FE,$3C,$FF,$27,$FE,$9C,$FF,$0A,$FE
+    db $00,$00,$00,$FE,$64,$00,$0A,$FE,$C4,$00,$27,$FE,$1C,$01,$56,$FE
+    db $6A,$01,$96,$FE,$AA,$01,$E4,$FE,$D9,$01,$3C,$FF,$F6,$01,$9C,$FF
+    db $40,$02,$00,$00,$35,$02,$70,$00,$14,$02,$DC,$00,$DF,$01,$40,$01
+    db $97,$01,$97,$01,$40,$01,$DF,$01,$DC,$00,$14,$02,$70,$00,$35,$02
+    db $00,$00,$40,$02,$90,$FF,$35,$02,$24,$FF,$14,$02,$C0,$FE,$DF,$01
+    db $69,$FE,$97,$01,$21,$FE,$40,$01,$EC,$FD,$DC,$00,$CB,$FD,$70,$00
+    db $C0,$FD,$00,$00,$CB,$FD,$90,$FF,$EC,$FD,$24,$FF,$21,$FE,$C0,$FE
+    db $69,$FE,$69,$FE,$C0,$FE,$21,$FE,$24,$FF,$EC,$FD,$90,$FF,$CB,$FD
+    db $00,$00,$C0,$FD,$70,$00,$CB,$FD,$DC,$00,$EC,$FD,$40,$01,$21,$FE
+    db $97,$01,$69,$FE,$DF,$01,$C0,$FE,$14,$02,$24,$FF,$35,$02,$90,$FF
+    db $80,$02,$00,$00,$74,$02,$7D,$00,$4F,$02,$F5,$00,$14,$02,$64,$01
+    db $C5,$01,$C5,$01,$64,$01,$14,$02,$F5,$00,$4F,$02,$7D,$00,$74,$02
+    db $00,$00,$80,$02,$83,$FF,$74,$02,$0B,$FF,$4F,$02,$9C,$FE,$14,$02
+    db $3B,$FE,$C5,$01,$EC,$FD,$64,$01,$B1,$FD,$F5,$00,$8C,$FD,$7D,$00
+    db $80,$FD,$00,$00,$8C,$FD,$83,$FF,$B1,$FD,$0B,$FF,$EC,$FD,$9C,$FE
+    db $3B,$FE,$3B,$FE,$9C,$FE,$EC,$FD,$0B,$FF,$B1,$FD,$83,$FF,$8C,$FD
+    db $00,$00,$80,$FD,$7D,$00,$8C,$FD,$F5,$00,$B1,$FD,$64,$01,$EC,$FD
+    db $C5,$01,$3B,$FE,$14,$02,$9C,$FE,$4F,$02,$0B,$FF,$74,$02,$83,$FF
+    db $C0,$02,$00,$00,$B2,$02,$89,$00,$8A,$02,$0D,$01,$49,$02,$87,$01
+    db $F2,$01,$F2,$01,$87,$01,$49,$02,$0D,$01,$8A,$02,$89,$00,$B2,$02
+    db $00,$00,$C0,$02,$77,$FF,$B2,$02,$F3,$FE,$8A,$02,$79,$FE,$49,$02
+    db $0E,$FE,$F2,$01,$B7,$FD,$87,$01,$76,$FD,$0D,$01,$4E,$FD,$89,$00
+    db $40,$FD,$00,$00,$4E,$FD,$77,$FF,$76,$FD,$F3,$FE,$B7,$FD,$79,$FE
+    db $0E,$FE,$0E,$FE,$79,$FE,$B7,$FD,$F3,$FE,$76,$FD,$77,$FF,$4E,$FD
+    db $00,$00,$40,$FD,$89,$00,$4E,$FD,$0D,$01,$76,$FD,$87,$01,$B7,$FD
+    db $F2,$01,$0E,$FE,$49,$02,$79,$FE,$8A,$02,$F3,$FE,$B2,$02,$77,$FF
+    db $00,$03,$00,$00,$F1,$02,$96,$00,$C6,$02,$26,$01,$7F,$02,$AB,$01
+    db $1F,$02,$1F,$02,$AB,$01,$7F,$02,$26,$01,$C6,$02,$96,$00,$F1,$02
+    db $00,$00,$00,$03,$6A,$FF,$F1,$02,$DA,$FE,$C6,$02,$55,$FE,$7F,$02
+    db $E1,$FD,$1F,$02,$81,$FD,$AB,$01,$3A,$FD,$26,$01,$0F,$FD,$96,$00
+    db $00,$FD,$00,$00,$0F,$FD,$6A,$FF,$3A,$FD,$DA,$FE,$81,$FD,$55,$FE
+    db $E1,$FD,$E1,$FD,$55,$FE,$81,$FD,$DA,$FE,$3A,$FD,$6A,$FF,$0F,$FD
+    db $00,$00,$00,$FD,$96,$00,$0F,$FD,$26,$01,$3A,$FD,$AB,$01,$81,$FD
+    db $1F,$02,$E1,$FD,$7F,$02,$55,$FE,$C6,$02,$DA,$FE,$F1,$02,$6A,$FF
+    db $40,$03,$00,$00,$30,$03,$A2,$00,$01,$03,$3E,$01,$B4,$02,$CE,$01
+    db $4C,$02,$4C,$02,$CE,$01,$B4,$02,$3E,$01,$01,$03,$A2,$00,$30,$03
+    db $00,$00,$40,$03,$5E,$FF,$30,$03,$C2,$FE,$01,$03,$32,$FE,$B4,$02
+    db $B4,$FD,$4C,$02,$4C,$FD,$CE,$01,$FF,$FC,$3E,$01,$D0,$FC,$A2,$00
+    db $C0,$FC,$00,$00,$D0,$FC,$5E,$FF,$FF,$FC,$C2,$FE,$4C,$FD,$32,$FE
+    db $B4,$FD,$B4,$FD,$32,$FE,$4C,$FD,$C2,$FE,$FF,$FC,$5E,$FF,$D0,$FC
+    db $00,$00,$C0,$FC,$A2,$00,$D0,$FC,$3E,$01,$FF,$FC,$CE,$01,$4C,$FD
+    db $4C,$02,$B4,$FD,$B4,$02,$32,$FE,$01,$03,$C2,$FE,$30,$03,$5E,$FF
+    db $80,$03,$00,$00,$6F,$03,$AF,$00,$3C,$03,$57,$01,$E9,$02,$F2,$01
+    db $7A,$02,$7A,$02,$F2,$01,$E9,$02,$57,$01,$3C,$03,$AF,$00,$6F,$03
+    db $00,$00,$80,$03,$51,$FF,$6F,$03,$A9,$FE,$3C,$03,$0E,$FE,$E9,$02
+    db $86,$FD,$7A,$02,$17,$FD,$F2,$01,$C4,$FC,$57,$01,$91,$FC,$AF,$00
+    db $80,$FC,$00,$00,$91,$FC,$51,$FF,$C4,$FC,$A9,$FE,$17,$FD,$0E,$FE
+    db $86,$FD,$86,$FD,$0E,$FE,$17,$FD,$A9,$FE,$C4,$FC,$51,$FF,$91,$FC
+    db $00,$00,$80,$FC,$AF,$00,$91,$FC,$57,$01,$C4,$FC,$F2,$01,$17,$FD
+    db $7A,$02,$86,$FD,$E9,$02,$0E,$FE,$3C,$03,$A9,$FE,$6F,$03,$51,$FF
+    db $C0,$03,$00,$00,$AE,$03,$BB,$00,$77,$03,$6F,$01,$1E,$03,$15,$02
+    db $A7,$02,$A7,$02,$15,$02,$1E,$03,$6F,$01,$77,$03,$BB,$00,$AE,$03
+    db $00,$00,$C0,$03,$45,$FF,$AE,$03,$91,$FE,$77,$03,$EB,$FD,$1E,$03
+    db $59,$FD,$A7,$02,$E2,$FC,$15,$02,$89,$FC,$6F,$01,$52,$FC,$BB,$00
+    db $40,$FC,$00,$00,$52,$FC,$45,$FF,$89,$FC,$91,$FE,$E2,$FC,$EB,$FD
+    db $59,$FD,$59,$FD,$EB,$FD,$E2,$FC,$91,$FE,$89,$FC,$45,$FF,$52,$FC
+    db $00,$00,$40,$FC,$BB,$00,$52,$FC,$6F,$01,$89,$FC,$15,$02,$E2,$FC
+    db $A7,$02,$59,$FD,$1E,$03,$EB,$FD,$77,$03,$91,$FE,$AE,$03,$45,$FF
+    db $00,$04,$00,$00,$EC,$03,$C8,$00,$B2,$03,$88,$01,$53,$03,$39,$02
+    db $D4,$02,$D4,$02,$39,$02,$53,$03,$88,$01,$B2,$03,$C8,$00,$EC,$03
+    db $00,$00,$00,$04,$38,$FF,$EC,$03,$78,$FE,$B2,$03,$C7,$FD,$53,$03
+    db $2C,$FD,$D4,$02,$AD,$FC,$39,$02,$4E,$FC,$88,$01,$14,$FC,$C8,$00
+    db $00,$FC,$00,$00,$14,$FC,$38,$FF,$4E,$FC,$78,$FE,$AD,$FC,$C7,$FD
+    db $2C,$FD,$2C,$FD,$C7,$FD,$AD,$FC,$78,$FE,$4E,$FC,$38,$FF,$14,$FC
+    db $00,$00,$00,$FC,$C8,$00,$14,$FC,$88,$01,$4E,$FC,$39,$02,$AD,$FC
+    db $D4,$02,$2C,$FD,$53,$03,$C7,$FD,$B2,$03,$78,$FE,$EC,$03,$38,$FF
+    db $04,$F8,$F8,$2C,$16,$FC,$F3,$6F,$06,$FC,$EB,$6F,$06,$FC,$E3,$6F
+    db $06,$04,$F8,$F8,$2C,$16,$FA,$F3,$6F,$06,$F9,$EB,$6F,$06,$F7,$E3
+    db $6F,$06,$04,$F8,$F8,$2C,$16,$F9,$F4,$6F,$06,$F5,$EC,$6F,$06,$F2
+    db $E5,$6F,$06,$04,$F8,$F8,$2C,$16,$F7,$F5,$6F,$06,$F3,$EE,$6F,$06
+    db $EE,$E7,$6F,$06,$04,$F8,$F8,$2C,$16,$F6,$F6,$6F,$06,$F0,$F0,$6F
+    db $06,$EA,$EA,$6F,$06,$04,$F8,$F8,$2C,$16,$F5,$F7,$6F,$06,$EE,$F3
+    db $6F,$06,$E7,$EE,$6F,$06,$04,$F8,$F8,$2C,$16,$F4,$F9,$6F,$06,$EC
+    db $F5,$6F,$06,$E5,$F2,$6F,$06,$04,$F8,$F8,$2C,$16,$F3,$FA,$6F,$06
+    db $EB,$F9,$6F,$06,$E3,$F7,$6F,$06,$04,$F8,$F8,$2C,$16,$F3,$FC,$6F
+    db $06,$EB,$FC,$6F,$06,$E3,$FC,$6F,$06,$04,$F8,$F8,$2C,$16,$F3,$FE
+    db $6F,$06,$EB,$FF,$6F,$06,$E3,$01,$6F,$06,$04,$F8,$F8,$2C,$16,$F4
+    db $FF,$6F,$06,$EC,$03,$6F,$06,$E5,$06,$6F,$06,$04,$F8,$F8,$2C,$16
+    db $F5,$01,$6F,$06,$EE,$05,$6F,$06,$E7,$0A,$6F,$06,$04,$F8,$F8,$2C
+    db $16,$F6,$02,$6F,$06,$F0,$08,$6F,$06,$EA,$0E,$6F,$06,$04,$F8,$F8
+    db $2C,$16,$F7,$03,$6F,$06,$F3,$0A,$6F,$06,$EE,$11,$6F,$06,$04,$F8
+    db $F8,$2C,$16,$F9,$04,$6F,$06,$F5,$0C,$6F,$06,$F2,$13,$6F,$06,$04
+    db $F8,$F8,$2C,$16,$FA,$05,$6F,$06,$F9,$0D,$6F,$06,$F7,$15,$6F,$06
+    db $04,$F8,$F8,$2C,$16,$FC,$05,$6F,$06,$FC,$0D,$6F,$06,$FC,$15,$6F
+    db $06,$04,$F8,$F8,$2C,$16,$FE,$05,$6F,$06,$FF,$0D,$6F,$06,$01,$15
+    db $6F,$06,$04,$F8,$F8,$2C,$16,$FF,$04,$6F,$06,$03,$0C,$6F,$06,$06
+    db $13,$6F,$06,$04,$F8,$F8,$2C,$16,$01,$03,$6F,$06,$05,$0A,$6F,$06
+    db $0A,$11,$6F,$06,$04,$F8,$F8,$2C,$16,$02,$02,$6F,$06,$08,$08,$6F
+    db $06,$0E,$0E,$6F,$06,$04,$F8,$F8,$2C,$16,$03,$01,$6F,$06,$0A,$05
+    db $6F,$06,$11,$0A,$6F,$06,$04,$F8,$F8,$2C,$16,$04,$FF,$6F,$06,$0C
+    db $03,$6F,$06,$13,$06,$6F,$06,$04,$F8,$F8,$2C,$16,$05,$FE,$6F,$06
+    db $0D,$FF,$6F,$06,$15,$01,$6F,$06,$04,$F8,$F8,$2C,$16,$05,$FC,$6F
+    db $06,$0D,$FC,$6F,$06,$15,$FC,$6F,$06,$04,$F8,$F8,$2C,$16,$05,$FA
+    db $6F,$06,$0D,$F9,$6F,$06,$15,$F7,$6F,$06,$04,$F8,$F8,$2C,$16,$04
+    db $F9,$6F,$06,$0C,$F5,$6F,$06,$13,$F2,$6F,$06,$04,$F8,$F8,$2C,$16
+    db $03,$F7,$6F,$06,$0A,$F3,$6F,$06,$11,$EE,$6F,$06,$04,$F8,$F8,$2C
+    db $16,$02,$F6,$6F,$06,$08,$F0,$6F,$06,$0E,$EA,$6F,$06,$04,$F8,$F8
+    db $2C,$16,$01,$F5,$6F,$06,$05,$EE,$6F,$06,$0A,$E7,$6F,$06,$04,$F8
+    db $F8,$2C,$16,$FF,$F4,$6F,$06,$03,$EC,$6F,$06,$06,$E5,$6F,$06,$04
+    db $F8,$F8,$2C,$16,$FE,$F3,$6F,$06,$FF,$EB,$6F,$06,$01,$E3,$6F,$06
+
+org $85D7A0
+ocupa:
+    LDA.w $0D20
+    CMP.w #$0005
+    BCC oc1
+    LDA.w #$0001
+    RTS
+oc1:
+    LDA.w $0D80
+    CMP.w #$0003
+    BNE oc8
+    LDA.w $0D98
+    CMP.w #$0003
+    RTS
+oc8:
+    LDA.w $0D80
+    RTS
+gc:
+    PHA
+    PHX
+    JSR ocupa
+    BNE gcf
+    LDA.b $A4
+    JML $84C967
+gcf:
+    JML $84CA71
+pega:
+    JSR ocupa
+    BNE pg1
+    JML $84C8F9
+pg1:
+    RTL
+custo:
+    PHX
+    LDA.l $7FE9E0
+    ASL
+    TAX
+    db $BF
+    db $E9,$D7,$85
+    PLX
+    STA.b $00
+    RTS
+tcusto:
+    db $00,$00
+    ORA.b $00,x
+    BMI tcusto_1
+tcusto_1:
+    db $20,$00
+    AND.b $00
+    db $08,$00
+podeh:
+    JSR custo
+    LDA.b $00
+    DEC
+    CMP.b $A2
+    RTL
+roleta:
+    LDA.l $7FE9E0
+    BEQ ro1
+    CMP.w #$0006
+    BCC ro2
+ro1:
+    LDA.w #$0001
+ro2:
+    STA.b $00
+    LDA.b $28
+    AND.w #$2000
+    BEQ ro3
+    INC.b $00
+    LDA.b $00
+    CMP.w #$0006
+    BCC ro3
+    LDA.w #$0001
+    STA.b $00
+ro3:
+    LDA.b $00
+    STA.l $7FE9E0
+    ASL
+    TAX
+    db $BF
+    db $7A,$D8,$85
+    PHA
+    LDA.b $56
+    SEC
+    SBC.w #$0100
+    TAX
+    PLA
+    STA.l $7E0066,x
+    INC
+    STA.l $7E0068,x
+    INC
+    STA.l $7E00A6,x
+    INC
+    STA.l $7E00A8,x
+    LDA.b $28
+    AND.w #$2000
+    BNE ro4
+    LDA.w $0D1E
+    AND.w #$000F
+    BNE ro5
+ro4:
+    LDA.b $00
+    DEC
+    XBA
+    LSR
+    LSR
+    CLC
+    ADC.w #$FE6D
+    TAX
+    STZ.b $00
+    LDA.w #$00A9
+    STA.b $02
+    LDY.w #$5500
+    LDA.w #$0040
+    JSL $8096AE
+ro5:
+    JML $84CBC5
+tpal:
+    db $00,$00
+    LDY.b #$20
+    LDY.b #$2C
+    LDY.b #$20
+    LDY.b #$24
+    LDY.b #$28
+trava:
+    LDA.w $0D20
+    CMP.w #$0009
+    BNE tr9
+    LDA.b $9C
+    AND.w #$0004
+    STA.b $9C
+    LDA.b $20
+    AND.w #$1400
+    STA.b $20
+    LDA.b $28
+    AND.w #$1000
+    STA.b $28
+    LDX.w #$0480
+    STZ.b $1E,x
+    STZ.b $20,x
+    STZ.b $22,x
+    STZ.b $24,x
+tr9:
+    LDA.b $9C
+    AND.w #$0080
+    BEQ tr7
+    LDA.b $9C
+    AND.w #$FF7F
+    STA.b $9C
+    LDA.b $28
+    AND.w #$C0F0
+    STA.l $7FE9E4
+    LDA.w #$0000
+    STA.l $7FE9E6
+tr7:
+    LDA.l $7FE9E4
+    BEQ tr8
+    AND.b $20
+    CMP.l $7FE9E4
+    BNE tr6
+    LDA.l $7FE9E6
+    INC
+    STA.l $7FE9E6
+    CMP.w #$000F
+    BCC tr8
+    LDA.w #$0000
+    STA.l $7FE9E4
+    LDA.b $9C
+    ORA.w #$0080
+    STA.b $9C
+    BRA tr8
+tr6:
+    LDA.w #$0000
+    STA.l $7FE9E4
+    LDX.w #$0480
+    LDA.b $18,x
+    CMP.w #$0046
+    BCS tr8
+    JSR mini
+tr8:
+    LDX.w #$0480
+    RTL
+mini:
+    LDA.w $0D20
+    BEQ lj1
+    JMP mi9
+lj1:
+    JSR ocupa
+    BEQ lj2
+    JMP mi9
+lj2:
+    LDA.l $7FE9E0
+    BNE lj3
+    JMP mi9
+lj3:
+    CMP.w #$0006
+    BCC lj4
+    JMP mi9
+lj4:
+    CMP.w #$0004
+    BNE mi1
+    LDA.w $0498
+    CMP.w #$0008
+    BCS mi9
+mi1:
+    LDA.l $7FE9E0
+    ASL
+    TAX
+    db $BF
+    db $B5,$D9,$85
+    STA.b $00
+    SED
+    SEC
+    LDA.b $A2
+    SBC.b $00
+    CLD
+    BMI mi9
+    STA.b $A2
+    STZ.w $0600
+    STZ.w $0660
+    STZ.w $06C0
+    STZ.w $0720
+    STZ.w $0780
+    STZ.w $07E0
+    STZ.w $0840
+    STZ.w $08A0
+    STZ.w $0900
+    db $BF
+    db $C1,$D9,$85
+    LDX.w #$0D20
+    JSR novo
+    LDA.b $00,x
+    CMP.w #$0006
+    BNE i2
+    LDA.b $16,x
+    SEC
+    SBC.w #$0010
+    STA.b $16,x
+    LDA.w #$0002
+    STA.b $18,x
+    LDA.w #$0003
+    STA.b $1E,x
+    STA.b $26,x
+    RTS
+i2:
+    CMP.w #$0007
+    BNE i5
+    LDA.b $16,x
+    SEC
+    SBC.w #$0020
+    STA.b $16,x
+    STA.b $26,x
+    LDA.w #$FFE0
+    BRA frente
+i5:
+    CMP.w #$0005
+    BNE mi9
+    LDA.w #$0018
+    BRA frente
+mi9:
+    RTS
+tcpeq:
+    db $00,$00
+    ORA ($00,x)
+    ORA $00,s
+    ORA ($00,x)
+    db $02,$00
+    db $08,$00
+ttipo:
+    db $00,$00
+    ASL.b $00
+    ORA [$00]
+    db $08,$00
+    ORA.b #$00
+    ORA.b $00
+tpeq:
+    BRA tpeq_1
+tpeq_1:
+    db $60,$01
+    db $20,$00
+    db $40,$00
+    db $60,$00
+frente:
+    STA.b $00
+    LDA.b $20,x
+    BEQ fr1
+    LDA.w #$0000
+    SEC
+    SBC.b $00
+    STA.b $00
+fr1:
+    LDA.b $12,x
+    CLC
+    ADC.b $00
+    STA.b $12,x
+    RTS
+arma:
+    LDA.w $0D20
+    CMP.w #$0005
+    BCS ar1
+    RTL
+ar1:
+    LDX.w #$0D20
+    LDA.b $00,x
+    SEC
+    SBC.w #$0005
+    ASL
+    PHX
+    TAX
+    db $BF
+    db $CD,$D9,$85
+    CLC
+    ADC.w #$FCED
+    TAX
+    LDY.w #$D360
+    LDA.w #$001F
+    PHB
+    MVN $7E,$A9
+    PLB
+    PLX
+    LDA.w $0D1E
+    AND.w #$000F
+    BNE a1
+    LDA.w #$FFFF
+    STA.b $24,x
+a1:
+    LDA.b $00,x
+    CMP.w #$0006
+    BNE nd6
+    JMP gato
+nd6:
+    CMP.w #$0007
+    BNE nd7
+    JMP drag
+nd7:
+    CMP.w #$0008
+    BNE nd8
+    JMP tart
+nd8:
+    CMP.w #$0009
+    BNE nd9
+    JMP asas
+nd9:
+    JMP bone
+fim:
+    STZ.b $00,x
+    STZ.b $A6
+sai:
+    LDX.w #$0480
+    RTL
+mostra:
+    STA.b $00
+    PHX
+    ASL
+    TAX
+    db $BF
+    db $23,$DF,$85
+    STA.b $02
+    db $BF
+    db $ED,$DF,$85
+    STA.b $04
+    PLX
+    LDA.b $02
+    STA.b $02,x
+    LDA.w #$00A9
+    STA.b $04,x
+    LDA.b $00
+    CMP.b $24,x
+    BEQ mo1
+    STA.b $24,x
+    LDA.b $04
+    STA.b $06,x
+mo1:
+    RTS
+bate:
+    PHX
+    STA.w $1EF4
+    LDA.w #$0001
+    STA.w $1EC0
+    STZ.w $1EFC
+    LDX.w #$1EC0
+    JSL $83DAC7
+    PLX
+    RTS
+fora:
+    LDA.b $12,x
+    SEC
+    SBC.w $1DB4
+    CLC
+    ADC.w #$0040
+    CMP.w #$0180
+    BCS foras
+    LDA.w #$0001
+    RTS
+foras:
+    LDA.w #$0000
+    RTS
+addv_85DAA6:
+    STA.b $00
+    XBA
+    AND.w #$00FF
+    CMP.w #$0080
+    BCC av1_85DAB4
+    ORA.w #$FF00
+av1_85DAB4:
+    STA.b $02
+    LDA.b $00
+    XBA
+    AND.w #$FF00
+    CLC
+    ADC.b $10,x
+    STA.b $10,x
+    LDA.b $12,x
+    ADC.b $02
+    STA.b $12,x
+    RTS
+drag:
+    INC.b $1C,x
+    LDA.b $0A,x
+    AND.w #$FFFE
+    STA.b $0A,x
+    LDA.b $1C,x
+    CMP.w #$0009
+    BCS d1
+    AND.w #$0001
+    ORA.b $0A,x
+    STA.b $0A,x
+    BRA d4
+d1:
+    LDA.b $1E,x
+    CMP.w #$0300
+    BCS d2
+    CLC
+    ADC.w #$0040
+    STA.b $1E,x
+d2:
+    LDA.b $20,x
+    BEQ d3
+    LDA.w #$0000
+    SEC
+    SBC.b $1E,x
+    BRA d31
+d3:
+    LDA.b $1E,x
+d31:
+    JSR addv_85DAA6
+d4:
+    LDA.b $1C,x
+    AND.w #$003F
+    ASL
+    PHX
+    TAX
+    db $BF
+    db $A3,$DE,$85
+    PLX
+    CLC
+    ADC.b $26,x
+    STA.b $16,x
+    LDA.b $1C,x
+    AND.w #$003F
+    CMP.w #$0001
+    BNE d5
+    PHX
+    LDA.w #$000B
+    JSL $80A6E8
+    PLX
+d5:
+    LDA.b $1C,x
+madrag:
+    CMP.w #$0012
+    BCC nadrag
+    SEC
+    SBC.w #$0012
+    BRA madrag
+nadrag:
+    PHX
+    TAX
+    db $BF
+    db $D8,$E0,$85
+    AND.w #$00FF
+    PLX
+    JSR mostra
+    LDA.b $12,x
+    STA.b $18
+    LDA.b $16,x
+    CLC
+    ADC.w #$0020
+    STA.b $1A
+    LDA.w #$0030
+    STA.b $1C
+    LDA.w #$0040
+    STA.b $1E
+    LDA.w #$002A
+    JSR bate
+    JSR fora
+    BNE d9
+    JMP fim
+d9:
+    JMP sai
+tart:
+    INC.b $1C,x
+    LDA.b $1C,x
+    CMP.w #$00B4
+    BCC t1
+    JMP fim
+t1:
+    LDA.w $0492
+    STA.b $12,x
+    LDA.w $0496
+    STA.b $16,x
+    LDA.w #$000C
+    JSR mostra
+    JMP sai
+asas:
+    INC.b $1C,x
+    LDA.b $1C,x
+    CMP.w #$004D
+    BCS w0
+    LDA.w $0498
+    CMP.w #$0008
+    BCC w1
+    AND.w #$FFFE
+    CMP.w #$005C
+    BEQ w1
+w0:
+    JMP fim
+w1:
+    LDA.w $0492
+    STA.b $12,x
+    LDA.w #$0024
+    STA.b $00
+    LDA.w $0498
+    CMP.w #$0002
+    BCC w11
+    CMP.w #$0008
+    BCS w11
+    LDA.w #$0014
+    STA.b $00
+w11:
+    LDA.w $0496
+    SEC
+    SBC.b $00
+    STA.b $16,x
+    LDA.b $1C,x
+    CMP.w #$0011
+    BCS w2
+    DEC
+    PHX
+    TAX
+    db $BF
+    db $0A,$E1,$85
+    AND.w #$00FF
+    PLX
+    BRA w3
+w2:
+    LDA.b $1C,x
+maasa:
+    CMP.w #$001E
+    BCC naasa
+    SEC
+    SBC.w #$001E
+    BRA maasa
+naasa:
+    PHX
+    TAX
+    db $BF
+    db $EB,$E0,$85
+    AND.w #$00FF
+    PLX
+w3:
+    JSR mostra
+    LDA.b $12,x
+    STA.b $18
+    LDA.b $16,x
+    CLC
+    ADC.w #$0014
+    STA.b $1A
+    LDA.w #$0060
+    STA.b $1C
+    LDA.w #$0050
+    STA.b $1E
+    LDA.w #$0020
+    JSR bate
+    JMP sai
+bone:
+    INC.b $1C,x
+    LDA.b $18,x
+    BNE b1
+    LDA.b $1C,x
+    AND.w #$0001
+    BEQ b01
+    LDA.b $1C,x
+mafant:
+    CMP.w #$000A
+    BCC nafant
+    SEC
+    SBC.w #$000A
+    BRA mafant
+nafant:
+    PHX
+    TAX
+    db $BF
+    db $30,$E1,$85
+    AND.w #$00FF
+    PLX
+    BRA b02
+b01:
+    LDA.w #$001E
+b02:
+    JSR mostra
+    LDA.b $1C,x
+    CMP.w #$000B
+    BCS b03
+    JMP sai
+b03:
+    INC.b $18,x
+    STZ.b $1C,x
+    JMP sai
+b1:
+    CMP.w #$0001
+    BEQ b10
+    JMP b3
+b10:
+    LDA.b $1C,x
+    CMP.w #$000F
+    BCS b2
+    LDA.b $20,x
+    BEQ b11
+    LDA.w #$FCC0
+    BRA b12
+b11:
+    LDA.w #$0340
+b12:
+    JSR addv_85DAA6
+    LDA.b $1C,x
+maand:
+    CMP.w #$0006
+    BCC naand
+    SEC
+    SBC.w #$0006
+    BRA maand
+naand:
+    PHX
+    TAX
+    db $BF
+    db $1B,$E1,$85
+    AND.w #$00FF
+    PLX
+    BRA b22
+b2:
+    LDA.b $1C,x
+mabat:
+    CMP.w #$000D
+    BCC nabat
+    SEC
+    SBC.w #$000D
+    BRA mabat
+nabat:
+    PHX
+    TAX
+    db $BF
+    db $22,$E1,$85
+    AND.w #$00FF
+    PLX
+b22:
+    JSR mostra
+    LDA.w #$0018
+    STA.b $00
+    LDA.b $20,x
+    BEQ b23
+    LDA.w #$FFE8
+    STA.b $00
+b23:
+    LDA.b $12,x
+    CLC
+    ADC.b $00
+    STA.b $18
+    LDA.b $16,x
+    CLC
+    ADC.w #$0010
+    STA.b $1A
+    LDA.w #$0030
+    STA.b $1C
+    STA.b $1E
+    LDA.w #$0012
+    JSR bate
+    LDA.b $1C,x
+    CMP.w #$004C
+    BCS b24
+    JMP sai
+b24:
+    INC.b $18,x
+    STZ.b $1C,x
+    JMP sai
+b3:
+    LDA.w #$001E
+    JSR mostra
+    LDA.b $1C,x
+    CMP.w #$0020
+    BCC b31
+    JMP fim
+b31:
+    LDA.b $0A,x
+    AND.w #$FFFE
+    STA.b $0A,x
+    LDA.b $1C,x
+    CMP.w #$0010
+    BCC b39
+    AND.w #$0001
+    ORA.b $0A,x
+    STA.b $0A,x
+b39:
+    JMP sai
+gato:
+    INC.b $1A,x
+    LDA.b $1A,x
+    CMP.w #$00F0
+    BCC g00
+    JMP fim
+g00:
+    LDA.b $1C,x
+magato:
+    CMP.w #$0020
+    BCC nagato
+    SEC
+    SBC.w #$0020
+    BRA magato
+nagato:
+    PHX
+    TAX
+    db $BF
+    db $B7,$E0,$85
+    AND.w #$00FF
+    PLX
+    JSR mostra
+    INC.b $1C,x
+    LDA.b $1C,x
+    CMP.w #$0020
+    BCC g02
+    STZ.b $1C,x
+g02:
+    LDA.b $20,x
+    BNE gl
+    LDA.b $1E,x
+    BRA gm
+gl:
+    LDA.b $1E,x
+    EOR.w #$FFFF
+    INC
+gm:
+    STA.b $0C
+    CLC
+    ADC.b $12,x
+    STA.b $12,x
+    LDA.b $18,x
+    CMP.w #$0001
+    BNE j1
+    JMP grun
+j1:
+    INC.b $22,x
+    LDA.b $22,x
+    CMP.w #$0005
+    BNE ga1
+    LDA.w #$0004
+    STA.b $22,x
+ga1:
+    LDA.b $16,x
+    CLC
+    ADC.b $22,x
+    STA.b $16,x
+    LDA.b $18,x
+    CMP.w #$0004
+    BNE ga2_85DD78
+    DEC.b $26,x
+    BEQ gsj
+    JMP gsai
+gsj:
+    JMP fim
+ga2_85DD78:
+    LDA.b $22,x
+    BPL j4
+    JMP gwall
+j4:
+    LDA.b $16,x
+    JSR piso
+    BNE j5
+    JMP gwall
+j5:
+    JSR sobe
+    LDA.w #$0001
+    STA.b $18,x
+    LDA.w #$0003
+    STA.b $1E,x
+    STZ.b $22,x
+    JMP gwall
+grun:
+    LDA.b $16,x
+    JSR piso
+    BNE gr1
+    LDA.b $16,x
+    CLC
+    ADC.w #$0008
+    JSR piso
+    BNE gr2
+    JMP gpulo
+gr2:
+    LDA.b $16,x
+    CLC
+    ADC.w #$0004
+    STA.b $16,x
+    JMP gwall
+gr1:
+    JSR sobe
+    JMP gwall
+gpulo:
+    LDA.w #$FFF8
+    STA.b $22,x
+    LDA.w #$0002
+    STA.b $18,x
+gwall:
+    LDA.b $0C
+    BMI gw1
+    LDA.w #$000A
+    BRA gw2
+gw1:
+    LDA.w #$FFF6
+gw2:
+    CLC
+    ADC.b $12,x
+    JSR muro
+    BNE ghit
+    STZ.b $26,x
+    JMP gbate
+ghit:
+    LDA.b $1E,x
+    BPL j9
+    JMP gsai
+j9:
+    LDA.b $12,x
+    STA.b $18
+    LDA.b $16,x
+    STA.b $1A
+    LDA.w #$0020
+    STA.b $1C
+    STA.b $1E
+    STZ.w $0D0A
+    LDA.w #$000F
+    JSR bate
+    LDA.w $0D0A
+    BNE gbate
+    JMP gsai
+gbate:
+    LDA.w #$FFFD
+    STA.b $1E,x
+    LDA.w #$FFF8
+    STA.b $22,x
+    LDA.b $26,x
+    BEQ gb1
+    DEC.b $26,x
+    LDA.w #$0003
+    STA.b $18,x
+    JMP sai
+gb1:
+    LDA.w #$0004
+    STA.b $18,x
+    LDA.w #$0014
+    STA.b $26,x
+    JMP sai
+gsai:
+    JSR fora
+    BEQ gsf
+    LDA.b $16,x
+    SEC
+    SBC.w $1DB6
+    BMI gsv
+    CMP.w #$0118
+    BCS gsf
+gsv:
+    JMP sai
+gsf:
+    JMP fim
+piso:
+    STA.b $00
+    LDA.b $16,x
+    PHA
+    LDA.b $00
+    STA.b $16,x
+    JSL $848766
+    STA.b $00
+    PLA
+    STA.b $16,x
+    LDA.b $00
+    RTS
+sobe:
+    LDA.w #$0010
+    STA.b $06
+so1:
+    LDA.b $16,x
+    DEC
+    JSR piso
+    BEQ so2
+    DEC.b $16,x
+    DEC.b $06
+    BNE so1
+so2:
+    RTS
+muro:
+    STA.b $00
+    PHX
+    LDA.b $16,x
+    SEC
+    SBC.w #$0008
+    TAY
+    LDX.b $00
+    JSL $80E5B7
+    TAX
+    LDA.l $81CF7E,x
+    AND.w #$00FF
+    PLX
+    CMP.w #$0002
+    RTS
+escudo:
+    LDA.w $0D20
+    CMP.w #$0008
+    BNE es1
+    JML $83D87C
+es1:
+    LDA.b $30,x
+    STA.w $04B8
+    JML $83D907
+seno:
+    db $00,$00
+    db $FE,$FF
+    db $FB,$FF
+    db $F9,$FF
+    SBC [$FF],y
+    SBC.b $FF,x
+    SBC ($FF,s),y
+    SBC ($FF),y
+    db $EF,$FF
+    db $ED,$FF
+    db $EC,$FF
+    db $EB,$FF
+    db $EA,$FF
+    SBC.b #$FF
+    db $E8,$FF
+    db $E8,$FF
+    db $E8,$FF
+    db $E8,$FF
+    db $E8,$FF
+    db $E9,$FF
+    db $EA,$FF
+    db $EB,$FF
+    db $EC,$FF
+    db $ED,$FF
+    db $EF,$FF
+    db $F1,$FF
+    db $F3,$FF
+    db $F5,$FF
+    db $F7,$FF
+    db $F9,$FF
+    db $FB,$FF
+    db $FE,$FF
+    db $00,$00
+    db $02,$00
+    db $05,$00
+    db $07,$00
+    db $09,$00
+    db $0B,$00
+    db $0D,$00
+    db $0F,$00
+    db $11,$00
+    db $13,$00
+    db $14,$00
+    db $15,$00
+    db $16,$00
+    db $17,$00
+    db $18,$00
+    db $18,$00
+    db $18,$00
+    db $18,$00
+    db $18,$00
+    ORA [$00],y
+    ASL.b $00,x
+    ORA.b $00,x
+    TRB.b $00
+    ORA ($00,s),y
+    ORA ($00),y
+    db $0F,$00
+    db $0D,$00
+    db $0B,$00
+    ORA.b #$00
+    ORA [$00]
+    ORA.b $00
+    db $02,$00
+foam:
+    db $A0,$E6
+    db $BD,$E6
+    db $D2,$E6
+    db $DF,$E6
+    db $F8,$E6
+    db $15,$E7
+    db $7E,$E7
+    db $FF,$E7
+    db $44,$E8
+    db $79,$E8
+    db $A6,$E8
+    db $DF,$E8
+    db $18,$E9
+    db $31,$E9
+    db $8A,$E9
+    db $E3,$E9
+    db $54,$EA
+    db $AD,$EA
+    db $1E,$EB
+    db $77,$EB
+    db $88,$EB
+    db $A9,$EB
+    db $F2,$EB
+    db $0B,$EC
+    db $24,$EC
+    db $45,$EC
+    db $66,$EC
+    db $87,$EC
+    db $A8,$EC
+    db $C5,$EC
+    db $DE,$EC
+    db $FB,$EC
+    db $18,$ED
+    db $3D,$ED
+    db $B2,$ED
+    db $13,$EE
+    db $74,$EE
+    db $D5,$EE
+    db $2E,$EF
+    db $8F,$EF
+    db $C0,$EF
+    db $F1,$EF
+    db $22,$F0
+    db $2B,$F0
+    db $34,$F0
+    db $3D,$F0
+    db $46,$F0
+    db $AB,$F0
+    db $4C,$F1
+    db $C9,$F1
+    db $3A,$F2
+    db $AB,$F2
+    db $28,$F3
+    db $5D,$F3
+    db $92,$F3
+    db $C7,$F3
+    db $FC,$F3
+    db $0D,$F4
+    db $2E,$F4
+    db $5F,$F4
+    db $C8,$F4
+    db $F5,$F4
+    db $2E,$F5
+    db $67,$F5
+    db $94,$F5
+    db $C1,$F5
+    db $EE,$F5
+    db $1B,$F6
+    db $48,$F6
+    db $81,$F6
+    db $AE,$F6
+    db $E7,$F6
+    db $20,$F7
+    db $4D,$F7
+    db $86,$F7
+    db $B3,$F7
+    db $E0,$F7
+    db $0D,$F8
+    db $26,$F8
+    db $43,$F8
+    db $5C,$F8
+    db $79,$F8
+    db $92,$F8
+    db $AF,$F8
+    db $C8,$F8
+    db $E5,$F8
+    db $4E,$F9
+    db $93,$F9
+    db $B4,$F9
+    db $C9,$F9
+    db $2A,$FA
+    db $63,$FA
+    db $88,$FA
+    db $95,$FA
+    db $1A,$FB
+    db $5F,$FB
+    db $88,$FB
+    db $9D,$FB
+    db $FA,$FB
+    db $3F,$FC
+    db $60,$FC
+fdma:
+    db $69,$C9
+    db $79,$C9
+    db $89,$C9
+    db $99,$C9
+    db $A9,$C9
+    db $B9,$C9
+    db $C9,$C9
+    db $D9,$C9
+    db $E9,$C9
+    db $F9,$C9
+    db $09,$CA
+    db $19,$CA
+    db $29,$CA
+    db $39,$CA
+    db $49,$CA
+    db $59,$CA
+    db $69,$CA
+    db $79,$CA
+    db $89,$CA
+    db $99,$CA
+    db $A9,$CA
+    db $B9,$CA
+    db $C9,$CA
+    db $D9,$CA
+    db $E9,$CA
+    db $F9,$CA
+    db $09,$CB
+    db $19,$CB
+    db $29,$CB
+    db $39,$CB
+    db $49,$CB
+    db $59,$CB
+    db $69,$CB
+    db $79,$CB
+    db $A5,$CB
+    db $C3,$CB
+    db $EF,$CB
+    db $0D,$CC
+    db $32,$CC
+    db $50,$CC
+    db $60,$CC
+    db $70,$CC
+    db $80,$CC
+    db $90,$CC
+    db $A0,$CC
+    db $B0,$CC
+    db $C0,$CC
+    db $DE,$CC
+    db $FC,$CC
+    db $1A,$CD
+    db $38,$CD
+    db $56,$CD
+    db $74,$CD
+    db $84,$CD
+    db $94,$CD
+    db $A4,$CD
+    db $B4,$CD
+    db $C4,$CD
+    db $D4,$CD
+    db $E4,$CD
+    db $10,$CE
+    db $20,$CE
+    db $30,$CE
+    db $40,$CE
+    db $50,$CE
+    db $60,$CE
+    db $70,$CE
+    db $80,$CE
+    db $90,$CE
+    db $A0,$CE
+    db $B0,$CE
+    db $C0,$CE
+    db $D0,$CE
+    db $E0,$CE
+    db $F0,$CE
+    db $00,$CF
+    db $10,$CF
+    db $20,$CF
+    db $20,$CF
+    db $20,$CF
+    db $20,$CF
+    db $20,$CF
+    db $20,$CF
+    db $20,$CF
+    db $20,$CF
+    db $4C,$CF
+    db $78,$CF
+    db $96,$CF
+    db $A6,$CF
+    db $B6,$CF
+    db $E2,$CF
+    db $00,$D0
+    db $10,$D0
+    db $20,$D0
+    db $4C,$D0
+    db $6A,$D0
+    db $7A,$D0
+    db $8A,$D0
+    db $B6,$D0
+    db $D4,$D0
+    db $E4,$D0
+agato:
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$01,$01,$02
+    db $02,$02,$02,$02,$02,$03,$03,$03,$03,$04,$04,$04,$04,$04,$04,$04
+    db $00
+adrag:
+    db $05,$05,$05,$05,$06,$06,$07,$08,$09,$0A,$0A,$0B,$0B,$0B,$0B,$08
+    db $07,$06,$00
+aasa:
+    db $0D,$0D,$0D,$0E,$0E,$0E,$0F,$0F,$0F,$10,$10,$10,$11,$11,$11,$12
+    db $12,$12,$0D,$0D,$0D,$0E,$0E,$0E,$0F,$0F,$0F,$10,$10,$10,$00
+acres:
+    db $13,$13,$13,$13,$14,$14,$14,$14,$15,$15,$15,$15,$0D,$0D,$0D,$0D
+    db $00
+aand:
+    db $1C,$1C,$1C,$1D,$1D,$1D,$00
+abat:
+    ASL.b $16,x
+    ORA [$17],y
+    CLC
+    CLC
+    ORA.w $1B1A,y
+    TCS
+    INC
+    ORA.w $0019,y
+afant:
+    ORA.l $1F1F1F,x
+    ORA.l $202020,x
+    JSR $0020
+pode:
+    LDA.w $0D80
+    BNE nao
+    LDA.w $0600
+    CMP.w #$000A
+    BCS nao
+    LDA.l $7FE9E0
+    STA.l $7FE9E2
+    CMP.w #$0005
+    BEQ bonk
+    LDA.b $18,x
+    AND.w #$FFFE
+    CMP.w #$0088
+    BEQ nao
+    JSR custo
+    SED
+    SEC
+    LDA.b $A2
+    SBC.b $00
+    CLD
+    BMI nao
+    JML $84CB81
+nao:
+    JML $84CAF3
+bonk:
+    LDA.w $0D20
+    CMP.w #$0005
+    BEQ nao
+    JSR custo
+    SED
+    SEC
+    LDA.b $A2
+    SBC.b $00
+    CLD
+    BMI nao
+    STA.b $A2
+    STZ.w $0600
+    STZ.w $0660
+    STZ.w $06C0
+    STZ.w $0720
+    STZ.w $0780
+    STZ.w $07E0
+    STZ.w $0840
+    STZ.w $08A0
+    STZ.w $0900
+    PHX
+    LDX.w #$0D20
+    LDA.w #$0005
+    JSR novo
+    LDA.w #$0018
+    JSR adiante
+    PLX
+    BRA nao
+novo:
+    db $95,$00
+    db $74,$02
+    db $74,$04
+    db $74,$06
+    db $74,$08
+    db $74,$0A
+    db $74,$0C
+    db $74,$10
+    db $74,$14
+    db $74,$18
+    db $74,$1A
+    db $74,$1C
+    db $74,$1E
+    db $74,$22
+    db $74,$26
+    LDA.w #$FFFF
+    STA.b $24,x
+    LDA.w $048E
+    STA.b $0E,x
+    LDA.w $0492
+    STA.b $12,x
+    LDA.w $0496
+    STA.b $16,x
+    LDA.w $048A
+    AND.w #$0040
+    LSR
+    LSR
+    LSR
+    LSR
+    LSR
+    LSR
+    STA.b $20,x
+    BEQ nv1
+    LDA.w #$0040
+    STA.b $0A,x
+nv1:
+    RTS
+adiante:
+    STA.b $00
+    LDA.b $20,x
+    BEQ ad1
+    LDA.w #$0000
+    SEC
+    SBC.b $00
+    STA.b $00
+ad1:
+    LDA.b $12,x
+    CLC
+    ADC.b $00
+    STA.b $12,x
+    RTS
+solta:
+    PHX
+    PHY
+    STZ.w $0D20
+    LDA.w #$0000
+    STA.l $7FE9E8
+    LDX.w #$0B40
+so4:
+    STZ.b $00,x
+    JSR prox
+    BCC so4
+    LDX.w #$0D80
+    LDA.l $7FE9E2
+    JSR novo
+    LDA.b $00,x
+    CMP.w #$0003
+    BNE so5
+    LDA.w #$004A
+    JSR adiante
+    LDA.b $16,x
+    SEC
+    SBC.w #$0028
+    STA.b $16,x
+    BRA so9
+so5:
+    CMP.w #$0004
+    BNE so6
+    LDA.w #$FFE8
+    JSR adiante
+    BRA so9
+so6:
+    CMP.w #$0002
+    BNE so9
+    LDA.b $16,x
+    SEC
+    SBC.w #$0038
+    STA.b $16,x
+    LDA.b $20,x
+    ASL
+    ASL
+    ASL
+    ASL
+    STA.b $1E,x
+    LDA.w #$0001
+    STA.b $00
+    LDX.w #$0B40
+so7:
+    LDA.w #$0011
+    STA.b $00,x
+    STZ.b $02,x
+    STZ.b $06,x
+    STZ.b $1C,x
+    LDA.w #$0001
+    STA.b $0A,x
+    LDA.w $048E
+    STA.b $0E,x
+    STZ.b $0C,x
+    STZ.b $08,x
+    LDA.w #$FFFF
+    STA.b $24,x
+    LDA.b $00
+    STA.b $26,x
+    CPX.w #$0DE0
+    BEQ so8
+    INC.b $00
+so8:
+    JSR prox
+    BCC so7
+so9:
+    LDX.w #$0DE0
+    LDA.w #$0014
+    JSR novo
+    STZ.b $0A,x
+    LDA.b $16,x
+    SEC
+    SBC.w #$0018
+    STA.b $16,x
+    PLY
+    PLX
+    RTL
+prox:
+    TXA
+    CLC
+    ADC.w #$0060
+    CMP.w #$0CC0
+    BNE px1
+    LDA.w #$0DE0
+px1:
+    TAX
+    CPX.w #$0F60
+    RTS
+suma:
+    PHB
+    INC.w $0D1E
+    LDX.w #$0B40
+sm1:
+    LDA.b $00,x
+    CMP.w #$0010
+    BCC sm2
+    PHX
+    JSR satel
+    PLX
+sm2:
+    JSR prox
+    BCC sm1
+    LDA.w $0D80
+    BNE sm3v
+    PLB
+    LDX.w #$0480
+    RTL
+sm3v:
+    JSR vezi
+sm3:
+    LDX.w #$0D80
+    LDA.w $0DE0
+    CMP.w #$0014
+    BNE sm31
+    LDA.b $00,x
+    CLC
+    ADC.w #$0006
+    ASL
+    ASL
+    ASL
+    ASL
+    ASL
+    CLC
+    ADC.w #$FCED
+    TAX
+    LDY.w #$D360
+    LDA.w #$001F
+    MVN $7E,$A9
+    JMP saic
+sm31:
+    LDA.b $00,x
+    CMP.w #$0003
+    BEQ sm4
+    CMP.w #$0002
+    BEQ sm4d
+    DEC
+    BRA sm5
+sm4d:
+    LDA.w #$0006
+    BRA sm5
+sm4:
+    LDA.w #$0005
+sm5:
+    ASL
+    ASL
+    ASL
+    ASL
+    ASL
+    CLC
+    ADC.w #$FCED
+    PHX
+    TAX
+    LDY.w #$D360
+    LDA.w #$001F
+    MVN $7E,$A9
+    PLX
+    PLB
+    PHB
+    LDA.b $00,x
+    CMP.w #$0003
+    BNE sm6
+    LDA.b $22,x
+    ASL
+    STA.b $00
+    ASL
+    ASL
+    CLC
+    ADC.b $00
+    CLC
+    ADC.w #$FFC0
+    PHX
+    TAX
+    LDY.w #$D376
+    LDA.w #$0009
+    MVN $7E,$A2
+    PLX
+    PLB
+    PHB
+sm6:
+    INC.b $1A,x
+    INC.b $1C,x
+    LDA.b $00,x
+    CMP.w #$0001
+    BNE sm7
+    JMP tigre
+sm7:
+    CMP.w #$0002
+    BNE sm8
+    JMP dragao
+sm8:
+    CMP.w #$0003
+    BNE sm9
+    JMP tartc
+sm9:
+    JMP ave
+fimc:
+    STZ.w $0D80
+    STZ.b $A6
+    LDX.w #$0B40
+fc1:
+    LDA.b $00,x
+    CMP.w #$0010
+    BCC fc2
+    STZ.b $00,x
+fc2:
+    JSR prox
+    BCC fc1
+    JSR volta
+saic:
+    PLB
+    LDX.w #$0480
+    RTL
+tigre:
+    LDA.b $18,x
+    CMP.w #$0004
+    BEQ ti4
+    LDA.b $1A,x
+    CMP.w #$012C
+    BCS tisai
+    LDA.w $048A
+    AND.w #$0040
+    LSR
+    LSR
+    LSR
+    LSR
+    LSR
+    LSR
+    CMP.b $20,x
+    BNE tisai
+    LDA.w $0492
+    STA.b $12,x
+    LDA.w $0496
+    STA.b $16,x
+    LDA.b $0A,x
+    AND.w #$FFFE
+    STA.b $0A,x
+    LDA.b $1C,x
+    CMP.w #$0008
+    BCS pk0
+    AND.w #$0001
+    ORA.b $0A,x
+    STA.b $0A,x
+pk0:
+    BRA ti2
+tisai:
+    LDA.w #$0004
+    STA.b $18,x
+    STZ.b $1C,x
+ti4:
+    LDA.w #$0004
+    JSR adiante
+    LDA.b $0A,x
+    AND.w #$FFFE
+    STA.b $0A,x
+    LDA.b $1C,x
+    CMP.w #$0010
+    BCS pk1
+    AND.w #$0001
+    ORA.b $0A,x
+    STA.b $0A,x
+pk1:
+    LDA.b $1C,x
+    CMP.w #$0008
+    BCC ti2
+    LDA.b $1A,x
+    CMP.w #$012C
+    BCC ti5
+    JMP fimc
+ti5:
+    STZ.b $18,x
+    STZ.b $1C,x
+    LDA.w $048A
+    AND.w #$0040
+    LSR
+    LSR
+    LSR
+    LSR
+    LSR
+    LSR
+    STA.b $20,x
+    ASL
+    ASL
+    ASL
+    ASL
+    ASL
+    ASL
+    STA.b $0A,x
+ti2:
+    LDA.b $28
+    AND.w #$4000
+    BEQ ti3
+    LDA.w $0DE0
+    BNE ti3
+    PHX
+    LDX.w #$0DE0
+    LDA.w #$0010
+    JSR novo
+    LDA.w #$000B
+    JSL $80A6E8
+    PLX
+ti3:
+    LDA.w $0DE0
+    BEQ tig
+    LDA.w $0DFA
+    CMP.w #$0009
+    BCC tir
+tig:
+    LDA.b $1A,x
+matig:
+    CMP.w #$0028
+    BCC natig
+    SEC
+    SBC.w #$0028
+    BRA matig
+natig:
+    PHX
+    TAX
+    db $BF
+    db $42,$EC,$85
+    AND.w #$00FF
+    PLX
+    BRA ti6
+tir:
+    LDA.b $1A,x
+matir:
+    CMP.w #$0028
+    BCC natir
+    SEC
+    SBC.w #$0028
+    BRA matir
+natir:
+    PHX
+    TAX
+    db $BF
+    db $6B,$EC,$85
+    AND.w #$00FF
+    PLX
+ti6:
+    JSR mostrac
+    JMP saic
+dragao:
+    LDA.b $1A,x
+    CMP.w #$012C
+    BCS dr3
+    LDA.b $1A,x
+    AND.w #$0001
+    BNE dr2
+    JSR alvo
+    JSR vira
+dr2:
+    BRA lj6
+dr3:
+    LDA.b $12,x
+    SEC
+    SBC.w $1DB4
+    CLC
+    ADC.w #$0100
+    CMP.w #$0300
+    BCC lj5
+    JMP drf
+lj5:
+    LDA.b $16,x
+    SEC
+    SBC.w $1DB6
+    CLC
+    ADC.w #$0100
+    CMP.w #$02E0
+    BCC lj6
+    JMP drf
+lj6:
+    LDA.w #$0010
+    STA.b $0C
+    LDA.b $1E,x
+    JSR anda
+    LDA.w #$0004
+    STA.b $0C
+    LDA.b $1E,x
+    JSR anda
+    LDA.b $1A,x
+    AND.w #$003F
+    ASL
+    ASL
+    STA.b $00
+    LDA.b $12,x
+    STA.b $02
+    LDA.b $16,x
+    STA.b $04
+    PHX
+    LDX.b $00
+    LDA.b $02
+    STA.l $7FEA00,x
+    LDA.b $04
+    STA.l $7FEA02,x
+    PLX
+    LDA.b $0A,x
+    AND.w #$FFFE
+    STA.b $0A,x
+    LDA.b $1C,x
+    CMP.w #$0010
+    BCS pk2
+    AND.w #$0001
+    ORA.b $0A,x
+    STA.b $0A,x
+pk2:
+    LDA.b $1E,x
+    CLC
+    ADC.w #$0008
+    AND.w #$001F
+    CMP.w #$0011
+    BCC dr5
+    SBC.w #$0010
+    STA.b $00
+    LDA.b $0A,x
+    ORA.w #$00C0
+    STA.b $0A,x
+    LDA.b $00
+    BRA dr6
+dr5:
+    STA.b $00
+    LDA.b $0A,x
+    AND.w #$FF3F
+    STA.b $0A,x
+    LDA.b $00
+dr6:
+    CLC
+    ADC.w #$003C
+    JSR mostrac
+    LDA.b $12,x
+    STA.b $18
+    LDA.b $16,x
+    CLC
+    ADC.w #$0018
+    STA.b $1A
+    LDA.w #$0030
+    STA.b $1C
+    STA.b $1E
+    LDA.w #$0018
+    JSR bate
+    JMP saic
+drf:
+    JMP fimc
+tartc:
+    LDA.b $1A,x
+    AND.w #$0003
+    BNE tg9
+    INC.b $22,x
+    LDA.b $22,x
+    CMP.w #$0005
+    BCC tg9
+    STZ.b $22,x
+tg9:
+    LDA.b $18,x
+    CMP.w #$0001
+    BEQ tc1
+    CMP.w #$0002
+    BEQ tc3
+    CMP.w #$0003
+    BNE tc0
+    JMP tc4
+tc0:
+    LDA.b $0A,x
+    AND.w #$FFFE
+    STA.b $0A,x
+    LDA.b $1C,x
+    CMP.w #$0010
+    BCS pk3
+    AND.w #$0001
+    ORA.b $0A,x
+    STA.b $0A,x
+pk3:
+    LDA.b $1C,x
+    CMP.w #$0010
+    BCC tc8
+    PHX
+    LDX.w #$0DE0
+    LDA.w #$0013
+    JSR novo
+    PLX
+    LDA.b $12,x
+    STA.w $0DF2
+    LDA.b $16,x
+    STA.w $0DF6
+    STZ.w $0DEA
+    INC.b $18,x
+    STZ.b $1C,x
+tc1:
+    LDA.b $1C,x
+    CMP.w #$00FF
+    BCC tc8
+    INC.b $18,x
+    STZ.b $1C,x
+tc8:
+    LDA.b $1A,x
+matar:
+    CMP.w #$004C
+    BCC natar
+    SEC
+    SBC.w #$004C
+    BRA matar
+natar:
+    PHX
+    TAX
+    db $BF
+    db $E1,$EC,$85
+    AND.w #$00FF
+    PLX
+    JSR mostrac
+    JMP saic
+tc3:
+    LDA.b $0A,x
+    AND.w #$FFFE
+    STA.b $0A,x
+    LDA.b $1C,x
+    CMP.w #$0010
+    BCS pk4
+    AND.w #$0001
+    ORA.b $0A,x
+    STA.b $0A,x
+pk4:
+    LDA.b $1C,x
+    CMP.w #$0010
+    BCC tc8
+    INC.b $18,x
+    STZ.b $1C,x
+    STZ.b $A6
+    LDA.w #$0001
+    STA.b $0A,x
+    JMP saic
+tc4:
+    LDA.b $1C,x
+    CMP.w #$00B4
+    BEQ tc5
+    CMP.w #$00F0
+    BCC tc9
+    JMP fimc
+tc5:
+    LDA.b $26,x
+    BEQ tc9
+    LSR
+    CMP.w #$0021
+    BCC tc7
+    LDA.w #$0020
+tc7:
+    STA.b $00
+    LDA.b $A8
+    AND.w #$00FF
+    CLC
+    ADC.b $00
+    CMP.w #$0040
+    BCC tc6
+    LDA.w #$0040
+tc6:
+    SEP #$20
+    STA.b $A8
+    REP #$20
+    PHX
+    LDA.w #$000B
+    JSL $80A6E8
+    PLX
+tc9:
+    JMP saic
+ave:
+    LDA.b $1A,x
+    CMP.w #$012C
+    BCS av3
+    LDA.b $0A,x
+    AND.w #$FFFE
+    STA.b $0A,x
+    LDA.b $1C,x
+    CMP.w #$0008
+    BCS pk5
+    AND.w #$0001
+    ORA.b $0A,x
+    STA.b $0A,x
+pk5:
+    LDA.b $1A,x
+    CMP.w #$00F0
+    BCS av5
+    INC.b $22,x
+    LDA.b $22,x
+    CMP.w #$0005
+    BCC av5
+    STZ.b $22,x
+    JSR bola
+    BRA av5
+av3:
+    LDA.b $16,x
+    SEC
+    SBC.w #$0004
+    STA.b $16,x
+    LDA.b $0A,x
+    AND.w #$FFFE
+    STA.b $0A,x
+    LDA.b $1A,x
+    AND.w #$0001
+    ORA.b $0A,x
+    STA.b $0A,x
+    LDA.b $1A,x
+    CMP.w #$013C
+    BCC av5
+    JMP fimc
+av5:
+    LDA.b $1A,x
+maave:
+    CMP.w #$0029
+    BCC naave
+    SEC
+    SBC.w #$0029
+    BRA maave
+naave:
+    PHX
+    TAX
+    db $BF
+    db $9E,$EC,$85
+    AND.w #$00FF
+    PLX
+    JSR mostrac
+    JMP saic
+bola:
+    PHX
+    LDA.b $12,x
+    STA.b $04
+    LDA.b $16,x
+    STA.b $06
+    LDA.b $20,x
+    STA.b $08
+    LDA.b $26,x
+    STA.b $0A
+    INC.b $26,x
+    LDX.w #$0B40
+bo1:
+    LDA.b $00,x
+    BEQ bo2
+    JSR prox
+    BCC bo1
+    PLX
+    RTS
+bo2:
+    LDA.w #$0012
+    JSR novo
+    LDA.b $08
+    STA.b $20,x
+    LDA.b $04
+    STA.b $12,x
+    LDA.w #$FFDB
+    JSR adiante
+    STZ.b $0A,x
+    LDA.b $0A
+    ASL
+    ASL
+    ASL
+    CLC
+    ADC.b $0A
+    ASL
+    CLC
+    ADC.w $0D1E
+    CLC
+    ADC.b $0A
+    STA.b $00
+    AND.w #$001F
+    SEC
+    SBC.w #$0010
+    CLC
+    ADC.b $06
+    SEC
+    SBC.w #$0034
+    STA.b $16,x
+    LDA.b $20,x
+    BNE bo3
+    LDA.w #$0010
+    BRA bo4
+bo3:
+    LDA.w #$0000
+bo4:
+    STA.b $02
+    LDA.b $00
+    AND.w #$0003
+    STA.b $04
+    LDA.b $0A
+    AND.w #$0001
+    BEQ bo5
+    LDA.w #$0000
+    SEC
+    SBC.b $04
+    STA.b $04
+bo5:
+    LDA.b $02
+    CLC
+    ADC.b $04
+    AND.w #$001F
+    STA.b $1E,x
+    LDA.b $00
+    LSR
+    LSR
+    AND.w #$0003
+    CLC
+    ADC.w #$0002
+    STA.b $22,x
+    LDA.w #$D0F4
+    STA.b $06,x
+    PLX
+    RTS
+satel:
+    CMP.w #$0010
+    BNE st1
+    JMP lamina
+st1:
+    CMP.w #$0011
+    BNE st2
+    JMP parte
+st2:
+    CMP.w #$0012
+    BNE st3
+    JMP fogo
+st3:
+    CMP.w #$0014
+    BEQ figu
+    JMP redem
+figu:
+    INC.b $1A,x
+    LDA.b $1A,x
+    CMP.w #$0018
+    BCC fi1
+    LDA.w $0D80
+    CMP.w #$0002
+    BNE some
+    LDA.w #$0011
+    STA.b $00,x
+    LDA.w #$0008
+    STA.b $26,x
+    STZ.b $02,x
+    STZ.b $06,x
+    STZ.b $1C,x
+    LDA.w #$0001
+    STA.b $0A,x
+    LDA.w #$FFFF
+    STA.b $24,x
+    RTS
+fi1:
+    AND.w #$0001
+    STA.b $0A,x
+    LDA.w $0D80
+    DEC
+    ASL
+    ASL
+    STA.b $00
+    LDA.b $1A,x
+    PHX
+    TAX
+    db $BF
+    db $C8,$EC,$85
+    AND.w #$00FF
+    PLX
+    CLC
+    ADC.b $00
+    CLC
+    ADC.w #$0055
+    JSR mostrac
+    RTS
+some:
+    STZ.b $00,x
+    RTS
+lamina:
+    INC.b $1A,x
+    LDA.b $1A,x
+    CMP.w #$000C
+    BCS some
+    LDA.w #$0004
+    JSR adiante
+    JSR fora
+    BEQ some
+    LDA.b $1A,x
+    CMP.w #$0009
+    BCS la1
+    DEC
+    PHX
+    TAX
+    db $BF
+    db $94,$EC,$85
+    AND.w #$00FF
+    PLX
+    JSR mostrac
+    LDA.w #$0028
+    JSR adiante
+    LDA.b $12,x
+    STA.b $18
+    LDA.w #$FFD8
+    JSR adiante
+    LDA.b $16,x
+    CLC
+    ADC.w #$0020
+    STA.b $1A
+    LDA.w #$0040
+    STA.b $1C
+    STA.b $1E
+    LDA.w #$0018
+    JSR bate
+    RTS
+la1:
+    LDA.w #$0001
+    STA.b $0A,x
+    RTS
+parte:
+    INC.b $1C,x
+    LDA.b $26,x
+    ASL
+    ASL
+    ASL
+    SEC
+    SBC.b $26,x
+    SBC.b $26,x
+    STA.b $00
+    LDA.w $0D9A
+    CMP.w #$0008
+    BCC pt0
+    SEC
+    SBC.b $00
+    BEQ pt0
+    BPL pt1
+pt0:
+    LDA.w #$0001
+    STA.b $0A,x
+    RTS
+pt1:
+    STA.b $02
+    CLC
+    ADC.w #$0006
+    AND.w #$003F
+    ASL
+    ASL
+    STA.b $04
+    LDA.b $02
+    AND.w #$003F
+    ASL
+    ASL
+    STA.b $02
+    PHX
+    db $A6
+    db $02
+    LDA.l $7FEA00,x
+    db $A6
+    db $04
+    CLC
+    ADC.l $7FEA00,x
+    CMP.w #$8000
+    ROR
+    STA.b $06
+    db $A6
+    db $02
+    LDA.l $7FEA02,x
+    db $A6
+    db $04
+    CLC
+    ADC.l $7FEA02,x
+    CMP.w #$8000
+    ROR
+    STA.b $08
+    STZ.b $0E
+    LDA.l $7FEA00,x
+    db $A6
+    db $02
+    SEC
+    SBC.l $7FEA00,x
+    BPL pdx
+    INC.b $0E
+    EOR.w #$FFFF
+    INC
+pdx:
+    STA.b $0A
+    db $A6
+    db $04
+    LDA.l $7FEA02,x
+    db $A6
+    db $02
+    SEC
+    SBC.l $7FEA02,x
+    BPL py1
+    INC.b $0E
+    INC.b $0E
+    EOR.w #$FFFF
+    INC
+py1:
+    STA.b $0C
+    ASL
+    STA.b $00
+    LDA.b $0C
+    LSR
+    CLC
+    ADC.b $00
+    CMP.b $0A
+    BCC pd9
+    LDA.b $0E
+    ORA.w #$0004
+    STA.b $0E
+    LDA.b $0A
+    ASL
+    STA.b $00
+    LDA.b $0A
+    LSR
+    CLC
+    ADC.b $00
+    CMP.b $0C
+    BCS pd9
+    LDA.b $0E
+    EOR.w #$000C
+    STA.b $0E
+pd9:
+    db $A6
+    db $0E
+    db $BF
+    db $24,$E9,$85
+    AND.w #$00FF
+    STA.b $0E
+    PLX
+    LDA.b $06
+    STA.b $12,x
+    LDA.b $08
+    STA.b $16,x
+    LDA.b $0A,x
+    AND.w #$FFFE
+    STA.b $0A,x
+    LDA.b $1C,x
+    CMP.w #$0010
+    BCS pt2
+    AND.w #$0001
+    ORA.b $0A,x
+    STA.b $0A,x
+pt2:
+    LDA.b $0E
+    CLC
+    ADC.w #$004D
+    JSR mostrac
+    LDA.w $0D9A
+    CMP.w #$0018
+    BCC pt9
+    STZ.b $06,x
+pt9:
+    RTS
+tdir:
+    db $00,$04,$00,$04,$01,$03,$07,$05,$02,$02,$06,$06
+fogo:
+    INC.b $1A,x
+    LDA.b $1A,x
+    CMP.w #$0023
+    BCS fg3
+    LDA.b $1A,x
+    ASL
+    ASL
+    CLC
+    ADC.b $1A,x
+    AND.w #$0007
+    CMP.w #$0005
+    BCS fg1
+    JSR alvof
+    JSR vira
+fg1:
+    LDA.b $22,x
+    CMP.w #$0010
+    BCS fg4
+    INC.b $22,x
+    BRA fg4
+fg3:
+    LDA.b $22,x
+    CMP.w #$0010
+    BCS fg4
+    INC.b $22,x
+    INC.b $22,x
+fg4:
+    LDA.b $22,x
+    CMP.w #$0011
+    BCC fg5
+    LDA.w #$0010
+fg5:
+    STA.b $0C
+    LDA.b $1E,x
+    JSR anda
+    LDA.b $1A,x
+    CMP.w #$0023
+    BCC fg6
+    JSR fora
+    BEQ fgx
+    LDA.b $16,x
+    SEC
+    SBC.w $1DB6
+    CLC
+    ADC.w #$0040
+    CMP.w #$0160
+    BCC fg6
+fgx:
+    JMP some
+fg6:
+    JSR rastro
+    LDA.b $12,x
+    STA.b $18
+    LDA.b $16,x
+    CLC
+    ADC.w #$0010
+    STA.b $1A
+    LDA.w #$0020
+    STA.b $1C
+    STA.b $1E
+    LDA.w #$0014
+    JSR bate
+    RTS
+rastro:
+    LDA.b $1E,x
+    AND.w #$001F
+    STA.b $00
+    ASL
+    ASL
+    ASL
+    ASL
+    CLC
+    ADC.b $00
+    CLC
+    ADC.w #$D580
+    STA.b $02,x
+    LDA.w #$0085
+    STA.b $04,x
+    RTS
+redem:
+    INC.b $1A,x
+    LDA.b $1A,x
+    CMP.w #$0010
+    BCS rd1
+    LSR
+    LSR
+    CLC
+    ADC.w #$0038
+    BRA rd9
+rd1:
+    CMP.w #$0100
+    BCS rd2
+    STZ.w $0D0A
+    LDA.b $12,x
+    STA.b $18
+    LDA.b $16,x
+    CLC
+    ADC.w #$0030
+    STA.b $1A
+    LDA.w #$0060
+    STA.b $1C
+    STA.b $1E
+    LDA.w #$0005
+    JSR bate
+    LDA.w $0D0A
+    BEQ rd11
+    LDA.w $0DA6
+    CLC
+    ADC.w #$0005
+    STA.w $0DA6
+rd11:
+    LDA.w #$003B
+    BRA rd9
+rd2:
+    CMP.w #$0110
+    BCC rd3
+    JMP some
+rd3:
+    SEC
+    SBC.w #$0100
+    LSR
+    LSR
+    STA.b $00
+    LDA.w #$003B
+    SEC
+    SBC.b $00
+rd9:
+    JSR mostrac
+    RTS
+mostrac:
+    JSR mostra
+    RTS
+alvof:
+    JSR inim
+    BCS al9
+    LDA.b $12,x
+    STA.b $08
+    LDA.b $16,x
+    STA.b $0A
+    LDA.b $20,x
+    BEQ alf1
+    LDA.b $08
+    SEC
+    SBC.w #$00C8
+    STA.b $08
+    RTS
+alf1:
+    LDA.b $08
+    CLC
+    ADC.w #$00C8
+    STA.b $08
+    RTS
+alvo:
+    JSR inim
+    BCS al9
+    LDA.w $0492
+    STA.b $08
+    LDA.w $0496
+    SEC
+    SBC.w #$0018
+    STA.b $0A
+al9:
+    RTS
+inim:
+    PHX
+    LDX.w #$0F60
+in1:
+    LDA.b $00,x
+    CMP.w #$000D
+    BCC in2
+    LDA.b $12,x
+    SEC
+    SBC.w $1DB4
+    CMP.w #$0100
+    BCS in2
+    LDA.b $16,x
+    SEC
+    SBC.w $1DB6
+    CMP.w #$00E0
+    BCS in2
+    LDA.b $12,x
+    STA.b $08
+    LDA.b $16,x
+    SEC
+    SBC.w #$0010
+    STA.b $0A
+    PLX
+    SEC
+    RTS
+in2:
+    TXA
+    CLC
+    ADC.w #$0060
+    TAX
+    CPX.w #$1B60
+    BCC in1
+    PLX
+    CLC
+    RTS
+vira:
+    LDA.b $08
+    SEC
+    SBC.b $12,x
+    STA.b $04
+    LDA.b $0A
+    SEC
+    SBC.b $16,x
+    STA.b $06
+vi1:
+    LDA.b $04
+    CLC
+    ADC.w #$0008
+    CMP.w #$0010
+    BCS vi2
+    LDA.b $06
+    CLC
+    ADC.w #$0008
+    CMP.w #$0010
+    BCC vi3
+vi2:
+    LDA.b $04
+    CMP.w #$8000
+    ROR
+    STA.b $04
+    LDA.b $06
+    CMP.w #$8000
+    ROR
+    STA.b $06
+    BRA vi1
+vi3:
+    ASL
+    ASL
+    ASL
+    ASL
+    STA.b $00
+    LDA.b $04
+    CLC
+    ADC.w #$0008
+    ORA.b $00
+    PHX
+    TAX
+    LDA.l $8F956C,x
+    PLX
+    AND.w #$00FF
+    SEC
+    SBC.b $1E,x
+    AND.w #$001F
+    BEQ vi5
+    CMP.w #$0010
+    BCS vi4
+    INC.b $1E,x
+    INC.b $1E,x
+vi4:
+    DEC.b $1E,x
+    LDA.b $1E,x
+    AND.w #$001F
+    STA.b $1E,x
+vi5:
+    RTS
+anda:
+    STA.b $00
+    LDA.b $0C
+    ASL
+    ASL
+    ASL
+    ASL
+    ASL
+    ORA.b $00
+    ASL
+    ASL
+    PHX
+    TAX
+    LDA.l $85CD00,x
+    STA.b $04
+    LDA.l $85CD02,x
+    STA.b $06
+    PLX
+    LDA.b $04
+    JSR addv_85DAA6
+    INX
+    INX
+    INX
+    INX
+    LDA.b $06
+    JSR addv_85DAA6
+    DEX
+    DEX
+    DEX
+    DEX
+    RTS
+item:
+    LDA.b $00,x
+    CMP.w #$0008
+    BCC it9
+    CMP.w #$000B
+    BCS it8
+    LDA.b $4C,x
+    CMP.w #$000A
+    BCS it8
+    SEC
+    RTS
+it8:
+    CLC
+it9:
+    RTS
+vezi:
+    LDA.l $7FE9E8
+    BEQ vz1
+    TAX
+    JSR item
+    BCC vz1
+    LDA.b $4C,x
+    CMP.l $7FE9EA
+    BNE vz5
+    LDA.w $0D1E
+    AND.w #$001F
+    BNE vz9_85EBAF
+    BRA vz2
+vz1:
+    LDX.w #$1B00
+vz2:
+    LDY.w #$0020
+vz3:
+    TXA
+    CLC
+    ADC.w #$0060
+    CMP.w #$1B60
+    BCC vz4
+    LDA.w #$0F60
+vz4:
+    TAX
+    JSR item
+    BCS vz5
+    DEY
+    BNE vz3
+    LDA.w #$0000
+    STA.l $7FE9E8
+    RTS
+vz5:
+    TXA
+    STA.l $7FE9E8
+    LDA.b $4C,x
+    STA.l $7FE9EA
+    ASL
+    ASL
+    ASL
+    CLC
+    ADC.w #$0006
+    TAX
+    LDA.l $81B3F4,x
+    JSL $809735
+vz9_85EBAF:
+    RTS
+volta:
+    LDX.w #$0F60
+vo1:
+    JSR item
+    BCC vo2
+    PHX
+    LDA.b $4C,x
+    ASL
+    ASL
+    ASL
+    CLC
+    ADC.b $44,x
+    TAX
+    LDA.l $81B444,x
+    TAY
+    LDA.l $81B3F4,x
+    PLX
+    STA.b $06,x
+    LDA.b $02,x
+    JSR icon
+    BCC vo2
+    TYA
+    STA.b $02,x
+vo2:
+    TXA
+    CLC
+    ADC.w #$0060
+    TAX
+    CPX.w #$1B60
+    BCC vo1
+    RTS
+icon:
+    SEC
+    SBC.w #$83C8
+    CMP.w #$00DC
+    BCC ico1
+    CLC
+    RTS
+ico1:
+    SEC
+    RTS
+icone:
+    LDA.w $0D80
+    BEQ ic9
+    JSR item
+    BCC ic9
+    LDA.b $06,x
+    SEC
+    SBC.w #$A3CA
+    CMP.w #$02B1
+    BCS ic1
+    STZ.b $06,x
+ic1:
+    LDA.b $02,x
+    JSR icon
+    BCC ic9
+    LDA.l $7FE9E8
+    STA.b $00
+    TXA
+    CMP.b $00
+    BNE ic8
+    PHX
+    LDA.b $4C,x
+    ASL
+    ASL
+    ASL
+    CLC
+    ADC.w #$0006
+    TAX
+    LDA.l $81B444,x
+    PLX
+    STA.b $02,x
+    JML $809163
+ic8:
+    JML $8091DC
+ic9:
+    LDA.b $06,x
+    BEQ ic7
+    STZ.b $06,x
+    JSL $809735
+ic7:
+    JML $80915C
+atig:
+    db $21,$21,$21,$21,$21,$21,$21,$21,$21,$21,$21,$21,$21,$23,$23,$23
+    db $23,$23,$23,$23,$23,$25,$25,$25,$25,$25,$25,$25,$25,$25,$25,$25
+    db $23,$23,$23,$23,$23,$23,$23,$23,$00
+atir:
+    db $22,$22,$22,$22,$22,$22,$22,$22,$22,$22,$22,$22,$22,$24,$24,$24
+    db $24,$24,$24,$24,$24,$26,$26,$26,$26,$26,$26,$26,$26,$26,$26,$26
+    db $24,$24,$24,$24,$24,$24,$24,$24,$00
+alam:
+    AND [$28]
+    AND.w #$2A2A
+    ROL
+    PLD
+    BIT.w $002D
+aave:
+    db $2E,$2E,$2E,$2E,$2E,$2E,$2E,$2E,$2E,$2F,$2F,$2F,$2F,$2F,$2F,$30
+    db $30,$30,$30,$30,$30,$31,$31,$31,$31,$31,$31,$31,$31,$32,$32,$32
+    db $32,$32,$32,$33,$33,$33,$33,$33,$33,$00
+afig:
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$01,$01,$01,$02,$02
+    db $02,$02,$02,$03,$03,$03,$03,$03,$00
+atar:
+    db $34,$34,$34,$34,$34,$34,$34,$34,$34,$34,$34,$34,$34,$34,$34,$34
+    db $34,$34,$34,$35,$35,$35,$35,$35,$35,$35,$35,$35,$35,$35,$35,$35
+    db $35,$35,$35,$35,$35,$35,$36,$36,$36,$36,$36,$36,$36,$36,$36,$36
+    db $36,$36,$36,$36,$36,$36,$36,$36,$36,$37,$37,$37,$37,$37,$37,$37
+    db $37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$00
+
 org $87C000
     db $00,$85,$88,$00,$60,$E0,$00,$E0,$85,$88,$00,$61,$E0,$00,$FF,$FF
     db $D5,$86,$88,$00,$60,$00,$01,$D5,$87,$88,$00,$61,$00,$01,$FF,$FF
@@ -12229,38 +15120,175 @@ org $87C000
     db $19,$C2,$8E,$00,$60,$40,$01,$59,$C3,$8E,$00,$61,$20,$01,$FF,$FF
     db $96,$C4,$8E,$00,$60,$20,$01,$B6,$C5,$8E,$00,$61,$20,$01,$FF,$FF
     db $EF,$C6,$8E,$00,$60,$20,$01,$0F,$C8,$8E,$00,$61,$20,$01,$FF,$FF
-    db $32,$CA,$8E,$00,$60,$20,$01,$52,$CB,$8E,$00,$61,$20,$01,$FF,$FF
-    db $8B,$CC,$8E,$00,$60,$40,$01,$CB,$CD,$8E,$00,$61,$20,$01,$FF,$FF
-    db $08,$CF,$8E,$00,$60,$60,$01,$68,$D0,$8E,$00,$61,$40,$01,$FF,$FF
-    db $13,$D2,$8E,$00,$60,$00,$01,$13,$D3,$8E,$00,$61,$E0,$00,$FF,$FF
-    db $4E,$D4,$8E,$00,$60,$C0,$00,$0E,$D5,$8E,$00,$61,$C0,$00,$FF,$FF
-    db $E7,$D5,$8E,$00,$60,$E0,$00,$C7,$D6,$8E,$00,$61,$C0,$00,$FF,$FF
-    db $A4,$D7,$8E,$00,$60,$C0,$00,$64,$D8,$8E,$00,$61,$C0,$00,$FF,$FF
-    db $3D,$D9,$8E,$00,$60,$C0,$00,$FD,$D9,$8E,$00,$61,$A0,$00,$FF,$FF
-    db $B2,$DA,$8E,$00,$60,$C0,$00,$72,$DB,$8E,$00,$61,$A0,$00,$FF,$FF
-    db $8B,$DC,$8E,$00,$60,$00,$01,$8B,$DD,$8E,$00,$61,$00,$01,$FF,$FF
-    db $A8,$DE,$8E,$00,$60,$20,$01,$C8,$DF,$8E,$00,$61,$20,$01,$FF,$FF
-    db $0D,$E1,$8E,$00,$60,$00,$01,$0D,$E2,$8E,$00,$61,$00,$01,$FF,$FF
-    db $2A,$E3,$8E,$00,$60,$00,$01,$2A,$E4,$8E,$00,$61,$00,$01,$FF,$FF
-    db $69,$E5,$8E,$00,$60,$40,$01,$A9,$E6,$8E,$00,$61,$20,$01,$FF,$FF
-    db $04,$E9,$8E,$00,$60,$20,$01,$24,$EA,$8E,$00,$61,$20,$01,$FF,$FF
-    db $5D,$EB,$8E,$00,$60,$20,$01,$7D,$EC,$8E,$00,$61,$20,$01,$FF,$FF
-    db $EA,$ED,$8E,$00,$60,$80,$01,$6A,$EF,$8E,$00,$61,$80,$01,$FF,$FF
-    db $0F,$F1,$8E,$00,$60,$20,$01,$2F,$F2,$8E,$00,$61,$20,$01,$FF,$FF
-    db $68,$F3,$8E,$00,$60,$00,$01,$68,$F4,$8E,$00,$61,$00,$01,$FF,$FF
-    db $85,$F5,$8E,$00,$60,$20,$01,$A5,$F6,$8E,$00,$61,$20,$01,$FF,$FF
-    db $DE,$F7,$8E,$00,$60,$20,$01,$FE,$F8,$8E,$00,$61,$20,$01,$FF,$FF
-    db $4F,$FB,$8E,$70,$63,$20,$00,$FF,$FF
-    db $6F,$FB,$8E,$00,$62,$60,$00,$CF,$FB,$8E,$00,$63,$60,$00,$FF,$FF
-    db $2F,$FC,$8E,$00,$62,$A0,$00,$CF,$FC,$8E,$00,$63,$80,$00,$FF,$FF
-    db $4F,$FD,$8E,$00,$62,$60,$00,$AF,$FD,$8E,$00,$63,$60,$00,$FF,$FF
-    db $0F,$FE,$8E,$00,$62,$60,$00,$6F,$FE,$8E,$00,$63,$60,$00,$FF,$FF
-    db $CF,$FE,$8E,$00,$62,$40,$00,$0F,$FF,$8E,$00,$63,$40,$00,$FF,$FF
-    db $4F,$FF,$8E,$00,$62,$40,$00,$8F,$FF,$8E,$00,$63,$40,$00,$FF,$FF
+    db $A2,$C9,$8E,$00,$60,$20,$01,$C2,$CA,$8E,$00,$61,$20,$01,$FF,$FF
+    db $FB,$CB,$8E,$00,$60,$40,$01,$3B,$CD,$8E,$00,$61,$20,$01,$FF,$FF
+    db $78,$CE,$8E,$00,$60,$60,$01,$D8,$CF,$8E,$00,$61,$40,$01,$FF,$FF
+    db $83,$D1,$8E,$00,$60,$00,$01,$83,$D2,$8E,$00,$61,$E0,$00,$FF,$FF
+    db $BE,$D3,$8E,$00,$60,$C0,$00,$7E,$D4,$8E,$00,$61,$C0,$00,$FF,$FF
+    db $57,$D5,$8E,$00,$60,$E0,$00,$37,$D6,$8E,$00,$61,$C0,$00,$FF,$FF
+    db $14,$D7,$8E,$00,$60,$C0,$00,$D4,$D7,$8E,$00,$61,$C0,$00,$FF,$FF
+    db $AD,$D8,$8E,$00,$60,$C0,$00,$6D,$D9,$8E,$00,$61,$A0,$00,$FF,$FF
+    db $22,$DA,$8E,$00,$60,$C0,$00,$E2,$DA,$8E,$00,$61,$A0,$00,$FF,$FF
+    db $FB,$DB,$8E,$00,$60,$00,$01,$FB,$DC,$8E,$00,$61,$00,$01,$FF,$FF
+    db $18,$DE,$8E,$00,$60,$20,$01,$38,$DF,$8E,$00,$61,$20,$01,$FF,$FF
+    db $7D,$E0,$8E,$00,$60,$00,$01,$7D,$E1,$8E,$00,$61,$00,$01,$FF,$FF
+    db $9A,$E2,$8E,$00,$60,$00,$01,$9A,$E3,$8E,$00,$61,$00,$01,$FF,$FF
+    db $D9,$E4,$8E,$00,$60,$40,$01,$19,$E6,$8E,$00,$61,$20,$01,$FF,$FF
+    db $74,$E8,$8E,$00,$60,$20,$01,$94,$E9,$8E,$00,$61,$20,$01,$FF,$FF
+    db $CD,$EA,$8E,$00,$60,$20,$01,$ED,$EB,$8E,$00,$61,$20,$01,$FF,$FF
+    db $5A,$ED,$8E,$00,$60,$80,$01,$DA,$EE,$8E,$00,$61,$80,$01,$FF,$FF
+    db $7F,$F0,$8E,$00,$60,$20,$01,$9F,$F1,$8E,$00,$61,$20,$01,$FF,$FF
+    db $D8,$F2,$8E,$00,$60,$00,$01,$D8,$F3,$8E,$00,$61,$00,$01,$FF,$FF
+    db $F5,$F4,$8E,$00,$60,$20,$01,$15,$F6,$8E,$00,$61,$20,$01,$FF,$FF
+    db $4E,$F7,$8E,$00,$60,$20,$01,$6E,$F8,$8E,$00,$61,$20,$01,$FF,$FF
+    db $BF,$FA,$8E,$70,$63,$20,$00,$FF,$FF
+    db $DF,$FA,$8E,$00,$62,$60,$00,$3F,$FB,$8E,$00,$63,$60,$00,$FF,$FF
+    db $9F,$FB,$8E,$00,$62,$A0,$00,$3F,$FC,$8E,$00,$63,$80,$00,$FF,$FF
+    db $BF,$FC,$8E,$00,$62,$60,$00,$1F,$FD,$8E,$00,$63,$60,$00,$FF,$FF
+    db $7F,$FD,$8E,$00,$62,$60,$00,$DF,$FD,$8E,$00,$63,$60,$00,$FF,$FF
+    db $3F,$FE,$8E,$00,$62,$40,$00,$7F,$FE,$8E,$00,$63,$40,$00,$FF,$FF
+    db $BF,$FE,$8E,$00,$62,$40,$00,$FF,$FE,$8E,$00,$63,$40,$00,$FF,$FF
+    db $3F,$FF,$8E,$00,$62,$40,$00,$7F,$FF,$8E,$00,$63,$40,$00,$FF,$FF
     db $00,$8D,$8F,$00,$62,$40,$00,$40,$8D,$8F,$00,$63,$40,$00,$FF,$FF
     db $80,$8D,$8F,$00,$62,$40,$00,$C0,$8D,$8F,$00,$63,$40,$00,$FF,$FF
     db $00,$8E,$8F,$00,$62,$40,$00,$40,$8E,$8F,$00,$63,$40,$00,$FF,$FF
-    db $80,$8E,$8F,$00,$62,$40,$00,$C0,$8E,$8F,$00,$63,$40,$00,$FF,$FF
+    db $80,$8E,$8F,$80,$62,$60,$00,$E0,$8E,$8F,$80,$63,$60,$00,$FF,$FF
+    db $40,$8F,$8F,$80,$62,$80,$00,$C0,$8F,$8F,$80,$63,$80,$00,$FF,$FF
+    db $40,$90,$8F,$80,$62,$60,$00,$A0,$90,$8F,$80,$63,$60,$00,$FF,$FF
+    db $00,$91,$8F,$80,$62,$60,$00,$60,$91,$8F,$80,$63,$60,$00,$FF,$FF
+    db $C0,$91,$8F,$80,$62,$40,$00,$00,$92,$8F,$80,$63,$40,$00,$FF,$FF
+    db $40,$92,$8F,$80,$62,$40,$00,$80,$92,$8F,$80,$63,$40,$00,$FF,$FF
+    db $C0,$92,$8F,$80,$62,$40,$00,$00,$93,$8F,$80,$63,$40,$00,$FF,$FF
+    db $40,$93,$8F,$80,$62,$40,$00,$80,$93,$8F,$80,$63,$40,$00,$FF,$FF
+    db $C0,$93,$8F,$80,$62,$40,$00,$00,$94,$8F,$80,$63,$40,$00,$FF,$FF
+    db $40,$94,$8F,$80,$62,$40,$00,$80,$94,$8F,$80,$63,$40,$00,$FF,$FF
+    db $1D,$A0,$8F,$00,$66,$E0,$00,$FD,$A0,$8F,$00,$67,$C0,$00,$FF,$FF
+    db $BD,$A1,$8F,$00,$66,$C0,$00,$7D,$A2,$8F,$00,$67,$A0,$00,$FF,$FF
+    db $1D,$A3,$8F,$00,$66,$A0,$00,$BD,$A3,$8F,$00,$67,$80,$00,$FF,$FF
+    db $3D,$A4,$8F,$00,$66,$C0,$00,$FD,$A4,$8F,$00,$67,$C0,$00,$FF,$FF
+    db $BD,$A5,$8F,$00,$66,$A0,$00,$5D,$A6,$8F,$00,$67,$A0,$00,$FF,$FF
+    db $FD,$A6,$8F,$00,$66,$00,$02,$FD,$A8,$8F,$00,$67,$00,$02,$FF,$FF
+    db $FD,$AA,$8F,$00,$66,$00,$02,$FD,$AC,$8F,$00,$67,$00,$02,$FF,$FF
+    db $FD,$AE,$8F,$00,$66,$00,$02,$FD,$B0,$8F,$00,$67,$00,$02,$FF,$FF
+    db $FD,$B2,$8F,$00,$66,$00,$02,$FD,$B4,$8F,$00,$67,$E0,$01,$FF,$FF
+    db $DD,$B6,$8F,$00,$66,$E0,$01,$BD,$B8,$8F,$00,$67,$C0,$01,$FF,$FF
+    db $7D,$BA,$8F,$00,$66,$00,$02,$7D,$BC,$8F,$00,$67,$00,$02,$FF,$FF
+    db $7D,$BE,$8F,$00,$66,$00,$02,$7D,$C0,$8F,$00,$67,$00,$02,$FF,$FF
+    db $7D,$C2,$8F,$00,$66,$00,$01,$7D,$C3,$8F,$00,$67,$E0,$00,$FF,$FF
+    db $5D,$C4,$8F,$00,$66,$00,$02,$5D,$C6,$8F,$00,$67,$00,$02,$FF,$FF
+    db $5D,$C8,$8F,$00,$66,$E0,$01,$3D,$CA,$8F,$00,$67,$C0,$01,$FF,$FF
+    db $FD,$CB,$8F,$00,$66,$00,$02,$FD,$CD,$8F,$00,$67,$00,$02,$FF,$FF
+    db $FD,$CF,$8F,$00,$66,$00,$02,$FD,$D1,$8F,$00,$67,$00,$02,$FF,$FF
+    db $FD,$D3,$8F,$00,$66,$00,$02,$FD,$D5,$8F,$00,$67,$00,$02,$FF,$FF
+    db $FD,$D7,$8F,$00,$66,$00,$02,$FD,$D9,$8F,$00,$67,$00,$02,$FF,$FF
+    db $FD,$DB,$8F,$00,$66,$60,$00,$5D,$DC,$8F,$00,$67,$40,$00,$FF,$FF
+    db $9D,$DC,$8F,$00,$66,$A0,$00,$3D,$DD,$8F,$00,$67,$A0,$00,$FF,$FF
+    db $DD,$DD,$8F,$00,$66,$20,$01,$FD,$DE,$8F,$00,$67,$20,$01,$FF,$FF
+    db $1D,$E0,$8F,$00,$66,$20,$01,$3D,$E1,$8F,$00,$67,$20,$01,$FF,$FF
+    db $5D,$E2,$8F,$00,$66,$20,$01,$7D,$E3,$8F,$00,$67,$20,$01,$FF,$FF
+    db $9D,$E4,$8F,$00,$66,$40,$01,$DD,$E5,$8F,$00,$67,$40,$01,$FF,$FF
+    db $1D,$E7,$8F,$00,$66,$40,$01,$5D,$E8,$8F,$00,$67,$40,$01,$FF,$FF
+    db $9D,$E9,$8F,$00,$66,$A0,$01,$3D,$EB,$8F,$00,$67,$A0,$01,$FF,$FF
+    db $DD,$EC,$8F,$00,$66,$80,$01,$5D,$EE,$8F,$00,$67,$60,$01,$FF,$FF
+    db $BD,$EF,$8F,$00,$66,$40,$01,$FD,$F0,$8F,$00,$67,$20,$01,$FF,$FF
+    db $1D,$F2,$8F,$00,$66,$20,$01,$3D,$F3,$8F,$00,$67,$20,$01,$FF,$FF
+    db $5D,$F4,$8F,$00,$66,$40,$01,$9D,$F5,$8F,$00,$67,$20,$01,$FF,$FF
+    db $BD,$F6,$8F,$00,$66,$60,$01,$1D,$F8,$8F,$00,$67,$60,$01,$FF,$FF
+    db $7D,$F9,$8F,$00,$66,$80,$01,$FD,$FA,$8F,$00,$67,$80,$01,$FF,$FF
+    db $00,$C6,$9C,$00,$66,$00,$02,$00,$C8,$9C,$00,$67,$00,$02,$7D,$FC
+    db $8F,$00,$62,$00,$01,$7D,$FD,$8F,$00,$63,$00,$01,$BF,$FF,$8E,$C0
+    db $62,$20,$00,$DF,$FF,$8E,$C0,$63,$20,$00,$FF,$FF
+    db $00,$CA,$9C,$00,$66,$00,$02,$00,$CC,$9C,$00,$67,$00,$02,$00,$CE
+    db $9C,$00,$62,$00,$01,$00,$CF,$9C,$00,$63,$00,$01,$FF,$FF
+    db $00,$D0,$9C,$00,$66,$00,$02,$00,$D2,$9C,$00,$67,$00,$02,$00,$D4
+    db $9C,$00,$62,$00,$01,$00,$D5,$9C,$00,$63,$00,$01,$7D,$FE,$8F,$C0
+    db $62,$40,$00,$BD,$FE,$8F,$C0,$63,$20,$00,$FF,$FF
+    db $00,$D6,$9C,$00,$66,$00,$02,$00,$D8,$9C,$00,$67,$00,$02,$00,$DA
+    db $9C,$00,$62,$00,$01,$00,$DB,$9C,$00,$63,$00,$01,$FF,$FF
+    db $00,$DC,$9C,$00,$66,$00,$02,$00,$DE,$9C,$00,$67,$00,$02,$00,$E0
+    db $9C,$00,$62,$00,$01,$00,$E1,$9C,$00,$63,$00,$01,$DD,$FE,$8F,$C0
+    db $62,$20,$00,$FF,$FF
+    db $00,$E2,$9C,$00,$66,$00,$02,$00,$E4,$9C,$00,$67,$00,$02,$00,$E6
+    db $9C,$00,$62,$00,$01,$00,$E7,$9C,$00,$63,$00,$01,$FF,$FF
+    db $00,$E8,$9C,$80,$62,$C0,$00,$C0,$E8,$9C,$80,$63,$C0,$00,$FF,$FF
+    db $80,$E9,$9C,$80,$62,$C0,$00,$40,$EA,$9C,$80,$63,$C0,$00,$FF,$FF
+    db $00,$EB,$9C,$80,$62,$C0,$00,$C0,$EB,$9C,$80,$63,$C0,$00,$FF,$FF
+    db $FD,$FE,$8F,$80,$62,$80,$00,$7D,$FF,$8F,$80,$63,$80,$00,$FF,$FF
+    db $80,$EC,$9C,$80,$62,$80,$00,$00,$ED,$9C,$80,$63,$80,$00,$FF,$FF
+    db $80,$ED,$9C,$80,$62,$20,$00,$A0,$ED,$9C,$80,$63,$20,$00,$FF,$FF
+    db $C0,$ED,$9C,$80,$62,$20,$00,$E0,$ED,$9C,$80,$63,$20,$00,$FF,$FF
+    db $00,$EE,$9C,$00,$66,$E0,$01,$E0,$EF,$9C,$00,$67,$E0,$01,$C0,$F1
+    db $9C,$00,$62,$00,$01,$C0,$F2,$9C,$00,$63,$00,$01,$FF,$FF
+    db $C0,$F3,$9C,$00,$66,$E0,$01,$A0,$F5,$9C,$00,$67,$E0,$01,$80,$F7
+    db $9C,$00,$62,$00,$01,$80,$F8,$9C,$00,$63,$00,$01,$FF,$FF
+    db $80,$F9,$9C,$00,$66,$E0,$01,$60,$FB,$9C,$00,$67,$E0,$01,$40,$FD
+    db $9C,$00,$62,$00,$01,$40,$FE,$9C,$00,$63,$00,$01,$FF,$FF
+    db $00,$CB,$9E,$00,$66,$E0,$01,$E0,$CC,$9E,$00,$67,$E0,$01,$C0,$CE
+    db $9E,$00,$62,$00,$01,$C0,$CF,$9E,$00,$63,$00,$01,$FF,$FF
+    db $C0,$D0,$9E,$00,$66,$E0,$01,$A0,$D2,$9E,$00,$67,$E0,$01,$80,$D4
+    db $9E,$00,$62,$00,$01,$80,$D5,$9E,$00,$63,$00,$01,$FF,$FF
+    db $80,$D6,$9E,$00,$66,$E0,$01,$60,$D8,$9E,$00,$67,$E0,$01,$40,$DA
+    db $9E,$00,$62,$00,$01,$40,$DB,$9E,$00,$63,$00,$01,$FF,$FF
+    db $40,$DC,$9E,$00,$66,$C0,$01,$00,$DE,$9E,$00,$67,$C0,$01,$FF,$FF
+    db $C0,$DF,$9E,$00,$66,$C0,$01,$80,$E1,$9E,$00,$67,$C0,$01,$FF,$FF
+    db $40,$E3,$9E,$00,$66,$C0,$01,$00,$E5,$9E,$00,$67,$C0,$01,$FF,$FF
+    db $C0,$E6,$9E,$00,$66,$C0,$01,$80,$E8,$9E,$00,$67,$C0,$01,$FF,$FF
+    db $40,$FF,$9C,$00,$62,$20,$00,$60,$FF,$9C,$00,$63,$20,$00,$FF,$FF
+    db $40,$EA,$9E,$00,$62,$80,$00,$C0,$EA,$9E,$00,$63,$60,$00,$FF,$FF
+    db $20,$EB,$9E,$00,$62,$00,$01,$20,$EC,$9E,$00,$63,$E0,$00,$FF,$FF
+    db $00,$ED,$9E,$00,$62,$E0,$00,$E0,$ED,$9E,$00,$63,$E0,$00,$80,$FF
+    db $9C,$C0,$62,$40,$00,$C0,$FF,$9C,$C0,$63,$40,$00,$C0,$EE,$9E,$E0
+    db $66,$40,$00,$00,$EF,$9E,$E0,$67,$40,$00,$FF,$FF
+    db $40,$EF,$9E,$00,$66,$A0,$01,$E0,$F0,$9E,$00,$67,$A0,$01,$FF,$FF
+    db $80,$F2,$9E,$00,$66,$A0,$01,$20,$F4,$9E,$00,$67,$A0,$01,$FF,$FF
+    db $C0,$F5,$9E,$00,$66,$A0,$01,$60,$F7,$9E,$00,$67,$A0,$01,$FF,$FF
+    db $00,$F9,$9E,$00,$66,$A0,$01,$A0,$FA,$9E,$00,$67,$A0,$01,$FF,$FF
+    db $40,$FC,$9E,$00,$66,$A0,$01,$E0,$FD,$9E,$00,$67,$A0,$01,$FF,$FF
+    db $00,$C8,$A2,$00,$66,$A0,$01,$A0,$C9,$A2,$00,$67,$A0,$01,$FF,$FF
+    db $40,$CB,$A2,$00,$66,$A0,$01,$E0,$CC,$A2,$00,$67,$A0,$01,$FF,$FF
+    db $80,$CE,$A2,$00,$66,$A0,$01,$20,$D0,$A2,$00,$67,$A0,$01,$FF,$FF
+    db $C0,$D1,$A2,$00,$66,$A0,$01,$60,$D3,$A2,$00,$67,$A0,$01,$FF,$FF
+    db $00,$D5,$A2,$00,$66,$A0,$01,$A0,$D6,$A2,$00,$67,$A0,$01,$FF,$FF
+    db $40,$D8,$A2,$00,$66,$A0,$01,$E0,$D9,$A2,$00,$67,$A0,$01,$FF,$FF
+    db $80,$DB,$A2,$00,$66,$A0,$01,$20,$DD,$A2,$00,$67,$A0,$01,$FF,$FF
+    db $C0,$DE,$A2,$00,$66,$A0,$01,$60,$E0,$A2,$00,$67,$A0,$01,$FF,$FF
+    db $00,$E2,$A2,$00,$66,$A0,$01,$A0,$E3,$A2,$00,$67,$A0,$01,$FF,$FF
+    db $40,$E5,$A2,$00,$66,$A0,$01,$E0,$E6,$A2,$00,$67,$A0,$01,$FF,$FF
+    db $80,$E8,$A2,$00,$66,$A0,$01,$20,$EA,$A2,$00,$67,$A0,$01,$FF,$FF
+    db $C0,$EB,$A2,$00,$66,$A0,$01,$60,$ED,$A2,$00,$67,$A0,$01,$FF,$FF
+    db $00,$EF,$A2,$00,$62,$00,$01,$00,$F0,$A2,$00,$63,$00,$01,$80,$FF
+    db $9E,$C0,$62,$40,$00,$C0,$FF,$9E,$C0,$63,$40,$00,$00,$F1,$A2,$D0
+    db $66,$60,$00,$60,$F1,$A2,$D0,$67,$60,$00,$FF,$FF
+    db $C0,$F1,$A2,$00,$66,$00,$02,$C0,$F3,$A2,$00,$67,$00,$02,$C0,$F5
+    db $A2,$00,$62,$00,$01,$C0,$F6,$A2,$00,$63,$00,$01,$C0,$F7,$A2,$80
+    db $62,$C0,$00,$80,$F8,$A2,$80,$63,$A0,$00,$FF,$FF
+    db $20,$F9,$A2,$00,$66,$00,$02,$20,$FB,$A2,$00,$67,$00,$02,$20,$FD
+    db $A2,$00,$62,$C0,$00,$E0,$FD,$A2,$00,$63,$C0,$00,$FF,$FF
+    db $00,$B4,$A9,$00,$66,$80,$01,$80,$B5,$A9,$00,$67,$60,$01,$FF,$FF
+    db $A0,$FE,$A2,$00,$66,$80,$00,$20,$FF,$A2,$00,$67,$80,$00,$FF,$FF
+    db $E0,$B6,$A9,$00,$66,$00,$02,$E0,$B8,$A9,$00,$67,$00,$02,$E0,$BA
+    db $A9,$00,$62,$00,$01,$E0,$BB,$A9,$00,$63,$00,$01,$E0,$BC,$A9,$80
+    db $62,$C0,$00,$A0,$BD,$A9,$80,$63,$C0,$00,$FF,$FF
+    db $60,$BE,$A9,$00,$66,$00,$02,$60,$C0,$A9,$00,$67,$00,$02,$60,$C2
+    db $A9,$00,$62,$A0,$00,$00,$C3,$A9,$00,$63,$80,$00,$FF,$FF
+    db $80,$C3,$A9,$00,$66,$60,$01,$E0,$C4,$A9,$00,$67,$40,$01,$FF,$FF
+    db $20,$C6,$A9,$00,$66,$60,$00,$80,$C6,$A9,$00,$67,$60,$00,$FF,$FF
+    db $E0,$C6,$A9,$00,$66,$00,$02,$E0,$C8,$A9,$00,$67,$00,$02,$E0,$CA
+    db $A9,$00,$62,$00,$01,$E0,$CB,$A9,$00,$63,$00,$01,$E0,$CC,$A9,$80
+    db $62,$C0,$00,$A0,$CD,$A9,$80,$63,$C0,$00,$FF,$FF
+    db $60,$CE,$A9,$00,$66,$00,$02,$60,$D0,$A9,$00,$67,$00,$02,$60,$D2
+    db $A9,$00,$62,$60,$00,$C0,$D2,$A9,$00,$63,$60,$00,$FF,$FF
+    db $20,$D3,$A9,$00,$66,$60,$01,$80,$D4,$A9,$00,$67,$60,$01,$FF,$FF
+    db $E0,$D5,$A9,$00,$66,$80,$00,$60,$D6,$A9,$00,$67,$80,$00,$FF,$FF
+    db $E0,$D6,$A9,$00,$66,$00,$02,$E0,$D8,$A9,$00,$67,$E0,$01,$C0,$DA
+    db $A9,$00,$62,$00,$01,$C0,$DB,$A9,$00,$63,$00,$01,$C0,$DC,$A9,$80
+    db $62,$C0,$00,$80,$DD,$A9,$80,$63,$C0,$00,$FF,$FF
+    db $40,$DE,$A9,$00,$66,$00,$02,$40,$E0,$A9,$00,$67,$00,$02,$40,$E2
+    db $A9,$00,$62,$A0,$00,$E0,$E2,$A9,$00,$63,$80,$00,$FF,$FF
+    db $60,$E3,$A9,$00,$66,$40,$01,$A0,$E4,$A9,$00,$67,$40,$01,$FF,$FF
+    db $E0,$E5,$A9,$00,$66,$60,$00,$40,$E6,$A9,$00,$67,$60,$00,$FF,$FF
+    db $6D,$FC,$A9,$C0,$62,$40,$00,$AD,$FC,$A9,$C0,$63,$40,$00,$A0,$FF
+    db $A2,$F0,$66,$20,$00,$FF,$FF
 
 org $888500
     db $01,$01,$02,$02,$05,$05,$06,$07,$0E,$0E,$08,$08,$10,$10,$02,$01
@@ -12387,8 +15415,8 @@ org $888500
     db $08,$00,$10,$00,$10,$14,$18,$1A,$0F,$1B,$00,$00,$00,$00,$00,$00
     db $07,$D3,$02,$00,$10,$DB,$F2,$02,$10,$EB,$F2,$04,$10,$E3,$02,$06
     db $00,$EB,$02,$16,$00,$F3,$02,$07,$00,$FB,$02,$17,$00
-    db $B2,$8C,$B8,$8C,$BE,$8C,$C4,$8C,$FF,$FF,$03,$C0,$86,$88,$00,$C0
-    db $03,$D5,$88,$88,$10,$C0,$02,$72,$8A,$88,$20,$C0,$01,$8B,$8C,$88
+    db $B2,$8C,$B8,$8C,$BE,$8C,$C4,$8C,$FF,$FF,$06,$C0,$86,$88,$00,$C0
+    db $05,$D5,$88,$88,$10,$C0,$02,$72,$8A,$88,$20,$C0,$01,$8B,$8C,$88
     db $30,$C0
     db $01,$01,$02,$02,$05,$05,$06,$07,$0E,$0E,$08,$08,$10,$10,$02,$01
     db $00,$01,$01,$03,$03,$06,$03,$05,$0F,$01,$07,$0F,$0F,$1F,$3D,$3C
@@ -12427,10 +15455,10 @@ org $888500
     db $02,$8A,$8E,$88,$40,$C0,$02,$72,$8A,$88,$20,$C0,$01,$8B,$8C,$88
     db $30,$C0
     db $ED,$8E,$F3,$8E,$F9,$8E,$FF,$8E,$FF,$FF,$02,$8A,$8E,$88,$40,$C0
-    db $02,$8A,$8E,$88,$40,$C0,$03,$8B,$8C,$88,$30,$C0,$03,$72,$8A,$88
+    db $02,$8A,$8E,$88,$40,$C0,$04,$8B,$8C,$88,$30,$C0,$05,$72,$8A,$88
     db $20,$C0
-    db $0F,$8F,$15,$8F,$1B,$8F,$21,$8F,$FF,$FF,$03,$C0,$86,$88,$00,$C0
-    db $03,$D5,$88,$88,$10,$C0,$02,$72,$8A,$88,$20,$C0,$01,$8A,$8E,$88
+    db $0F,$8F,$15,$8F,$1B,$8F,$21,$8F,$FF,$FF,$06,$C0,$86,$88,$00,$C0
+    db $05,$D5,$88,$88,$10,$C0,$02,$72,$8A,$88,$20,$C0,$01,$8A,$8E,$88
     db $40,$C0
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$7F,$7F
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$7C
@@ -12497,7 +15525,7 @@ org $888500
     db $02,$C2,$92,$88,$60,$C0,$02,$72,$8A,$88,$20,$C0,$01,$8A,$8E,$88
     db $40,$C0
     db $07,$93,$0D,$93,$13,$93,$19,$93,$FF,$FF,$02,$07,$91,$88,$50,$C0
-    db $02,$72,$8A,$88,$20,$C0,$03,$8B,$8C,$88,$30,$C0,$03,$72,$8A,$88
+    db $02,$72,$8A,$88,$20,$C0,$04,$8B,$8C,$88,$30,$C0,$05,$72,$8A,$88
     db $20,$C0
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01
@@ -14929,23 +17957,23 @@ org $899A20
     db $E1,$C1,$E7,$C1,$ED,$C1,$F3,$C1,$F9,$C1,$FF,$C1,$05,$C2,$0B,$C2
     db $11,$C2,$17,$C2,$1D,$C2,$23,$C2,$03,$00,$29,$C2,$2F,$C2,$03,$00
     db $03,$1C,$FF,$88,$00,$C4,$03,$31,$FF,$88,$10,$C4,$04,$3E,$FF,$88
-    db $20,$C4,$01,$C0,$86,$88,$00,$C0,$01,$5B,$FF,$88,$30,$C4,$02,$D5
-    db $88,$88,$10,$C0,$01,$78,$FF,$88,$40,$C4,$02,$07,$91,$88,$50,$C0
-    db $01,$99,$FF,$88,$50,$C4,$02,$B2,$FF,$88,$60,$C4,$01,$CB,$FF,$88
-    db $70,$C4,$02,$F8,$B7,$89,$80,$C4,$01,$15,$BA,$89,$90,$C4,$02,$32
-    db $BC,$89,$A0,$C4,$01,$0F,$BE,$89,$B0,$C4,$02,$8B,$8C,$88,$30,$C0
-    db $01,$C2,$92,$88,$60,$C0,$02,$72,$8A,$88,$20,$C0,$01,$8A,$8E,$88
-    db $40,$C0,$00,$C0,$86,$88,$00,$C0,$02,$E8,$FF,$88,$C0,$C4,$02,$70
+    db $20,$C4,$02,$C0,$86,$88,$00,$C0,$02,$5B,$FF,$88,$30,$C4,$03,$D5
+    db $88,$88,$10,$C0,$03,$78,$FF,$88,$40,$C4,$03,$07,$91,$88,$50,$C0
+    db $02,$99,$FF,$88,$50,$C4,$04,$B2,$FF,$88,$60,$C4,$01,$CB,$FF,$88
+    db $70,$C4,$04,$F8,$B7,$89,$80,$C4,$02,$15,$BA,$89,$90,$C4,$03,$32
+    db $BC,$89,$A0,$C4,$03,$0F,$BE,$89,$B0,$C4,$03,$8B,$8C,$88,$30,$C0
+    db $02,$C2,$92,$88,$60,$C0,$04,$72,$8A,$88,$20,$C0,$01,$8A,$8E,$88
+    db $40,$C0,$01,$C0,$86,$88,$00,$C0,$02,$E8,$FF,$88,$C0,$C4,$02,$70
     db $C1,$89,$D0,$C4
     db $59,$C2,$5F,$C2,$65,$C2,$6B,$C2,$71,$C2,$77,$C2,$7D,$C2,$83,$C2
     db $89,$C2,$8F,$C2,$95,$C2,$9B,$C2,$A1,$C2,$A7,$C2,$AD,$C2,$B3,$C2
-    db $B9,$C2,$00,$00,$00,$C0,$86,$88,$00,$C0,$01,$8A,$8E,$88,$40,$C0
-    db $02,$72,$8A,$88,$20,$C0,$01,$C2,$92,$88,$60,$C0,$02,$8B,$8C,$88
-    db $30,$C0,$01,$0F,$BE,$89,$B0,$C4,$02,$32,$BC,$89,$A0,$C4,$01,$15
-    db $BA,$89,$90,$C4,$02,$F8,$B7,$89,$80,$C4,$01,$CB,$FF,$88,$70,$C4
-    db $02,$B2,$FF,$88,$60,$C4,$01,$99,$FF,$88,$50,$C4,$02,$07,$91,$88
-    db $50,$C0,$01,$78,$FF,$88,$40,$C4,$02,$D5,$88,$88,$10,$C0,$01,$5B
-    db $FF,$88,$30,$C4,$01,$C0,$86,$88,$00,$C0
+    db $B9,$C2,$00,$00,$01,$C0,$86,$88,$00,$C0,$01,$8A,$8E,$88,$40,$C0
+    db $04,$72,$8A,$88,$20,$C0,$02,$C2,$92,$88,$60,$C0,$03,$8B,$8C,$88
+    db $30,$C0,$03,$0F,$BE,$89,$B0,$C4,$03,$32,$BC,$89,$A0,$C4,$02,$15
+    db $BA,$89,$90,$C4,$04,$F8,$B7,$89,$80,$C4,$01,$CB,$FF,$88,$70,$C4
+    db $04,$B2,$FF,$88,$60,$C4,$02,$99,$FF,$88,$50,$C4,$03,$07,$91,$88
+    db $50,$C0,$03,$78,$FF,$88,$40,$C4,$03,$D5,$88,$88,$10,$C0,$02,$5B
+    db $FF,$88,$30,$C4,$02,$C0,$86,$88,$00,$C0
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$42,$C0,$25,$25
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$C1,$C3,$22,$27
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$40,$40
@@ -17310,21 +20338,12 @@ org $8EC200
     db $60,$00,$40,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
     db $06,$D0,$F6,$00,$10,$E0,$F6,$02,$10,$E0,$06,$04,$10,$F0,$F6,$06
     db $10,$D8,$06,$08,$00,$F0,$06,$18,$00
-    db $84,$C9,$8A,$C9,$90,$C9,$96,$C9,$9C,$C9,$A2,$C9,$A8,$C9,$AE,$C9
-    db $B4,$C9,$BA,$C9,$C0,$C9,$C6,$C9,$CC,$C9,$D2,$C9,$D8,$C9,$DE,$C9
-    db $E4,$C9,$EA,$C9,$F0,$C9,$F6,$C9,$FC,$C9,$02,$CA,$08,$CA,$0E,$CA
-    db $14,$CA,$1A,$CA,$20,$CA,$26,$CA,$2C,$CA,$FF,$FF,$01,$F3,$E1,$88
-    db $90,$C2,$01,$61,$E6,$88,$B0,$C2,$01,$00,$C2,$8E,$90,$C6,$01,$FE
-    db $E3,$88,$A0,$C2,$02,$79,$C4,$8E,$A0,$C6,$02,$D6,$C6,$8E,$B0,$C6
-    db $02,$79,$C4,$8E,$A0,$C6,$02,$D6,$C6,$8E,$B0,$C6,$02,$79,$C4,$8E
-    db $A0,$C6,$02,$D6,$C6,$8E,$B0,$C6,$02,$79,$C4,$8E,$A0,$C6,$02,$D6
-    db $C6,$8E,$B0,$C6,$02,$79,$C4,$8E,$A0,$C6,$02,$D6,$C6,$8E,$B0,$C6
-    db $02,$79,$C4,$8E,$A0,$C6,$02,$D6,$C6,$8E,$B0,$C6,$02,$79,$C4,$8E
-    db $A0,$C6,$02,$D6,$C6,$8E,$B0,$C6,$02,$79,$C4,$8E,$A0,$C6,$02,$D6
-    db $C6,$8E,$B0,$C6,$02,$79,$C4,$8E,$A0,$C6,$02,$D6,$C6,$8E,$B0,$C6
-    db $02,$79,$C4,$8E,$A0,$C6,$02,$D6,$C6,$8E,$B0,$C6,$02,$79,$C4,$8E
-    db $A0,$C6,$02,$D6,$C6,$8E,$B0,$C6,$02,$79,$C4,$8E,$A0,$C6,$02,$D6
-    db $C6,$8E,$B0,$C6,$12,$2F,$C9,$8E,$C0,$C6
+    db $60,$C9,$66,$C9,$6C,$C9,$72,$C9,$78,$C9,$7E,$C9,$84,$C9,$8A,$C9
+    db $90,$C9,$96,$C9,$9C,$C9,$FF,$FF,$01,$F3,$E1,$88,$90,$C2,$01,$61
+    db $E6,$88,$B0,$C2,$01,$00,$C2,$8E,$90,$C6,$01,$FE,$E3,$88,$A0,$C2
+    db $01,$79,$C4,$8E,$A0,$C6,$01,$D6,$C6,$8E,$B0,$C6,$01,$79,$C4,$8E
+    db $A0,$C6,$01,$D6,$C6,$8E,$B0,$C6,$02,$79,$C4,$8E,$A0,$C6,$02,$D6
+    db $C6,$8E,$B0,$C6,$09,$2F,$C9,$8E,$C0,$C6
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$03,$00
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$03,$02,$03,$04,$07
     db $00,$00,$00,$00,$00,$00,$00,$00,$10,$00,$60,$60,$18,$80,$6C,$80
@@ -17447,11 +20466,11 @@ org $8EC200
     db $00,$00,$00,$00,$00,$00,$80,$C0,$40,$E0,$00,$00,$00,$00,$00,$00
     db $06,$D7,$F6,$00,$10,$D7,$06,$02,$10,$DF,$EE,$04,$10,$E7,$FE,$06
     db $10,$E7,$0E,$08,$10,$EF,$EE,$0A,$00
-    db $D7,$D1,$DD,$D1,$E3,$D1,$E9,$D1,$EF,$D1,$F5,$D1,$FB,$D1,$01,$D2
-    db $07,$D2,$0D,$D2,$FF,$FF,$01,$F3,$E1,$88,$90,$C2,$01,$61,$E6,$88
+    db $47,$D1,$4D,$D1,$53,$D1,$59,$D1,$5F,$D1,$65,$D1,$6B,$D1,$71,$D1
+    db $77,$D1,$7D,$D1,$FF,$FF,$01,$F3,$E1,$88,$90,$C2,$01,$61,$E6,$88
     db $B0,$C2,$01,$00,$C2,$8E,$90,$C6,$01,$FE,$E3,$88,$A0,$C2,$01,$79
     db $C4,$8E,$A0,$C6,$01,$D6,$C6,$8E,$B0,$C6,$01,$2F,$C9,$8E,$C0,$C6
-    db $04,$72,$CC,$8E,$D0,$C6,$05,$EB,$CE,$8E,$E0,$C6,$49,$A8,$D1,$8E
+    db $04,$E2,$CB,$8E,$D0,$C6,$05,$5B,$CE,$8E,$E0,$C6,$49,$18,$D1,$8E
     db $F0,$C6
     db $00,$00,$00,$00,$00,$00,$00,$00,$08,$08,$11,$11,$00,$00,$28,$28
     db $00,$00,$00,$00,$07,$07,$08,$08,$00,$08,$02,$13,$17,$1F,$17,$3F
@@ -17485,10 +20504,10 @@ org $8EC200
     db $74,$7C,$32,$F2,$00,$60,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
     db $06,$D0,$F3,$00,$10,$E0,$F3,$02,$10,$F0,$FB,$04,$10,$D8,$03,$06
     db $00,$E0,$03,$16,$00,$E8,$03,$07,$00
-    db $1E,$D4,$24,$D4,$2A,$D4,$30,$D4,$36,$D4,$3C,$D4,$42,$D4,$48,$D4
+    db $8E,$D3,$94,$D3,$9A,$D3,$A0,$D3,$A6,$D3,$AC,$D3,$B2,$D3,$B8,$D3
     db $FF,$FF,$01,$F3,$E1,$88,$90,$C2,$01,$61,$E6,$88,$B0,$C2,$01,$00
-    db $C2,$8E,$90,$C6,$01,$FE,$E3,$88,$A0,$C2,$01,$F3,$D3,$8E,$00,$C7
-    db $01,$FE,$E3,$88,$A0,$C2,$01,$F3,$D3,$8E,$00,$C7,$02,$FE,$E3,$88
+    db $C2,$8E,$90,$C6,$01,$FE,$E3,$88,$A0,$C2,$01,$63,$D3,$8E,$00,$C7
+    db $01,$FE,$E3,$88,$A0,$C2,$01,$63,$D3,$8E,$00,$C7,$02,$FE,$E3,$88
     db $A0,$C2
     db $00,$00,$00,$00,$00,$08,$00,$08,$00,$04,$00,$04,$00,$02,$00,$01
     db $00,$00,$00,$00,$08,$08,$08,$08,$04,$04,$04,$04,$02,$02,$01,$01
@@ -17618,12 +20637,12 @@ org $8EC200
     db $00,$78,$00,$80,$60,$00,$30,$00,$B0,$00,$80,$00,$E0,$00,$C0,$00
     db $05,$E0,$F4,$00,$10,$F0,$F4,$02,$10,$E8,$04,$04,$00,$F0,$04,$14
     db $00,$F8,$04,$05,$00
-    db $39,$DC,$3F,$DC,$45,$DC,$4B,$DC,$51,$DC,$57,$DC,$5D,$DC,$63,$DC
-    db $FF,$FF,$01,$CE,$D5,$8E,$10,$C7,$01,$87,$D7,$8E,$20,$C7,$01,$24
-    db $D9,$8E,$30,$C7,$01,$9D,$DA,$8E,$40,$C7,$01,$12,$DC,$8E,$50,$C7
-    db $01,$9D,$DA,$8E,$40,$C7,$01,$12,$DC,$8E,$50,$C7,$02,$9D,$DA,$8E
+    db $A9,$DB,$AF,$DB,$B5,$DB,$BB,$DB,$C1,$DB,$C7,$DB,$CD,$DB,$D3,$DB
+    db $FF,$FF,$01,$3E,$D5,$8E,$10,$C7,$01,$F7,$D6,$8E,$20,$C7,$01,$94
+    db $D8,$8E,$30,$C7,$01,$0D,$DA,$8E,$40,$C7,$01,$82,$DB,$8E,$50,$C7
+    db $01,$0D,$DA,$8E,$40,$C7,$01,$82,$DB,$8E,$50,$C7,$02,$0D,$DA,$8E
     db $40,$C7
-    db $73,$DC,$79,$DC,$7F,$DC,$85,$DC,$03,$00,$01,$7C,$D3,$88,$20,$C2
+    db $E3,$DB,$E9,$DB,$EF,$DB,$F5,$DB,$03,$00,$01,$7C,$D3,$88,$20,$C2
     db $04,$F5,$D4,$88,$30,$C2,$02,$4A,$D6,$88,$40,$C2,$3B,$7B,$D7,$88
     db $50,$C2
     db $00,$00,$00,$00,$00,$00,$00,$00,$60,$00,$E0,$80,$10,$10,$08,$08
@@ -17767,8 +20786,8 @@ org $8EC200
     db $0A,$0E,$08,$0C,$08,$08,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
     db $07,$DA,$F9,$00,$10,$DA,$09,$02,$10,$EA,$01,$04,$10,$DA,$F1,$06
     db $00,$EA,$11,$16,$00,$F2,$F9,$07,$00,$FA,$F9,$17,$00
-    db $51,$E5,$57,$E5,$5D,$E5,$63,$E5,$03,$00,$07,$8B,$DE,$8E,$60,$C7
-    db $05,$E8,$E0,$8E,$70,$C7,$05,$0D,$E3,$8E,$80,$C7,$05,$2A,$E5,$8E
+    db $C1,$E4,$C7,$E4,$CD,$E4,$D3,$E4,$03,$00,$07,$FB,$DD,$8E,$60,$C7
+    db $05,$58,$E0,$8E,$70,$C7,$05,$7D,$E2,$8E,$80,$C7,$05,$9A,$E4,$8E
     db $90,$C7
     db $00,$00,$00,$00,$00,$00,$00,$00,$20,$00,$A0,$A4,$4E,$78,$B2,$D0
     db $00,$00,$00,$00,$00,$00,$00,$00,$70,$70,$C4,$7C,$F8,$B6,$CE,$DE
@@ -17810,23 +20829,23 @@ org $8EC200
     db $14,$00,$06,$00,$00,$01,$00,$04,$02,$06,$01,$01,$00,$00,$00,$00
     db $07,$D2,$FD,$00,$10,$DA,$F5,$02,$10,$E2,$05,$04,$10,$EA,$FD,$06
     db $10,$E2,$15,$08,$00,$FA,$05,$18,$00,$FA,$0D,$09,$00
-    db $00,$E8,$06,$E8,$0C,$E8,$12,$E8,$18,$E8,$1E,$E8,$24,$E8,$2A,$E8
-    db $30,$E8,$36,$E8,$3C,$E8,$42,$E8,$0B,$00,$11,$C9,$E7,$8E,$A0,$C7
+    db $70,$E7,$76,$E7,$7C,$E7,$82,$E7,$88,$E7,$8E,$E7,$94,$E7,$9A,$E7
+    db $A0,$E7,$A6,$E7,$AC,$E7,$B2,$E7,$0B,$00,$11,$39,$E7,$8E,$A0,$C7
     db $01,$D5,$F7,$88,$50,$C3,$01,$F2,$F9,$88,$60,$C3,$01,$0F,$FC,$88
     db $70,$C3,$01,$6C,$FE,$88,$80,$C3,$01,$85,$FE,$88,$90,$C3,$01,$A2
     db $FE,$88,$A0,$C3,$01,$DF,$94,$88,$70,$C0,$01,$C8,$E8,$88,$C0,$C2
     db $01,$5D,$EA,$88,$D0,$C2,$01,$0A,$EC,$88,$E0,$C2,$02,$BB,$ED,$88
     db $F0,$C2
-    db $6A,$E8,$70,$E8,$76,$E8,$7C,$E8,$82,$E8,$88,$E8,$8E,$E8,$94,$E8
-    db $9A,$E8,$A0,$E8,$A6,$E8,$AC,$E8,$B2,$E8,$B8,$E8,$BE,$E8,$C4,$E8
-    db $FE,$FF,$01,$C0,$86,$88,$00,$C0,$01,$5B,$FF,$88,$30,$C4,$02,$D5
-    db $88,$88,$10,$C0,$01,$78,$FF,$88,$40,$C4,$02,$07,$91,$88,$50,$C0
-    db $01,$99,$FF,$88,$50,$C4,$02,$B2,$FF,$88,$60,$C4,$01,$CB,$FF,$88
-    db $70,$C4,$02,$F8,$B7,$89,$80,$C4,$01,$15,$BA,$89,$90,$C4,$02,$32
-    db $BC,$89,$A0,$C4,$01,$0F,$BE,$89,$B0,$C4,$02,$8B,$8C,$88,$30,$C0
-    db $01,$C2,$92,$88,$60,$C0,$02,$72,$8A,$88,$20,$C0,$01,$8A,$8E,$88
+    db $DA,$E7,$E0,$E7,$E6,$E7,$EC,$E7,$F2,$E7,$F8,$E7,$FE,$E7,$04,$E8
+    db $0A,$E8,$10,$E8,$16,$E8,$1C,$E8,$22,$E8,$28,$E8,$2E,$E8,$34,$E8
+    db $FE,$FF,$02,$C0,$86,$88,$00,$C0,$02,$5B,$FF,$88,$30,$C4,$03,$D5
+    db $88,$88,$10,$C0,$03,$78,$FF,$88,$40,$C4,$03,$07,$91,$88,$50,$C0
+    db $02,$99,$FF,$88,$50,$C4,$04,$B2,$FF,$88,$60,$C4,$01,$CB,$FF,$88
+    db $70,$C4,$04,$F8,$B7,$89,$80,$C4,$02,$15,$BA,$89,$90,$C4,$03,$32
+    db $BC,$89,$A0,$C4,$03,$0F,$BE,$89,$B0,$C4,$03,$8B,$8C,$88,$30,$C0
+    db $02,$C2,$92,$88,$60,$C0,$04,$72,$8A,$88,$20,$C0,$01,$8A,$8E,$88
     db $40,$C0
-    db $DA,$E8,$E0,$E8,$E6,$E8,$EC,$E8,$F2,$E8,$F8,$E8,$FE,$E8,$FF,$FF
+    db $4A,$E8,$50,$E8,$56,$E8,$5C,$E8,$62,$E8,$68,$E8,$6E,$E8,$FF,$FF
     db $01,$D5,$F7,$88,$50,$C3,$01,$F2,$F9,$88,$60,$C3,$03,$0F,$FC,$88
     db $70,$C3,$01,$6C,$FE,$88,$80,$C3,$04,$85,$FE,$88,$90,$C3,$04,$A2
     db $FE,$88,$A0,$C3,$01,$BF,$FE,$88,$B0,$C3
@@ -17906,10 +20925,10 @@ org $8EC200
     db $00,$00,$00,$00,$02,$07,$CE,$2A,$EC,$1C,$00,$00,$00,$00,$00,$00
     db $06,$E2,$E8,$00,$10,$E2,$F8,$02,$10,$F2,$F0,$04,$10,$F2,$00,$06
     db $10,$FA,$10,$08,$00,$FA,$18,$18,$00
-    db $C0,$ED,$C6,$ED,$CC,$ED,$D2,$ED,$FF,$FF,$04,$44,$EB,$8E,$B0,$C7
-    db $08,$9D,$ED,$8E,$C0,$C7,$04,$44,$EB,$8E,$B0,$C7,$3C,$7B,$D7,$88
+    db $30,$ED,$36,$ED,$3C,$ED,$42,$ED,$FF,$FF,$04,$B4,$EA,$8E,$B0,$C7
+    db $08,$0D,$ED,$8E,$C0,$C7,$04,$B4,$EA,$8E,$B0,$C7,$3C,$7B,$D7,$88
     db $50,$C2
-    db $DE,$ED,$E4,$ED,$FF,$FF,$16,$22,$F5,$89,$50,$C6,$80,$C3,$F7,$89
+    db $4E,$ED,$54,$ED,$FF,$FF,$16,$22,$F5,$89,$50,$C6,$80,$C3,$F7,$89
     db $60,$C6
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$02,$03,$01,$0A,$0D
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$06,$00,$01,$00
@@ -18110,16 +21129,16 @@ org $8EC200
     db $00,$00,$00,$00,$00,$80,$00,$C0,$C0,$00,$C0,$C0,$40,$00,$00,$00
     db $06,$C0,$FA,$00,$10,$D0,$FA,$02,$10,$E0,$FA,$04,$10,$F0,$FA,$06
     db $10,$E8,$F2,$08,$00,$E8,$0A,$18,$00
-    db $45,$FA,$4B,$FA,$51,$FA,$57,$FA,$5D,$FA,$63,$FA,$FE,$FF,$05,$EA
-    db $F0,$8E,$D0,$C7,$03,$4F,$F3,$8E,$E0,$C7,$03,$68,$F5,$8E,$F0,$C7
-    db $06,$C5,$F7,$8E,$00,$C8,$03,$1E,$FA,$8E,$10,$C8,$03,$4F,$F3,$8E
+    db $B5,$F9,$BB,$F9,$C1,$F9,$C7,$F9,$CD,$F9,$D3,$F9,$FE,$FF,$05,$5A
+    db $F0,$8E,$D0,$C7,$03,$BF,$F2,$8E,$E0,$C7,$03,$D8,$F4,$8E,$F0,$C7
+    db $06,$35,$F7,$8E,$00,$C8,$03,$8E,$F9,$8E,$10,$C8,$03,$BF,$F2,$8E
     db $E0,$C7
-    db $73,$FA,$79,$FA,$7F,$FA,$85,$FA,$FE,$FF,$06,$DF,$DC,$89,$A0,$C5
+    db $E3,$F9,$E9,$F9,$EF,$F9,$F5,$F9,$FE,$FF,$06,$DF,$DC,$89,$A0,$C5
     db $03,$5C,$DF,$89,$B0,$C5,$04,$79,$E1,$89,$C0,$C5,$03,$96,$E3,$89
     db $D0,$C5
-    db $B5,$FA,$BB,$FA,$C1,$FA,$C7,$FA,$CD,$FA,$D3,$FA,$D9,$FA,$DF,$FA
-    db $E5,$FA,$EB,$FA,$F1,$FA,$F7,$FA,$FD,$FA,$03,$FB,$09,$FB,$0F,$FB
-    db $15,$FB,$1B,$FB,$21,$FB,$27,$FB,$FF,$FF,$01,$93,$E5,$89,$E0,$C5
+    db $25,$FA,$2B,$FA,$31,$FA,$37,$FA,$3D,$FA,$43,$FA,$49,$FA,$4F,$FA
+    db $55,$FA,$5B,$FA,$61,$FA,$67,$FA,$6D,$FA,$73,$FA,$79,$FA,$7F,$FA
+    db $85,$FA,$8B,$FA,$91,$FA,$97,$FA,$FF,$FF,$01,$93,$E5,$89,$E0,$C5
     db $01,$6C,$E7,$89,$F0,$C5,$02,$61,$E9,$89,$00,$C6,$03,$E8,$96,$88
     db $80,$C0,$02,$BA,$EB,$89,$10,$C6,$03,$01,$99,$88,$90,$C0,$01,$F3
     db $ED,$89,$20,$C6,$01,$3E,$9B,$88,$A0,$C0,$00,$28,$F0,$89,$30,$C6
@@ -18128,7 +21147,7 @@ org $8EC200
     db $DC,$89,$A0,$C5,$03,$5C,$DF,$89,$B0,$C5,$04,$79,$E1,$89,$C0,$C5
     db $03,$96,$E3,$89,$D0,$C5,$06,$DF,$DC,$89,$A0,$C5,$03,$5C,$DF,$89
     db $B0,$C5
-    db $37,$FB,$3D,$FB,$43,$FB,$49,$FB,$FF,$FF,$03,$3E,$9B,$88,$A0,$C0
+    db $A7,$FA,$AD,$FA,$B3,$FA,$B9,$FA,$FF,$FF,$03,$3E,$9B,$88,$A0,$C0
     db $03,$28,$F0,$89,$30,$C6,$03,$93,$9D,$88,$B0,$C0,$30,$DF,$DC,$89
     db $A0,$C5
     db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -18203,8 +21222,112 @@ org $8EC200
     db $06,$00,$08,$00,$03,$00,$01,$00,$2C,$00,$5C,$00,$AC,$00,$00,$00
     db $6A,$84,$30,$22,$C8,$E4,$00,$C0,$CC,$00,$B0,$60,$00,$00,$00,$00
     db $72,$08,$DC,$00,$1C,$00,$40,$00,$C4,$CC,$40,$98,$00,$00,$00,$00
+    db $17,$10,$2F,$20,$0B,$38,$12,$3E,$1B,$3A,$27,$3C,$0D,$3F,$00,$3F
+    db $0F,$00,$1F,$00,$07,$00,$21,$00,$05,$00,$13,$00,$20,$00,$74,$00
+    db $80,$00,$F8,$00,$48,$30,$F0,$68,$E0,$08,$40,$30,$C0,$70,$20,$78
+    db $C0,$00,$F8,$00,$C8,$00,$90,$10,$F8,$00,$F0,$00,$90,$00,$98,$00
+    db $82,$FB,$00,$F9,$00,$30,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $39,$00,$19,$00,$10,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $B0,$E8,$50,$64,$B0,$90,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $18,$00,$90,$00,$68,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $F8,$38,$E7,$27,$9D,$00,$3E,$00,$0A,$09,$B1,$3C,$7F,$01,$01,$00
+    db $C0,$F8,$D8,$FF,$FF,$FF,$FF,$FF,$F7,$FF,$43,$7F,$00,$01,$00,$00
+    db $00,$00,$E0,$E0,$D0,$10,$10,$10,$00,$F8,$48,$A0,$B0,$20,$F0,$08
+    db $00,$00,$00,$E0,$E0,$F0,$E0,$F0,$A0,$F8,$D8,$F8,$C8,$E8,$20,$28
 
 org $8F8D00
+    db $17,$10,$2F,$20,$0B,$38,$12,$3E,$1B,$3A,$27,$3C,$09,$3D,$05,$3D
+    db $0F,$00,$1F,$00,$07,$00,$21,$00,$05,$00,$13,$00,$22,$00,$72,$00
+    db $80,$00,$F8,$00,$48,$30,$F0,$68,$E0,$08,$40,$30,$40,$B0,$60,$B8
+    db $C0,$00,$F8,$00,$C8,$00,$90,$10,$F8,$00,$F0,$00,$70,$00,$58,$00
+    db $80,$FA,$01,$F9,$00,$30,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $3B,$00,$18,$00,$10,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $A0,$98,$C0,$E4,$80,$88,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $68,$00,$14,$00,$20,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $17,$10,$0F,$38,$0F,$08,$2E,$21,$08,$3F,$00,$3F,$04,$16,$02,$19
+    db $0F,$00,$07,$00,$17,$00,$1F,$00,$07,$00,$3E,$00,$09,$00,$07,$00
+    db $C0,$20,$C8,$00,$30,$F0,$30,$80,$E8,$B0,$7C,$10,$30,$04,$00,$E8
+    db $C0,$00,$F8,$00,$40,$00,$78,$00,$4C,$00,$EC,$08,$F8,$00,$50,$00
+    db $26,$3D,$43,$7C,$82,$7E,$00,$F8,$20,$30,$00,$00,$00,$00,$00,$00
+    db $0A,$00,$1B,$01,$BC,$01,$18,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$C0,$98,$40,$20,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$00,$C8,$98,$00,$20,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $03,$00,$17,$30,$0B,$18,$26,$21,$3E,$3B,$00,$37,$10,$17,$00,$0E
+    db $07,$00,$0F,$00,$17,$00,$1E,$00,$05,$00,$0F,$00,$08,$00,$11,$00
+    db $00,$00,$C8,$00,$80,$60,$C0,$F0,$30,$80,$E8,$B0,$7C,$10,$30,$04
+    db $80,$00,$F8,$00,$98,$00,$00,$00,$78,$00,$4C,$00,$EC,$08,$F8,$00
+    db $02,$19,$26,$3D,$43,$7C,$82,$7E,$00,$F8,$20,$30,$00,$00,$00,$00
+    db $07,$00,$0A,$00,$1B,$01,$BC,$01,$18,$00,$00,$00,$00,$00,$00,$00
+    db $00,$E8,$00,$C0,$98,$40,$20,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $50,$00,$C0,$00,$C8,$98,$00,$20,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$02,$03,$05,$0F,$00,$0F,$08,$0F,$00,$0F,$00,$0F
+    db $00,$00,$01,$00,$00,$00,$0A,$00,$05,$00,$02,$00,$0F,$00,$0F,$00
+    db $C0,$80,$C0,$40,$00,$80,$00,$80,$40,$C0,$C0,$81,$42,$82,$28,$98
+    db $40,$00,$80,$00,$80,$00,$80,$00,$80,$00,$40,$00,$60,$00,$64,$00
+    db $04,$07,$04,$1C,$03,$1C,$03,$1C,$00,$7D,$82,$FB,$00,$20,$00,$00
+    db $08,$00,$03,$00,$1B,$00,$7F,$00,$FE,$00,$59,$00,$00,$00,$00,$00
+    db $00,$0F,$00,$07,$00,$0F,$00,$0F,$00,$0F,$00,$0F,$00,$0F,$00,$07
+    db $06,$00,$03,$00,$0F,$00,$07,$00,$02,$00,$0F,$00,$03,$00,$06,$00
+    db $20,$D0,$20,$D0,$68,$D8,$60,$D8,$C0,$D8,$3C,$80,$7C,$C0,$EC,$90
+    db $B8,$00,$B8,$00,$B0,$00,$A0,$00,$30,$00,$7C,$00,$BC,$00,$64,$08
+    db $D8,$94,$18,$E4,$00,$C0,$00,$80,$20,$E0,$88,$30,$00,$00,$00,$00
+    db $68,$08,$18,$00,$40,$00,$80,$00,$80,$18,$B0,$88,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$02,$06,$10,$12,$00,$5C,$54,$FC,$00,$F8
+    db $00,$00,$00,$00,$00,$00,$00,$00,$0C,$00,$78,$00,$A8,$00,$7C,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$01,$00,$01,$00,$01,$08,$07,$00,$0F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$07,$00,$0B,$00,$15,$00
+    db $C0,$00,$C0,$00,$80,$40,$80,$40,$00,$00,$00,$00,$00,$00,$80,$00
+    db $C0,$00,$40,$80,$80,$80,$80,$00,$00,$00,$00,$00,$00,$80,$00,$80
+    db $8C,$F8,$86,$F9,$06,$FD,$02,$FD,$02,$FD,$06,$FD,$0C,$FD,$03,$F8
+    db $24,$00,$2E,$00,$72,$00,$6B,$00,$7B,$00,$FB,$00,$23,$00,$F7,$00
+    db $00,$30,$60,$E0,$C0,$C0,$00,$00,$00,$00,$80,$80,$00,$80,$C0,$00
+    db $00,$00,$00,$00,$00,$00,$80,$00,$80,$00,$00,$00,$00,$00,$C0,$00
+    db $07,$FC,$0E,$79,$4D,$79,$41,$CE,$30,$CC,$30,$C8,$02,$DE,$28,$F3
+    db $3B,$00,$66,$00,$86,$00,$31,$00,$B4,$00,$F8,$00,$E8,$01,$DB,$08
+    db $04,$06,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $02,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $01,$01,$02,$03,$00,$02,$02,$07,$00,$07,$00,$07,$04,$07,$00,$03
+    db $00,$00,$00,$00,$07,$00,$05,$00,$03,$00,$07,$00,$01,$00,$01,$00
+    db $A0,$80,$80,$C0,$00,$C0,$80,$C0,$00,$C0,$21,$C1,$32,$EE,$14,$EC
+    db $60,$00,$60,$00,$80,$00,$40,$00,$A0,$00,$B0,$00,$50,$00,$D8,$00
+    db $01,$0E,$40,$3E,$81,$7F,$30,$38,$00,$00,$00,$00,$00,$00,$00,$00
+    db $3F,$00,$5F,$00,$AE,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$07,$00,$07,$00,$07,$00,$07,$00,$03,$02,$03,$02,$0E,$01,$0E
+    db $03,$00,$03,$00,$07,$00,$01,$00,$03,$00,$04,$00,$01,$00,$0D,$00
+    db $10,$E8,$30,$EC,$1E,$D0,$3E,$E0,$76,$C8,$6C,$CA,$0C,$72,$80,$60
+    db $DC,$00,$D8,$00,$AE,$00,$DE,$00,$32,$04,$34,$04,$8C,$00,$A0,$00
+    db $80,$40,$10,$F0,$44,$98,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$00,$40,$0C,$D8,$44,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $02,$02,$00,$03,$00,$07,$04,$07,$04,$07,$00,$07,$00,$07,$00,$07
+    db $01,$00,$05,$00,$03,$00,$01,$00,$01,$00,$03,$00,$03,$00,$07,$00
+    db $00,$40,$00,$C0,$00,$C0,$60,$D1,$32,$CE,$10,$CC,$30,$EC,$1E,$C0
+    db $80,$00,$C0,$00,$E0,$00,$20,$00,$70,$00,$7A,$00,$D8,$00,$BE,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$C0,$C0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$07,$00,$03,$02,$03,$02,$0E,$01,$0E,$01,$0E,$40,$3E,$81,$7F
+    db $01,$00,$03,$00,$04,$00,$01,$00,$0D,$00,$3F,$00,$5F,$00,$AE,$00
+    db $3E,$E0,$76,$C8,$6C,$CA,$0C,$72,$80,$60,$80,$40,$10,$F0,$44,$98
+    db $DE,$00,$32,$04,$34,$04,$8C,$00,$A0,$00,$C0,$00,$40,$0C,$D8,$44
+    db $30,$38,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$51,$C1,$1F,$70,$06,$0E,$00,$0F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$BE,$00,$4F,$00,$01,$00,$0B,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$F8,$40,$54,$D8
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$C0,$00,$BC,$00,$A6,$00
+    db $00,$07,$01,$07,$0C,$0C,$17,$1E,$01,$1E,$01,$3F,$80,$7F,$00,$3C
+    db $06,$00,$08,$00,$03,$00,$01,$00,$2D,$00,$5C,$00,$AF,$00,$00,$00
+    db $6A,$84,$30,$22,$C8,$E4,$00,$C0,$00,$40,$CC,$00,$98,$60,$00,$00
+    db $72,$08,$DC,$00,$1C,$00,$40,$00,$C0,$00,$C4,$CC,$60,$98,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$30,$10,$51,$C0,$07,$30,$00,$0F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$20,$00,$BF,$00,$2F,$00,$0B,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$B8,$40,$54,$D8
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$C0,$00,$BC,$00,$A6,$00
+    db $00,$07,$01,$07,$0C,$0C,$17,$1E,$01,$1F,$00,$3F,$80,$7C,$00,$3C
+    db $06,$00,$08,$00,$03,$00,$01,$00,$2C,$00,$5C,$00,$AC,$00,$00,$00
+    db $6A,$84,$30,$22,$C8,$E4,$00,$C0,$CC,$00,$B0,$60,$00,$00,$00,$00
+    db $72,$08,$DC,$00,$1C,$00,$40,$00,$C4,$CC,$40,$98,$00,$00,$00,$00
     db $17,$10,$2F,$20,$0B,$38,$12,$3E,$1B,$3A,$27,$3C,$0D,$3F,$00,$3F
     db $0F,$00,$1F,$00,$07,$00,$21,$00,$05,$00,$13,$00,$20,$00,$74,$00
     db $80,$00,$F8,$00,$48,$30,$F0,$68,$E0,$08,$40,$30,$C0,$70,$20,$78
@@ -18242,7 +21365,12 @@ org $8F8D00
     db $F9,$22,$00,$05,$01,$32,$00,$03,$F8,$F9,$20,$10,$F0,$01,$22,$00
     db $08,$F9,$32,$00,$01,$F8,$FA,$20,$10,$01,$F8,$FA,$20,$10,$01,$FE
     db $FC,$20,$10,$01,$FE,$FC,$20,$10,$01,$FC,$FB,$20,$10,$01,$FB,$FB
-    db $20,$10
+    db $20,$10,$03,$F2,$FA,$28,$10,$02,$FA,$2A,$00,$02,$02,$3A,$00,$05
+    db $F0,$FE,$28,$10,$00,$F6,$2A,$00,$00,$FE,$3A,$00,$00,$06,$2B,$00
+    db $08,$F6,$3B,$00,$03,$F5,$F9,$28,$10,$05,$F9,$2A,$00,$05,$01,$3A
+    db $00,$03,$F8,$F9,$28,$10,$F0,$01,$2A,$00,$08,$F9,$3A,$00,$01,$F8
+    db $FA,$28,$10,$01,$F8,$FA,$28,$10,$01,$FE,$FC,$28,$10,$01,$FE,$FC
+    db $28,$10,$01,$FC,$FB,$28,$10,$01,$FB,$FB,$28,$10
     db $14,$14,$15,$15,$16,$16,$17,$17,$18,$19,$19,$1A,$1A,$1B,$1B,$1C
     db $14,$14,$14,$15,$15,$16,$17,$17,$18,$19,$19,$1A,$1B,$1B,$1C,$1C
     db $13,$14,$14,$14,$15,$16,$16,$17,$18,$19,$1A,$1A,$1B,$1C,$1C,$1C
@@ -18396,6 +21524,1698 @@ org $8F8D00
     db $00,$00,$00,$FC,$C8,$00,$14,$FC,$88,$01,$4E,$FC,$39,$02,$AD,$FC
     db $D4,$02,$2C,$FD,$53,$03,$C7,$FD,$B2,$03,$78,$FE,$EC,$03,$38,$FF
 
+org $8F9EEC
+flush:
+    LDA.w $1DA0
+    AND.w #$0080
+    BNE tudo
+    LDA.b $56
+    CMP.w #$DE00
+    BCS tudo
+    LDX.w #$D400
+    STZ.b $00
+so:
+    CPX.b $54
+    BCS tudo
+    LDA.l $7E0008,x
+    CLC
+    ADC.w #$006E
+    CLC
+    ADC.b $00
+    CMP.w #$0E74
+    BCS corta
+    STA.b $00
+    TXA
+    CLC
+    ADC.w #$000A
+    TAX
+    BRA so
+tudo:
+    JSL $809846
+    JSL $8090DE
+    JSL $809A05
+    LDA.w #$0000
+    STA.l $7FE9F0
+    RTL
+corta:
+    CPX.w #$D400
+    BNE co1
+    LDX.w #$D40A
+    CPX.b $54
+    BCS tudo
+co1:
+    LDA.b $54
+    PHA
+    LDA.b $56
+    PHA
+    PHX
+    STX.b $54
+    JSL $809846
+    JSL $8090DE
+    JSL $809A05
+    PLX
+    PLA
+    STA.b $02
+    PLA
+    STX.b $00
+    SEC
+    SBC.b $00
+    DEC
+    LDY.w #$D400
+    PHB
+    MVN $7E,$7E
+    PLB
+    STY.b $54
+    TYA
+    STA.l $7FE9F0
+    LDX.w #$D400
+da:
+    CPX.b $54
+    BCS dz
+    LDA.l $7E0001,x
+    AND.w #$00FF
+    CMP.w #$007E
+    BNE db
+    LDA.l $7E0006,x
+    CMP.w #$D800
+    BCC db
+    CMP.w #$E000
+    BCC dc
+db:
+    TXA
+    CLC
+    ADC.w #$000A
+    TAX
+    BRA da
+dc:
+    LDA.b $02
+    STA.b $56
+dz:
+    RTL
+poda:
+    LDA.l $7FE9F0
+    BEQ pf
+    STA.b $02
+    LDX.w #$D400
+pi:
+    CPX.b $02
+    BCS pf
+    LDA.l $7E0004,x
+    STA.b $04
+    LDA.l $7E0008,x
+    STA.b $06
+    LDA.l $7E0000,x
+    AND.w #$00FF
+    STA.b $0A
+    STX.b $08
+    LDX.b $02
+pj:
+    CPX.b $54
+    BCS pk
+    LDA.l $7E0004,x
+    CMP.b $04
+    BNE pn
+    LDA.l $7E0000,x
+    AND.w #$00FF
+    CMP.b $0A
+    BNE pn
+    LDA.l $7E0008,x
+    CMP.b $06
+    BCS pa
+pn:
+    TXA
+    CLC
+    ADC.w #$000A
+    TAX
+    BRA pj
+pk:
+    LDX.b $08
+    TXA
+    CLC
+    ADC.w #$000A
+    TAX
+    BRA pi
+pa:
+    LDA.b $08
+    TAY
+    CLC
+    ADC.w #$000A
+    TAX
+    LDA.b $54
+    SEC
+    SBC.w #$000B
+    SEC
+    SBC.b $08
+    PHB
+    MVN $7E,$7E
+    PLB
+    STY.b $54
+    LDA.b $02
+    SEC
+    SBC.w #$000A
+    STA.b $02
+    LDX.b $08
+    BRA pi
+pf:
+    JSL $8099B4
+    RTL
+
+org $8FA01D
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$24,$24
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$FF,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$02,$02,$AE,$AA
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$0F,$00,$FB,$0C
+    db $06,$00,$06,$00,$05,$00,$03,$00,$01,$00,$00,$00,$00,$00,$00,$00
+    db $06,$00,$00,$07,$01,$02,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00
+    db $01,$01,$01,$01,$4B,$09,$EE,$AC,$FE,$04,$0F,$03,$0B,$01,$0B,$01
+    db $01,$00,$03,$00,$57,$A0,$B6,$45,$07,$04,$03,$07,$05,$03,$05,$03
+    db $00,$00,$00,$00,$00,$00,$30,$00,$3C,$14,$7A,$0A,$EC,$00,$FF,$13
+    db $00,$00,$00,$00,$00,$00,$30,$00,$7C,$00,$3E,$40,$7A,$84,$FF,$08
+    db $DF,$00,$D0,$40,$A0,$00,$10,$E0,$10,$E0,$88,$70,$C4,$38,$A4,$18
+    db $E0,$00,$E0,$40,$40,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $B0,$40,$B0,$40,$60,$00,$E0,$00,$40,$00,$00,$00,$00,$00,$00,$00
+    db $80,$00,$00,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $FF,$64,$DB,$C0,$DB,$C0,$DB,$C0,$FB,$61,$71,$30,$F8,$18,$E7,$1F
+    db $7F,$C0,$DB,$E4,$DF,$E0,$FF,$C0,$65,$FB,$EE,$21,$E7,$00,$C0,$20
+    db $DD,$85,$7F,$23,$4D,$01,$EC,$04,$EE,$42,$DF,$18,$37,$3C,$FF,$82
+    db $CF,$34,$7B,$86,$5B,$A5,$ED,$16,$DF,$62,$2F,$C8,$C7,$04,$03,$02
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $0F,$01,$0F,$03,$1F,$07,$1D,$0C,$19,$08,$1D,$0C,$0E,$06,$0E,$00
+    db $01,$03,$03,$07,$07,$0F,$0E,$0C,$0E,$08,$0E,$0C,$07,$06,$07,$00
+    db $FD,$54,$7B,$28,$BF,$80,$5D,$40,$BE,$00,$30,$40,$B0,$40,$B0,$40
+    db $77,$88,$FF,$00,$FC,$00,$AA,$10,$40,$80,$80,$00,$00,$80,$80,$00
+    db $83,$03,$07,$07,$0F,$08,$1F,$10,$0E,$02,$04,$00,$00,$00,$00,$00
+    db $01,$01,$03,$03,$03,$04,$06,$09,$02,$06,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$36,$36,$3F,$3F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$3F,$00,$7F,$09
+    db $00,$00,$00,$00,$00,$00,$02,$02,$06,$02,$1D,$19,$DF,$DD,$FE,$DA
+    db $00,$00,$00,$00,$00,$00,$07,$00,$03,$04,$1B,$04,$FD,$06,$FF,$90
+    db $01,$01,$01,$01,$2B,$0B,$5F,$02,$A3,$00,$C3,$00,$07,$06,$07,$03
+    db $01,$00,$0B,$14,$2B,$5F,$C3,$22,$C3,$00,$03,$00,$07,$06,$03,$07
+    db $FF,$F6,$ED,$E0,$ED,$80,$6D,$00,$7F,$00,$7F,$1F,$C7,$40,$9E,$80
+    db $FF,$64,$ED,$72,$ED,$12,$7F,$80,$7F,$80,$FF,$1F,$F0,$48,$C0,$A0
+    db $30,$00,$3C,$14,$7A,$0A,$EC,$00,$FF,$13,$FD,$54,$7B,$28,$BF,$80
+    db $30,$00,$7C,$00,$BE,$40,$7A,$84,$FF,$08,$77,$88,$FF,$00,$FC,$00
+    db $0E,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $FF,$F6,$ED,$E0,$ED,$80,$6D,$00,$7F,$00,$7F,$1F,$C7,$40,$9E,$80
+    db $FF,$64,$ED,$72,$ED,$12,$7F,$80,$7F,$80,$FF,$1F,$F0,$48,$C0,$A0
+    db $BD,$09,$B7,$01,$F7,$00,$FF,$00,$CF,$4C,$05,$05,$FF,$00,$00,$00
+    db $BF,$40,$F7,$09,$FF,$00,$FF,$00,$F7,$44,$F3,$09,$00,$00,$00,$00
+    db $03,$01,$1E,$1E,$1D,$18,$1E,$0D,$7D,$12,$7A,$04,$00,$00,$00,$00
+    db $05,$03,$1F,$1E,$1E,$18,$08,$18,$70,$10,$60,$00,$00,$00,$00,$00
+    db $BC,$80,$38,$40,$E0,$00,$40,$80,$80,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $5D,$40,$FE,$80,$FC,$90,$90,$E0,$F0,$2C,$FC,$1E,$F6,$05,$0E,$05
+    db $AA,$10,$00,$00,$00,$00,$80,$80,$E0,$30,$FC,$1C,$0E,$04,$06,$04
+    db $00,$00,$00,$00,$00,$00,$10,$10,$7A,$7A,$BD,$A5,$E7,$C2,$CF,$0C
+    db $00,$00,$00,$00,$00,$00,$3C,$10,$37,$32,$C3,$81,$83,$82,$0F,$0C
+    db $00,$00,$00,$00,$00,$00,$5F,$5F,$F7,$E1,$F7,$41,$B6,$00,$E6,$20
+    db $00,$00,$00,$00,$00,$00,$7F,$16,$F7,$A8,$F7,$08,$B6,$49,$FF,$20
+    db $00,$00,$00,$00,$00,$00,$F5,$F4,$DD,$15,$DF,$0E,$DA,$0A,$F9,$01
+    db $00,$00,$00,$00,$00,$00,$FE,$D1,$D7,$39,$DE,$29,$FB,$0C,$FB,$04
+    db $60,$40,$7C,$2C,$F4,$14,$D8,$00,$FE,$A6,$FA,$A8,$F6,$52,$7E,$00
+    db $70,$40,$FC,$00,$7C,$80,$F4,$08,$FE,$90,$EE,$10,$FE,$02,$F8,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$03,$03,$03,$03,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$03,$03,$03,$00,$00
+    db $0F,$08,$0F,$0C,$1F,$10,$3F,$21,$E7,$E4,$BC,$A0,$60,$00,$80,$00
+    db $0F,$08,$1F,$0C,$7F,$10,$7F,$21,$F8,$E0,$C0,$80,$80,$00,$00,$00
+    db $EF,$20,$E7,$64,$FE,$90,$BC,$20,$E0,$00,$00,$00,$00,$00,$00,$00
+    db $F7,$28,$E8,$70,$80,$E0,$40,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $FA,$02,$DF,$11,$FB,$0A,$7D,$05,$07,$00,$00,$00,$00,$00,$00,$00
+    db $FF,$02,$3F,$11,$07,$02,$03,$01,$00,$00,$00,$00,$00,$00,$00,$00
+    db $BA,$90,$FC,$80,$F0,$6C,$FC,$3E,$FC,$06,$0E,$00,$00,$00,$00,$00
+    db $54,$30,$80,$80,$E0,$70,$FC,$3C,$04,$0C,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$3C,$24
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$27,$18
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$01,$01,$1F,$1F,$6D,$0D,$BC,$04,$C1,$00,$03,$00,$17,$02
+    db $00,$00,$06,$00,$3F,$1C,$FD,$0A,$C6,$01,$02,$05,$05,$02,$0B,$16
+    db $7F,$3E,$FB,$60,$DB,$80,$DB,$00,$FF,$07,$FF,$3F,$E0,$40,$DF,$40
+    db $3E,$5B,$7B,$C4,$DB,$A4,$DB,$24,$FF,$07,$FF,$3F,$DF,$60,$E0,$40
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$08,$00
+    db $DF,$0A,$2F,$03,$19,$01,$0E,$00,$05,$02,$02,$01,$02,$01,$02,$01
+    db $0E,$3B,$03,$1F,$03,$05,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $7F,$3E,$FB,$60,$DB,$80,$DB,$00,$FF,$07,$FF,$3F,$E0,$40,$DF,$40
+    db $3E,$5B,$7B,$C4,$DB,$A4,$DB,$24,$FF,$07,$FF,$3F,$DF,$60,$E0,$40
+    db $80,$80,$C0,$80,$FE,$D2,$FA,$FA,$6E,$4A,$ED,$89,$FF,$61,$3E,$10
+    db $C0,$00,$A0,$40,$D2,$6D,$FF,$68,$6B,$DC,$EF,$98,$6F,$F0,$5F,$B0
+    db $1F,$13,$1F,$18,$77,$78,$78,$70,$68,$70,$70,$00,$00,$00,$00,$00
+    db $1F,$13,$3E,$19,$70,$70,$70,$70,$60,$60,$00,$00,$00,$00,$00,$00
+    db $E0,$C0,$20,$00,$C0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$C0,$C0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $30,$20,$3E,$16,$7A,$0A,$EC,$08,$FF,$17,$FD,$54,$7B,$28,$BF,$84
+    db $38,$20,$7E,$00,$BE,$40,$7A,$8C,$FF,$0C,$77,$88,$FF,$00,$FC,$04
+    db $5D,$48,$BE,$80,$E0,$20,$FC,$8C,$BE,$20,$76,$84,$4E,$80,$40,$80
+    db $AA,$18,$C0,$80,$E0,$20,$FC,$8C,$7E,$20,$06,$0C,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$3F,$24,$7B,$3B
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$24,$1B,$BB,$5F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$C0,$80
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$A0,$40
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$30,$00
+    db $30,$00,$3C,$14,$7A,$0A,$EC,$08,$FF,$17,$FD,$54,$7B,$2A,$BF,$A0
+    db $30,$00,$7C,$00,$BE,$40,$7A,$8C,$FF,$0C,$77,$88,$FF,$02,$FC,$20
+    db $99,$69,$9B,$6B,$79,$9E,$9A,$70,$8E,$64,$1E,$7C,$4E,$3C,$32,$00
+    db $0E,$18,$0C,$18,$18,$18,$1C,$10,$1C,$04,$0C,$0C,$0E,$0C,$0E,$00
+    db $DB,$C0,$DB,$00,$FB,$23,$FB,$23,$FC,$84,$F8,$42,$78,$03,$3C,$07
+    db $DB,$E4,$FB,$04,$FF,$23,$FF,$23,$FB,$80,$7C,$C1,$BC,$40,$5C,$A4
+    db $E0,$C0,$F0,$B0,$7E,$16,$7A,$1A,$FE,$92,$6D,$65,$0F,$0F,$9C,$CC
+    db $C0,$60,$FC,$20,$7F,$84,$7F,$88,$FB,$84,$EF,$74,$6F,$9E,$0F,$3C
+    db $00,$00,$02,$02,$03,$03,$16,$14,$2E,$28,$2E,$20,$77,$01,$01,$00
+    db $01,$00,$00,$05,$0B,$04,$0C,$01,$61,$30,$70,$21,$01,$00,$00,$00
+    db $9F,$10,$5F,$0C,$3C,$1F,$2C,$0F,$20,$03,$1B,$03,$07,$03,$07,$00
+    db $3C,$50,$0C,$3C,$18,$18,$18,$08,$1C,$00,$07,$03,$03,$03,$00,$00
+    db $DD,$C8,$7E,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $AA,$18,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$1F,$00,$1F,$00,$0F,$00,$07,$00,$03,$01,$02,$00,$00,$00,$00
+    db $00,$3F,$00,$0F,$00,$07,$00,$03,$00,$01,$00,$01,$00,$01,$00,$01
+    db $F9,$03,$3C,$C0,$0E,$F0,$0F,$F0,$17,$E8,$07,$F8,$0F,$F0,$18,$E7
+    db $03,$FC,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF
+    db $13,$4F,$C7,$3F,$13,$0F,$00,$7F,$60,$99,$04,$96,$6C,$8B,$99,$DC
+    db $00,$FF,$00,$FF,$00,$FF,$07,$F9,$09,$76,$10,$6F,$60,$1C,$C0,$3B
+    db $C0,$E0,$C6,$EE,$83,$F7,$81,$EF,$41,$DA,$40,$F1,$42,$30,$00,$60
+    db $00,$C0,$0E,$C0,$17,$C8,$A3,$18,$C1,$B1,$C3,$23,$42,$E2,$C0,$F0
+    db $00,$E0,$00,$3C,$00,$07,$18,$00,$0F,$00,$03,$04,$00,$03,$00,$03
+    db $E0,$00,$3C,$C0,$07,$78,$00,$3F,$00,$1F,$00,$0F,$00,$07,$00,$07
+    db $00,$80,$10,$F0,$04,$1C,$E3,$07,$F8,$01,$3E,$C0,$0F,$F0,$03,$FC
+    db $80,$00,$F0,$10,$1C,$E4,$07,$FB,$01,$FE,$00,$FF,$00,$FF,$00,$FF
+    db $6F,$F0,$1B,$3C,$06,$1F,$85,$0C,$A0,$07,$C8,$04,$10,$28,$00,$71
+    db $FF,$00,$3F,$C0,$0F,$E0,$07,$F3,$04,$F8,$03,$F8,$07,$F0,$0E,$E0
+    db $00,$C2,$03,$8B,$06,$8F,$0F,$1D,$0E,$1B,$05,$3F,$0B,$3F,$06,$3F
+    db $02,$02,$0B,$08,$0F,$00,$1F,$18,$1E,$01,$3C,$23,$38,$0F,$38,$07
+    db $A0,$F1,$40,$D1,$40,$E2,$04,$E2,$04,$A0,$20,$D2,$03,$F0,$02,$B8
+    db $0E,$E0,$0E,$E0,$1C,$C0,$1C,$C0,$1E,$C0,$2F,$80,$2F,$80,$77,$80
+    db $24,$1F,$24,$1F,$36,$0E,$16,$0E,$1A,$07,$EB,$07,$05,$EB,$B0,$C9
+    db $32,$0E,$32,$0E,$B0,$0F,$B8,$07,$38,$07,$F8,$07,$F8,$07,$F8,$87
+    db $3F,$00,$0F,$30,$1F,$60,$A0,$50,$00,$E8,$00,$84,$00,$04,$01,$04
+    db $00,$7F,$00,$7F,$00,$7F,$00,$EF,$00,$87,$00,$03,$00,$03,$00,$03
+    db $D1,$3E,$A7,$7B,$14,$E6,$38,$DF,$50,$94,$A9,$2B,$A9,$2B,$51,$53
+    db $1F,$C0,$7F,$A1,$FC,$01,$F8,$03,$F0,$0F,$E0,$1F,$E0,$1F,$C0,$3F
+    db $15,$25,$15,$25,$2A,$0A,$2A,$0E,$01,$0E,$28,$06,$1C,$22,$1E,$01
+    db $3C,$03,$7C,$03,$78,$07,$78,$0B,$78,$03,$78,$03,$DC,$01,$FE,$00
+    db $01,$04,$00,$07,$00,$07,$00,$0F,$00,$0F,$01,$1F,$03,$3F,$06,$7E
+    db $3F,$00,$3E,$00,$3E,$00,$3C,$00,$7D,$00,$7B,$01,$F7,$02,$EE,$05
+    db $03,$1F,$0F,$7F,$3F,$FE,$FD,$FB,$E0,$DF,$08,$F3,$80,$3C,$00,$C0
+    db $3B,$03,$7F,$0E,$FE,$39,$F8,$C7,$C0,$3F,$00,$FC,$00,$C0,$00,$00
+    db $00,$1F,$07,$FF,$1F,$E0,$00,$FF,$00,$00,$00,$00,$00,$00,$00,$00
+    db $1F,$00,$FF,$04,$E0,$1F,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$01,$00,$03,$00,$07,$00,$0F,$07,$1F,$18,$7F,$E0,$FF,$00,$E0
+    db $00,$01,$00,$03,$00,$07,$00,$0F,$00,$1F,$00,$7F,$00,$E0,$00,$00
+    db $3C,$CC,$60,$9E,$31,$FF,$C2,$FF,$06,$FF,$0D,$FE,$03,$BC,$3F,$00
+    db $00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$7F,$00,$7F
+    db $31,$BC,$10,$B5,$30,$DE,$5A,$30,$C8,$16,$80,$EC,$80,$F0,$00,$A0
+    db $80,$7B,$80,$7A,$00,$30,$0A,$DA,$0C,$FC,$00,$D0,$00,$C0,$00,$C0
+    db $B4,$00,$30,$C8,$00,$30,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $94,$F4,$1C,$3C,$08,$08,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$40,$40,$30,$14,$0C,$0D,$03,$06,$01,$C3,$C0,$31,$70,$9C,$3C
+    db $C0,$00,$70,$00,$3C,$04,$3F,$01,$3F,$00,$FF,$00,$7F,$80,$3F,$C0
+    db $C0,$C0,$B0,$70,$EC,$1C,$F6,$0E,$FB,$07,$B1,$CE,$62,$F1,$50,$CA
+    db $C0,$80,$F0,$00,$FC,$00,$FE,$00,$FF,$00,$FF,$01,$FF,$01,$7D,$39
+    db $02,$46,$03,$E7,$E1,$FB,$E0,$1F,$F8,$FC,$CE,$0F,$E6,$C5,$13,$E3
+    db $46,$40,$E7,$00,$FB,$60,$FE,$00,$FF,$8B,$1F,$E0,$0F,$F2,$07,$98
+    db $C0,$C0,$60,$E0,$70,$70,$20,$F0,$18,$B8,$AE,$FF,$06,$EF,$BB,$FF
+    db $C0,$00,$60,$00,$F0,$80,$F0,$10,$D8,$00,$DF,$01,$DF,$81,$FF,$58
+    db $00,$93,$01,$17,$05,$3B,$10,$3F,$32,$FE,$1B,$7F,$01,$3F,$00,$07
+    db $07,$09,$03,$08,$07,$00,$1F,$10,$7F,$52,$1E,$08,$07,$00,$01,$00
+    db $C0,$FF,$00,$9F,$40,$41,$80,$80,$80,$80,$40,$C0,$30,$F0,$00,$70
+    db $FF,$00,$C1,$20,$80,$00,$00,$00,$80,$00,$C0,$00,$70,$00,$00,$00
+    db $18,$B0,$B1,$58,$87,$7F,$47,$3F,$E8,$1F,$D3,$3D,$8A,$73,$1C,$EF
+    db $7E,$80,$39,$C0,$17,$C7,$07,$E0,$0F,$E0,$3F,$D0,$7E,$80,$FC,$01
+    db $8E,$7D,$08,$BF,$87,$5F,$1D,$3F,$84,$FF,$CA,$FE,$F2,$FB,$8A,$F1
+    db $E0,$0F,$80,$5F,$00,$FF,$22,$FF,$7A,$FF,$30,$FF,$00,$FE,$00,$FE
+    db $0C,$03,$0A,$07,$08,$06,$09,$27,$05,$3B,$00,$3F,$04,$7B,$05,$78
+    db $FF,$00,$FF,$00,$FF,$00,$FF,$00,$F7,$00,$F3,$00,$E4,$00,$EF,$00
+    db $22,$E3,$6A,$E7,$D4,$CE,$AC,$97,$B4,$5A,$C0,$7C,$00,$F0,$00,$C0
+    db $70,$2F,$E0,$5F,$C0,$BF,$80,$7E,$00,$FC,$00,$F0,$00,$C0,$00,$00
+    db $00,$01,$00,$07,$07,$1F,$1F,$FE,$FF,$F0,$F8,$03,$00,$7C,$00,$80
+    db $01,$00,$07,$00,$1F,$06,$FE,$11,$F0,$8F,$00,$FC,$00,$80,$00,$00
+    db $7F,$FF,$00,$7F,$00,$0F,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $7F,$7F,$0F,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$E0,$00,$3C,$00,$07,$18,$00,$0F,$00,$03,$04,$00,$03,$00,$03
+    db $E0,$00,$3C,$C0,$07,$78,$00,$3F,$00,$1F,$00,$0F,$00,$07,$00,$07
+    db $80,$40,$40,$30,$14,$0C,$0D,$03,$06,$01,$C3,$C0,$31,$70,$9C,$3C
+    db $C0,$00,$70,$00,$3C,$04,$3F,$01,$3F,$00,$FF,$00,$7F,$80,$3F,$C0
+    db $C0,$C0,$B0,$70,$EC,$1C,$F6,$0E,$FB,$07,$B1,$CE,$62,$F1,$50,$CA
+    db $C0,$80,$F0,$00,$FC,$00,$FE,$00,$FF,$00,$FF,$01,$FF,$01,$7D,$39
+    db $C6,$0F,$E1,$03,$F0,$01,$78,$80,$7A,$80,$FC,$00,$81,$72,$C0,$C7
+    db $0F,$F0,$03,$FC,$00,$FE,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FE
+    db $00,$A5,$07,$D7,$0D,$9E,$1F,$BB,$1D,$36,$0B,$7F,$16,$7F,$0C,$7F
+    db $D5,$94,$17,$10,$1F,$00,$3F,$31,$3C,$03,$78,$47,$70,$1F,$70,$0E
+    db $C0,$C0,$60,$E0,$70,$70,$20,$F0,$18,$B8,$AE,$FF,$06,$EF,$BB,$FF
+    db $C0,$00,$60,$00,$F0,$80,$F0,$10,$D8,$00,$DF,$01,$DF,$81,$FF,$58
+    db $60,$9E,$31,$FF,$C2,$FF,$06,$FF,$0D,$FE,$03,$BC,$3F,$00,$3F,$00
+    db $00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$7F,$00,$7F,$00,$7F
+    db $48,$3E,$48,$3E,$6C,$1C,$2C,$1D,$34,$0E,$D6,$0E,$0A,$D6,$60,$92
+    db $64,$1C,$64,$1C,$60,$1E,$F0,$0E,$F0,$0E,$F0,$0E,$F0,$0E,$F0,$0E
+    db $C0,$FF,$00,$9F,$40,$41,$80,$80,$80,$80,$40,$C0,$30,$F0,$00,$70
+    db $FF,$00,$C1,$20,$80,$00,$00,$00,$80,$00,$C0,$00,$70,$00,$00,$00
+    db $8E,$7D,$08,$BF,$87,$5F,$1D,$3F,$84,$FF,$CA,$FE,$F2,$FB,$8A,$F1
+    db $E0,$0F,$80,$5F,$00,$FF,$22,$FF,$7A,$FF,$30,$FF,$00,$FE,$00,$FE
+    db $40,$F0,$A0,$E0,$20,$B0,$A0,$10,$C0,$E0,$C6,$EE,$83,$F7,$81,$EF
+    db $A0,$F0,$00,$F0,$00,$E0,$00,$E0,$00,$C0,$0E,$C0,$17,$C8,$A3,$18
+    db $13,$4F,$C7,$3F,$13,$0F,$00,$7F,$60,$99,$04,$96,$6C,$8B,$99,$DC
+    db $00,$FF,$00,$FF,$00,$FF,$07,$F9,$09,$76,$10,$6F,$60,$1C,$C0,$3B
+    db $0C,$03,$0A,$07,$08,$06,$09,$27,$05,$3B,$00,$3F,$04,$7B,$05,$78
+    db $FF,$00,$FF,$00,$FF,$00,$FF,$00,$F7,$00,$F3,$00,$E4,$00,$EF,$00
+    db $31,$BC,$10,$B5,$30,$DE,$5A,$30,$C8,$16,$80,$EC,$80,$F0,$00,$A0
+    db $80,$7B,$80,$7A,$00,$30,$0A,$DA,$0C,$FC,$00,$D0,$00,$C0,$00,$C0
+    db $03,$1F,$0F,$7F,$3F,$FE,$FD,$FB,$E0,$DF,$08,$F3,$80,$3C,$00,$C0
+    db $3B,$03,$7F,$0E,$FE,$39,$F8,$C7,$C0,$3F,$00,$FC,$00,$C0,$00,$00
+    db $00,$1F,$07,$FF,$1F,$E0,$00,$FF,$00,$00,$00,$00,$00,$00,$00,$00
+    db $1F,$00,$FF,$04,$E0,$1F,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $02,$01,$01,$00,$40,$C0,$10,$70,$8C,$1C,$E3,$07,$F8,$01,$3E,$C0
+    db $03,$00,$01,$00,$C0,$40,$70,$90,$1C,$EC,$07,$F8,$01,$FE,$00,$FF
+    db $00,$E0,$04,$3C,$C1,$07,$F8,$01,$3E,$C0,$0F,$F0,$03,$7C,$00,$7F
+    db $E0,$00,$3C,$C4,$07,$F9,$01,$FE,$00,$FF,$00,$FF,$00,$FF,$00,$3F
+    db $03,$FC,$00,$FF,$00,$7F,$01,$3E,$10,$2F,$00,$0F,$01,$0E,$03,$1C
+    db $00,$FF,$00,$7F,$00,$3F,$00,$1F,$00,$1F,$00,$1F,$00,$1F,$00,$1F
+    db $04,$8C,$06,$CE,$C3,$F7,$C1,$3F,$F1,$F9,$9C,$1F,$CC,$8A,$26,$C7
+    db $8C,$80,$CE,$00,$F7,$C0,$FD,$00,$FF,$16,$3F,$C0,$1F,$E4,$0F,$30
+    db $A0,$07,$C8,$04,$10,$28,$00,$71,$A0,$F1,$40,$D1,$40,$E2,$04,$E2
+    db $04,$F8,$03,$F8,$07,$F0,$0E,$E0,$0E,$E0,$0E,$E0,$1C,$C0,$1C,$C0
+    db $00,$01,$00,$03,$00,$07,$00,$0F,$07,$1F,$18,$7F,$E0,$FF,$00,$E0
+    db $00,$01,$00,$03,$00,$07,$00,$0F,$00,$1F,$00,$7F,$00,$E0,$00,$00
+    db $00,$27,$02,$2F,$0B,$77,$20,$7E,$65,$FD,$36,$FE,$02,$7E,$01,$0F
+    db $0F,$12,$07,$11,$0F,$00,$3F,$20,$FE,$A4,$3C,$10,$0E,$00,$03,$00
+    db $04,$A0,$20,$D2,$03,$F0,$02,$B8,$19,$B0,$B6,$5F,$87,$7F,$41,$3E
+    db $1E,$C0,$2F,$80,$2F,$80,$77,$80,$7F,$80,$3F,$C6,$17,$C1,$07,$E0
+    db $0F,$30,$1F,$60,$A0,$50,$00,$E8,$00,$84,$00,$04,$01,$04,$00,$01
+    db $00,$7F,$00,$7F,$00,$EF,$00,$87,$00,$03,$00,$03,$00,$03,$01,$00
+    db $E7,$1B,$D4,$26,$B8,$5F,$50,$94,$A9,$2B,$A9,$2B,$51,$53,$51,$74
+    db $0F,$E1,$3C,$C1,$78,$83,$F0,$0F,$E0,$1F,$E0,$1F,$C0,$3F,$C0,$5F
+    db $15,$25,$15,$25,$2A,$0A,$2A,$0E,$01,$0E,$28,$06,$1C,$22,$1E,$01
+    db $3C,$03,$7C,$03,$78,$07,$78,$0B,$78,$03,$78,$03,$DC,$01,$FE,$00
+    db $81,$EF,$41,$DA,$40,$F1,$42,$30,$00,$60,$B4,$00,$30,$C8,$00,$30
+    db $A3,$18,$C1,$B1,$C3,$23,$42,$E2,$C0,$F0,$94,$F4,$1C,$3C,$08,$08
+    db $01,$04,$00,$07,$00,$07,$00,$0F,$00,$0F,$01,$1F,$03,$3F,$06,$7E
+    db $3F,$00,$3E,$00,$3E,$00,$3C,$00,$7D,$00,$7B,$01,$F7,$02,$EE,$05
+    db $22,$E3,$6A,$E7,$D4,$CE,$AC,$97,$B4,$5A,$C0,$7C,$00,$F0,$00,$C0
+    db $70,$2F,$E0,$5F,$C0,$BF,$80,$7E,$00,$FC,$00,$F0,$00,$C0,$00,$00
+    db $00,$01,$00,$07,$07,$1F,$1F,$FE,$FF,$F0,$F8,$03,$00,$7C,$00,$80
+    db $01,$00,$07,$00,$1F,$06,$FE,$11,$F0,$8F,$00,$FC,$00,$80,$00,$00
+    db $7F,$FF,$00,$7F,$00,$0F,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $7F,$7F,$0F,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$FF,$00,$00,$07,$18,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$FF,$00,$07,$F8,$00,$1F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$3F,$C0,$00,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$FF,$00,$FF,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$18,$E0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$F8,$00
+    db $00,$00,$00,$00,$00,$00,$00,$01,$00,$01,$01,$03,$01,$03,$00,$07
+    db $00,$00,$00,$00,$00,$00,$01,$01,$01,$00,$03,$03,$03,$00,$07,$04
+    db $00,$00,$00,$08,$00,$5C,$7C,$7F,$DC,$E3,$FF,$BF,$D9,$61,$BC,$F8
+    db $00,$00,$08,$08,$5C,$40,$7F,$0C,$FF,$00,$FF,$11,$C3,$3C,$81,$7E
+    db $00,$00,$40,$C0,$60,$E0,$30,$70,$18,$F8,$1C,$9C,$C8,$FC,$C6,$AE
+    db $00,$00,$C0,$00,$E0,$00,$70,$00,$D8,$00,$FC,$60,$FC,$04,$F6,$40
+    db $C3,$0F,$80,$03,$80,$00,$00,$4C,$01,$0E,$03,$1D,$05,$19,$0A,$12
+    db $03,$F2,$00,$FC,$00,$C7,$0C,$03,$0F,$00,$1F,$00,$1F,$00,$1E,$01
+    db $FC,$FF,$F8,$FB,$06,$E1,$01,$7E,$48,$65,$81,$F3,$08,$4F,$9C,$BF
+    db $FF,$04,$FF,$8E,$1F,$1F,$01,$81,$C0,$1F,$82,$3F,$07,$FF,$03,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$01,$00,$01,$00,$01,$00,$01,$00,$03,$00,$03,$00
+    db $0A,$07,$08,$06,$09,$27,$05,$3B,$00,$3F,$04,$7B,$05,$78,$08,$F8
+    db $FF,$00,$FF,$00,$FF,$00,$F7,$00,$F3,$00,$E4,$00,$EF,$00,$DC,$0B
+    db $80,$C0,$80,$C0,$C0,$C0,$00,$C0,$00,$C0,$00,$40,$00,$00,$00,$00
+    db $C0,$40,$C0,$40,$C0,$00,$C0,$00,$40,$00,$00,$00,$00,$00,$00,$00
+    db $10,$F0,$0C,$3C,$00,$1C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $30,$00,$1C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $6C,$8B,$99,$DC,$31,$BC,$10,$B5,$30,$DE,$5A,$30,$C8,$16,$80,$EC
+    db $60,$1C,$C0,$3B,$80,$7B,$80,$7A,$00,$30,$0A,$DA,$0C,$FC,$00,$D0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$07,$07,$3F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$07,$01,$3F,$04
+    db $00,$00,$1F,$3F,$00,$1F,$00,$03,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$1F,$1F,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $3F,$FC,$FE,$C0,$C0,$1F,$00,$E0,$00,$00,$00,$00,$00,$00,$00,$00
+    db $FC,$23,$C0,$3F,$00,$E0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$0F,$00,$00,$00
+    db $00,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$00,$0F,$00,$00
+    db $30,$3F,$C8,$0F,$76,$07,$39,$01,$C6,$38,$3F,$C0,$FF,$00,$00,$00
+    db $3F,$F0,$0F,$F8,$07,$7A,$01,$3E,$00,$FF,$00,$FF,$00,$FF,$00,$01
+    db $00,$FF,$00,$FF,$00,$FF,$80,$FF,$E0,$FF,$78,$7F,$BF,$3F,$CF,$1F
+    db $FF,$00,$FF,$00,$FF,$00,$FF,$80,$FF,$20,$7F,$88,$3F,$E1,$0F,$E8
+    db $01,$07,$00,$C7,$04,$F3,$04,$FB,$02,$FD,$06,$FD,$0F,$FC,$FD,$FE
+    db $07,$01,$C7,$00,$F6,$01,$FE,$01,$FE,$01,$FF,$04,$FF,$08,$FF,$70
+    db $62,$FC,$C0,$F2,$80,$E2,$80,$E7,$C2,$C7,$C6,$DF,$43,$EF,$60,$E7
+    db $00,$F3,$00,$E1,$40,$C1,$40,$C0,$03,$E2,$0F,$EA,$03,$E1,$00,$E0
+    db $6B,$7F,$01,$7B,$2E,$FF,$B0,$7F,$00,$E7,$50,$D0,$60,$E0,$20,$E0
+    db $F7,$00,$F7,$20,$7F,$16,$FF,$00,$F0,$08,$E0,$40,$C0,$00,$E0,$00
+    db $0A,$12,$15,$05,$15,$07,$00,$07,$14,$03,$0E,$11,$0F,$00,$0C,$03
+    db $3E,$01,$3C,$03,$3C,$05,$3C,$01,$3C,$01,$6E,$00,$7F,$00,$FF,$00
+    db $9F,$BF,$18,$3F,$13,$4F,$C7,$3F,$13,$0F,$00,$7F,$60,$99,$04,$96
+    db $00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$07,$F9,$09,$76,$10,$6F
+    db $00,$01,$00,$03,$00,$07,$03,$1F,$0F,$7F,$3F,$FE,$F8,$F7,$C2,$BC
+    db $07,$00,$07,$00,$0E,$00,$1F,$03,$7F,$0E,$FE,$31,$F0,$8F,$80,$7F
+    db $1A,$F9,$35,$F3,$EB,$E5,$ED,$D6,$F0,$9F,$40,$FC,$00,$F0,$00,$C0
+    db $B8,$17,$70,$2F,$E0,$DF,$C0,$BF,$80,$7C,$00,$F0,$00,$C0,$00,$00
+    db $A0,$60,$00,$20,$E0,$D0,$80,$F0,$70,$F0,$D0,$F0,$40,$F0,$A0,$E0
+    db $00,$E0,$00,$E0,$00,$F0,$00,$F0,$00,$F0,$20,$F0,$A0,$F0,$00,$F0
+    db $20,$B0,$A0,$10,$C0,$E0,$C6,$EE,$83,$F7,$81,$EF,$41,$DA,$40,$F1
+    db $00,$E0,$00,$E0,$00,$C0,$0E,$C0,$17,$C8,$A3,$18,$C1,$B1,$C3,$23
+    db $42,$30,$00,$60,$B4,$00,$30,$C8,$00,$30,$00,$00,$00,$00,$00,$00
+    db $42,$E2,$C0,$F0,$94,$F4,$1C,$3C,$08,$08,$00,$00,$00,$00,$00,$00
+    db $80,$F0,$00,$A0,$00,$C0,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$C0,$00,$C0,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$07,$C1,$FF,$07,$F8,$00,$FF,$00,$00,$00,$00,$00,$00,$00,$00
+    db $07,$00,$FF,$C1,$F8,$07,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $E0,$0F,$00,$F0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$F0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$05
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$05,$04
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$23,$01,$73,$F0,$FD
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$23,$20,$73,$00,$FD,$30
+    db $01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $01,$00,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $FE,$00,$00,$0F,$30,$01,$06,$00,$01,$00,$00,$00,$00,$00,$01,$00
+    db $FE,$00,$0F,$F0,$01,$3E,$00,$07,$00,$01,$00,$00,$00,$00,$00,$01
+    db $00,$00,$7F,$80,$00,$FF,$60,$7F,$90,$1F,$EC,$0F,$73,$03,$8D,$71
+    db $00,$00,$FF,$00,$FF,$00,$7F,$E0,$1F,$F0,$0F,$F4,$03,$7D,$01,$FE
+    db $1B,$07,$0B,$07,$3D,$C3,$01,$FF,$00,$FF,$00,$FF,$00,$FF,$C0,$FF
+    db $18,$07,$1C,$03,$FC,$03,$FE,$01,$FF,$00,$FF,$00,$FF,$00,$FF,$40
+    db $08,$1F,$19,$7F,$0D,$BF,$80,$9F,$00,$83,$00,$E0,$00,$F0,$00,$F8
+    db $0F,$88,$3F,$A9,$0F,$84,$03,$80,$80,$00,$E0,$00,$F0,$00,$F8,$00
+    db $00,$9F,$40,$41,$80,$80,$80,$80,$40,$C0,$30,$F0,$00,$70,$00,$00
+    db $C1,$20,$80,$00,$00,$00,$80,$00,$C0,$00,$70,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$01,$00,$01,$00,$03,$00,$03,$00,$03,$00,$07,$00,$07,$00
+    db $50,$0C,$38,$45,$3D,$02,$30,$0E,$29,$1E,$22,$1B,$24,$9E,$14,$EE
+    db $F0,$07,$B8,$03,$FC,$01,$FC,$01,$FD,$00,$FF,$00,$FE,$01,$DE,$01
+    db $4E,$3F,$02,$FF,$81,$67,$11,$5B,$B1,$2C,$64,$71,$C6,$F0,$40,$D7
+    db $00,$FF,$1E,$E4,$27,$DA,$43,$BC,$81,$73,$03,$EF,$02,$EF,$00,$E8
+    db $0C,$DC,$04,$BC,$04,$68,$00,$C4,$08,$C0,$00,$80,$D0,$00,$C0,$20
+    db $5C,$20,$8C,$60,$04,$C4,$0C,$8C,$08,$88,$00,$C0,$50,$D0,$70,$F0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$80,$C0,$C0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$C0,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$7F,$FF,$00,$7F,$00,$0F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$7F,$7F,$0F,$00,$00,$00
+    db $00,$01,$00,$07,$07,$1F,$1F,$FE,$FF,$F0,$F8,$03,$00,$7C,$00,$80
+    db $01,$00,$07,$00,$1F,$06,$FE,$11,$F0,$8F,$00,$FC,$00,$80,$00,$00
+    db $C0,$7C,$00,$F0,$00,$C0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$F0,$00,$C0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $03,$07,$07,$0E,$07,$0D,$02,$1F,$05,$1F,$03,$1F,$12,$0F,$12,$0F
+    db $07,$00,$0F,$0C,$0F,$00,$1E,$11,$1C,$07,$1C,$03,$19,$07,$19,$07
+    db $70,$8F,$FC,$FE,$67,$87,$F3,$E2,$89,$F1,$00,$C9,$00,$8B,$02,$9D
+    db $FF,$00,$FF,$45,$0F,$F0,$07,$F9,$03,$CC,$03,$84,$01,$04,$03,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$07,$1F,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$07,$00,$1F,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $7E,$80,$FF,$00,$15,$64,$2B,$4A,$2B,$4A,$55,$14,$54,$1D,$03,$1C
+    db $00,$FF,$00,$FF,$7C,$03,$78,$07,$F8,$07,$F0,$0F,$F0,$17,$F0,$07
+    db $F0,$FF,$7E,$7F,$9F,$3F,$87,$1F,$01,$07,$60,$71,$48,$B8,$1F,$FF
+    db $FF,$10,$7F,$C2,$1F,$D0,$07,$E4,$01,$F9,$00,$FE,$00,$7F,$00,$FF
+    db $08,$F8,$18,$F8,$F8,$FC,$F8,$FC,$F0,$F4,$0C,$C2,$02,$FC,$18,$B8
+    db $F8,$08,$F8,$10,$FC,$E0,$FC,$08,$FC,$1C,$3E,$3E,$02,$02,$38,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$01,$00,$01,$00,$03,$00,$07,$00,$0F,$03,$1F,$0F,$7F
+    db $07,$00,$07,$00,$0F,$00,$0F,$00,$1E,$00,$1D,$00,$3B,$03,$7F,$0E
+    db $00,$FF,$11,$EC,$17,$E0,$22,$E3,$6A,$E7,$D4,$CE,$AC,$97,$B4,$5A
+    db $CC,$00,$90,$03,$BC,$03,$70,$2F,$E0,$5F,$C0,$BF,$80,$7E,$00,$FC
+    db $C0,$78,$68,$C0,$20,$58,$00,$B0,$00,$C0,$00,$80,$00,$00,$00,$00
+    db $00,$C0,$28,$68,$30,$F0,$00,$40,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$C0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $20,$20,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $60,$E0,$70,$70,$20,$F0,$18,$B8,$AE,$FF,$06,$EF,$BB,$FF,$C0,$FF
+    db $60,$00,$F0,$80,$F0,$10,$D8,$00,$DF,$01,$DF,$81,$FF,$58,$FF,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$1F,$07,$FF,$1F,$E0,$00,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$1F,$00,$FF,$04,$E0,$1F,$00,$00
+    db $3F,$FE,$FD,$FB,$E0,$DF,$08,$F3,$80,$3C,$00,$C0,$00,$00,$00,$00
+    db $FE,$39,$F8,$C7,$C0,$3F,$00,$FC,$00,$C0,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01
+    db $00,$00,$00,$00,$00,$00,$00,$04,$00,$2E,$3E,$BF,$6E,$F1,$FF,$DF
+    db $00,$00,$00,$00,$00,$00,$04,$04,$2E,$20,$BF,$86,$FF,$00,$FF,$88
+    db $00,$00,$00,$00,$00,$00,$20,$60,$30,$70,$18,$B8,$0C,$FC,$8E,$CE
+    db $00,$00,$00,$00,$00,$00,$60,$00,$70,$00,$B8,$00,$EC,$00,$FE,$B0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$01,$00,$03,$FF,$00,$00,$07,$18,$00
+    db $00,$00,$00,$00,$00,$00,$01,$00,$03,$00,$FF,$00,$07,$F8,$00,$1F
+    db $01,$00,$1E,$00,$70,$7E,$FB,$FC,$8C,$F3,$38,$DD,$3F,$C0,$00,$FF
+    db $03,$00,$1F,$00,$7F,$70,$FF,$88,$FF,$00,$FC,$0A,$FF,$00,$FF,$00
+    db $A1,$77,$B0,$73,$50,$B0,$00,$90,$70,$E8,$40,$F8,$B8,$78,$18,$E0
+    db $81,$70,$80,$70,$80,$70,$80,$70,$00,$78,$00,$F8,$80,$78,$F8,$00
+    db $B0,$F0,$10,$F0,$08,$78,$06,$1E,$00,$0E,$00,$00,$00,$00,$00,$00
+    db $E0,$80,$70,$00,$18,$00,$0E,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $07,$00,$06,$01,$05,$03,$04,$03,$04,$13,$02,$1D,$00,$1F,$02,$3D
+    db $3F,$00,$7F,$00,$7F,$00,$7F,$00,$FF,$00,$FB,$00,$F9,$00,$F2,$00
+    db $B0,$4C,$02,$CB,$36,$C5,$4C,$6E,$98,$DE,$88,$DA,$18,$EF,$2D,$98
+    db $84,$3B,$88,$37,$B0,$0E,$E0,$1D,$C0,$3D,$C0,$3D,$80,$18,$05,$6D
+    db $00,$00,$00,$00,$00,$00,$00,$01,$00,$03,$01,$0F,$07,$3F,$1F,$FF
+    db $01,$00,$01,$00,$03,$00,$03,$00,$07,$00,$0F,$01,$3F,$07,$FF,$18
+    db $02,$3C,$04,$7C,$0D,$FC,$1A,$F9,$75,$F2,$F6,$EB,$F8,$CF,$A0,$7E
+    db $F7,$00,$EE,$05,$DC,$0B,$B8,$17,$70,$6F,$E0,$DF,$C0,$3E,$00,$F8
+    db $C3,$0F,$80,$03,$A0,$18,$80,$70,$DA,$00,$18,$E4,$00,$18,$00,$00
+    db $03,$F2,$00,$FC,$20,$F7,$20,$BB,$4A,$FA,$0E,$1E,$04,$04,$00,$00
+    db $00,$00,$00,$00,$00,$00,$0F,$1F,$00,$0F,$00,$01,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$0F,$0F,$01,$00,$00,$00,$00,$00,$00,$00
+    db $00,$03,$03,$1F,$1F,$FE,$FF,$E0,$E0,$0F,$00,$F0,$00,$00,$00,$00
+    db $03,$00,$1F,$02,$FE,$11,$E0,$9F,$00,$F0,$00,$00,$00,$00,$00,$00
+    db $00,$01,$00,$03,$00,$03,$00,$03,$02,$01,$02,$01,$03,$00,$01,$00
+    db $01,$00,$03,$02,$03,$00,$03,$00,$03,$00,$03,$00,$03,$00,$03,$00
+    db $EC,$B0,$5E,$FC,$B1,$FE,$60,$F9,$40,$F1,$40,$F3,$61,$E3,$63,$EF
+    db $E1,$1E,$C0,$3F,$80,$F9,$80,$70,$20,$E0,$20,$E0,$01,$F1,$87,$75
+    db $E4,$FE,$63,$57,$35,$3F,$00,$3D,$17,$7F,$58,$BF,$00,$F3,$28,$E8
+    db $FE,$02,$FB,$20,$7B,$80,$7B,$90,$3F,$8B,$7F,$00,$F8,$04,$F0,$20
+    db $00,$00,$00,$00,$C0,$E0,$C0,$E0,$60,$E0,$00,$E0,$00,$E0,$00,$20
+    db $00,$00,$00,$00,$E0,$20,$E0,$20,$E0,$00,$E0,$00,$20,$00,$00,$00
+    db $03,$0C,$05,$09,$05,$09,$0A,$02,$0A,$03,$00,$03,$0F,$00,$07,$08
+    db $0C,$03,$0F,$00,$1F,$00,$1E,$01,$1E,$02,$1C,$03,$10,$0F,$37,$00
+    db $30,$3F,$C8,$0F,$76,$07,$B9,$81,$C6,$38,$3F,$C0,$FF,$00,$00,$BE
+    db $3F,$F0,$0F,$F8,$07,$FA,$01,$FE,$00,$FF,$00,$FF,$00,$FF,$02,$7D
+    db $00,$FF,$00,$FF,$00,$FF,$80,$FF,$E0,$FF,$78,$7F,$BF,$3F,$CF,$1F
+    db $FF,$00,$FF,$00,$FF,$00,$FF,$80,$FF,$20,$7F,$88,$3F,$E1,$0F,$E8
+    db $00,$00,$00,$C0,$00,$F0,$00,$F8,$00,$FC,$04,$FC,$0C,$FC,$FC,$FE
+    db $00,$00,$C0,$00,$F0,$00,$F8,$00,$FC,$00,$FC,$04,$FC,$08,$FE,$70
+    db $02,$3C,$04,$7C,$0D,$FC,$1A,$F9,$75,$F2,$F6,$EB,$F8,$CF,$A0,$7E
+    db $F7,$00,$EE,$05,$DC,$0B,$B8,$17,$70,$6F,$E0,$DF,$C0,$3E,$00,$F8
+    db $E4,$0B,$40,$76,$40,$F8,$80,$D0,$80,$E0,$80,$40,$00,$80,$00,$00
+    db $86,$7E,$00,$E8,$00,$E0,$00,$E0,$00,$C0,$00,$80,$00,$00,$00,$00
+    db $FC,$FB,$E1,$DE,$F0,$07,$00,$78,$00,$80,$00,$00,$00,$00,$00,$00
+    db $F8,$C7,$C0,$3F,$00,$F8,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$F8,$00,$60,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$E0,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $FC,$FE,$F8,$FA,$06,$E1,$01,$7E,$00,$00,$00,$00,$00,$00,$00,$00
+    db $FE,$04,$FE,$8E,$1F,$1F,$01,$81,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$03,$E0,$FF,$03,$FC,$00,$FF,$00,$00,$00,$00
+    db $00,$00,$00,$00,$03,$00,$FF,$E0,$FC,$03,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$02,$00,$17,$1F,$5F,$37,$78,$7F,$EF
+    db $00,$00,$00,$00,$00,$00,$02,$02,$17,$10,$5F,$43,$7F,$00,$FF,$C4
+    db $00,$00,$00,$00,$00,$00,$10,$30,$18,$38,$0C,$DC,$06,$FE,$C7,$E7
+    db $00,$00,$00,$00,$00,$00,$30,$00,$38,$00,$DC,$00,$F6,$00,$FF,$58
+    db $00,$00,$00,$01,$00,$01,$00,$01,$01,$00,$01,$00,$01,$00,$00,$00
+    db $00,$00,$01,$01,$01,$00,$01,$00,$01,$00,$01,$00,$01,$00,$01,$00
+    db $76,$D8,$2F,$FE,$58,$FF,$30,$FC,$20,$F8,$20,$F9,$B0,$71,$B1,$77
+    db $F0,$0F,$E0,$1F,$C0,$7C,$C0,$38,$90,$70,$90,$70,$80,$78,$C3,$3A
+    db $00,$00,$00,$00,$00,$00,$00,$07,$06,$0F,$04,$07,$00,$0F,$01,$0F
+    db $00,$00,$00,$00,$00,$00,$07,$00,$0F,$06,$0F,$04,$07,$00,$07,$01
+    db $00,$00,$05,$7E,$04,$FF,$0D,$FE,$1E,$FD,$3C,$FE,$02,$FD,$02,$FE
+    db $01,$00,$7F,$04,$FF,$00,$FF,$00,$FF,$18,$FE,$39,$FC,$03,$FE,$01
+    db $10,$FA,$C6,$FF,$F8,$FF,$F0,$FF,$FC,$FF,$FE,$FF,$FF,$FF,$FF,$FF
+    db $EE,$FF,$FF,$00,$FF,$00,$FF,$0F,$FF,$03,$FF,$C1,$FF,$F0,$FF,$F8
+    db $10,$B0,$08,$38,$08,$08,$28,$08,$64,$0C,$24,$84,$34,$84,$10,$84
+    db $10,$40,$18,$C0,$08,$F8,$08,$F8,$0C,$F4,$84,$7C,$84,$FC,$84,$F8
+    db $00,$7F,$00,$3F,$00,$1F,$01,$1F,$02,$1F,$06,$1F,$0E,$3F,$1F,$3F
+    db $3F,$00,$1F,$00,$3F,$00,$3F,$01,$7F,$02,$7F,$06,$7F,$0E,$7F,$0F
+    db $60,$FF,$00,$FF,$80,$FF,$00,$FF,$00,$FF,$00,$FF,$E0,$FF,$F0,$FF
+    db $FF,$20,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$E0,$FF,$F0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$07,$03,$1F,$0F,$7F
+    db $00,$00,$00,$00,$01,$00,$01,$00,$03,$00,$07,$00,$1F,$03,$7F,$0C
+    db $3E,$7F,$70,$7E,$46,$FE,$0D,$FC,$3A,$F9,$FB,$F5,$FC,$E7,$D0,$BF
+    db $FE,$1E,$F1,$30,$CE,$85,$9C,$8B,$38,$37,$F0,$EF,$E0,$9F,$80,$7C
+    db $00,$00,$80,$80,$E0,$F0,$60,$F0,$B0,$F0,$00,$F0,$00,$F0,$00,$10
+    db $00,$00,$80,$00,$F0,$10,$F0,$10,$F0,$80,$F0,$00,$10,$00,$00,$00
+    db $00,$FF,$00,$FF,$00,$FF,$00,$1F,$00,$07,$00,$01,$00,$00,$00,$00
+    db $FF,$00,$FF,$00,$1F,$00,$07,$00,$01,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$07,$0F,$00,$07,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$07,$07,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$01,$01,$0F,$0F,$FF,$7F,$F0,$F0,$07,$00,$F8,$00,$00,$00,$00
+    db $01,$00,$0F,$01,$FF,$08,$F0,$4F,$00,$F8,$00,$00,$00,$00,$00,$00
+    db $76,$D8,$2F,$FE,$58,$FF,$30,$FC,$20,$F8,$20,$F9,$B0,$71,$B1,$77
+    db $F0,$0F,$E0,$1F,$C0,$7C,$C0,$38,$90,$70,$90,$70,$80,$78,$C3,$3A
+    db $72,$7F,$31,$2B,$9A,$1F,$00,$9E,$0B,$BF,$2C,$DF,$80,$F9,$94,$F4
+    db $FF,$01,$7D,$90,$3D,$C0,$3D,$48,$1F,$45,$3F,$00,$FC,$82,$F8,$90
+    db $00,$00,$05,$7E,$04,$FF,$0D,$FE,$1E,$FD,$3C,$FE,$02,$FD,$02,$FE
+    db $01,$00,$7F,$04,$FF,$00,$FF,$00,$FF,$18,$FE,$39,$FC,$03,$FE,$01
+    db $D0,$3B,$58,$39,$28,$58,$80,$48,$18,$C4,$08,$C4,$03,$40,$70,$F2
+    db $C0,$38,$C0,$38,$C0,$38,$C0,$38,$80,$3C,$00,$7C,$02,$FF,$86,$FF
+    db $08,$07,$04,$0F,$08,$0F,$18,$1F,$38,$3F,$70,$7F,$F0,$FF,$00,$FF
+    db $0F,$00,$0F,$04,$0F,$00,$1F,$08,$3F,$08,$7F,$10,$FF,$70,$FF,$00
+    db $01,$FF,$01,$FF,$03,$FF,$07,$FF,$0F,$FF,$1F,$FF,$3F,$FF,$3F,$FF
+    db $FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$17,$FF,$2F,$FF,$1F
+    db $1F,$FF,$07,$FF,$03,$FF,$03,$FF,$01,$FF,$01,$FF,$00,$FF,$00,$FF
+    db $FF,$1C,$FF,$06,$FF,$02,$FF,$03,$FF,$01,$FF,$01,$FF,$00,$FF,$00
+    db $10,$86,$98,$82,$98,$82,$98,$82,$98,$C2,$D8,$C3,$DC,$C1,$CC,$C1
+    db $86,$F8,$82,$7C,$82,$7C,$82,$7C,$C2,$3C,$C3,$3C,$C1,$9E,$C1,$8E
+    db $3E,$7F,$70,$7E,$46,$FE,$0D,$FC,$3A,$F9,$FB,$F5,$FC,$E7,$D0,$BF
+    db $FE,$1E,$F1,$30,$CE,$85,$9C,$8B,$38,$37,$F0,$EF,$E0,$9F,$80,$7C
+    db $10,$FF,$00,$3F,$A0,$7D,$40,$E8,$C0,$70,$40,$A0,$00,$C0,$00,$00
+    db $3F,$10,$01,$C0,$00,$F0,$00,$F0,$00,$E0,$00,$C0,$00,$00,$00,$00
+    db $7E,$FD,$F0,$EF,$F8,$03,$80,$3C,$00,$C0,$00,$00,$00,$00,$00,$00
+    db $FC,$63,$E0,$1F,$00,$FC,$00,$C0,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$FC,$80,$30,$00,$C0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$F0,$00,$C0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $D8,$F8,$08,$F8,$04,$3C,$03,$0F,$00,$07,$20,$00,$A0,$00,$10,$70
+    db $F0,$40,$38,$00,$0C,$00,$07,$00,$00,$00,$20,$20,$60,$E0,$30,$80
+    db $C4,$C1,$44,$C1,$42,$C1,$42,$E1,$62,$E1,$20,$E1,$00,$E1,$00,$60
+    db $C1,$86,$C1,$06,$C1,$02,$E1,$02,$E1,$02,$E1,$00,$61,$20,$20,$20
+    db $00,$00,$00,$00,$00,$01,$F0,$FF,$01,$FE,$00,$FF,$00,$00,$00,$00
+    db $00,$00,$00,$00,$01,$00,$FF,$F0,$FE,$01,$00,$00,$00,$00,$00,$00
+    db $00,$60,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $20,$20,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$01,$01,$05,$03,$07,$07,$0E,$07,$0D,$02,$1F
+    db $00,$00,$00,$00,$01,$01,$05,$04,$07,$00,$0F,$0C,$0F,$00,$1E,$11
+    db $00,$00,$01,$23,$01,$73,$F0,$FD,$70,$8F,$FC,$FE,$67,$87,$F3,$E2
+    db $00,$00,$23,$20,$73,$00,$FD,$30,$FF,$00,$FF,$45,$0F,$F0,$07,$F9
+    db $03,$03,$07,$0F,$04,$1F,$09,$3E,$05,$39,$08,$77,$16,$6F,$24,$47
+    db $03,$03,$0F,$04,$1F,$00,$3F,$08,$3F,$00,$7F,$00,$7F,$06,$7F,$04
+    db $82,$F5,$D8,$E4,$63,$9F,$84,$FF,$05,$FF,$0F,$FF,$1D,$FF,$3E,$FF
+    db $FC,$83,$FC,$43,$F8,$03,$FE,$05,$FE,$01,$FC,$03,$FE,$1B,$FC,$3B
+    db $80,$83,$00,$80,$80,$40,$00,$C0,$C0,$C0,$40,$C0,$10,$C0,$88,$80
+    db $00,$80,$00,$80,$00,$C0,$00,$C0,$00,$C0,$80,$D0,$80,$F0,$00,$F8
+    db $40,$C0,$30,$F0,$00,$70,$00,$00,$00,$00,$00,$00,$00,$00,$20,$00
+    db $C0,$00,$70,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$01,$00,$03,$00
+    db $20,$4F,$51,$1F,$58,$17,$04,$1F,$58,$0F,$38,$5F,$38,$3F,$70,$7F
+    db $F7,$00,$F7,$01,$FF,$10,$FF,$04,$FF,$00,$BF,$08,$FF,$08,$FF,$10
+    db $3F,$FF,$3F,$FF,$60,$FF,$00,$FF,$80,$FF,$00,$FF,$00,$FF,$00,$FF
+    db $FF,$2F,$FF,$1F,$FF,$20,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00
+    db $FF,$FF,$FF,$FF,$1F,$FF,$07,$FF,$03,$FF,$03,$FF,$01,$FF,$01,$FF
+    db $FF,$F0,$FF,$F8,$FF,$1C,$FF,$06,$FF,$02,$FF,$03,$FF,$01,$FF,$01
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$07,$07,$1F,$1F,$FE
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$07,$00,$1F,$06,$FE,$11
+    db $00,$07,$00,$0F,$03,$1F,$0F,$7F,$3F,$FE,$FD,$FB,$E0,$DF,$08,$F3
+    db $1E,$00,$1D,$00,$3B,$03,$7F,$0E,$FE,$39,$F8,$C7,$C0,$3F,$00,$FC
+    db $00,$00,$00,$00,$80,$80,$C0,$C0,$60,$E0,$70,$70,$20,$F0,$18,$B8
+    db $00,$00,$00,$00,$80,$00,$C0,$00,$60,$00,$F0,$80,$F0,$10,$D8,$00
+    db $34,$84,$10,$84,$10,$86,$98,$82,$98,$82,$98,$82,$98,$C2,$D8,$C3
+    db $84,$FC,$84,$F8,$86,$F8,$82,$7C,$82,$7C,$82,$7C,$C2,$3C,$C3,$3C
+    db $DC,$C1,$CC,$C1,$C4,$C1,$44,$C1,$42,$C1,$42,$E1,$62,$E1,$20,$E1
+    db $C1,$9E,$C1,$8E,$C1,$86,$C1,$06,$C1,$02,$E1,$02,$E1,$02,$E1,$00
+    db $00,$1F,$07,$FF,$1F,$E0,$00,$FF,$00,$00,$00,$00,$00,$00,$00,$00
+    db $1F,$00,$FF,$04,$E0,$1F,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $05,$1F,$03,$1F,$12,$0F,$12,$0F,$1B,$07,$0B,$07,$0D,$03,$F5,$03
+    db $1C,$07,$1C,$03,$19,$07,$19,$07,$18,$07,$1C,$03,$1C,$03,$FC,$03
+    db $89,$F1,$00,$C9,$00,$8B,$02,$9D,$08,$1F,$19,$7F,$0D,$BF,$80,$9F
+    db $03,$CC,$03,$84,$01,$04,$03,$00,$0F,$88,$3F,$A9,$0F,$84,$03,$80
+    db $20,$4F,$51,$1F,$58,$17,$04,$1F,$58,$0F,$38,$5F,$38,$3F,$70,$7F
+    db $F7,$00,$F7,$01,$FF,$10,$FF,$04,$FF,$00,$BF,$08,$FF,$08,$FF,$10
+    db $00,$FE,$02,$FE,$01,$FF,$01,$FF,$03,$FF,$07,$FF,$0F,$FF,$1F,$FF
+    db $FC,$03,$FE,$01,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$17
+    db $83,$C0,$80,$42,$00,$82,$C6,$FF,$F8,$FF,$F0,$FF,$FC,$FF,$FE,$FF
+    db $02,$BF,$06,$8F,$06,$07,$FF,$00,$FF,$00,$FF,$0F,$FF,$03,$FF,$C1
+    db $A0,$00,$10,$70,$10,$B0,$08,$38,$08,$08,$28,$08,$64,$0C,$24,$84
+    db $60,$E0,$30,$80,$10,$40,$18,$C0,$08,$F8,$08,$F8,$0C,$F4,$84,$7C
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$01,$00,$03
+    db $03,$00,$03,$00,$07,$00,$07,$00,$07,$00,$07,$00,$0F,$00,$0F,$00
+    db $F0,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$01,$FF,$02,$FF,$26,$FF
+    db $FF,$70,$FF,$00,$BF,$00,$DF,$00,$DF,$00,$9F,$01,$BF,$02,$7F,$26
+    db $E0,$FF,$F0,$FF,$10,$FF,$00,$3F,$00,$01,$00,$00,$00,$00,$00,$00
+    db $FF,$E0,$FF,$F0,$3F,$10,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$1F,$00,$07,$00,$01
+    db $FF,$00,$FF,$00,$FF,$00,$FF,$00,$1F,$00,$07,$00,$01,$00,$00,$00
+    db $FF,$F0,$F8,$03,$00,$7C,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $F0,$8F,$00,$FC,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$3C,$00,$C0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$C0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $AE,$FF,$06,$EF,$BB,$FF,$C0,$FF,$00,$9F,$40,$41,$80,$80,$80,$80
+    db $DF,$01,$DF,$81,$FF,$58,$FF,$00,$C1,$20,$80,$00,$00,$00,$80,$00
+    db $4E,$FF,$DF,$FF,$BE,$FF,$F0,$7E,$40,$FC,$00,$F0,$00,$C0,$00,$00
+    db $FF,$4E,$FF,$8F,$FE,$1E,$70,$B0,$C0,$80,$80,$80,$00,$00,$00,$00
+    db $00,$00,$7F,$FF,$00,$7F,$00,$0F,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$7F,$7F,$0F,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$E1,$00,$60,$00,$60,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $61,$20,$20,$20,$20,$20,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$01,$01,$02,$00,$02,$01,$0F,$00,$13,$00,$2F,$1C,$33,$0E,$1F
+    db $00,$00,$00,$01,$00,$01,$00,$00,$00,$0C,$0E,$10,$0F,$00,$00,$00
+    db $00,$E0,$20,$00,$00,$C0,$00,$F0,$F8,$C0,$1C,$EC,$22,$CE,$41,$9F
+    db $00,$00,$00,$F0,$C0,$30,$F0,$00,$00,$00,$00,$00,$0C,$10,$1E,$20
+    db $1B,$64,$5D,$A2,$3D,$C2,$34,$CB,$08,$F7,$00,$7F,$0C,$76,$01,$BC
+    db $3C,$00,$3C,$00,$7C,$00,$78,$00,$70,$00,$00,$00,$02,$01,$3C,$43
+    db $4F,$98,$CF,$D8,$FF,$F0,$7F,$C0,$0F,$F1,$1E,$E3,$BF,$43,$BF,$47
+    db $90,$60,$10,$20,$00,$00,$80,$00,$00,$00,$01,$00,$00,$00,$00,$80
+    db $01,$3E,$02,$3D,$07,$38,$1F,$23,$17,$2F,$0B,$1F,$0F,$16,$06,$1D
+    db $02,$00,$07,$00,$0F,$00,$1C,$00,$08,$00,$04,$00,$00,$00,$00,$00
+    db $7F,$F1,$7F,$E1,$FF,$21,$FE,$3E,$9E,$6E,$8C,$70,$78,$BC,$F8,$40
+    db $00,$00,$00,$00,$00,$00,$80,$00,$80,$00,$00,$00,$00,$00,$00,$00
+    db $80,$80,$00,$80,$40,$C0,$40,$C0,$40,$C0,$40,$40,$E0,$40,$E0,$C0
+    db $00,$00,$80,$00,$80,$00,$80,$00,$80,$00,$00,$80,$80,$00,$00,$00
+    db $00,$80,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$1F,$02,$39,$3C,$41,$3C,$63,$1C,$63,$0D,$32,$01,$5E,$15,$6A
+    db $00,$00,$18,$04,$1C,$02,$1E,$00,$3E,$00,$00,$00,$10,$20,$38,$04
+    db $80,$5F,$80,$4F,$50,$E7,$68,$B3,$E4,$71,$91,$FA,$08,$BD,$8F,$1F
+    db $5F,$20,$4F,$30,$27,$18,$13,$0C,$11,$0E,$68,$07,$B5,$42,$10,$E0
+    db $3F,$DE,$3F,$FF,$3F,$FF,$3F,$FF,$7F,$9E,$3E,$5D,$1C,$63,$30,$4F
+    db $61,$00,$40,$00,$40,$00,$40,$00,$20,$00,$20,$00,$38,$00,$00,$00
+    db $4E,$B1,$80,$7F,$DE,$21,$BF,$66,$77,$F8,$F3,$74,$F0,$73,$FF,$71
+    db $80,$00,$C0,$00,$80,$00,$18,$00,$0F,$00,$07,$08,$03,$0C,$0E,$00
+    db $01,$06,$07,$0B,$07,$08,$07,$08,$03,$0C,$03,$04,$00,$03,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $F8,$80,$F0,$00,$E0,$00,$E0,$00,$C0,$00,$80,$40,$00,$80,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $E0,$C0,$E0,$40,$C0,$00,$C0,$00,$C0,$00,$C0,$80,$C0,$80,$40,$80
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$41,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$81,$C1
+    db $01,$00,$02,$02,$24,$00,$03,$00,$83,$00,$02,$01,$05,$02,$1D,$12
+    db $00,$01,$01,$03,$7F,$7F,$C1,$C3,$82,$82,$87,$87,$8E,$8E,$8A,$9A
+    db $7C,$00,$F8,$00,$B8,$40,$A0,$40,$66,$80,$E2,$00,$CF,$01,$CC,$00
+    db $D8,$DC,$98,$98,$F0,$F8,$73,$73,$63,$67,$47,$67,$CE,$CF,$8E,$CE
+    db $00,$00,$04,$04,$02,$00,$03,$01,$05,$04,$03,$00,$02,$01,$01,$00
+    db $00,$00,$00,$04,$04,$06,$06,$07,$03,$07,$02,$02,$01,$03,$01,$01
+    db $00,$00,$00,$00,$01,$00,$00,$00,$81,$80,$8B,$08,$FE,$30,$1C,$E0
+    db $00,$00,$00,$00,$00,$01,$01,$01,$02,$82,$85,$8D,$D9,$E9,$EF,$EF
+    db $DF,$3F,$FF,$3F,$1F,$FF,$1F,$FF,$BD,$7E,$FB,$FC,$60,$DF,$9F,$FF
+    db $FB,$FB,$33,$33,$E7,$E7,$A7,$A7,$6E,$6E,$FF,$FF,$51,$51,$FF,$FF
+    db $BF,$C4,$7A,$8C,$64,$F8,$F8,$C0,$F0,$00,$E3,$00,$0F,$F0,$1F,$E0
+    db $D5,$D5,$EE,$EE,$FC,$FC,$E8,$E8,$90,$90,$E3,$E3,$FC,$FC,$EF,$EF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01
+    db $30,$0F,$79,$07,$DD,$03,$7C,$42,$65,$5B,$75,$0B,$FB,$0F,$E3,$1F
+    db $F8,$D8,$D0,$F0,$78,$F8,$79,$38,$1E,$5E,$31,$71,$FE,$FE,$91,$91
+    db $75,$7F,$C0,$FF,$8C,$FF,$E0,$FF,$FC,$FF,$FF,$FF,$FF,$FF,$F8,$FF
+    db $B5,$35,$51,$51,$1E,$1E,$E3,$E3,$7C,$7C,$7F,$7F,$07,$07,$C3,$C3
+    db $FF,$FF,$3B,$C4,$0E,$F0,$3F,$C0,$1F,$E0,$F9,$FE,$BE,$C0,$F8,$08
+    db $FF,$FF,$E7,$E7,$FE,$FE,$DC,$DB,$00,$00,$FF,$FF,$E7,$E7,$F0,$F8
+    db $18,$18,$08,$18,$14,$1C,$0E,$1E,$1D,$1F,$0A,$1F,$04,$1B,$12,$0C
+    db $1F,$18,$1F,$18,$1F,$1C,$1F,$1E,$1F,$1F,$1F,$1F,$1F,$1F,$1F,$1F
+    db $4B,$7D,$47,$78,$4C,$70,$4C,$70,$EC,$F4,$68,$80,$80,$00,$00,$00
+    db $CE,$4F,$EF,$6F,$E6,$66,$D6,$56,$FA,$FE,$FC,$FC,$F8,$F8,$D0,$D0
+    db $00,$00,$01,$00,$0E,$00,$0F,$00,$0E,$00,$3C,$00,$3E,$02,$78,$00
+    db $00,$00,$06,$07,$07,$0F,$0E,$0F,$1E,$1E,$06,$26,$3C,$3E,$7C,$7C
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$C0,$C0,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$01,$00,$00,$00,$81,$80,$8B,$08,$FE,$30,$1C,$E0
+    db $00,$00,$00,$00,$00,$01,$01,$01,$02,$82,$85,$8D,$D9,$E9,$EF,$EF
+    db $81,$00,$01,$00,$43,$02,$E3,$00,$87,$00,$7E,$21,$FA,$07,$2F,$1F
+    db $C1,$C1,$C1,$C1,$C1,$C3,$43,$63,$4E,$4E,$DD,$BD,$FE,$3E,$EF,$EF
+    db $3B,$04,$63,$5C,$77,$18,$EF,$30,$7F,$E2,$DF,$E0,$A6,$D9,$55,$EA
+    db $15,$35,$25,$65,$D3,$D3,$A7,$A6,$ED,$EF,$E0,$E0,$DB,$DB,$6E,$6E
+    db $9C,$00,$38,$00,$68,$10,$F4,$00,$FC,$0C,$EA,$00,$D8,$00,$C0,$00
+    db $9E,$9E,$3E,$3E,$5E,$5E,$BA,$BE,$32,$3E,$7C,$76,$6C,$74,$F8,$F8
+    db $01,$00,$03,$00,$05,$02,$0E,$01,$1C,$03,$7C,$03,$FC,$07,$70,$0F
+    db $01,$01,$03,$03,$0E,$0E,$19,$19,$2E,$2E,$19,$59,$14,$94,$D8,$F8
+    db $23,$C0,$9F,$60,$0E,$F1,$CF,$FF,$0D,$FE,$3F,$FF,$7F,$FF,$B1,$BF
+    db $DE,$DE,$39,$39,$B4,$B4,$FF,$FF,$0D,$0D,$3F,$3F,$1F,$1F,$55,$15
+    db $FF,$FF,$3B,$C4,$0E,$F0,$3F,$C0,$1F,$E0,$F9,$FE,$BE,$C0,$F8,$08
+    db $FF,$FF,$E7,$E7,$FE,$FE,$DC,$DB,$00,$00,$FF,$FF,$E7,$E7,$F0,$F8
+    db $7D,$80,$E0,$00,$01,$00,$E6,$20,$7C,$80,$F4,$04,$30,$20,$00,$00
+    db $BE,$BF,$E0,$E0,$06,$07,$1F,$FF,$BE,$BE,$38,$3C,$C0,$F0,$00,$00
+    db $01,$00,$02,$01,$07,$04,$07,$00,$1F,$00,$1E,$01,$10,$0F,$07,$1F
+    db $02,$02,$03,$03,$01,$05,$09,$09,$1B,$1B,$1D,$1D,$0E,$0E,$17,$17
+    db $B6,$DF,$67,$9F,$EB,$1F,$CA,$3F,$90,$7F,$71,$FE,$C5,$DE,$22,$3C
+    db $D6,$D6,$B7,$F7,$D9,$D9,$A8,$A8,$50,$50,$7E,$7E,$EF,$CF,$F7,$37
+    db $9E,$E0,$FD,$F0,$FB,$FC,$3A,$FC,$79,$86,$F8,$00,$9F,$00,$5F,$00
+    db $9B,$9B,$76,$77,$CE,$CF,$7D,$7D,$E0,$E0,$7F,$7F,$8E,$9F,$40,$5F
+    db $50,$00,$D0,$00,$80,$00,$50,$00,$A0,$00,$C0,$00,$C0,$00,$00,$00
+    db $B0,$E0,$E0,$30,$70,$F0,$E0,$F0,$C0,$E0,$00,$C0,$00,$C0,$00,$00
+    db $04,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $1F,$1F,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$68,$08,$E8,$00,$E0,$00,$C0,$00,$40,$00
+    db $80,$80,$00,$00,$10,$10,$30,$78,$F0,$F8,$F0,$F0,$60,$60,$80,$C0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$01,$01
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$01,$00,$F3,$00,$5B,$00
+    db $00,$00,$00,$00,$01,$01,$03,$03,$03,$03,$33,$33,$FF,$FF,$B6,$EE
+    db $52,$00,$00,$00,$05,$00,$02,$00,$03,$00,$03,$00,$07,$00,$0F,$00
+    db $0C,$5E,$06,$06,$02,$07,$17,$17,$07,$07,$06,$06,$0C,$0C,$18,$18
+    db $00,$00,$01,$00,$01,$00,$82,$00,$24,$00,$BD,$00,$FF,$00,$F6,$09
+    db $03,$03,$03,$03,$03,$03,$07,$87,$DB,$FB,$F7,$F7,$FF,$FF,$EB,$EB
+    db $77,$0E,$CF,$00,$FE,$01,$F8,$07,$74,$8F,$40,$BF,$7A,$FF,$EC,$FF
+    db $C6,$C4,$F6,$F6,$15,$35,$43,$43,$07,$07,$33,$33,$7A,$7A,$ED,$ED
+    db $3F,$C0,$3F,$C0,$76,$80,$EE,$02,$78,$80,$7C,$80,$F0,$00,$C3,$00
+    db $1D,$1D,$7B,$7B,$FF,$FF,$7F,$7D,$BF,$BF,$BF,$BF,$3F,$3F,$FF,$FF
+    db $00,$00,$00,$00,$00,$00,$01,$00,$01,$00,$01,$00,$00,$00,$01,$00
+    db $00,$00,$01,$01,$01,$01,$03,$03,$03,$03,$03,$03,$03,$03,$00,$01
+    db $1C,$03,$28,$17,$F6,$0F,$F0,$0F,$C3,$3F,$87,$7F,$8F,$7F,$8E,$7F
+    db $39,$39,$D4,$D4,$BF,$BF,$20,$20,$63,$63,$67,$67,$ED,$ED,$EA,$EA
+    db $01,$FE,$61,$FF,$00,$FF,$E3,$FC,$C0,$FF,$FD,$FE,$87,$F8,$FC,$00
+    db $8C,$8C,$F1,$F1,$01,$01,$E4,$E4,$CF,$CF,$FE,$FE,$99,$99,$1F,$1F
+    db $5F,$A0,$FE,$8F,$C0,$00,$FF,$00,$34,$C0,$C1,$01,$B0,$00,$80,$00
+    db $BE,$BE,$8F,$8F,$3F,$3F,$8B,$8B,$CF,$CF,$7E,$7F,$E0,$F0,$70,$F0
+    db $0D,$00,$37,$20,$3E,$01,$FC,$03,$F3,$0F,$87,$7F,$3B,$FB,$C2,$C3
+    db $1B,$1B,$1E,$3E,$7D,$7D,$FA,$FA,$EB,$EB,$74,$74,$BD,$B9,$FC,$C0
+    db $7E,$FF,$5F,$FF,$D0,$FF,$82,$FC,$A4,$D8,$EE,$B0,$10,$E0,$5C,$E8
+    db $FE,$FE,$4F,$4F,$D2,$D2,$A7,$A7,$DF,$DF,$BC,$BE,$2E,$2E,$60,$6C
+    db $08,$00,$30,$00,$74,$04,$F0,$00,$E8,$00,$E8,$08,$D0,$10,$E0,$00
+    db $30,$38,$78,$78,$F8,$FC,$FC,$FC,$38,$38,$F0,$F8,$E0,$F0,$C0,$E0
+    db $C0,$00,$80,$00,$00,$00,$40,$40,$50,$00,$D0,$10,$00,$00,$C0,$00
+    db $F0,$F0,$E0,$E0,$F0,$F0,$B0,$F0,$A0,$F0,$20,$F0,$E0,$E0,$C0,$C0
+    db $FE,$00,$CC,$00,$20,$00,$00,$00,$20,$20,$80,$00,$00,$00,$00,$00
+    db $7C,$7E,$F0,$FC,$F8,$F8,$F0,$F0,$C0,$E0,$00,$80,$00,$00,$00,$00
+    db $01,$00,$00,$00,$11,$10,$00,$00,$01,$00,$02,$01,$04,$03,$78,$06
+    db $03,$03,$03,$03,$03,$13,$23,$23,$03,$03,$05,$05,$7E,$7E,$F9,$F9
+    db $77,$30,$2D,$02,$69,$06,$F3,$0C,$B7,$48,$6C,$90,$ED,$90,$DF,$20
+    db $CC,$FC,$FB,$FB,$F7,$F7,$FB,$FB,$32,$33,$57,$57,$97,$17,$2F,$2F
+    db $1C,$03,$28,$17,$F6,$0F,$F0,$0F,$C3,$3F,$87,$7F,$8F,$7F,$8E,$7F
+    db $39,$39,$D4,$D4,$BF,$BF,$20,$20,$63,$63,$67,$67,$ED,$ED,$EA,$EA
+    db $CE,$31,$71,$8E,$05,$FA,$6E,$F1,$80,$FF,$3B,$FE,$0C,$FF,$AF,$FF
+    db $30,$30,$A6,$A6,$E8,$E8,$68,$68,$82,$82,$3A,$3A,$2F,$2F,$AF,$AF
+    db $FB,$FC,$F8,$FF,$F9,$FE,$E7,$F8,$DF,$E0,$1F,$E0,$47,$F8,$47,$F8
+    db $99,$99,$BB,$BB,$BB,$BB,$E8,$E8,$C0,$C0,$20,$20,$59,$59,$79,$79
+    db $8B,$00,$3F,$10,$F4,$08,$CD,$30,$31,$C0,$CC,$00,$81,$00,$C3,$01
+    db $FC,$F4,$E9,$F9,$7B,$7B,$BF,$BF,$DF,$DF,$7F,$7F,$FF,$FF,$FE,$FF
+    db $01,$00,$00,$00,$01,$00,$03,$00,$02,$00,$00,$00,$07,$00,$09,$06
+    db $00,$01,$09,$09,$06,$06,$02,$02,$01,$03,$0F,$0F,$0C,$0C,$1F,$1F
+    db $CC,$3F,$EC,$1F,$EE,$1F,$6F,$9F,$BF,$5F,$9F,$7F,$BF,$7F,$34,$FF
+    db $86,$86,$C2,$C2,$C2,$C2,$A3,$A3,$5F,$5F,$F6,$F6,$2F,$2F,$B5,$B5
+    db $7E,$90,$AC,$C0,$60,$80,$D3,$00,$2F,$00,$82,$00,$FC,$00,$03,$00
+    db $A5,$BB,$F3,$FF,$3F,$3F,$EE,$EE,$FE,$FE,$7D,$FF,$03,$FF,$00,$03
+    db $A8,$08,$50,$20,$B0,$40,$E0,$00,$A0,$00,$40,$00,$80,$80,$00,$00
+    db $50,$D8,$A0,$B0,$C0,$D0,$00,$20,$C0,$E0,$80,$C0,$00,$80,$00,$00
+    db $46,$C7,$A6,$E7,$73,$F3,$EF,$FF,$53,$FC,$24,$D8,$90,$60,$20,$00
+    db $78,$40,$38,$20,$5F,$53,$EF,$EF,$FF,$FF,$FF,$FF,$FE,$FE,$F8,$F8
+    db $30,$C0,$E0,$80,$A0,$C0,$60,$A0,$40,$00,$00,$00,$00,$00,$00,$00
+    db $58,$58,$B0,$B0,$F0,$F0,$D0,$F0,$E0,$E0,$C0,$C0,$80,$80,$00,$00
+    db $80,$00,$C4,$00,$80,$00,$04,$00,$18,$00,$94,$00,$64,$00,$E8,$00
+    db $C0,$C0,$80,$C4,$00,$80,$18,$1C,$3C,$3C,$78,$FC,$F8,$FC,$F0,$F8
+    db $C0,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$C0,$84,$85,$C4,$C4,$F0,$F0,$A0,$A0,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$0B,$00,$3F,$00,$7F,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$03,$03,$1E,$1D,$3F,$31,$3A,$66
+    db $00,$00,$08,$00,$10,$00,$7C,$04,$F0,$00,$F8,$00,$F9,$08,$F3,$10
+    db $00,$00,$00,$08,$18,$18,$78,$7C,$FC,$FC,$19,$19,$33,$3B,$66,$76
+    db $00,$00,$00,$00,$00,$00,$10,$10,$00,$00,$03,$02,$06,$05,$0C,$0B
+    db $00,$00,$00,$00,$00,$00,$00,$10,$21,$21,$01,$03,$01,$05,$02,$0A
+    db $57,$00,$6D,$22,$79,$06,$75,$0E,$F7,$0C,$9F,$68,$25,$F8,$4F,$F0
+    db $3C,$6C,$5A,$7A,$77,$77,$EF,$EF,$E7,$E7,$0A,$0B,$2F,$2E,$77,$77
+    db $01,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$00
+    db $02,$03,$01,$01,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$06,$06
+    db $80,$80,$C0,$00,$45,$05,$77,$32,$43,$00,$FF,$00,$87,$00,$FF,$00
+    db $00,$80,$82,$C2,$C2,$C7,$C5,$F7,$FF,$FF,$DE,$FE,$FC,$FC,$00,$00
+    db $EF,$FF,$FF,$FE,$FF,$FC,$FB,$FC,$FB,$FC,$EE,$FF,$BF,$C0,$5E,$E0
+    db $BF,$BF,$9E,$9E,$9D,$9D,$BF,$BF,$FC,$FC,$FF,$FF,$D9,$D9,$E7,$E7
+    db $F3,$30,$EB,$60,$3F,$50,$F6,$08,$CC,$30,$34,$C0,$D0,$00,$03,$00
+    db $4F,$7F,$9C,$F4,$E9,$B9,$7B,$7B,$3E,$3E,$D8,$DC,$60,$70,$C3,$C3
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$07,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$03,$03,$0F,$0F,$08,$08
+    db $AC,$5F,$CE,$3D,$CE,$3D,$EA,$1B,$FF,$1F,$DF,$3F,$DF,$3F,$BF,$7F
+    db $57,$57,$95,$95,$A1,$A1,$C7,$C3,$91,$91,$A4,$A4,$86,$86,$4F,$4F
+    db $2F,$FF,$03,$FF,$6F,$FF,$1F,$FF,$F7,$F8,$EF,$F0,$FC,$FF,$FD,$FE
+    db $2F,$2F,$8B,$8B,$EE,$EE,$9F,$9F,$FB,$FB,$F7,$F7,$E7,$E7,$C6,$C6
+    db $7F,$C0,$9E,$E1,$FE,$FF,$FF,$F8,$FF,$00,$F2,$02,$20,$80,$A0,$40
+    db $C1,$C1,$E1,$E1,$7F,$7F,$F9,$F9,$8F,$8F,$FC,$FE,$C0,$E0,$70,$70
+    db $00,$00,$00,$00,$00,$00,$00,$00,$20,$00,$E0,$00,$C0,$00,$80,$00
+    db $48,$48,$18,$18,$00,$00,$30,$30,$F0,$F0,$E0,$E0,$60,$60,$C0,$C0
+    db $F8,$00,$E0,$00,$00,$00,$00,$00,$00,$00,$10,$00,$30,$10,$C0,$00
+    db $F0,$F8,$F0,$F0,$80,$80,$00,$00,$00,$00,$00,$10,$E0,$F0,$E0,$E0
+    db $C1,$C1,$C5,$C5,$65,$65,$D3,$D3,$FF,$FF,$53,$FC,$24,$D8,$90,$60
+    db $FF,$C1,$FB,$C1,$FB,$61,$FE,$D2,$FF,$FF,$FF,$FF,$FF,$FF,$FE,$FE
+    db $01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $57,$00,$6D,$22,$79,$06,$75,$0E,$F7,$0C,$9F,$68,$25,$F8,$4F,$F0
+    db $3C,$6C,$5A,$7A,$77,$77,$EF,$EF,$E7,$E7,$0A,$0B,$2F,$2E,$77,$77
+    db $E3,$20,$C0,$00,$80,$00,$80,$00,$03,$01,$22,$20,$96,$12,$74,$00
+    db $C7,$E7,$8B,$CB,$98,$98,$38,$B8,$00,$03,$03,$23,$20,$B6,$F8,$FC
+    db $18,$07,$76,$0F,$EB,$1C,$F7,$38,$AF,$74,$FE,$6D,$59,$EF,$FF,$FF
+    db $30,$30,$E7,$E7,$FC,$FC,$B8,$B8,$74,$74,$6D,$6D,$EF,$EF,$FF,$FF
+    db $9F,$E0,$3F,$C0,$7F,$80,$FF,$00,$FE,$02,$3C,$C0,$78,$80,$7D,$80
+    db $CF,$CF,$DC,$DC,$B3,$B3,$46,$47,$1C,$1E,$78,$7C,$30,$38,$EB,$F7
+    db $0F,$00,$18,$07,$2B,$17,$56,$2F,$B5,$4F,$AF,$5F,$AE,$5F,$AF,$5E
+    db $1C,$1C,$36,$36,$53,$53,$3E,$3E,$E7,$E7,$BC,$BC,$2B,$2B,$06,$06
+    db $8E,$7D,$F2,$FD,$31,$CE,$6D,$92,$EE,$F1,$82,$FD,$12,$FF,$0C,$FF
+    db $6D,$6D,$F5,$F5,$4E,$4E,$92,$92,$F1,$F1,$FD,$FD,$D3,$D3,$EF,$EF
+    db $7F,$C0,$9E,$E1,$FE,$FF,$FF,$F8,$FF,$00,$F2,$02,$20,$80,$A0,$40
+    db $C1,$C1,$E1,$E1,$7F,$7F,$F9,$F9,$8F,$8F,$FC,$FE,$C0,$E0,$70,$70
+    db $CB,$01,$FE,$00,$F4,$00,$E0,$00,$40,$00,$00,$00,$00,$00,$00,$00
+    db $FE,$FF,$7C,$7E,$F8,$FC,$F0,$F0,$80,$C0,$00,$00,$00,$00,$00,$00
+    db $05,$02,$07,$00,$07,$00,$0E,$01,$FD,$03,$F3,$0F,$85,$7D,$3B,$FB
+    db $1B,$1B,$0A,$0A,$3A,$3A,$79,$79,$FB,$FB,$EA,$EA,$76,$74,$BD,$B9
+    db $FF,$7F,$7F,$FF,$FD,$FF,$E1,$FE,$E2,$DC,$A5,$D8,$EE,$B0,$8A,$F0
+    db $4E,$4E,$9E,$9E,$AD,$AD,$32,$32,$53,$53,$56,$57,$2C,$2E,$CC,$CE
+    db $D7,$E8,$E5,$95,$40,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $EB,$EB,$98,$8D,$80,$80,$C0,$C0,$80,$80,$00,$00,$00,$00,$01,$01
+    db $D0,$20,$78,$08,$60,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$80
+    db $F0,$F0,$F0,$F8,$70,$70,$60,$60,$40,$40,$00,$00,$00,$00,$00,$80
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$00,$C0,$00,$81,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$C0,$80,$C0,$80,$81,$00,$00,$30,$30,$20,$20,$00,$00,$00,$00
+    db $84,$F0,$90,$E0,$A0,$C0,$60,$40,$60,$A0,$40,$00,$00,$00,$00,$00
+    db $98,$9C,$D8,$D8,$70,$70,$F0,$70,$D0,$F0,$E0,$E0,$C0,$C0,$80,$80
+    db $20,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $F8,$F8,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$01,$01
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$01,$00,$F3,$00,$5B,$00
+    db $00,$00,$00,$00,$01,$01,$03,$03,$03,$03,$33,$33,$FF,$FF,$B6,$EE
+    db $08,$00,$30,$00,$74,$04,$F0,$00,$E8,$00,$E9,$08,$D3,$10,$E3,$00
+    db $30,$38,$78,$78,$F8,$FC,$FC,$FC,$39,$39,$F3,$FB,$E6,$F6,$C7,$E7
+    db $00,$00,$00,$00,$00,$00,$20,$00,$E0,$00,$C0,$00,$80,$00,$00,$00
+    db $18,$18,$00,$00,$30,$30,$F0,$F0,$E0,$E0,$60,$60,$C0,$C0,$80,$80
+    db $52,$00,$00,$00,$05,$00,$02,$00,$03,$00,$03,$00,$07,$00,$0F,$00
+    db $0C,$5E,$06,$06,$02,$07,$17,$17,$07,$07,$06,$06,$0C,$0C,$18,$18
+    db $00,$00,$01,$00,$01,$00,$82,$00,$24,$00,$BD,$00,$FF,$00,$F6,$09
+    db $03,$03,$03,$03,$03,$03,$07,$87,$DB,$FB,$F7,$F7,$FF,$FF,$EB,$EB
+    db $77,$0E,$CF,$00,$FE,$01,$F8,$07,$74,$8F,$40,$BF,$7A,$FF,$EC,$FF
+    db $C6,$C4,$F6,$F6,$15,$35,$43,$43,$07,$07,$33,$33,$7A,$7A,$ED,$ED
+    db $3F,$C0,$3F,$C0,$76,$80,$EE,$02,$78,$80,$7C,$80,$F0,$00,$C3,$00
+    db $1D,$1D,$7B,$7B,$FF,$FF,$7F,$7D,$BF,$BF,$BF,$BF,$3F,$3F,$FF,$FF
+    db $00,$00,$00,$00,$00,$00,$01,$00,$01,$00,$01,$00,$00,$00,$01,$00
+    db $00,$00,$01,$01,$01,$01,$03,$03,$03,$03,$03,$03,$03,$03,$00,$01
+    db $1C,$03,$28,$17,$F6,$0F,$F0,$0F,$C3,$3F,$87,$7F,$8F,$7F,$8E,$7F
+    db $39,$39,$D4,$D4,$BF,$BF,$20,$20,$63,$63,$67,$67,$ED,$ED,$EA,$EA
+    db $01,$FE,$61,$FF,$00,$FF,$E3,$FC,$C0,$FF,$FD,$FE,$87,$F8,$FC,$00
+    db $8C,$8C,$F1,$F1,$01,$01,$E4,$E4,$CF,$CF,$FE,$FE,$99,$99,$1F,$1F
+    db $5F,$A0,$FE,$8F,$C0,$00,$FF,$00,$34,$C0,$C1,$01,$B0,$00,$80,$00
+    db $BE,$BE,$8F,$8F,$3F,$3F,$8B,$8B,$CF,$CF,$7E,$7F,$E0,$F0,$70,$F0
+    db $0D,$00,$37,$20,$3E,$01,$FC,$03,$F3,$0F,$87,$7F,$3B,$FB,$C2,$C3
+    db $1B,$1B,$1E,$3E,$7D,$7D,$FA,$FA,$EB,$EB,$74,$74,$BD,$B9,$FC,$C0
+    db $7E,$FF,$5F,$FF,$D0,$FF,$82,$FC,$A4,$D8,$EE,$B0,$10,$E0,$5C,$E8
+    db $FE,$FE,$4F,$4F,$D2,$D2,$A7,$A7,$DF,$DF,$BC,$BE,$2E,$2E,$60,$6C
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$48,$48
+    db $C0,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$C0,$84,$85,$C4,$C4,$F0,$F0,$A0,$A0,$00,$00,$00,$00,$00,$00
+    db $01,$00,$00,$00,$11,$10,$00,$00,$01,$00,$02,$01,$04,$03,$78,$06
+    db $03,$03,$03,$03,$03,$13,$23,$23,$03,$03,$05,$05,$7E,$7E,$F9,$F9
+    db $77,$30,$2D,$02,$69,$06,$F3,$0C,$B7,$48,$6C,$90,$ED,$90,$DF,$20
+    db $CC,$FC,$FB,$FB,$F7,$F7,$FB,$FB,$32,$33,$57,$57,$97,$17,$2F,$2F
+    db $80,$00,$C4,$00,$80,$00,$04,$00,$18,$00,$94,$00,$64,$00,$E8,$00
+    db $CB,$CB,$98,$DC,$38,$B8,$18,$1C,$3C,$3C,$78,$FC,$F8,$FC,$F0,$F8
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $1C,$03,$28,$17,$F6,$0F,$F0,$0F,$C3,$3F,$87,$7F,$8F,$7F,$8E,$7F
+    db $39,$39,$D4,$D4,$BF,$BF,$20,$20,$63,$63,$67,$67,$ED,$ED,$EA,$EA
+    db $CE,$31,$71,$8E,$05,$FA,$6E,$F1,$80,$FF,$3B,$FE,$0C,$FF,$AF,$FF
+    db $30,$30,$A6,$A6,$E8,$E8,$68,$68,$82,$82,$3A,$3A,$2F,$2F,$AF,$AF
+    db $FB,$FC,$F8,$FF,$F9,$FE,$E7,$F8,$DF,$E0,$1F,$E0,$47,$F8,$47,$F8
+    db $99,$99,$BB,$BB,$BB,$BB,$E8,$E8,$C0,$C0,$20,$20,$59,$59,$79,$79
+    db $8B,$00,$3F,$10,$F4,$08,$CD,$30,$31,$C0,$CC,$00,$81,$00,$C3,$01
+    db $FC,$F4,$E9,$F9,$7B,$7B,$BF,$BF,$DF,$DF,$7F,$7F,$FF,$FF,$FE,$FF
+    db $01,$00,$00,$00,$01,$00,$03,$00,$02,$00,$00,$00,$07,$00,$09,$06
+    db $00,$01,$09,$09,$06,$06,$02,$02,$01,$03,$0F,$0F,$0C,$0C,$1F,$1F
+    db $CC,$3F,$EC,$1F,$EE,$1F,$6F,$9F,$BF,$5F,$9F,$7F,$BF,$7F,$34,$FF
+    db $86,$86,$C2,$C2,$C2,$C2,$A3,$A3,$5F,$5F,$F6,$F6,$2F,$2F,$B5,$B5
+    db $7E,$90,$AC,$C0,$60,$80,$D3,$00,$2F,$00,$82,$00,$FC,$00,$03,$00
+    db $A5,$BB,$F3,$FF,$3F,$3F,$EE,$EE,$FE,$FE,$7D,$FF,$03,$FF,$00,$03
+    db $A8,$08,$50,$20,$B0,$40,$E0,$00,$A0,$00,$40,$00,$80,$80,$00,$00
+    db $50,$D8,$A0,$B0,$C0,$D0,$00,$20,$C0,$E0,$80,$C0,$00,$80,$00,$00
+    db $46,$C7,$A6,$E7,$73,$F3,$EF,$FF,$53,$FC,$24,$D8,$90,$60,$20,$00
+    db $78,$40,$38,$20,$5F,$53,$EF,$EF,$FF,$FF,$FF,$FF,$FE,$FE,$F8,$F8
+    db $30,$C0,$E0,$80,$A0,$C0,$60,$A0,$40,$00,$00,$00,$00,$00,$00,$00
+    db $58,$58,$B0,$B0,$F0,$F0,$D0,$F0,$E0,$E0,$C0,$C0,$80,$80,$00,$00
+    db $C0,$00,$80,$00,$00,$00,$40,$40,$50,$00,$D0,$10,$00,$00,$C0,$00
+    db $F0,$F0,$E0,$E0,$F0,$F0,$B0,$F0,$A0,$F0,$20,$F0,$E0,$E0,$C0,$C0
+    db $FE,$00,$CC,$00,$20,$00,$00,$00,$20,$20,$80,$00,$00,$00,$00,$00
+    db $7C,$7E,$F0,$FC,$F8,$F8,$F0,$F0,$C0,$E0,$00,$80,$00,$00,$00,$00
+    db $00,$00,$00,$00,$04,$00,$38,$00,$3C,$00,$38,$00,$F0,$00,$F8,$08
+    db $00,$00,$00,$00,$18,$1C,$1C,$3C,$38,$3C,$78,$78,$18,$98,$F1,$F9
+    db $00,$00,$00,$00,$04,$00,$1C,$00,$38,$00,$70,$00,$60,$00,$00,$00
+    db $00,$00,$06,$06,$1E,$1E,$3C,$3C,$6C,$6C,$D8,$D8,$F0,$F0,$60,$60
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$02,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$01,$01,$03,$03,$02,$02,$02,$02,$06,$06
+    db $01,$00,$05,$00,$0B,$08,$92,$01,$0E,$01,$0D,$02,$0B,$04,$17,$08
+    db $01,$01,$03,$07,$06,$0E,$FF,$FF,$05,$0D,$09,$09,$1D,$1D,$3B,$3B
+    db $00,$00,$00,$00,$10,$10,$08,$00,$0C,$04,$16,$12,$0E,$00,$0B,$04
+    db $00,$00,$00,$00,$00,$10,$10,$18,$18,$1C,$0C,$1E,$0A,$0A,$07,$0F
+    db $05,$00,$02,$00,$00,$00,$05,$00,$03,$00,$06,$00,$2D,$20,$FB,$C0
+    db $02,$07,$03,$03,$03,$03,$03,$07,$05,$05,$09,$09,$17,$36,$67,$A4
+    db $BD,$7F,$7E,$FF,$FD,$FE,$7D,$FF,$7F,$FF,$F7,$F8,$EF,$F0,$80,$7F
+    db $BD,$BD,$EF,$EF,$CF,$CF,$9F,$9F,$9F,$9F,$BA,$BA,$FF,$FF,$47,$47
+    db $57,$A8,$FC,$10,$E8,$30,$90,$E0,$E1,$00,$C3,$00,$8F,$00,$3F,$C0
+    db $BB,$BB,$56,$56,$B8,$B8,$F0,$F0,$A0,$A1,$43,$43,$8F,$8F,$F1,$F1
+    db $01,$00,$00,$00,$01,$00,$03,$00,$01,$01,$01,$01,$01,$00,$03,$00
+    db $03,$03,$03,$03,$03,$03,$01,$03,$01,$00,$00,$01,$00,$01,$03,$03
+    db $C2,$3E,$C1,$3D,$E7,$1F,$76,$0F,$F3,$0B,$97,$6F,$D7,$2F,$EF,$3F
+    db $61,$E0,$E2,$60,$41,$C1,$E0,$E0,$E7,$E3,$79,$79,$C5,$C5,$F8,$F8
+    db $1C,$7C,$61,$61,$21,$61,$51,$71,$39,$79,$77,$7F,$29,$7E,$12,$6C
+    db $5F,$5C,$7F,$61,$7F,$61,$7F,$71,$7F,$79,$7F,$7F,$7F,$7F,$7F,$7F
+    db $89,$F0,$2C,$F4,$1C,$E0,$30,$C0,$30,$C0,$B0,$D0,$A0,$00,$00,$00
+    db $DD,$DD,$38,$3C,$BC,$BC,$98,$98,$58,$58,$E8,$F8,$F0,$F0,$E0,$E0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$09,$09,$03,$03
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$03,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$02
+    db $C6,$FF,$D7,$FF,$00,$FF,$30,$FF,$80,$FF,$F0,$FF,$FF,$FF,$FE,$FF
+    db $57,$57,$D7,$D7,$47,$47,$7B,$7B,$8F,$8F,$F0,$F0,$FF,$FF,$1F,$1F
+    db $E0,$20,$40,$00,$40,$00,$00,$00,$40,$00,$80,$00,$00,$00,$00,$00
+    db $C0,$E0,$C0,$80,$80,$C0,$C0,$C0,$80,$C0,$00,$80,$00,$00,$00,$00
+    db $E0,$00,$F0,$00,$E0,$00,$E0,$00,$80,$00,$98,$00,$88,$00,$3C,$04
+    db $F3,$F3,$67,$77,$60,$60,$C0,$E0,$CC,$CC,$8C,$9C,$1C,$9C,$38,$3C
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $04,$00,$04,$00,$05,$01,$0D,$08,$8F,$00,$1D,$03,$FB,$87,$EA,$1F
+    db $06,$06,$04,$04,$04,$05,$07,$0F,$0E,$8E,$3B,$3B,$77,$F7,$FB,$FB
+    db $77,$48,$EE,$10,$8C,$70,$DD,$60,$BF,$C0,$FF,$88,$7F,$80,$9B,$64
+    db $2A,$6B,$56,$D6,$94,$94,$4D,$4D,$9E,$9A,$B4,$BC,$81,$81,$6D,$6D
+    db $04,$03,$04,$03,$0E,$01,$14,$0B,$3B,$07,$70,$0F,$F0,$0F,$F1,$1F
+    db $07,$07,$07,$07,$0C,$0C,$3A,$3A,$67,$67,$B8,$B8,$64,$64,$50,$50
+    db $70,$80,$8F,$00,$7F,$80,$38,$C7,$3C,$FF,$36,$F9,$FF,$FF,$FD,$FF
+    db $BF,$BF,$7B,$7B,$E4,$E4,$D3,$D3,$FE,$FE,$35,$35,$FF,$FF,$7D,$7D
+    db $7C,$FF,$FD,$FE,$EF,$10,$38,$C0,$FF,$00,$7D,$82,$E7,$F8,$F8,$00
+    db $FF,$FF,$FE,$FE,$9F,$9F,$F8,$F8,$70,$6F,$02,$02,$FC,$FC,$9F,$9F
+    db $7D,$80,$F4,$00,$80,$00,$04,$00,$98,$80,$F0,$00,$D0,$10,$C0,$80
+    db $BE,$BF,$F8,$FC,$80,$80,$18,$1C,$7C,$FC,$F8,$F8,$E0,$F0,$00,$C0
+    db $03,$00,$06,$03,$09,$06,$1F,$10,$1F,$00,$7E,$01,$79,$07,$43,$3F
+    db $06,$06,$0B,$0B,$0E,$0F,$07,$17,$26,$26,$6D,$6D,$75,$75,$3B,$3B
+    db $8F,$7F,$DA,$7F,$9F,$7F,$AF,$7F,$28,$FF,$41,$FE,$C7,$F8,$16,$78
+    db $47,$47,$5A,$5A,$DD,$DD,$67,$67,$A1,$A1,$43,$43,$F9,$F9,$BE,$3E
+    db $48,$30,$10,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $7F,$7F,$7C,$7C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $40,$40,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $30,$00,$70,$00,$E0,$00,$A0,$40,$D0,$00,$F0,$30,$A8,$00,$60,$00
+    db $38,$38,$78,$78,$F8,$F8,$78,$78,$E8,$F8,$C8,$F8,$F0,$D8,$B0,$D0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$A0,$20,$A0,$00,$80,$00,$00,$00
+    db $E0,$E0,$00,$00,$00,$00,$43,$43,$C2,$E2,$C0,$E0,$C0,$C0,$80,$80
+    db $E3,$FC,$79,$80,$F7,$C0,$EE,$F0,$E9,$F0,$E6,$18,$E3,$00,$7F,$00
+    db $0F,$0F,$6E,$6F,$DB,$DC,$39,$3F,$F7,$F7,$83,$83,$FC,$FF,$38,$7F
+    db $7C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$7C,$00,$00,$00,$00,$02,$02,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$01,$01
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$01,$00,$F3,$00,$5B,$00
+    db $00,$00,$00,$00,$01,$01,$03,$03,$03,$03,$33,$33,$FF,$FF,$B6,$EE
+    db $08,$00,$30,$00,$74,$04,$F0,$00,$E8,$00,$E8,$08,$D0,$10,$E0,$00
+    db $30,$38,$78,$78,$F8,$FC,$FD,$FD,$39,$39,$F2,$FA,$E6,$F6,$CE,$EE
+    db $08,$00,$38,$00,$70,$00,$E0,$00,$C0,$00,$00,$00,$00,$00,$00,$00
+    db $3C,$3C,$78,$78,$D8,$D8,$B0,$B0,$E0,$E0,$C0,$C0,$00,$00,$00,$00
+    db $52,$00,$00,$00,$05,$00,$02,$00,$03,$00,$03,$00,$07,$00,$0F,$00
+    db $0C,$5E,$06,$06,$02,$07,$17,$17,$07,$07,$06,$06,$0C,$0C,$18,$18
+    db $00,$00,$01,$00,$01,$00,$82,$00,$24,$00,$BD,$00,$FF,$00,$F6,$09
+    db $03,$03,$03,$03,$03,$03,$07,$87,$DB,$FB,$F7,$F7,$FF,$FF,$EB,$EB
+    db $77,$0E,$CF,$00,$FE,$01,$F8,$07,$74,$8F,$40,$BF,$7A,$FF,$EC,$FF
+    db $C6,$C4,$F6,$F6,$15,$35,$43,$43,$07,$07,$33,$33,$7A,$7A,$ED,$ED
+    db $3F,$C0,$3F,$C0,$76,$80,$EE,$02,$78,$80,$7C,$80,$F0,$00,$C3,$00
+    db $1D,$1D,$7B,$7B,$FF,$FF,$7F,$7D,$BF,$BF,$BF,$BF,$3F,$3F,$FF,$FF
+    db $00,$00,$00,$00,$00,$00,$01,$00,$01,$00,$01,$00,$00,$00,$01,$00
+    db $00,$00,$01,$01,$01,$01,$03,$03,$03,$03,$03,$03,$03,$03,$00,$01
+    db $1C,$03,$28,$17,$F6,$0F,$F0,$0F,$C3,$3F,$87,$7F,$8F,$7F,$8E,$7F
+    db $39,$39,$D4,$D4,$BF,$BF,$20,$20,$63,$63,$67,$67,$ED,$ED,$EA,$EA
+    db $01,$FE,$61,$FF,$00,$FF,$E3,$FC,$C0,$FF,$FD,$FE,$87,$F8,$FC,$00
+    db $8C,$8C,$F1,$F1,$01,$01,$E4,$E4,$CF,$CF,$FE,$FE,$99,$99,$1F,$1F
+    db $5F,$A0,$FE,$8F,$C0,$00,$FF,$00,$34,$C0,$C1,$01,$B0,$00,$80,$00
+    db $BE,$BE,$8F,$8F,$3F,$3F,$8B,$8B,$CF,$CF,$7E,$7F,$E0,$F0,$70,$F0
+    db $0D,$00,$37,$20,$3E,$01,$FC,$03,$F3,$0F,$87,$7F,$3B,$FB,$C2,$C3
+    db $1B,$1B,$1E,$3E,$7D,$7D,$FA,$FA,$EB,$EB,$74,$74,$BD,$B9,$FC,$C0
+    db $7E,$FF,$5F,$FF,$D0,$FF,$82,$FC,$A4,$D8,$EE,$B0,$10,$E0,$5C,$E8
+    db $FE,$FE,$4F,$4F,$D2,$D2,$A7,$A7,$DF,$DF,$BC,$BE,$2E,$2E,$60,$6C
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$12,$12,$06,$06,$00,$00,$0C,$0C
+    db $C0,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$C0,$84,$85,$C4,$C4,$F0,$F0,$A0,$A0,$00,$00,$00,$00,$00,$00
+    db $01,$00,$00,$00,$11,$10,$00,$00,$01,$00,$02,$01,$04,$03,$78,$06
+    db $03,$03,$03,$03,$03,$13,$23,$23,$03,$03,$05,$05,$7E,$7E,$F9,$F9
+    db $77,$30,$2D,$02,$69,$06,$F3,$0C,$B7,$48,$6C,$90,$ED,$90,$DF,$20
+    db $CC,$FC,$FB,$FB,$F7,$F7,$FB,$FB,$32,$33,$57,$57,$97,$17,$2F,$2F
+    db $80,$00,$C4,$00,$80,$00,$04,$00,$18,$00,$94,$00,$64,$00,$E8,$00
+    db $C0,$C0,$80,$C4,$00,$80,$18,$1C,$3C,$3C,$78,$FC,$F8,$FC,$F0,$F8
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $1C,$03,$28,$17,$F6,$0F,$F0,$0F,$C3,$3F,$87,$7F,$8F,$7F,$8E,$7F
+    db $39,$39,$D4,$D4,$BF,$BF,$20,$20,$63,$63,$67,$67,$ED,$ED,$EA,$EA
+    db $CE,$31,$71,$8E,$05,$FA,$6E,$F1,$80,$FF,$3B,$FE,$0C,$FF,$AF,$FF
+    db $30,$30,$A6,$A6,$E8,$E8,$68,$68,$82,$82,$3A,$3A,$2F,$2F,$AF,$AF
+    db $FB,$FC,$F8,$FF,$F9,$FE,$E7,$F8,$DF,$E0,$1F,$E0,$47,$F8,$47,$F8
+    db $99,$99,$BB,$BB,$BB,$BB,$E8,$E8,$C0,$C0,$20,$20,$59,$59,$79,$79
+    db $8B,$00,$3F,$10,$F4,$08,$CD,$30,$31,$C0,$CC,$00,$81,$00,$C3,$01
+    db $FC,$F4,$E9,$F9,$7B,$7B,$BF,$BF,$DF,$DF,$7F,$7F,$FF,$FF,$FE,$FF
+    db $01,$00,$00,$00,$01,$00,$03,$00,$02,$00,$00,$00,$07,$00,$09,$06
+    db $00,$01,$09,$09,$06,$06,$02,$02,$01,$03,$0F,$0F,$0C,$0C,$1F,$1F
+    db $CC,$3F,$EC,$1F,$EE,$1F,$6F,$9F,$BF,$5F,$9F,$7F,$BF,$7F,$34,$FF
+    db $86,$86,$C2,$C2,$C2,$C2,$A3,$A3,$5F,$5F,$F6,$F6,$2F,$2F,$B5,$B5
+    db $7E,$90,$AC,$C0,$60,$80,$D3,$00,$2F,$00,$82,$00,$FC,$00,$03,$00
+    db $A5,$BB,$F3,$FF,$3F,$3F,$EE,$EE,$FE,$FE,$7D,$FF,$03,$FF,$00,$03
+    db $A8,$08,$50,$20,$B0,$40,$E0,$00,$A0,$00,$40,$00,$80,$80,$00,$00
+    db $50,$D8,$A0,$B0,$C0,$D0,$00,$20,$C0,$E0,$80,$C0,$00,$80,$00,$00
+    db $46,$C7,$A6,$E7,$73,$F3,$EF,$FF,$53,$FC,$24,$D8,$90,$60,$20,$00
+    db $78,$40,$38,$20,$5F,$53,$EF,$EF,$FF,$FF,$FF,$FF,$FE,$FE,$F8,$F8
+    db $30,$C0,$E0,$80,$A0,$C0,$60,$A0,$40,$00,$00,$00,$00,$00,$00,$00
+    db $58,$58,$B0,$B0,$F0,$F0,$D0,$F0,$E0,$E0,$C0,$C0,$80,$80,$00,$00
+    db $C0,$00,$80,$00,$00,$00,$40,$40,$50,$00,$D0,$10,$00,$00,$C0,$00
+    db $F0,$F0,$E0,$E0,$F0,$F0,$B0,$F0,$A0,$F0,$20,$F0,$E0,$E0,$C0,$C0
+    db $FE,$00,$CC,$00,$20,$00,$00,$00,$20,$20,$80,$00,$00,$00,$00,$00
+    db $7C,$7E,$F0,$FC,$F8,$F8,$F0,$F0,$C0,$E0,$00,$80,$00,$00,$00,$00
+    db $02,$00,$0E,$01,$15,$0B,$3E,$1F,$35,$0E,$2D,$1E,$68,$5C,$36,$70
+    db $12,$12,$0B,$09,$17,$17,$16,$16,$27,$27,$37,$37,$2E,$6E,$74,$76
+    db $E0,$00,$60,$80,$C0,$80,$60,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $B0,$B0,$B0,$B0,$C8,$C8,$E0,$E0,$40,$40,$80,$80,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$10,$00,$10,$00,$40,$20,$70,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$10,$10,$10,$10,$E0,$E0,$70,$70
+    db $70,$60,$40,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $70,$70,$60,$60,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$02,$02,$02,$02,$22,$22
+    db $00,$00,$0C,$00,$18,$00,$18,$00,$78,$40,$70,$00,$74,$00,$A8,$40
+    db $04,$04,$0C,$0C,$04,$14,$18,$18,$28,$68,$14,$54,$44,$54,$EC,$EC
+    db $00,$00,$04,$00,$06,$00,$00,$03,$06,$01,$0E,$03,$19,$07,$13,$0F
+    db $00,$00,$04,$04,$06,$06,$03,$03,$05,$05,$0B,$0B,$09,$09,$28,$38
+    db $01,$00,$37,$01,$DE,$93,$9C,$0F,$FD,$1E,$CF,$FE,$FF,$F8,$2C,$FF
+    db $21,$21,$07,$17,$2B,$BB,$FD,$FD,$97,$97,$F7,$F7,$FF,$FF,$3F,$3F
+    db $00,$00,$40,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$C0,$C0,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $01,$00,$37,$01,$DE,$93,$9C,$0F,$FD,$1E,$CF,$FE,$FF,$F8,$2C,$FF
+    db $21,$21,$07,$17,$2B,$BB,$FD,$FD,$97,$97,$F7,$F7,$FF,$FF,$3F,$3F
+    db $58,$80,$F0,$00,$FC,$00,$20,$C0,$C0,$80,$98,$08,$70,$00,$C0,$00
+    db $1C,$1C,$7C,$7C,$18,$14,$F8,$F8,$C0,$C0,$92,$9A,$70,$70,$E0,$E0
+    db $1A,$07,$1B,$07,$13,$0F,$37,$0F,$57,$2F,$6D,$1F,$D3,$3C,$54,$D8
+    db $20,$30,$1B,$1B,$11,$11,$22,$22,$75,$75,$B9,$B9,$9D,$9D,$74,$54
+    db $1F,$E0,$1F,$E1,$FB,$FC,$B8,$C8,$A0,$00,$C0,$80,$A0,$00,$C0,$00
+    db $37,$37,$68,$6F,$FD,$FD,$70,$78,$70,$50,$B0,$B0,$C0,$E0,$00,$C0
+    db $84,$98,$C8,$D0,$D8,$E0,$40,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $FC,$9C,$E4,$C4,$F8,$F8,$E0,$E0,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$18,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$18,$08,$08
+    db $00,$00,$01,$00,$14,$00,$03,$00,$03,$00,$05,$02,$4D,$0A,$5B,$04
+    db $00,$00,$00,$01,$3F,$3F,$21,$23,$02,$02,$46,$46,$42,$4A,$4D,$5D
+    db $08,$00,$0C,$04,$14,$10,$0B,$05,$04,$03,$05,$02,$14,$0B,$1A,$07
+    db $10,$18,$18,$1C,$0C,$1C,$06,$0F,$07,$07,$06,$06,$19,$19,$27,$27
+    db $18,$00,$0C,$00,$11,$00,$EE,$81,$C5,$03,$3B,$07,$63,$9F,$73,$FF
+    db $08,$18,$18,$1C,$29,$29,$9F,$17,$7D,$7D,$EE,$EE,$CD,$CD,$F5,$F5
+    db $00,$00,$01,$00,$07,$04,$07,$00,$0F,$00,$08,$07,$07,$0F,$08,$08
+    db $01,$01,$02,$02,$01,$05,$01,$01,$0B,$0B,$06,$06,$0F,$0F,$0F,$08
+    db $CF,$3F,$78,$BF,$CF,$3F,$89,$7F,$23,$FC,$94,$B8,$4A,$70,$8C,$F4
+    db $26,$26,$B8,$B8,$A6,$A6,$43,$43,$A3,$A3,$DC,$9C,$FE,$7E,$98,$9C
+    db $00,$00,$00,$00,$00,$00,$00,$00,$18,$00,$1C,$00,$18,$00,$78,$08
+    db $00,$00,$00,$00,$00,$00,$00,$00,$1C,$1C,$18,$1C,$38,$38,$70,$78
+    db $C0,$20,$F0,$00,$F0,$10,$A0,$00,$80,$00,$00,$00,$00,$00,$C0,$00
+    db $B8,$B8,$68,$78,$68,$78,$D0,$F0,$E0,$E0,$00,$00,$22,$22,$60,$E0
+    db $C0,$00,$80,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $E0,$E0,$C0,$C0,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $18,$00,$0C,$00,$11,$00,$EE,$81,$C5,$03,$3B,$07,$63,$9F,$73,$FF
+    db $08,$18,$18,$1C,$29,$29,$9F,$17,$7D,$7D,$EE,$EE,$CD,$CD,$F5,$F5
+    db $FF,$88,$F7,$18,$FF,$32,$96,$E9,$ED,$F2,$DF,$E4,$F4,$F8,$F8,$E0
+    db $6B,$EB,$D7,$D6,$B5,$B7,$AB,$AB,$F6,$F6,$ED,$ED,$FC,$FC,$F0,$F0
+    db $30,$0F,$F3,$1F,$E1,$1D,$63,$1F,$B4,$0F,$F3,$8B,$D7,$AF,$EF,$1F
+    db $58,$58,$30,$30,$A2,$E0,$E1,$A1,$E0,$E0,$E7,$63,$3B,$BB,$F8,$F8
+    db $57,$EF,$FC,$FB,$93,$FF,$DF,$FF,$41,$FE,$07,$F8,$C3,$FC,$F7,$F8
+    db $5D,$5D,$FA,$FA,$DF,$DF,$DF,$DF,$EF,$EF,$3B,$3A,$C0,$C0,$7D,$7D
+    db $0C,$0C,$06,$0E,$0D,$0F,$04,$0B,$0A,$04,$04,$00,$00,$00,$00,$00
+    db $0F,$0C,$0F,$0E,$0F,$0F,$0F,$0F,$0F,$0F,$0F,$0F,$00,$00,$00,$00
+    db $90,$E0,$90,$E0,$D0,$F0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $D8,$D8,$B8,$B8,$E8,$F8,$E0,$E0,$A0,$A0,$00,$00,$00,$00,$00,$00
+    db $E0,$00,$F0,$00,$60,$80,$40,$80,$D8,$00,$9C,$04,$90,$00,$30,$00
+    db $F0,$F0,$A0,$B0,$E0,$E0,$EC,$EC,$CC,$DC,$98,$9C,$18,$98,$38,$38
+    db $78,$80,$07,$F8,$CF,$F0,$FD,$C0,$81,$00,$F6,$10,$FC,$00,$98,$10
+    db $88,$88,$7C,$7C,$F7,$F7,$DE,$DF,$86,$87,$0F,$FF,$1E,$1E,$E0,$F8
+    db $8E,$F0,$EA,$00,$B0,$C0,$AA,$C0,$94,$60,$F8,$00,$F0,$00,$00,$00
+    db $3E,$3E,$B6,$BC,$6E,$7E,$DC,$DE,$08,$0C,$60,$F8,$00,$F0,$00,$00
+    db $00,$00,$03,$03,$06,$04,$08,$08,$10,$00,$10,$00,$21,$01,$03,$02
+    db $00,$00,$00,$03,$00,$07,$00,$0F,$00,$1C,$00,$10,$00,$21,$00,$03
+    db $F8,$00,$80,$00,$00,$00,$1F,$00,$7F,$00,$FF,$00,$E0,$00,$87,$00
+    db $00,$F8,$00,$E0,$00,$C0,$00,$FF,$00,$7F,$00,$FF,$00,$FF,$00,$FF
+    db $00,$00,$00,$00,$38,$00,$FC,$00,$FE,$E0,$F9,$16,$44,$0A,$80,$10
+    db $00,$00,$00,$00,$00,$7C,$00,$FC,$20,$FE,$00,$F9,$04,$F5,$0C,$E2
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$00
+    db $03,$00,$03,$00,$07,$00,$09,$06,$08,$07,$10,$0F,$10,$0B,$00,$1F
+    db $00,$00,$00,$00,$07,$00,$0B,$00,$0F,$00,$1E,$08,$16,$00,$1A,$10
+    db $A8,$40,$F0,$00,$E0,$00,$60,$80,$A0,$D0,$40,$A0,$40,$B8,$80,$7C
+    db $50,$50,$0E,$00,$8E,$00,$E0,$00,$A0,$00,$F0,$10,$70,$10,$98,$00
+    db $00,$01,$00,$01,$00,$01,$04,$07,$02,$06,$00,$06,$00,$09,$00,$1E
+    db $00,$01,$00,$01,$00,$01,$05,$07,$03,$07,$01,$07,$06,$0F,$04,$1E
+    db $00,$5E,$10,$48,$10,$E0,$00,$A0,$00,$40,$00,$80,$00,$00,$00,$00
+    db $A0,$FE,$E0,$E8,$C0,$E0,$C0,$E0,$80,$C0,$00,$80,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$F7,$07,$0C,$00,$01,$00,$03,$00,$1B,$03
+    db $00,$00,$00,$00,$00,$00,$FF,$F7,$0F,$0C,$01,$01,$03,$03,$1F,$1B
+    db $03,$02,$06,$00,$04,$00,$08,$00,$10,$00,$20,$00,$00,$00,$00,$00
+    db $00,$03,$00,$07,$00,$07,$00,$0E,$00,$1C,$00,$30,$00,$00,$00,$00
+    db $18,$00,$00,$00,$00,$00,$00,$01,$00,$03,$06,$01,$06,$01,$00,$01
+    db $00,$FF,$00,$C1,$00,$00,$00,$00,$00,$00,$02,$00,$02,$00,$03,$03
+    db $14,$24,$7C,$04,$10,$8C,$9E,$82,$38,$80,$36,$CC,$00,$F8,$68,$90
+    db $08,$C0,$00,$80,$70,$10,$FE,$1C,$7F,$38,$07,$02,$00,$00,$80,$80
+    db $00,$00,$00,$00,$00,$00,$00,$00,$35,$79,$05,$79,$04,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$B7,$05,$87,$05,$07,$04,$00,$00
+    db $20,$17,$21,$1E,$23,$1C,$7A,$1C,$9E,$79,$84,$3B,$10,$FA,$00,$BF
+    db $2E,$00,$35,$00,$3E,$00,$78,$00,$9C,$01,$49,$43,$1D,$FF,$58,$FF
+    db $18,$FC,$9C,$7E,$CE,$3E,$8C,$7E,$40,$BE,$20,$58,$10,$C0,$E0,$00
+    db $3C,$00,$3E,$00,$1E,$00,$1E,$00,$00,$80,$C0,$C0,$60,$E0,$00,$00
+    db $00,$1A,$00,$0C,$08,$34,$0C,$10,$14,$18,$18,$0C,$0C,$00,$00,$00
+    db $04,$1E,$10,$1C,$14,$34,$10,$10,$18,$18,$0C,$0C,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$C0,$C0,$F0,$F0,$38,$38,$38,$38,$F0,$F0
+    db $00,$00,$00,$00,$00,$00,$C0,$C0,$F0,$F0,$F8,$38,$F8,$38,$F0,$F0
+    db $00,$00,$00,$00,$40,$00,$3F,$03,$06,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$60,$00,$3F,$00,$1F,$00,$07,$00,$00,$00,$00
+    db $00,$00,$04,$00,$78,$00,$C1,$00,$07,$00,$1F,$00,$7E,$00,$F9,$00
+    db $00,$00,$00,$04,$00,$F8,$00,$E1,$00,$C7,$00,$FF,$00,$7F,$00,$FF
+    db $00,$00,$00,$00,$38,$00,$FC,$00,$FE,$60,$F9,$1E,$64,$0A,$80,$10
+    db $00,$00,$00,$00,$00,$7C,$00,$FC,$20,$FE,$00,$F9,$04,$F5,$0C,$E2
+    db $00,$00,$00,$00,$00,$00,$00,$00,$40,$00,$80,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$40,$00,$80,$00,$80,$00,$00
+    db $03,$00,$03,$00,$07,$00,$09,$06,$08,$07,$10,$0F,$10,$0B,$00,$1F
+    db $00,$00,$00,$00,$07,$00,$0B,$00,$0F,$00,$1E,$08,$16,$00,$1A,$10
+    db $A8,$40,$F0,$00,$E0,$00,$60,$80,$A0,$D0,$40,$A0,$40,$B8,$80,$7C
+    db $50,$50,$0E,$00,$8E,$00,$E0,$00,$A0,$00,$F0,$10,$70,$10,$98,$00
+    db $00,$01,$00,$01,$00,$01,$04,$07,$02,$06,$00,$06,$00,$09,$00,$1E
+    db $00,$01,$00,$01,$00,$01,$05,$07,$03,$07,$01,$07,$06,$0F,$04,$1E
+    db $00,$5E,$10,$48,$10,$E0,$00,$A0,$00,$40,$00,$80,$00,$00,$00,$00
+    db $A0,$FE,$E0,$E8,$C0,$E0,$C0,$E0,$80,$C0,$00,$80,$00,$00,$00,$00
+    db $00,$00,$00,$00,$7B,$03,$06,$00,$00,$00,$01,$00,$0D,$01,$00,$00
+    db $00,$00,$00,$00,$7F,$7B,$07,$06,$00,$00,$01,$01,$0F,$0D,$00,$00
+    db $8F,$00,$70,$00,$00,$00,$08,$00,$07,$00,$00,$00,$00,$00,$00,$00
+    db $00,$CF,$00,$7F,$00,$00,$00,$08,$00,$0F,$00,$00,$00,$00,$00,$00
+    db $86,$00,$08,$00,$20,$00,$C0,$01,$00,$03,$06,$01,$06,$01,$00,$01
+    db $00,$FF,$00,$FF,$00,$3C,$00,$F0,$00,$C0,$02,$00,$02,$00,$03,$03
+    db $14,$24,$7C,$04,$10,$8C,$9E,$82,$38,$80,$36,$CC,$00,$F8,$68,$90
+    db $08,$C0,$00,$80,$70,$10,$FE,$1C,$7F,$38,$07,$02,$00,$00,$80,$80
+    db $00,$00,$00,$00,$00,$00,$00,$00,$35,$79,$05,$79,$04,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$B7,$05,$87,$05,$07,$04,$00,$00
+    db $20,$17,$21,$1E,$23,$1C,$7A,$1C,$9E,$79,$84,$3B,$10,$FA,$00,$BF
+    db $2E,$00,$35,$00,$3E,$00,$78,$00,$9C,$01,$49,$43,$1D,$FF,$58,$FF
+    db $18,$FC,$9C,$7E,$CE,$3E,$8C,$7E,$40,$BE,$20,$58,$10,$C0,$E0,$00
+    db $3C,$00,$3E,$00,$1E,$00,$1E,$00,$00,$80,$C0,$C0,$60,$E0,$00,$00
+    db $00,$1A,$00,$0C,$08,$34,$0C,$10,$14,$18,$18,$0C,$0C,$00,$00,$00
+    db $04,$1E,$10,$1C,$14,$34,$10,$10,$18,$18,$0C,$0C,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$E0,$E0,$78,$78,$9C,$1C,$9C,$1C,$F8,$F8,$00,$00
+    db $00,$00,$00,$00,$E0,$E0,$F8,$78,$FC,$9C,$FC,$9C,$F8,$F8,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$00,$01
+    db $00,$00,$00,$00,$03,$02,$06,$04,$1C,$18,$78,$60,$E1,$00,$00,$00
+    db $00,$00,$00,$00,$00,$03,$00,$07,$00,$1E,$00,$7E,$00,$FF,$00,$E3
+    db $00,$00,$80,$00,$00,$00,$03,$00,$07,$01,$0F,$00,$19,$00,$F2,$00
+    db $00,$00,$00,$80,$00,$80,$00,$03,$00,$07,$00,$0F,$00,$1F,$00,$FF
+    db $00,$00,$00,$00,$E0,$00,$F8,$00,$F9,$80,$E6,$70,$20,$70,$00,$80
+    db $00,$00,$00,$00,$00,$F8,$00,$F8,$80,$FF,$00,$EE,$00,$88,$70,$00
+    db $0C,$04,$0C,$04,$1F,$00,$25,$1A,$22,$1F,$41,$3E,$41,$2E,$02,$7D
+    db $03,$00,$03,$00,$1E,$00,$2F,$00,$3E,$00,$7B,$20,$59,$00,$6A,$40
+    db $40,$38,$00,$38,$80,$00,$80,$00,$80,$40,$00,$E0,$00,$E0,$00,$F0
+    db $C6,$40,$C6,$00,$00,$00,$80,$00,$80,$00,$C0,$40,$E0,$20,$60,$00
+    db $00,$00,$00,$00,$00,$00,$01,$00,$02,$01,$02,$00,$00,$03,$00,$02
+    db $00,$00,$00,$00,$00,$00,$01,$00,$02,$00,$01,$01,$00,$03,$01,$03
+    db $82,$5D,$87,$78,$8D,$70,$E9,$72,$78,$E7,$30,$CE,$40,$EB,$01,$FE
+    db $B8,$00,$D4,$00,$F8,$00,$E0,$02,$72,$07,$25,$0F,$74,$FF,$60,$FE
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$0F,$0C,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$0F,$03,$00,$00,$00,$00
+    db $E0,$E0,$78,$78,$5C,$1C,$BC,$3C,$78,$78,$E0,$E0,$00,$00,$00,$00
+    db $E0,$E0,$F8,$78,$7C,$5C,$FC,$BC,$F8,$78,$E0,$E0,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$04,$00,$03,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$04,$00,$03,$00,$00
+    db $00,$00,$00,$00,$02,$00,$04,$00,$18,$00,$60,$00,$80,$00,$00,$00
+    db $00,$01,$00,$01,$00,$03,$00,$07,$00,$1F,$00,$7F,$00,$F8,$00,$00
+    db $64,$01,$09,$00,$30,$02,$00,$06,$03,$0E,$0B,$16,$1B,$04,$03,$00
+    db $00,$FE,$00,$FE,$01,$FC,$01,$F8,$01,$F1,$09,$01,$0B,$03,$0F,$0F
+    db $C0,$50,$E0,$00,$00,$20,$80,$B0,$40,$30,$C0,$70,$80,$E0,$80,$60
+    db $20,$00,$00,$00,$C0,$00,$C0,$80,$C0,$40,$80,$80,$00,$00,$06,$00
+    db $82,$5D,$87,$78,$8D,$70,$E9,$72,$78,$E7,$30,$CE,$40,$EB,$01,$FE
+    db $B8,$00,$D4,$00,$F8,$00,$E0,$02,$72,$07,$25,$0F,$74,$FF,$60,$FE
+    db $30,$F8,$38,$FC,$9C,$7C,$0C,$FC,$80,$7C,$40,$B0,$40,$80,$80,$00
+    db $70,$00,$7C,$00,$3C,$00,$1C,$00,$00,$00,$80,$80,$80,$80,$00,$00
+    db $00,$05,$00,$05,$00,$07,$00,$0E,$00,$11,$00,$1A,$00,$24,$00,$78
+    db $02,$07,$03,$07,$03,$07,$17,$0F,$0E,$17,$04,$1E,$18,$3C,$10,$78
+    db $00,$78,$40,$20,$40,$80,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$F8,$80,$A0,$00,$80,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $0D,$01,$00,$00,$00,$00,$00,$00,$06,$00,$9F,$1F,$00,$00,$00,$00
+    db $0F,$0D,$00,$00,$00,$00,$00,$00,$07,$06,$FF,$9F,$00,$00,$00,$00
+    db $00,$68,$00,$30,$20,$D0,$30,$40,$50,$60,$60,$30,$30,$00,$00,$00
+    db $10,$78,$40,$70,$50,$D0,$40,$40,$60,$60,$30,$30,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03
+    db $00,$00,$00,$00,$00,$00,$03,$02,$06,$04,$1C,$18,$78,$60,$E1,$00
+    db $00,$00,$00,$00,$00,$00,$00,$03,$00,$07,$00,$1E,$00,$7E,$00,$FF
+    db $00,$00,$00,$00,$80,$00,$03,$00,$07,$01,$0F,$00,$19,$00,$32,$00
+    db $00,$00,$00,$00,$00,$80,$00,$83,$00,$07,$00,$0F,$00,$1F,$00,$3F
+    db $00,$00,$00,$00,$E0,$00,$F0,$00,$F8,$80,$E4,$70,$24,$70,$02,$80
+    db $00,$00,$00,$00,$00,$E8,$00,$F8,$80,$F8,$00,$EC,$00,$8C,$70,$0E
+    db $0C,$04,$0C,$04,$1F,$00,$25,$1A,$22,$1F,$41,$3E,$41,$2E,$02,$7D
+    db $03,$00,$03,$00,$1E,$00,$2F,$00,$3E,$00,$7B,$20,$59,$00,$6A,$40
+    db $40,$38,$00,$38,$80,$00,$80,$00,$80,$40,$00,$E0,$00,$E0,$00,$F0
+    db $C6,$40,$C6,$00,$00,$00,$80,$00,$80,$00,$C0,$40,$E0,$20,$60,$00
+    db $00,$00,$00,$00,$00,$00,$01,$00,$02,$01,$02,$00,$00,$03,$00,$02
+    db $00,$00,$00,$00,$00,$00,$01,$00,$02,$00,$01,$01,$00,$03,$01,$03
+    db $82,$5D,$87,$78,$8D,$70,$E9,$72,$78,$E7,$30,$CE,$40,$EB,$01,$FE
+    db $B8,$00,$D4,$00,$F8,$00,$E0,$02,$72,$07,$25,$0F,$74,$FF,$60,$FE
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$07,$06,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$07,$01,$00,$00,$00,$00
+    db $F0,$F0,$3C,$3C,$2E,$0E,$5E,$1E,$3C,$3C,$F0,$F0,$00,$00,$00,$00
+    db $F0,$F0,$7C,$3C,$3E,$2E,$7E,$5E,$FC,$3C,$F0,$F0,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$04,$00,$03,$00
+    db $00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$04,$00,$03
+    db $00,$00,$00,$00,$00,$00,$02,$00,$04,$00,$18,$00,$60,$00,$80,$00
+    db $00,$E3,$00,$01,$00,$01,$00,$03,$00,$07,$00,$1F,$00,$7F,$00,$F8
+    db $E4,$01,$09,$00,$30,$02,$00,$06,$03,$0E,$0B,$16,$1B,$04,$03,$00
+    db $00,$FE,$00,$FE,$01,$FC,$01,$F8,$01,$F1,$09,$C1,$0B,$03,$0F,$0F
+    db $C0,$50,$E0,$00,$00,$20,$80,$B0,$40,$30,$C0,$70,$80,$E0,$80,$60
+    db $20,$00,$00,$00,$C0,$00,$C0,$80,$C0,$40,$80,$80,$00,$00,$06,$00
+    db $82,$5D,$87,$78,$8D,$70,$E9,$72,$78,$E7,$30,$CE,$40,$EB,$01,$FE
+    db $B8,$00,$D4,$00,$F8,$00,$E0,$02,$72,$07,$25,$0F,$74,$FF,$60,$FE
+    db $30,$F8,$38,$FC,$9C,$7C,$0C,$FC,$80,$7C,$40,$B0,$40,$80,$80,$00
+    db $70,$00,$7C,$00,$3C,$00,$1C,$00,$00,$00,$80,$80,$80,$80,$00,$00
+    db $00,$05,$00,$05,$00,$07,$00,$0E,$00,$11,$00,$1A,$00,$24,$00,$78
+    db $02,$07,$03,$07,$03,$07,$17,$0F,$0E,$17,$04,$1E,$18,$3C,$10,$78
+    db $00,$78,$40,$20,$40,$80,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$F8,$80,$A0,$00,$80,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $06,$00,$00,$00,$00,$00,$00,$00,$03,$00,$CF,$0F,$00,$00,$00,$00
+    db $07,$06,$00,$00,$00,$00,$00,$00,$03,$03,$FF,$CF,$00,$00,$00,$00
+    db $00,$68,$00,$30,$20,$D0,$30,$40,$50,$60,$60,$30,$30,$00,$00,$00
+    db $10,$78,$40,$70,$50,$D0,$40,$40,$60,$60,$30,$30,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$06,$00,$0C,$08,$18,$10,$30,$20,$60,$60
+    db $00,$00,$00,$00,$00,$03,$00,$06,$00,$0C,$00,$1C,$20,$38,$40,$78
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$03,$00,$07,$00,$0C,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$03,$00,$07,$00,$0F
+    db $00,$00,$00,$00,$00,$00,$70,$00,$F8,$80,$FC,$80,$C2,$58,$92,$38
+    db $00,$00,$00,$00,$00,$00,$00,$F4,$00,$FC,$80,$FC,$00,$E6,$00,$C6
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$40,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$C0,$C0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $08,$00,$10,$00,$20,$00,$C0,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$0E,$00,$1C,$00,$38,$00,$E0,$00,$00,$00,$00,$00,$00,$00,$00
+    db $1B,$04,$35,$02,$67,$00,$0F,$00,$12,$0D,$11,$0F,$20,$1F,$20,$17
+    db $7E,$14,$62,$22,$00,$00,$0F,$00,$17,$00,$1F,$00,$3D,$10,$2C,$00
+    db $90,$60,$C0,$20,$E0,$00,$C0,$00,$C0,$00,$40,$A0,$80,$70,$80,$78
+    db $10,$00,$20,$20,$00,$00,$00,$00,$C0,$00,$40,$00,$E0,$20,$F0,$10
+    db $00,$00,$00,$00,$00,$00,$00,$00,$3C,$00,$02,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$3F,$3C,$03,$02,$00,$00,$00,$00
+    db $00,$01,$00,$02,$00,$03,$00,$03,$00,$05,$04,$0E,$00,$0D,$00,$12
+    db $00,$01,$01,$03,$01,$03,$01,$03,$0F,$0F,$07,$0F,$02,$0F,$0C,$1E
+    db $08,$F7,$10,$AC,$20,$90,$20,$40,$00,$40,$00,$80,$00,$00,$00,$00
+    db $60,$F7,$C0,$EC,$C0,$D0,$80,$C0,$80,$C0,$00,$80,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$40,$40
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$C0,$40
+    db $40,$40,$C7,$80,$80,$80,$80,$00,$81,$00,$81,$00,$02,$00,$04,$04
+    db $00,$FC,$00,$FF,$00,$E7,$00,$C0,$00,$81,$00,$81,$00,$83,$00,$07
+    db $39,$00,$F0,$63,$01,$00,$05,$05,$02,$03,$1F,$1B,$27,$1B,$1C,$03
+    db $00,$3F,$00,$FC,$07,$F9,$0E,$F4,$0D,$F0,$07,$E4,$27,$C0,$74,$10
+    db $04,$40,$65,$AD,$FD,$0C,$7B,$88,$16,$F2,$18,$F0,$28,$F8,$80,$70
+    db $38,$84,$10,$00,$07,$05,$FF,$1B,$CC,$44,$A8,$08,$70,$00,$30,$00
+    db $0C,$1E,$91,$3F,$40,$38,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $19,$00,$C8,$80,$C0,$40,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$C7,$07,$13,$03,$23,$03,$07,$07,$FE,$FE,$00,$00,$00,$00
+    db $00,$00,$FF,$C7,$1F,$13,$3F,$23,$FF,$07,$FE,$FE,$00,$00,$00,$00
+    db $00,$00,$80,$80,$C0,$C0,$C0,$C0,$80,$80,$00,$00,$00,$00,$00,$00
+    db $00,$00,$80,$80,$C0,$C0,$C0,$C0,$80,$80,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$01,$00,$00,$01
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$00,$00,$00,$01
+    db $01,$3E,$41,$2E,$43,$3C,$46,$38,$F4,$39,$3C,$F3,$18,$67,$48,$E5
+    db $35,$20,$5C,$00,$6A,$00,$7C,$00,$F0,$01,$39,$03,$92,$87,$72,$F7
+    db $00,$FC,$0C,$FE,$CE,$3F,$E7,$1F,$C3,$3F,$20,$DF,$10,$2C,$10,$E0
+    db $18,$00,$1C,$00,$1F,$00,$0F,$00,$07,$00,$00,$C0,$E0,$E0,$20,$E0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$3C,$00,$34,$00,$18,$00,$78,$18,$60,$28,$70,$60,$38,$38,$00
+    db $08,$3C,$08,$3C,$20,$38,$10,$78,$20,$60,$30,$70,$30,$38,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $E0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$06,$00,$0C,$08,$18,$10,$30,$20,$60,$60,$40,$40
+    db $00,$00,$00,$03,$00,$06,$00,$0C,$00,$1C,$20,$38,$40,$78,$00,$FC
+    db $00,$00,$00,$00,$01,$00,$03,$00,$07,$00,$0C,$00,$39,$00,$F0,$63
+    db $00,$00,$00,$00,$00,$01,$00,$03,$00,$07,$00,$0F,$00,$3F,$00,$FC
+    db $00,$00,$70,$00,$F8,$80,$FC,$80,$C2,$58,$92,$38,$04,$40,$65,$AD
+    db $00,$00,$00,$F4,$00,$FC,$80,$FC,$00,$E6,$00,$C6,$38,$84,$10,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$0C,$1E,$91,$3F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$19,$00,$C8,$80
+    db $08,$00,$10,$00,$10,$00,$20,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$0C,$00,$18,$00,$10,$00,$20,$00,$00,$00,$00,$00,$00,$00,$00
+    db $67,$00,$0F,$00,$12,$0D,$11,$0F,$20,$1F,$20,$17,$01,$3E,$41,$2E
+    db $00,$00,$0F,$00,$17,$00,$1F,$00,$3D,$10,$2C,$00,$35,$20,$5C,$00
+    db $E0,$00,$C0,$00,$C0,$00,$40,$A0,$80,$70,$80,$78,$00,$FC,$0C,$FE
+    db $00,$00,$00,$00,$C0,$00,$40,$00,$E0,$20,$F0,$10,$18,$00,$1C,$00
+    db $00,$00,$00,$00,$00,$00,$1E,$00,$01,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$1F,$1E,$01,$01,$00,$00,$00,$00,$00,$00
+    db $00,$03,$00,$03,$00,$05,$04,$0E,$00,$0D,$00,$12,$00,$3C,$00,$34
+    db $01,$03,$01,$03,$0F,$0F,$07,$0F,$02,$0F,$0C,$1E,$08,$3C,$08,$3C
+    db $20,$90,$20,$40,$00,$40,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$D0,$80,$C0,$80,$C0,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$40,$40,$C0,$40,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$C0,$40,$C0,$C0,$C0,$00
+    db $C0,$C0,$E0,$E0,$E0,$E0,$C0,$C0,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$C0,$E0,$E0,$E0,$E0,$C0,$C0,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C7,$80,$80,$80,$80,$00,$80,$00,$81,$00,$02,$00,$04,$04,$04,$00
+    db $00,$FF,$00,$E7,$00,$C0,$00,$80,$00,$81,$00,$83,$00,$07,$00,$0E
+    db $81,$00,$05,$05,$02,$03,$1F,$1B,$27,$1B,$1C,$03,$1B,$04,$35,$02
+    db $07,$F9,$0E,$F4,$0D,$F0,$07,$E4,$27,$C0,$74,$90,$7E,$14,$62,$22
+    db $FD,$0C,$7B,$88,$16,$F2,$18,$F0,$28,$F8,$80,$70,$90,$60,$C0,$20
+    db $07,$05,$FF,$1B,$CC,$44,$A8,$08,$70,$00,$30,$00,$10,$00,$20,$20
+    db $40,$38,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$40,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$01,$00,$01,$00,$00,$01,$00,$01,$00,$02
+    db $00,$00,$00,$00,$00,$00,$01,$00,$00,$00,$00,$01,$00,$01,$01,$03
+    db $43,$3C,$46,$38,$F4,$39,$3C,$F3,$18,$67,$48,$E5,$08,$F7,$10,$AC
+    db $6A,$00,$7C,$00,$F0,$01,$39,$03,$92,$87,$72,$F7,$60,$F7,$C0,$EC
+    db $CE,$3F,$E7,$1F,$C3,$3F,$20,$DF,$10,$2C,$10,$E0,$E0,$00,$00,$00
+    db $1F,$00,$0F,$00,$07,$00,$00,$C0,$E0,$E0,$20,$E0,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$18,$00,$78,$18,$60,$28,$70,$60,$38,$38,$00,$00,$00,$00,$00
+    db $20,$38,$10,$78,$20,$60,$30,$70,$30,$38,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $63,$03,$09,$01,$11,$01,$03,$03,$7F,$7F,$00,$00,$00,$00,$00,$00
+    db $7F,$63,$0F,$09,$1F,$11,$FF,$03,$FF,$7F,$00,$00,$00,$00,$00,$00
+    db $3F,$3F,$03,$00,$00,$00,$00,$00,$7F,$1E,$FF,$00,$00,$00,$00,$00
+    db $02,$3F,$00,$03,$00,$00,$00,$00,$00,$7F,$00,$FF,$00,$FF,$00,$0F
+    db $F8,$00,$FE,$00,$00,$00,$00,$00,$1F,$00,$FF,$00,$3E,$0C,$C0,$00
+    db $00,$F8,$00,$FE,$00,$E0,$00,$47,$00,$FF,$00,$FF,$00,$FF,$00,$FF
+    db $32,$D6,$FE,$06,$BC,$C4,$0A,$F8,$8C,$F8,$94,$FC,$40,$B8,$C8,$30
+    db $08,$00,$82,$82,$7E,$0C,$E6,$22,$D4,$04,$B8,$00,$18,$00,$08,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$01,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$02,$00,$07,$00,$07,$00,$00,$00,$00,$00,$00,$00
+    db $1A,$E1,$13,$E0,$07,$C0,$09,$86,$08,$07,$10,$0F,$10,$0B,$00,$1F
+    db $11,$11,$00,$00,$07,$00,$0B,$00,$0F,$00,$1E,$08,$16,$00,$1A,$10
+    db $00,$01,$00,$01,$00,$01,$00,$03,$00,$04,$00,$06,$00,$09,$00,$1E
+    db $00,$01,$00,$01,$00,$01,$05,$03,$03,$05,$01,$07,$06,$0F,$04,$1E
+    db $00,$5E,$10,$48,$10,$E0,$00,$A0,$00,$40,$00,$80,$00,$00,$00,$00
+    db $A0,$FE,$E0,$E8,$C0,$E0,$C0,$E0,$80,$C0,$00,$80,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$02,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$03,$00,$02
+    db $8C,$7E,$CE,$3F,$67,$1F,$43,$BF,$20,$DF,$10,$AC,$10,$E0,$60,$80
+    db $1C,$00,$1F,$00,$0F,$00,$07,$80,$80,$C0,$60,$E0,$20,$E0,$00,$80
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $3E,$19,$00,$00,$02,$02,$01,$01,$07,$05,$03,$0D,$0E,$01,$0D,$02
+    db $00,$FE,$03,$3C,$07,$0A,$06,$00,$03,$02,$03,$00,$1A,$08,$3F,$0A
+    db $F8,$18,$F8,$04,$E8,$06,$64,$83,$A1,$D2,$43,$B8,$41,$BC,$80,$7C
+    db $00,$00,$08,$08,$80,$00,$E0,$00,$A1,$01,$F3,$13,$79,$09,$98,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$C0,$00,$80,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $20,$17,$21,$1E,$23,$1C,$7A,$1C,$9E,$79,$8C,$33,$10,$FA,$00,$BF
+    db $2E,$00,$35,$00,$3E,$00,$78,$00,$9C,$01,$49,$43,$1D,$FF,$58,$FF
+    db $00,$1A,$00,$0C,$08,$34,$0C,$10,$14,$18,$18,$0C,$0C,$00,$00,$00
+    db $04,$1E,$10,$1C,$14,$34,$10,$10,$18,$18,$0C,$0C,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$3C,$00,$FE,$00,$FF,$60,$F9,$1C,$49,$1C,$82,$20
+    db $00,$00,$00,$00,$00,$7C,$00,$FE,$20,$FF,$00,$FB,$00,$E3,$1C,$C2
+    db $00,$00,$00,$00,$00,$00,$07,$02,$09,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$07,$00,$0F,$00,$00,$00,$00,$00,$00
+    db $FF,$FC,$0F,$00,$00,$00,$FE,$78,$FC,$00,$07,$00,$1C,$00,$73,$00
+    db $08,$FF,$00,$0F,$00,$03,$00,$FF,$00,$FF,$00,$7F,$00,$3F,$00,$7F
+    db $E0,$00,$F8,$00,$00,$00,$E3,$00,$7F,$01,$FF,$30,$19,$00,$E2,$C0
+    db $00,$E0,$00,$F8,$00,$81,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF
+    db $00,$00,$00,$00,$F0,$00,$F8,$00,$FC,$80,$E4,$70,$24,$70,$08,$80
+    db $00,$00,$00,$00,$00,$F0,$00,$F8,$80,$FC,$00,$EC,$00,$8C,$70,$08
+    db $00,$03,$00,$07,$00,$07,$00,$02,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$08,$00,$1C,$00,$1C,$00,$00,$00,$00,$00,$00,$00
+    db $6B,$84,$4F,$80,$1F,$00,$25,$1A,$22,$1F,$41,$3E,$41,$2E,$02,$7D
+    db $44,$44,$00,$00,$1E,$00,$2F,$00,$3E,$00,$7B,$20,$59,$00,$6A,$40
+    db $00,$05,$00,$05,$00,$07,$00,$0E,$00,$11,$00,$1A,$00,$24,$00,$78
+    db $02,$07,$03,$07,$03,$07,$17,$0F,$0E,$17,$04,$1E,$18,$3C,$10,$78
+    db $00,$78,$40,$20,$40,$80,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$F8,$80,$A0,$00,$80,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $E0,$60,$E0,$10,$A0,$18,$90,$0C,$84,$48,$0C,$E0,$04,$F0,$00,$F0
+    db $00,$00,$20,$20,$00,$00,$80,$00,$86,$04,$CF,$4C,$E6,$24,$60,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$C3,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $78,$07,$03,$00,$0A,$0B,$04,$07,$1E,$17,$0E,$37,$39,$06,$37,$08
+    db $00,$F8,$0E,$72,$1D,$28,$1B,$00,$0F,$08,$0E,$00,$68,$20,$FC,$28
+    db $C8,$58,$F8,$18,$F0,$10,$28,$E0,$30,$E0,$50,$F0,$00,$E0,$20,$C0
+    db $20,$00,$08,$08,$F8,$30,$98,$88,$50,$10,$E0,$00,$60,$00,$20,$00
+    db $00,$00,$00,$00,$00,$00,$01,$00,$02,$01,$02,$00,$00,$03,$00,$02
+    db $00,$00,$00,$00,$00,$00,$01,$00,$02,$00,$01,$01,$00,$03,$01,$03
+    db $82,$5D,$87,$78,$8D,$70,$E9,$72,$78,$E7,$30,$CE,$40,$EB,$01,$FE
+    db $B8,$00,$D4,$00,$F8,$00,$E0,$02,$72,$07,$25,$0F,$74,$FF,$60,$FE
+    db $00,$68,$00,$30,$20,$D0,$30,$40,$50,$60,$60,$30,$30,$00,$00,$00
+    db $10,$78,$40,$70,$50,$D0,$40,$40,$60,$60,$30,$30,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $30,$F8,$38,$FC,$9C,$7C,$0C,$FC,$80,$7C,$40,$B0,$40,$80,$80,$00
+    db $70,$00,$7C,$00,$3C,$00,$1C,$00,$00,$00,$80,$80,$80,$80,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$C0
+    db $00,$00,$06,$00,$0C,$08,$18,$10,$30,$20,$60,$60,$40,$40,$C7,$80
+    db $00,$03,$00,$06,$00,$0C,$00,$1C,$20,$38,$40,$78,$00,$FC,$00,$FF
+    db $0C,$00,$10,$00,$20,$00,$41,$00,$87,$00,$1E,$00,$79,$20,$C0,$01
+    db $00,$0F,$00,$1E,$00,$3C,$00,$6D,$00,$8F,$00,$1F,$00,$7F,$00,$FE
+    db $7C,$80,$44,$B8,$0C,$F8,$1C,$F0,$8C,$70,$98,$60,$F0,$00,$F8,$00
+    db $C0,$00,$E0,$20,$84,$04,$4C,$0C,$3C,$0C,$18,$00,$30,$00,$18,$18
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $40,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $03,$40,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $4F,$00,$12,$0D,$11,$0F,$20,$17,$20,$1F,$23,$17,$33,$0F,$1B,$07
+    db $CF,$00,$97,$00,$1F,$00,$3D,$10,$26,$00,$3F,$10,$2F,$00,$17,$00
+    db $A7,$DF,$F3,$0F,$20,$5F,$18,$A6,$84,$50,$F0,$00,$00,$00,$00,$00
+    db $8F,$00,$87,$00,$80,$C0,$60,$E0,$38,$78,$00,$00,$00,$00,$00,$00
+    db $10,$20,$20,$40,$00,$80,$00,$80,$80,$00,$80,$00,$00,$80,$80,$00
+    db $C0,$E0,$80,$C0,$00,$80,$00,$80,$00,$00,$00,$00,$00,$80,$00,$00
+    db $0C,$00,$10,$00,$20,$00,$41,$00,$87,$00,$1E,$00,$79,$20,$C0,$01
+    db $00,$0F,$00,$1E,$00,$3C,$00,$6D,$00,$8F,$00,$1F,$00,$7F,$00,$FE
+    db $00,$00,$38,$00,$FC,$C0,$FE,$E2,$61,$2D,$C9,$1C,$02,$20,$32,$D6
+    db $00,$00,$00,$78,$00,$FC,$40,$FE,$00,$F3,$00,$E3,$1C,$C2,$08,$00
+    db $80,$80,$83,$00,$86,$00,$8C,$0C,$18,$18,$30,$10,$20,$00,$40,$00
+    db $00,$E7,$00,$C3,$00,$87,$00,$8F,$08,$9F,$00,$3C,$00,$70,$03,$60
+    db $05,$05,$02,$03,$0F,$03,$1F,$03,$1C,$03,$3B,$04,$75,$02,$E7,$00
+    db $0E,$F4,$0D,$F0,$0F,$EC,$1F,$D8,$1C,$18,$3E,$34,$72,$02,$E0,$00
+    db $FC,$00,$CE,$00,$46,$A0,$A0,$D0,$C0,$38,$40,$BC,$AC,$DE,$EE,$DF
+    db $3D,$30,$CF,$00,$47,$00,$E0,$00,$F0,$10,$18,$08,$9C,$00,$DF,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$00,$C0,$00,$C0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $0D,$03,$08,$03,$02,$17,$00,$17,$00,$25,$03,$54,$46,$E8,$08,$D0
+    db $0B,$00,$04,$04,$0B,$1F,$0B,$1F,$1E,$3F,$F8,$FC,$70,$F8,$20,$F0
+    db $00,$01,$00,$03,$00,$01,$00,$07,$01,$06,$02,$07,$06,$03,$03,$00
+    db $00,$01,$00,$03,$02,$03,$01,$07,$02,$06,$03,$07,$03,$03,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$18,$00,$30,$20,$61,$40,$C2,$80
+    db $00,$00,$00,$00,$00,$0C,$00,$0C,$00,$18,$00,$30,$00,$71,$80,$E2
+    db $00,$00,$06,$00,$18,$00,$18,$00,$20,$00,$41,$01,$83,$01,$0E,$00
+    db $00,$00,$00,$07,$00,$1E,$00,$1E,$00,$3C,$00,$79,$00,$DB,$00,$1F
+    db $01,$01,$01,$01,$03,$02,$02,$02,$02,$00,$02,$00,$02,$00,$02,$00
+    db $01,$01,$00,$03,$00,$03,$00,$03,$00,$03,$00,$02,$00,$02,$00,$02
+    db $80,$80,$01,$00,$1F,$00,$00,$00,$0C,$00,$18,$00,$18,$00,$30,$30
+    db $00,$E0,$00,$F1,$00,$FF,$00,$9F,$00,$0F,$00,$1F,$00,$1F,$00,$3F
+    db $89,$3C,$02,$40,$72,$B6,$FC,$00,$84,$78,$0C,$F8,$0C,$F8,$3C,$F0
+    db $00,$C3,$3C,$82,$08,$00,$80,$00,$C0,$40,$04,$04,$04,$04,$8C,$0C
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $39,$06,$77,$08,$EB,$04,$CF,$00,$9F,$00,$25,$1A,$22,$1F,$41,$2F
+    db $38,$30,$7C,$68,$E4,$04,$C0,$00,$9E,$00,$2F,$00,$3E,$00,$7B,$20
+    db $0C,$F0,$38,$C0,$F0,$00,$F8,$00,$FC,$00,$8E,$00,$86,$40,$40,$B0
+    db $7C,$0C,$38,$00,$70,$00,$38,$38,$7D,$70,$8F,$00,$87,$00,$C0,$00
+    db $00,$00,$00,$00,$00,$01,$01,$03,$01,$03,$00,$03,$00,$04,$00,$0D
+    db $00,$00,$00,$00,$03,$03,$01,$03,$01,$03,$00,$03,$03,$07,$02,$0F
+    db $00,$2F,$01,$4A,$07,$A8,$8C,$D0,$8C,$D0,$10,$A0,$20,$40,$40,$80
+    db $16,$3F,$3C,$7E,$F0,$F8,$E0,$F0,$E0,$F0,$40,$E0,$80,$C0,$00,$80
+    db $00,$00,$00,$00,$00,$00,$00,$00,$78,$00,$FC,$80,$FE,$C2,$C1,$4D
+    db $00,$00,$00,$80,$00,$00,$00,$00,$00,$F8,$00,$FC,$80,$FE,$00,$F3
+    db $80,$80,$01,$00,$1F,$00,$00,$00,$0C,$00,$18,$00,$18,$00,$30,$30
+    db $00,$E0,$00,$F1,$00,$FF,$00,$9F,$00,$0F,$00,$1F,$00,$1F,$00,$3F
+    db $3D,$00,$F2,$40,$80,$03,$0A,$0B,$04,$07,$1E,$07,$1E,$07,$3E,$07
+    db $00,$3F,$00,$FF,$00,$FC,$1D,$E8,$1B,$E0,$1F,$D8,$1F,$D8,$3E,$B0
+    db $00,$00,$00,$00,$00,$00,$01,$00,$01,$00,$00,$00,$00,$00,$00,$00
+    db $00,$02,$00,$00,$00,$01,$00,$01,$00,$01,$00,$00,$00,$00,$00,$00
+    db $60,$60,$C0,$40,$81,$00,$03,$00,$01,$00,$00,$00,$00,$00,$00,$00
+    db $20,$7C,$00,$F0,$01,$C0,$0F,$80,$0F,$00,$0E,$00,$00,$00,$00,$00
+    db $0C,$F0,$38,$C0,$F0,$00,$F8,$00,$FC,$00,$8E,$00,$86,$40,$40,$B0
+    db $7C,$0C,$38,$00,$70,$00,$38,$38,$7D,$70,$8F,$00,$87,$00,$C0,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$C0,$00,$C0,$00,$C0,$00,$00,$00
+    db $41,$3E,$41,$3E,$46,$2F,$67,$1F,$37,$0F,$1B,$07,$11,$06,$04,$2E
+    db $4D,$00,$4D,$00,$7E,$20,$5F,$00,$2F,$00,$17,$00,$09,$08,$17,$3F
+    db $80,$78,$80,$78,$80,$7C,$4C,$BE,$CE,$BF,$47,$BF,$F3,$0F,$40,$BF
+    db $F0,$30,$F0,$30,$38,$08,$3C,$00,$BF,$00,$0F,$00,$07,$00,$00,$80
+    db $00,$06,$00,$1E,$06,$18,$0A,$1C,$18,$0E,$0E,$00,$00,$00,$00,$00
+    db $08,$0E,$04,$1E,$08,$18,$0C,$1C,$0C,$0E,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $38,$46,$04,$B0,$F0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$C0,$78,$F8,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$18,$00,$18,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$1F,$00,$1F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$03,$03,$07,$04,$07,$04,$0C,$08,$18,$18,$10,$10
+    db $00,$00,$00,$00,$00,$03,$00,$07,$00,$07,$08,$0F,$10,$1F,$00,$7F
+    db $00,$00,$C1,$00,$82,$00,$04,$00,$04,$00,$18,$00,$01,$00,$07,$02
+    db $00,$60,$00,$C1,$00,$83,$00,$86,$00,$86,$00,$18,$00,$01,$00,$87
+    db $00,$0F,$00,$0F,$29,$2E,$11,$1E,$F8,$1F,$F8,$1F,$F8,$1F,$E6,$19
+    db $00,$F0,$00,$F0,$F7,$20,$EF,$00,$FE,$E0,$F9,$C0,$F9,$C0,$E0,$C0
+    db $C4,$4C,$C4,$4C,$F8,$00,$08,$F0,$38,$F0,$78,$C0,$78,$C0,$38,$C0
+    db $30,$00,$30,$00,$00,$00,$80,$80,$08,$08,$38,$38,$38,$38,$F8,$38
+    db $0C,$04,$08,$00,$10,$00,$10,$00,$10,$00,$00,$00,$00,$00,$00,$00
+    db $00,$0F,$00,$1C,$00,$18,$00,$18,$00,$10,$00,$00,$00,$00,$00,$00
+    db $03,$00,$07,$00,$1E,$00,$1E,$00,$04,$00,$01,$00,$01,$00,$02,$01
+    db $03,$83,$07,$00,$7E,$00,$7E,$00,$7C,$00,$79,$00,$01,$00,$03,$01
+    db $06,$3F,$07,$F8,$19,$3E,$1E,$FF,$DF,$3F,$DF,$3F,$EE,$1F,$C7,$18
+    db $EF,$00,$37,$00,$F8,$00,$FE,$00,$3F,$00,$3F,$00,$DE,$00,$26,$20
+    db $80,$40,$00,$F0,$00,$F8,$B8,$7C,$BC,$7E,$BC,$7E,$8E,$7E,$C6,$3E
+    db $80,$00,$C0,$40,$70,$30,$78,$00,$7E,$00,$7E,$00,$3E,$00,$0E,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$C0,$00,$C0,$00,$C0,$00,$00,$00
+    db $01,$22,$02,$64,$00,$38,$00,$F8,$00,$F8,$38,$C0,$58,$E0,$C0,$78
+    db $1C,$3E,$18,$7C,$40,$78,$20,$F8,$20,$F8,$40,$C0,$60,$E0,$60,$78
+    db $E0,$00,$00,$00,$07,$07,$0F,$07,$0F,$07,$39,$00,$F7,$00,$C8,$00
+    db $00,$F8,$00,$F1,$00,$E7,$01,$EF,$01,$EF,$00,$FF,$00,$FF,$00,$FF
+    db $00,$00,$F0,$00,$F8,$00,$FC,$84,$FC,$84,$82,$BA,$32,$78,$04,$80
+    db $00,$00,$00,$F0,$00,$F8,$00,$FC,$00,$FC,$00,$C6,$00,$86,$78,$04
+    db $70,$60,$70,$60,$60,$60,$60,$00,$60,$00,$63,$03,$63,$03,$07,$07
+    db $00,$7F,$00,$7F,$00,$78,$00,$70,$00,$60,$00,$63,$00,$63,$03,$67
+    db $FC,$00,$FC,$00,$00,$00,$60,$00,$C0,$00,$81,$80,$81,$80,$01,$00
+    db $00,$FF,$00,$FF,$00,$FF,$00,$7F,$00,$FE,$01,$FD,$01,$FD,$01,$E1
+    db $DE,$21,$2F,$10,$3F,$00,$3F,$00,$FF,$00,$17,$E8,$09,$FE,$06,$3F
+    db $F0,$20,$10,$10,$00,$00,$00,$00,$F8,$00,$3F,$00,$F9,$00,$EF,$00
+    db $70,$80,$C0,$00,$F0,$00,$F0,$00,$F8,$00,$3C,$00,$0C,$80,$80,$40
+    db $70,$00,$C0,$00,$70,$70,$70,$70,$FB,$C0,$3F,$00,$0F,$00,$80,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $02,$01,$02,$01,$02,$01,$03,$00,$01,$00,$01,$00,$00,$00,$00,$00
+    db $03,$01,$02,$00,$03,$01,$02,$00,$01,$00,$01,$00,$00,$00,$00,$00
+    db $10,$39,$00,$3E,$00,$3E,$06,$29,$1F,$20,$30,$C0,$C0,$00,$C0,$00
+    db $DE,$FF,$D9,$FF,$D9,$FF,$F0,$F9,$C0,$E0,$00,$C0,$00,$00,$00,$00
+    db $80,$7E,$70,$8C,$70,$8C,$08,$40,$C0,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$80,$80,$80,$80,$F0,$F0,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$01,$00,$01,$00,$01,$00,$02,$00,$05,$04,$1E,$00,$1D,$00,$1D
+    db $00,$01,$00,$01,$00,$01,$01,$03,$1F,$1F,$07,$1F,$02,$1F,$02,$1F
+    db $78,$00,$78,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $01,$01,$01,$01,$00,$01,$00,$03,$C0,$01,$3C,$C3,$0F,$30,$1A,$04
+    db $00,$01,$00,$01,$00,$01,$00,$00,$C0,$00,$3C,$00,$0F,$00,$1B,$00
+    db $1F,$FF,$37,$F0,$F7,$EB,$1F,$9E,$0E,$0D,$0C,$AB,$08,$4F,$0D,$0A
+    db $7F,$80,$77,$8F,$1F,$98,$6F,$01,$F7,$03,$57,$07,$B7,$07,$F7,$07
+    db $CB,$30,$93,$20,$06,$6F,$2F,$DF,$1E,$DE,$58,$B8,$B8,$78,$B0,$70
+    db $FF,$BF,$BF,$7F,$70,$FF,$E0,$FF,$E1,$FF,$C7,$FF,$87,$FF,$8F,$FF
+    db $81,$5E,$80,$20,$20,$C0,$C0,$E0,$40,$60,$00,$20,$00,$40,$00,$40
+    db $E0,$7E,$C0,$E0,$00,$C0,$00,$E0,$80,$E0,$C0,$E0,$80,$C0,$80,$C0
+    db $8D,$FC,$80,$B7,$E0,$7F,$D8,$17,$08,$FB,$0E,$05,$06,$03,$06,$03
+    db $7F,$E1,$7F,$47,$9F,$0F,$EF,$0F,$07,$07,$03,$07,$01,$03,$01,$03
+    db $80,$80,$C0,$40,$C0,$40,$60,$A0,$00,$E0,$26,$DE,$19,$E1,$0D,$61
+    db $00,$80,$80,$C0,$80,$C0,$C0,$E0,$C0,$E0,$E0,$FE,$FE,$FF,$FE,$FF
+    db $E0,$FC,$F6,$08,$18,$07,$21,$00,$02,$01,$00,$00,$00,$00,$00,$00
+    db $03,$E0,$07,$00,$18,$00,$21,$00,$02,$00,$00,$00,$00,$00,$00,$00
+    db $A6,$1C,$A6,$1C,$A2,$18,$59,$20,$55,$2A,$55,$2A,$7F,$00,$00,$00
+    db $78,$7C,$78,$7C,$7C,$7C,$3E,$3E,$3E,$3E,$2A,$2A,$00,$00,$00,$00
+    db $0D,$03,$32,$0E,$4D,$3F,$0B,$80,$14,$0F,$24,$05,$32,$0C,$45,$18
+    db $0C,$00,$31,$01,$43,$00,$07,$07,$0F,$03,$15,$1B,$1F,$1F,$3E,$3E
+    db $F6,$E8,$DC,$3C,$C1,$BE,$EA,$F4,$4C,$E0,$90,$60,$60,$00,$80,$00
+    db $1F,$0F,$FF,$C3,$FE,$78,$FC,$18,$F0,$90,$E0,$80,$80,$80,$00,$00
+    db $09,$28,$2E,$68,$2F,$61,$64,$20,$32,$10,$17,$00,$17,$00,$0E,$02
+    db $57,$7F,$17,$7F,$1E,$7F,$1F,$3F,$0F,$1F,$0F,$0F,$0F,$0F,$01,$03
+    db $00,$40,$00,$80,$00,$80,$00,$80,$E0,$E0,$FC,$1C,$F6,$42,$7E,$22
+    db $80,$C0,$00,$80,$00,$80,$00,$80,$00,$E0,$E0,$FC,$BC,$FE,$D4,$F6
+    db $05,$00,$04,$01,$06,$02,$03,$01,$01,$00,$00,$00,$00,$00,$00,$00
+    db $03,$03,$03,$03,$01,$03,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00
+    db $22,$84,$02,$D8,$01,$D8,$00,$06,$B8,$42,$84,$20,$40,$00,$00,$00
+    db $FF,$FF,$FF,$FF,$FE,$FE,$FC,$FE,$44,$46,$40,$60,$00,$00,$00,$00
+    db $47,$C0,$71,$30,$3C,$04,$06,$00,$01,$00,$00,$00,$00,$00,$00,$00
+    db $3F,$7F,$0F,$3F,$03,$07,$01,$01,$00,$00,$00,$00,$00,$00,$00,$00
+    db $EC,$04,$14,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $10,$14,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$04,$00,$03,$00,$01,$00,$87,$00,$FF,$00,$E3,$1C,$3C,$C3
+    db $00,$00,$04,$00,$03,$00,$01,$00,$87,$00,$FF,$00,$E3,$00,$3C,$00
+    db $00,$00,$00,$00,$40,$00,$80,$00,$80,$00,$80,$00,$80,$00,$80,$80
+    db $00,$00,$00,$00,$40,$00,$80,$00,$80,$00,$80,$00,$80,$00,$00,$80
+    db $20,$00,$18,$00,$3C,$00,$FE,$00,$86,$39,$DB,$04,$E1,$0C,$C0,$1E
+    db $20,$00,$18,$00,$3C,$00,$FE,$00,$86,$20,$FB,$30,$FB,$38,$E9,$38
+    db $C0,$C0,$A0,$20,$20,$20,$00,$F0,$90,$40,$60,$40,$E0,$10,$80,$20
+    db $00,$C0,$C0,$E0,$C0,$E0,$40,$F0,$B0,$F0,$90,$D0,$40,$50,$40,$60
+    db $00,$00,$20,$00,$10,$00,$1C,$00,$0A,$04,$05,$02,$06,$01,$03,$00
+    db $00,$80,$20,$60,$10,$30,$1C,$14,$0E,$0E,$07,$0A,$07,$05,$03,$06
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$C0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$80,$C0,$C0
+    db $79,$06,$78,$07,$38,$07,$38,$07,$38,$07,$38,$07,$38,$07,$38,$07
+    db $7F,$76,$7F,$77,$3F,$7F,$3F,$7F,$3F,$7F,$7F,$7F,$7F,$77,$7F,$77
+    db $00,$00,$00,$00,$00,$00,$80,$00,$80,$00,$80,$00,$80,$00,$80,$00
+    db $00,$00,$00,$00,$00,$00,$80,$80,$80,$00,$80,$00,$80,$00,$80,$80
+    db $03,$00,$01,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $03,$03,$01,$03,$01,$01,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$E0,$90,$60,$C8,$30,$C0,$38,$E4,$18,$F0,$0C,$72,$0C,$70,$0E
+    db $E0,$E0,$F0,$60,$F8,$B0,$F8,$F8,$FC,$D8,$FC,$EC,$7E,$FC,$7E,$FE
+    db $31,$0E,$31,$0E,$30,$0E,$62,$1C,$60,$1C,$C8,$30,$B0,$40,$C0,$00
+    db $7F,$7E,$3F,$6E,$3E,$6E,$7E,$7C,$7C,$5C,$F8,$B0,$F0,$50,$C0,$C0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+
 org $9080E2
     db $A6,$0C,$2E,$4A,$92,$56,$F6,$62,$7B,$6F,$48,$31,$80,$01,$53,$0D
     db $39,$2A,$1D,$4B,$9D,$1A,$1F,$0F,$FF,$3F,$80,$02,$2A,$2B
@@ -18434,6 +23254,3897 @@ org $909162
 org $909182
     db $A5,$08,$2B,$26,$8E,$2A,$F2,$32,$76,$3B,$46,$19,$80,$01,$4F,$09
     db $34,$16,$17,$27,$97,$0E,$19,$0B,$F9,$23,$80,$02,$28,$17
+
+org $9CC600
+    db $00,$00,$00,$00,$02,$00,$02,$00,$03,$00,$01,$02,$10,$01,$18,$04
+    db $00,$00,$00,$00,$02,$00,$02,$00,$03,$00,$01,$00,$10,$00,$18,$00
+    db $00,$00,$00,$00,$02,$00,$01,$00,$00,$00,$C3,$00,$FF,$00,$71,$8E
+    db $00,$00,$00,$00,$02,$00,$01,$00,$00,$00,$C3,$00,$FF,$00,$71,$00
+    db $60,$8F,$16,$FB,$8E,$61,$1B,$43,$33,$00,$96,$C1,$8E,$F9,$A4,$77
+    db $74,$1C,$04,$3A,$9E,$3C,$BB,$7C,$F3,$7C,$37,$6F,$3F,$55,$F7,$1B
+    db $40,$40,$20,$E0,$B0,$10,$70,$B0,$90,$70,$EC,$1C,$92,$2E,$EA,$56
+    db $80,$40,$00,$20,$E0,$50,$C0,$30,$E0,$10,$F0,$4C,$B8,$62,$EC,$B2
+    db $07,$00,$01,$02,$00,$03,$04,$07,$02,$06,$0A,$0E,$36,$3C,$E9,$DA
+    db $07,$00,$01,$00,$00,$02,$02,$05,$06,$01,$06,$09,$0E,$31,$3B,$E6
+    db $0A,$F4,$FC,$0C,$98,$18,$21,$E1,$0F,$FF,$59,$77,$FB,$E6,$BA,$87
+    db $0B,$00,$F3,$00,$E7,$00,$1E,$C0,$C0,$30,$FF,$88,$FF,$10,$FF,$79
+    db $10,$10,$23,$23,$C7,$C5,$BD,$BB,$7B,$35,$EB,$25,$32,$AE,$D2,$4E
+    db $EF,$00,$DC,$00,$3B,$00,$07,$42,$FF,$8C,$EF,$16,$BE,$DD,$DE,$BD
+    db $E3,$E2,$0E,$BD,$C4,$BF,$D2,$F9,$71,$6C,$FA,$6D,$21,$B4,$3A,$A5
+    db $1D,$00,$B3,$41,$FB,$47,$FF,$05,$7F,$93,$FF,$91,$BF,$DB,$BF,$C9
+    db $00,$00,$10,$00,$0C,$00,$9E,$00,$FF,$00,$C3,$1C,$ED,$02,$F0,$06
+    db $00,$00,$10,$00,$0C,$00,$9E,$00,$FF,$00,$C3,$10,$FD,$18,$FD,$1C
+    db $01,$00,$00,$00,$41,$00,$47,$00,$3E,$01,$0D,$12,$00,$0F,$01,$0E
+    db $01,$00,$00,$00,$41,$00,$47,$00,$3E,$00,$0D,$00,$00,$00,$01,$00
+    db $08,$1C,$1C,$18,$38,$30,$B0,$40,$C0,$00,$80,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$C0,$80,$80,$80,$00,$00,$00,$00,$00,$00
+    db $03,$03,$0E,$0D,$36,$39,$6D,$5B,$C1,$B5,$1B,$D7,$BB,$F7,$11,$55
+    db $00,$03,$03,$0E,$0F,$34,$3F,$62,$75,$EE,$DF,$64,$FF,$44,$55,$EE
+    db $08,$24,$18,$23,$01,$10,$0C,$07,$06,$01,$00,$00,$00,$00,$00,$01
+    db $18,$3C,$1C,$3F,$0F,$1F,$01,$04,$00,$00,$00,$00,$00,$00,$00,$01
+    db $0B,$6D,$0E,$F8,$4E,$B4,$9E,$E4,$3A,$C0,$7F,$80,$D6,$09,$A5,$98
+    db $6F,$F4,$FE,$F3,$FE,$BB,$FE,$69,$FA,$DF,$FF,$B2,$DF,$6B,$BF,$5E
+    db $94,$73,$4A,$29,$87,$66,$41,$A1,$35,$D5,$49,$A9,$A1,$C1,$DF,$67
+    db $8F,$03,$D7,$01,$99,$00,$5E,$00,$6A,$40,$76,$20,$3E,$80,$98,$C0
+    db $0D,$F0,$33,$C2,$1C,$1C,$EC,$0C,$0A,$42,$03,$1F,$03,$01,$01,$80
+    db $FF,$F7,$FD,$DF,$E3,$FF,$13,$03,$0D,$01,$00,$01,$02,$00,$01,$80
+    db $EA,$15,$72,$8D,$81,$7E,$7C,$86,$CF,$3F,$20,$C0,$87,$07,$08,$08
+    db $EA,$00,$72,$00,$81,$00,$79,$00,$C0,$00,$3F,$00,$F8,$00,$F7,$00
+    db $9E,$61,$67,$98,$44,$84,$63,$63,$19,$19,$84,$84,$40,$40,$41,$41
+    db $9E,$00,$67,$00,$7B,$00,$9C,$00,$E6,$00,$7B,$00,$BF,$00,$BE,$00
+    db $9C,$47,$1C,$C7,$DE,$49,$7E,$C8,$17,$B1,$17,$B0,$3F,$C8,$BD,$44
+    db $DF,$2B,$DF,$BB,$DF,$31,$FF,$95,$B7,$EA,$B7,$EF,$FF,$D6,$FF,$7B
+    db $B2,$2E,$DA,$A6,$D8,$B8,$FE,$61,$F1,$CE,$30,$0F,$3E,$F0,$E7,$08
+    db $A0,$DA,$F4,$7A,$F8,$66,$FE,$8B,$FF,$3F,$FE,$EF,$CF,$FB,$96,$1E
+    db $65,$B2,$F8,$B6,$30,$7E,$B3,$7D,$33,$FD,$27,$E9,$6F,$A0,$6C,$B1
+    db $F7,$4A,$FF,$07,$7F,$CF,$FF,$4C,$FF,$CE,$EF,$DA,$EF,$97,$FE,$DE
+    db $B7,$84,$E6,$95,$FF,$8C,$77,$04,$FE,$06,$07,$7F,$6B,$95,$D8,$36
+    db $BF,$6A,$FF,$3B,$FF,$22,$7F,$BB,$FE,$F1,$87,$80,$6F,$04,$CE,$07
+    db $F5,$48,$C4,$79,$EC,$51,$EA,$31,$D4,$13,$FE,$0D,$FC,$15,$FC,$95
+    db $FD,$8A,$FD,$3F,$FD,$97,$FF,$1D,$D7,$2F,$F7,$3B,$ED,$7B,$ED,$7B
+    db $69,$A6,$B5,$7A,$B5,$58,$1C,$68,$8F,$74,$87,$78,$03,$FD,$06,$F8
+    db $EF,$9B,$FF,$4D,$FF,$EE,$7F,$F7,$FF,$FB,$FF,$79,$FF,$FC,$FF,$F9
+    db $00,$00,$08,$00,$04,$F0,$E2,$18,$F2,$0C,$1A,$24,$08,$16,$08,$16
+    db $00,$00,$08,$00,$E4,$E0,$F2,$10,$FA,$08,$1A,$00,$08,$00,$08,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$02,$03,$05,$00,$0E,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$03,$00,$06,$06,$0C,$0C
+    db $0C,$00,$04,$00,$0C,$08,$38,$00,$38,$20,$10,$18,$30,$18,$00,$08
+    db $08,$00,$00,$18,$08,$10,$30,$00,$30,$10,$10,$28,$30,$28,$30,$38
+    db $FF,$00,$EC,$11,$F6,$03,$6A,$01,$66,$01,$D0,$C0,$00,$20,$C0,$10
+    db $FF,$A9,$EE,$3F,$EC,$4F,$F6,$B7,$F0,$D1,$E0,$20,$C0,$E0,$E0,$F0
+    db $2E,$79,$54,$F3,$C8,$77,$08,$E6,$35,$E9,$0E,$7F,$1C,$FB,$9E,$C0
+    db $07,$7F,$0F,$FF,$8F,$FF,$1E,$FF,$1D,$7A,$3F,$41,$3F,$C3,$3E,$FD
+    db $C9,$14,$D8,$07,$DC,$03,$DC,$01,$86,$48,$26,$48,$13,$64,$89,$66
+    db $DB,$78,$D8,$E8,$DD,$FD,$DE,$B6,$CF,$FF,$6F,$DB,$77,$ED,$FF,$76
+    db $FA,$B1,$FC,$53,$7F,$88,$0D,$F4,$B2,$40,$86,$79,$30,$F7,$41,$DE
+    db $CB,$7D,$EF,$3B,$F7,$BF,$FA,$FE,$FC,$DC,$FE,$FF,$FE,$07,$FF,$1F
+    db $C0,$F0,$60,$78,$B4,$84,$74,$1C,$2A,$2E,$3D,$23,$9C,$80,$DE,$C0
+    db $E0,$10,$70,$88,$B0,$7C,$F8,$E4,$EC,$D2,$FE,$DD,$7F,$FF,$3F,$7F
+    db $03,$03,$0E,$0D,$36,$39,$6D,$5B,$C1,$B5,$1B,$D7,$BB,$F7,$11,$55
+    db $00,$03,$03,$0E,$0F,$34,$3F,$62,$75,$EE,$DF,$64,$FF,$44,$55,$EE
+    db $65,$B2,$F8,$B6,$30,$7E,$B3,$7D,$33,$FD,$27,$E9,$6F,$A0,$6C,$B1
+    db $F7,$4A,$FF,$07,$7F,$CF,$FF,$4C,$FF,$CE,$EF,$DA,$EF,$97,$FE,$DE
+    db $B7,$84,$E6,$95,$FF,$8C,$77,$04,$FE,$06,$07,$7F,$6B,$95,$D8,$36
+    db $BF,$6A,$FF,$3B,$FF,$22,$7F,$BB,$FE,$F1,$87,$80,$6F,$04,$CE,$07
+    db $F5,$48,$C4,$79,$EC,$51,$EA,$31,$D4,$13,$FE,$0D,$FC,$15,$FC,$95
+    db $FD,$8A,$FD,$3F,$FD,$97,$FF,$1D,$D7,$2F,$F7,$3B,$ED,$7B,$ED,$7B
+    db $69,$A6,$B5,$7A,$B5,$58,$1C,$68,$8F,$74,$87,$78,$03,$FD,$06,$F8
+    db $EF,$9B,$FF,$4D,$FF,$EE,$7F,$F7,$FF,$FB,$FF,$79,$FF,$FC,$FF,$F9
+    db $FF,$00,$EC,$11,$F6,$03,$6A,$01,$66,$01,$D0,$C0,$00,$20,$C0,$10
+    db $FF,$A9,$EE,$3F,$EC,$4F,$F6,$B7,$F0,$D1,$E0,$20,$C0,$E0,$E0,$F0
+    db $08,$24,$18,$23,$01,$10,$0C,$07,$06,$01,$00,$00,$00,$00,$00,$01
+    db $18,$3C,$1C,$3F,$0F,$1F,$01,$04,$00,$00,$00,$00,$00,$00,$00,$01
+    db $2E,$79,$54,$F3,$C8,$77,$08,$E6,$35,$E9,$0E,$7F,$1C,$FB,$9E,$C0
+    db $07,$7F,$0F,$FF,$8F,$FF,$1E,$FF,$1D,$7A,$3F,$41,$3F,$C3,$3E,$FD
+    db $CB,$30,$93,$20,$06,$6F,$2F,$DF,$1E,$DE,$58,$B8,$B8,$78,$B0,$70
+    db $FF,$BF,$BF,$7F,$70,$FF,$E0,$FF,$E1,$FF,$C7,$FF,$87,$FF,$8F,$FF
+    db $81,$5E,$80,$20,$20,$C0,$C0,$E0,$40,$60,$00,$20,$00,$40,$00,$40
+    db $E0,$7E,$C0,$E0,$00,$C0,$00,$E0,$80,$E0,$C0,$E0,$80,$C0,$80,$C0
+    db $8D,$FC,$80,$B7,$E0,$7F,$D8,$17,$08,$FB,$0E,$05,$06,$03,$06,$03
+    db $7F,$E1,$7F,$47,$9F,$0F,$EF,$0F,$07,$07,$03,$07,$01,$03,$01,$03
+    db $80,$80,$C0,$40,$C0,$40,$60,$A0,$00,$E0,$26,$DE,$19,$E1,$0D,$61
+    db $00,$80,$80,$C0,$80,$C0,$C0,$E0,$C0,$E0,$E0,$FE,$FE,$FF,$FE,$FF
+    db $0C,$00,$04,$00,$0C,$08,$38,$00,$38,$20,$10,$18,$30,$18,$00,$08
+    db $08,$00,$00,$18,$08,$10,$30,$00,$30,$10,$10,$28,$30,$28,$30,$38
+    db $47,$C0,$71,$30,$3C,$04,$06,$00,$01,$00,$00,$00,$00,$00,$00,$00
+    db $3F,$7F,$0F,$3F,$03,$07,$01,$01,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$E0,$E0,$D0,$10,$10,$10,$00,$F8,$48,$A0,$B0,$20,$F0,$08
+    db $00,$00,$00,$E0,$E0,$F0,$E0,$F0,$A0,$F8,$D8,$F8,$C8,$E8,$20,$28
+    db $F6,$E8,$DC,$3C,$C1,$BE,$EA,$F4,$4C,$E0,$90,$60,$60,$00,$80,$00
+    db $1F,$0F,$FF,$C3,$FE,$78,$FC,$18,$F0,$90,$E0,$80,$80,$80,$00,$00
+    db $0B,$6D,$0E,$F8,$4E,$B4,$9E,$E4,$3A,$C0,$7F,$80,$D6,$09,$A5,$98
+    db $6F,$F4,$FE,$F3,$FE,$BB,$FE,$69,$FA,$DF,$FF,$B2,$DF,$6B,$BF,$5E
+    db $C9,$14,$D8,$07,$DC,$03,$DC,$01,$86,$48,$26,$48,$13,$64,$89,$66
+    db $DB,$78,$D8,$E8,$DD,$FD,$DE,$B6,$CF,$FF,$6F,$DB,$77,$ED,$FF,$76
+    db $94,$73,$4A,$29,$87,$66,$41,$A1,$35,$D5,$49,$A9,$A1,$C1,$DF,$67
+    db $8F,$03,$D7,$01,$99,$00,$5E,$00,$6A,$40,$76,$20,$3E,$80,$98,$C0
+    db $FA,$B1,$FC,$53,$7F,$88,$0D,$F4,$B2,$40,$86,$79,$30,$F7,$41,$DE
+    db $CB,$7D,$EF,$3B,$F7,$BF,$FA,$FE,$FC,$DC,$FE,$FF,$FE,$07,$FF,$1F
+    db $0D,$F0,$33,$C2,$1C,$1C,$EC,$0C,$0A,$42,$03,$1F,$03,$01,$01,$80
+    db $FF,$F7,$FD,$DF,$E3,$FF,$13,$03,$0D,$01,$00,$01,$02,$00,$01,$80
+    db $C0,$F0,$60,$78,$B4,$84,$74,$1C,$2A,$2E,$3D,$23,$9C,$80,$DE,$C0
+    db $E0,$10,$70,$88,$B0,$7C,$F8,$E4,$EC,$D2,$FE,$DD,$7F,$FF,$3F,$7F
+    db $01,$01,$01,$01,$00,$01,$00,$03,$C0,$01,$3C,$C3,$0F,$30,$1A,$04
+    db $00,$01,$00,$01,$00,$01,$00,$00,$C0,$00,$3C,$00,$0F,$00,$1B,$00
+    db $1F,$FF,$37,$F0,$F7,$EB,$1F,$9E,$0E,$0D,$0C,$AB,$08,$4F,$0D,$0A
+    db $7F,$80,$77,$8F,$1F,$98,$6F,$01,$F7,$03,$57,$07,$B7,$07,$F7,$07
+    db $09,$28,$2E,$68,$2F,$61,$64,$20,$32,$10,$17,$00,$17,$00,$0E,$02
+    db $57,$7F,$17,$7F,$1E,$7F,$1F,$3F,$0F,$1F,$0F,$0F,$0F,$0F,$01,$03
+    db $00,$40,$00,$80,$00,$80,$00,$80,$E0,$E0,$FC,$1C,$F6,$42,$7E,$22
+    db $80,$C0,$00,$80,$00,$80,$00,$80,$00,$E0,$E0,$FC,$BC,$FE,$D4,$F6
+    db $05,$00,$04,$01,$06,$02,$03,$01,$01,$00,$00,$00,$00,$00,$00,$00
+    db $03,$03,$03,$03,$01,$03,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00
+    db $22,$84,$02,$D8,$01,$D8,$00,$06,$B8,$42,$84,$20,$40,$00,$00,$00
+    db $FF,$FF,$FF,$FF,$FE,$FE,$FC,$FE,$44,$46,$40,$60,$00,$00,$00,$00
+    db $E0,$FC,$F6,$08,$18,$07,$21,$00,$02,$01,$00,$00,$00,$00,$00,$00
+    db $03,$E0,$07,$00,$18,$00,$21,$00,$02,$00,$00,$00,$00,$00,$00,$00
+    db $F8,$38,$E7,$27,$9D,$00,$3E,$00,$0A,$09,$B1,$3C,$7F,$01,$01,$00
+    db $C0,$F8,$D8,$FF,$FF,$FF,$FF,$FF,$F7,$FF,$43,$7F,$00,$01,$00,$00
+    db $0D,$03,$32,$0E,$4D,$3F,$0B,$80,$14,$0F,$24,$05,$32,$0C,$45,$18
+    db $0C,$00,$31,$01,$43,$00,$07,$07,$0F,$03,$15,$1B,$1F,$1F,$3E,$3E
+    db $A6,$1C,$A6,$1C,$A2,$18,$59,$20,$55,$2A,$55,$2A,$7F,$00,$00,$00
+    db $78,$7C,$78,$7C,$7C,$7C,$3E,$3E,$3E,$3E,$2A,$2A,$00,$00,$00,$00
+    db $00,$00,$00,$00,$02,$00,$02,$00,$03,$00,$01,$02,$10,$01,$18,$04
+    db $00,$00,$00,$00,$02,$00,$02,$00,$03,$00,$01,$00,$10,$00,$18,$00
+    db $00,$00,$00,$00,$02,$00,$01,$00,$00,$00,$C3,$00,$FF,$00,$71,$8E
+    db $00,$00,$00,$00,$02,$00,$01,$00,$00,$00,$C3,$00,$FF,$00,$71,$00
+    db $60,$8F,$16,$FB,$8E,$61,$1B,$43,$33,$00,$96,$C1,$8E,$F9,$A4,$77
+    db $74,$1C,$04,$3A,$9E,$3C,$BB,$7C,$F3,$7C,$37,$6F,$3F,$55,$F7,$1B
+    db $40,$40,$20,$E0,$B0,$10,$70,$B0,$90,$70,$EC,$1C,$92,$2E,$EA,$56
+    db $80,$40,$00,$20,$E0,$50,$C0,$30,$E0,$10,$F0,$4C,$B8,$62,$EC,$B2
+    db $00,$00,$10,$00,$0C,$00,$9E,$00,$FF,$00,$C3,$1C,$ED,$02,$F0,$06
+    db $00,$00,$10,$00,$0C,$00,$9E,$00,$FF,$00,$C3,$10,$FD,$18,$FD,$1C
+    db $01,$00,$00,$00,$41,$00,$47,$00,$3E,$01,$0D,$12,$00,$0F,$01,$0E
+    db $01,$00,$00,$00,$41,$00,$47,$00,$3E,$00,$0D,$00,$00,$00,$01,$00
+    db $07,$00,$01,$02,$00,$03,$04,$07,$02,$06,$0A,$0E,$36,$3C,$E9,$DA
+    db $07,$00,$01,$00,$00,$02,$02,$05,$06,$01,$06,$09,$0E,$31,$3B,$E6
+    db $10,$10,$23,$23,$C7,$C5,$BD,$BB,$7B,$35,$EB,$25,$32,$AE,$D2,$4E
+    db $EF,$00,$DC,$00,$3B,$00,$07,$42,$FF,$8C,$EF,$16,$BE,$DD,$DE,$BD
+    db $EA,$15,$72,$8D,$81,$7E,$7C,$86,$CF,$3F,$20,$C0,$87,$07,$08,$08
+    db $EA,$00,$72,$00,$81,$00,$79,$00,$C0,$00,$3F,$00,$F8,$00,$F7,$00
+    db $9E,$61,$67,$98,$44,$84,$63,$63,$19,$19,$84,$84,$40,$40,$41,$41
+    db $9E,$00,$67,$00,$7B,$00,$9C,$00,$E6,$00,$7B,$00,$BF,$00,$BE,$00
+    db $9C,$47,$1C,$C7,$DE,$49,$7E,$C8,$17,$B1,$17,$B0,$3F,$C8,$BD,$44
+    db $DF,$2B,$DF,$BB,$DF,$31,$FF,$95,$B7,$EA,$B7,$EF,$FF,$D6,$FF,$7B
+    db $B2,$2E,$DA,$A6,$D8,$B8,$FE,$61,$F1,$CE,$30,$0F,$3E,$F0,$E7,$08
+    db $A0,$DA,$F4,$7A,$F8,$66,$FE,$8B,$FF,$3F,$FE,$EF,$CF,$FB,$96,$1E
+    db $00,$00,$08,$00,$04,$F0,$E2,$18,$F2,$0C,$1A,$24,$08,$16,$08,$16
+    db $00,$00,$08,$00,$E4,$E0,$F2,$10,$FA,$08,$1A,$00,$08,$00,$08,$00
+    db $08,$1C,$1C,$18,$38,$30,$B0,$40,$C0,$00,$80,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$C0,$80,$80,$80,$00,$00,$00,$00,$00,$00
+    db $0A,$F4,$FC,$0C,$98,$18,$21,$E1,$0F,$FF,$59,$77,$FB,$E6,$BA,$87
+    db $0B,$00,$F3,$00,$E7,$00,$1E,$C0,$C0,$30,$FF,$88,$FF,$10,$FF,$79
+    db $E3,$E2,$0E,$BD,$C4,$BF,$D2,$F9,$71,$6C,$FA,$6D,$21,$B4,$3A,$A5
+    db $1D,$00,$B3,$41,$FB,$47,$FF,$05,$7F,$93,$FF,$91,$BF,$DB,$BF,$C9
+    db $00,$00,$41,$00,$47,$00,$3E,$01,$0D,$12,$00,$0F,$01,$0E,$0A,$F4
+    db $00,$00,$41,$00,$47,$00,$3E,$00,$0D,$00,$00,$00,$01,$00,$0B,$00
+    db $64,$9B,$82,$7D,$78,$8C,$CE,$3E,$21,$C1,$87,$07,$08,$08,$10,$10
+    db $64,$00,$82,$00,$73,$00,$C1,$00,$3E,$00,$F8,$00,$F7,$00,$EF,$00
+    db $06,$00,$02,$00,$06,$04,$1C,$00,$1C,$10,$08,$0C,$18,$0C,$00,$04
+    db $04,$00,$00,$0C,$04,$08,$18,$00,$18,$08,$08,$14,$18,$14,$18,$1C
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$03,$03,$06,$05,$0E,$19
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$03,$07,$07,$1F
+    db $0E,$0D,$36,$39,$6D,$5B,$C1,$B5,$1B,$D7,$BB,$F7,$11,$55,$0B,$6D
+    db $03,$0E,$0F,$34,$3F,$62,$75,$EE,$DF,$64,$FF,$44,$55,$EE,$6F,$F4
+    db $F8,$B6,$30,$7E,$B3,$7D,$33,$FD,$2E,$E2,$6E,$A1,$69,$B2,$C3,$18
+    db $FF,$07,$7F,$CF,$FF,$4C,$FF,$CE,$EF,$D5,$EE,$9E,$FD,$DC,$D7,$70
+    db $E6,$95,$FF,$8C,$77,$04,$FE,$06,$0F,$FE,$D7,$2A,$B1,$6D,$29,$E7
+    db $FF,$3B,$FF,$22,$7F,$BB,$FE,$F1,$0F,$00,$DF,$08,$9D,$0E,$1F,$06
+    db $C4,$79,$EC,$51,$EA,$31,$D4,$13,$FE,$0D,$FC,$15,$FC,$15,$FA,$71
+    db $FD,$3F,$FD,$97,$FF,$1D,$D7,$2F,$F7,$3B,$ED,$FB,$ED,$FB,$8B,$FD
+    db $01,$01,$00,$01,$00,$03,$C0,$01,$3C,$C3,$0F,$30,$02,$04,$18,$07
+    db $00,$01,$00,$01,$00,$00,$C0,$00,$3C,$00,$0F,$00,$03,$00,$18,$00
+    db $37,$F0,$F7,$EB,$1F,$9E,$0E,$0D,$0C,$AB,$08,$4F,$0D,$0A,$1F,$10
+    db $77,$8F,$1F,$98,$6F,$01,$F7,$03,$57,$07,$B7,$07,$F7,$07,$EF,$07
+    db $93,$20,$06,$6F,$2F,$DF,$1E,$DE,$58,$B8,$B8,$78,$B0,$70,$12,$50
+    db $BF,$7F,$70,$FF,$E0,$FF,$E1,$FF,$C7,$FF,$87,$FF,$8F,$FF,$AF,$FF
+    db $80,$20,$20,$C0,$C0,$E0,$40,$60,$00,$20,$00,$40,$00,$40,$00,$80
+    db $C0,$E0,$00,$C0,$00,$E0,$80,$E0,$C0,$E0,$80,$C0,$80,$C0,$00,$80
+    db $00,$00,$04,$00,$04,$00,$06,$00,$03,$04,$11,$02,$28,$15,$D5,$2A
+    db $00,$00,$04,$00,$04,$00,$06,$00,$03,$00,$11,$00,$28,$00,$D5,$00
+    db $04,$0E,$0E,$0C,$1C,$18,$58,$20,$E0,$00,$40,$80,$80,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$60,$40,$C0,$C0,$80,$00,$00,$00,$00,$00
+    db $ED,$11,$31,$0E,$43,$00,$04,$03,$00,$00,$00,$00,$00,$00,$00,$00
+    db $0E,$00,$31,$00,$43,$00,$04,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $08,$03,$0C,$05,$06,$02,$03,$00,$01,$00,$00,$00,$00,$00,$00,$00
+    db $07,$07,$03,$07,$01,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $FC,$0C,$98,$18,$21,$E1,$0F,$FF,$59,$77,$FB,$E6,$BA,$87,$B7,$84
+    db $F3,$00,$E7,$00,$1E,$C0,$C0,$30,$FF,$88,$FF,$10,$FF,$79,$BF,$6A
+    db $23,$23,$C7,$C5,$BD,$BB,$7B,$35,$EB,$25,$32,$AE,$D2,$4E,$F5,$48
+    db $DC,$00,$3B,$00,$07,$42,$FF,$8C,$EF,$16,$BE,$DD,$DE,$BD,$FD,$8A
+    db $04,$12,$0C,$11,$00,$08,$06,$03,$03,$00,$00,$00,$00,$01,$01,$01
+    db $0C,$1E,$0E,$1F,$07,$0F,$00,$02,$00,$00,$00,$00,$00,$01,$00,$01
+    db $14,$33,$28,$F7,$C8,$26,$35,$E9,$0E,$FF,$1C,$FB,$9E,$C0,$1F,$FF
+    db $0F,$3F,$0F,$FF,$DE,$FF,$9D,$7A,$3F,$41,$3F,$C3,$3E,$FD,$7F,$80
+    db $0E,$F8,$4E,$B4,$9E,$E4,$3A,$C0,$7F,$80,$D6,$09,$A5,$98,$CB,$30
+    db $FE,$F3,$FE,$BB,$FE,$69,$FA,$DF,$FF,$B2,$DF,$6B,$BF,$5E,$FF,$BF
+    db $D0,$0E,$D9,$06,$DC,$03,$84,$49,$26,$49,$13,$64,$89,$66,$81,$5E
+    db $D1,$E0,$DB,$FA,$DC,$B4,$CE,$FE,$6E,$DA,$77,$ED,$FF,$76,$E0,$7E
+    db $95,$52,$0E,$CD,$82,$43,$6B,$AA,$93,$52,$42,$83,$BE,$4F,$C1,$F9
+    db $AF,$02,$33,$01,$BD,$01,$D5,$81,$ED,$41,$7D,$00,$B1,$80,$06,$C1
+    db $FC,$B3,$FF,$18,$1D,$EC,$66,$80,$0C,$F3,$60,$EE,$82,$BD,$1B,$F9
+    db $CF,$7B,$E7,$7F,$F2,$FE,$F8,$B8,$FC,$FF,$FC,$0E,$FE,$3F,$FE,$C3
+    db $0D,$03,$32,$0E,$4D,$3F,$0B,$80,$14,$0F,$24,$05,$32,$0C,$45,$18
+    db $0C,$00,$31,$01,$43,$00,$07,$07,$0F,$03,$15,$1B,$1F,$1F,$3E,$3E
+    db $F6,$E8,$DC,$3C,$C1,$BE,$EA,$F4,$4C,$E0,$90,$60,$60,$00,$80,$00
+    db $1F,$0F,$FF,$C3,$FE,$78,$FC,$18,$F0,$90,$E0,$80,$80,$80,$00,$00
+    db $5C,$D1,$5E,$C3,$C8,$41,$65,$21,$2F,$00,$2F,$00,$1C,$04,$07,$00
+    db $2E,$FF,$3C,$FF,$3E,$7F,$1E,$3F,$1F,$1F,$1F,$1F,$03,$07,$00,$00
+    db $00,$00,$00,$00,$00,$00,$C0,$C0,$F8,$38,$EC,$84,$FC,$44,$D8,$08
+    db $00,$00,$00,$00,$00,$00,$00,$C0,$C0,$F8,$78,$FC,$A8,$EC,$20,$28
+    db $00,$00,$04,$00,$82,$78,$F1,$0C,$F9,$06,$0D,$12,$04,$0B,$04,$0B
+    db $00,$00,$04,$00,$F2,$70,$F9,$08,$FD,$04,$0D,$00,$04,$00,$04,$00
+    db $01,$02,$00,$03,$04,$07,$02,$06,$0A,$0E,$36,$3C,$E9,$DA,$65,$B2
+    db $01,$00,$00,$02,$02,$05,$06,$01,$06,$09,$0E,$31,$3B,$E6,$F7,$4A
+    db $01,$6E,$C1,$FE,$B0,$2F,$10,$F7,$1C,$0B,$0C,$07,$0C,$06,$0A,$01
+    db $FF,$8F,$3F,$1F,$DF,$1F,$0F,$0F,$07,$0F,$03,$07,$03,$07,$07,$07
+    db $A6,$1C,$A6,$1C,$A2,$18,$59,$20,$55,$2A,$55,$2A,$7F,$00,$00,$00
+    db $78,$7C,$78,$7C,$7C,$7C,$3E,$3E,$3E,$3E,$2A,$2A,$00,$00,$00,$00
+    db $CE,$31,$89,$08,$C6,$C6,$32,$32,$09,$09,$81,$81,$83,$82,$C7,$C4
+    db $CE,$00,$F7,$00,$39,$00,$CD,$00,$F6,$00,$7E,$00,$7D,$00,$3B,$00
+    db $2C,$F7,$1D,$C2,$36,$87,$67,$00,$2D,$82,$1D,$F2,$49,$EE,$39,$8E
+    db $08,$74,$3D,$78,$77,$F8,$E7,$F8,$6F,$DE,$7F,$AA,$EF,$37,$BF,$57
+    db $B3,$7C,$B5,$58,$1C,$68,$8F,$74,$87,$78,$03,$FD,$06,$F8,$0D,$F0
+    db $FF,$4A,$FF,$EE,$7F,$F7,$FF,$FB,$FF,$79,$FF,$FC,$FF,$F9,$FF,$F7
+    db $D8,$22,$EC,$06,$D4,$02,$DC,$02,$A0,$80,$00,$20,$C0,$20,$C0,$10
+    db $DC,$7E,$D8,$9E,$EC,$6E,$E0,$A2,$C0,$40,$C0,$E0,$C0,$E0,$E0,$F0
+    db $80,$80,$80,$80,$C0,$40,$00,$C0,$4C,$BC,$32,$C2,$1A,$C2,$44,$09
+    db $00,$80,$00,$80,$80,$C0,$80,$C0,$C0,$FC,$FC,$FE,$FC,$FE,$FE,$FF
+    db $47,$C0,$71,$30,$3C,$04,$06,$00,$01,$00,$00,$00,$00,$00,$00,$00
+    db $3F,$7F,$0F,$3F,$03,$07,$01,$01,$00,$00,$00,$00,$00,$00,$00,$00
+    db $40,$C0,$60,$20,$E0,$60,$20,$E0,$D8,$38,$24,$5C,$D4,$AC,$64,$5C
+    db $00,$40,$C0,$A0,$80,$60,$C0,$20,$E0,$98,$70,$C4,$D8,$64,$40,$B4
+    db $F8,$38,$E7,$27,$9D,$00,$3E,$00,$0A,$09,$B1,$3C,$7F,$01,$01,$00
+    db $C0,$F8,$D8,$FF,$FF,$FF,$FF,$FF,$F7,$FF,$43,$7F,$00,$01,$00,$00
+    db $1C,$FB,$C9,$BE,$C4,$F3,$62,$79,$F4,$6B,$22,$B9,$35,$AA,$63,$AC
+    db $E7,$03,$F7,$4E,$FF,$0B,$7F,$87,$FF,$93,$BF,$D7,$BF,$C2,$EF,$97
+    db $39,$8F,$BD,$93,$FD,$90,$2F,$63,$2E,$60,$7E,$91,$7B,$88,$FF,$00
+    db $BF,$76,$BF,$62,$FF,$2B,$6F,$D4,$6F,$DF,$FF,$AD,$FF,$F6,$FE,$52
+    db $33,$C2,$1D,$1C,$EC,$1C,$2C,$4C,$0A,$02,$03,$1F,$03,$01,$01,$00
+    db $FD,$DF,$E3,$FF,$03,$1F,$33,$03,$0D,$01,$00,$01,$02,$00,$01,$00
+    db $C0,$F0,$60,$78,$B4,$84,$74,$1C,$2A,$2E,$3D,$23,$9C,$80,$DE,$C0
+    db $E0,$10,$70,$88,$B0,$7C,$F8,$E4,$EC,$D2,$FE,$DD,$7F,$FF,$3F,$7F
+    db $04,$B1,$02,$B0,$01,$0C,$70,$84,$08,$40,$80,$00,$00,$00,$00,$00
+    db $FF,$FF,$FD,$FD,$F8,$FC,$88,$8C,$80,$C0,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $B4,$4C,$B0,$70,$FC,$C2,$E2,$9D,$60,$1F,$7D,$E0,$CE,$10,$24,$08
+    db $E8,$F4,$F0,$CC,$FC,$16,$FE,$7F,$FC,$DF,$9E,$F6,$2C,$3C,$10,$18
+    db $00,$00,$E0,$E0,$D0,$10,$10,$10,$00,$F8,$48,$A0,$B0,$20,$F0,$08
+    db $00,$00,$00,$E0,$E0,$F0,$E0,$F0,$A0,$F8,$D8,$F8,$C8,$E8,$20,$28
+    db $0E,$0D,$36,$39,$6D,$5B,$C1,$B5,$1B,$D7,$BB,$F7,$11,$55,$0B,$6D
+    db $03,$0E,$0F,$34,$3F,$62,$75,$EE,$DF,$64,$FF,$44,$55,$EE,$6F,$F4
+    db $F8,$B6,$30,$7E,$B3,$7D,$33,$FD,$2E,$E2,$6E,$A1,$69,$B2,$C3,$18
+    db $FF,$07,$7F,$CF,$FF,$4C,$FF,$CE,$EF,$D5,$EE,$9E,$FD,$DC,$D7,$70
+    db $E6,$95,$FF,$8C,$77,$04,$FE,$06,$0F,$FE,$D7,$2A,$B1,$6D,$29,$E7
+    db $FF,$3B,$FF,$22,$7F,$BB,$FE,$F1,$0F,$00,$DF,$08,$9D,$0E,$1F,$06
+    db $C4,$79,$EC,$51,$EA,$31,$D4,$13,$FE,$0D,$FC,$15,$FC,$15,$FA,$71
+    db $FD,$3F,$FD,$97,$FF,$1D,$D7,$2F,$F7,$3B,$ED,$FB,$ED,$FB,$8B,$FD
+    db $B3,$7C,$B5,$58,$1C,$68,$8F,$74,$87,$78,$03,$FD,$06,$F8,$0D,$F0
+    db $FF,$4A,$FF,$EE,$7F,$F7,$FF,$FB,$FF,$79,$FF,$FC,$FF,$F9,$FF,$F7
+    db $D8,$22,$EC,$06,$D4,$02,$DC,$02,$A0,$80,$00,$20,$C0,$20,$C0,$10
+    db $DC,$7E,$D8,$9E,$EC,$6E,$E0,$A2,$C0,$40,$C0,$E0,$C0,$E0,$E0,$F0
+    db $04,$12,$0C,$11,$00,$08,$06,$03,$03,$00,$00,$00,$00,$01,$01,$01
+    db $0C,$1E,$0E,$1F,$07,$0F,$00,$02,$00,$00,$00,$00,$00,$01,$00,$01
+    db $14,$33,$28,$F7,$C8,$26,$35,$E9,$0E,$FF,$1C,$FB,$9E,$C0,$1F,$FF
+    db $0F,$3F,$0F,$FF,$DE,$FF,$9D,$7A,$3F,$41,$3F,$C3,$3E,$FD,$7F,$80
+    db $93,$20,$06,$6F,$2F,$DF,$1E,$DE,$58,$B8,$B8,$78,$B0,$70,$12,$50
+    db $BF,$7F,$70,$FF,$E0,$FF,$E1,$FF,$C7,$FF,$87,$FF,$8F,$FF,$AF,$FF
+    db $80,$20,$20,$C0,$C0,$E0,$40,$60,$00,$20,$00,$40,$00,$40,$00,$80
+    db $C0,$E0,$00,$C0,$00,$E0,$80,$E0,$C0,$E0,$80,$C0,$80,$C0,$00,$80
+    db $01,$6E,$C1,$FE,$B0,$2F,$10,$F7,$1C,$0B,$0C,$07,$0C,$06,$0A,$01
+    db $FF,$8F,$3F,$1F,$DF,$1F,$0F,$0F,$07,$0F,$03,$07,$03,$07,$07,$07
+    db $80,$80,$80,$80,$C0,$40,$00,$C0,$4C,$BC,$32,$C2,$1A,$C2,$44,$09
+    db $00,$80,$00,$80,$80,$C0,$80,$C0,$C0,$FC,$FC,$FE,$FC,$FE,$FE,$FF
+    db $06,$00,$02,$00,$06,$04,$1C,$00,$1C,$10,$08,$0C,$18,$0C,$00,$04
+    db $04,$00,$00,$0C,$04,$08,$18,$00,$18,$08,$08,$14,$18,$14,$18,$1C
+    db $47,$C0,$71,$30,$3C,$04,$06,$00,$01,$00,$00,$00,$00,$00,$00,$00
+    db $3F,$7F,$0F,$3F,$03,$07,$01,$01,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$E0,$E0,$D0,$10,$10,$10,$00,$F8,$48,$A0,$B0,$20,$F0,$08
+    db $00,$00,$00,$E0,$E0,$F0,$E0,$F0,$A0,$F8,$D8,$F8,$C8,$E8,$20,$28
+    db $F6,$E8,$DC,$3C,$C1,$BE,$EA,$F4,$4C,$E0,$90,$60,$60,$00,$80,$00
+    db $1F,$0F,$FF,$C3,$FE,$78,$FC,$18,$F0,$90,$E0,$80,$80,$80,$00,$00
+    db $0E,$F8,$4E,$B4,$9E,$E4,$3A,$C0,$7F,$80,$D6,$09,$A5,$98,$CB,$30
+    db $FE,$F3,$FE,$BB,$FE,$69,$FA,$DF,$FF,$B2,$DF,$6B,$BF,$5E,$FF,$BF
+    db $D0,$0E,$D9,$06,$DC,$03,$84,$49,$26,$49,$13,$64,$89,$66,$81,$5E
+    db $D1,$E0,$DB,$FA,$DC,$B4,$CE,$FE,$6E,$DA,$77,$ED,$FF,$76,$E0,$7E
+    db $95,$52,$0E,$CD,$82,$43,$6B,$AA,$93,$52,$42,$83,$BE,$4F,$C1,$F9
+    db $AF,$02,$33,$01,$BD,$01,$D5,$81,$ED,$41,$7D,$00,$B1,$80,$06,$C1
+    db $FC,$B3,$FF,$18,$1D,$EC,$66,$80,$0C,$F3,$60,$EE,$82,$BD,$1B,$F9
+    db $CF,$7B,$E7,$7F,$F2,$FE,$F8,$B8,$FC,$FF,$FC,$0E,$FE,$3F,$FE,$C3
+    db $33,$C2,$1D,$1C,$EC,$1C,$2C,$4C,$0A,$02,$03,$1F,$03,$01,$01,$00
+    db $FD,$DF,$E3,$FF,$03,$1F,$33,$03,$0D,$01,$00,$01,$02,$00,$01,$00
+    db $C0,$F0,$60,$78,$B4,$84,$74,$1C,$2A,$2E,$3D,$23,$9C,$80,$DE,$C0
+    db $E0,$10,$70,$88,$B0,$7C,$F8,$E4,$EC,$D2,$FE,$DD,$7F,$FF,$3F,$7F
+    db $01,$01,$00,$01,$00,$03,$C0,$01,$3C,$C3,$0F,$30,$02,$04,$18,$07
+    db $00,$01,$00,$01,$00,$00,$C0,$00,$3C,$00,$0F,$00,$03,$00,$18,$00
+    db $37,$F0,$F7,$EB,$1F,$9E,$0E,$0D,$0C,$AB,$08,$4F,$0D,$0A,$1F,$10
+    db $77,$8F,$1F,$98,$6F,$01,$F7,$03,$57,$07,$B7,$07,$F7,$07,$EF,$07
+    db $5C,$D1,$5E,$C3,$C8,$41,$65,$21,$2F,$00,$2F,$00,$1C,$04,$07,$00
+    db $2E,$FF,$3C,$FF,$3E,$7F,$1E,$3F,$1F,$1F,$1F,$1F,$03,$07,$00,$00
+    db $00,$00,$00,$00,$00,$00,$C0,$C0,$F8,$38,$EC,$84,$FC,$44,$D8,$08
+    db $00,$00,$00,$00,$00,$00,$00,$C0,$C0,$F8,$78,$FC,$A8,$EC,$20,$28
+    db $08,$03,$0C,$05,$06,$02,$03,$00,$01,$00,$00,$00,$00,$00,$00,$00
+    db $07,$07,$03,$07,$01,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $04,$B1,$02,$B0,$01,$0C,$70,$84,$08,$40,$80,$00,$00,$00,$00,$00
+    db $FF,$FF,$FD,$FD,$F8,$FC,$88,$8C,$80,$C0,$00,$00,$00,$00,$00,$00
+    db $ED,$11,$31,$0E,$43,$00,$04,$03,$00,$00,$00,$00,$00,$00,$00,$00
+    db $0E,$00,$31,$00,$43,$00,$04,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $F8,$38,$E7,$27,$9D,$00,$3E,$00,$0A,$09,$B1,$3C,$7F,$01,$01,$00
+    db $C0,$F8,$D8,$FF,$FF,$FF,$FF,$FF,$F7,$FF,$43,$7F,$00,$01,$00,$00
+    db $0D,$03,$32,$0E,$4D,$3F,$0B,$80,$14,$0F,$24,$05,$32,$0C,$45,$18
+    db $0C,$00,$31,$01,$43,$00,$07,$07,$0F,$03,$15,$1B,$1F,$1F,$3E,$3E
+    db $A6,$1C,$A6,$1C,$A2,$18,$59,$20,$55,$2A,$55,$2A,$7F,$00,$00,$00
+    db $78,$7C,$78,$7C,$7C,$7C,$3E,$3E,$3E,$3E,$2A,$2A,$00,$00,$00,$00
+    db $00,$00,$04,$00,$04,$00,$06,$00,$03,$04,$11,$02,$28,$15,$D5,$2A
+    db $00,$00,$04,$00,$04,$00,$06,$00,$03,$00,$11,$00,$28,$00,$D5,$00
+    db $00,$00,$04,$00,$03,$00,$01,$00,$87,$00,$FF,$00,$E3,$1C,$3C,$C3
+    db $00,$00,$04,$00,$03,$00,$01,$00,$87,$00,$FF,$00,$E3,$00,$3C,$00
+    db $2C,$F7,$1D,$C2,$36,$87,$67,$00,$2D,$82,$1D,$F2,$49,$EE,$39,$8E
+    db $08,$74,$3D,$78,$77,$F8,$E7,$F8,$6F,$DE,$7F,$AA,$EF,$37,$BF,$57
+    db $40,$C0,$60,$20,$E0,$60,$20,$E0,$D8,$38,$24,$5C,$D4,$AC,$64,$5C
+    db $00,$40,$C0,$A0,$80,$60,$C0,$20,$E0,$98,$70,$C4,$D8,$64,$40,$B4
+    db $20,$00,$18,$00,$3C,$00,$FE,$00,$86,$39,$DB,$04,$E1,$0C,$C0,$1E
+    db $20,$00,$18,$00,$3C,$00,$FE,$00,$86,$20,$FB,$30,$FB,$38,$E9,$38
+    db $00,$00,$41,$00,$47,$00,$3E,$01,$0D,$12,$00,$0F,$01,$0E,$0A,$F4
+    db $00,$00,$41,$00,$47,$00,$3E,$00,$0D,$00,$00,$00,$01,$00,$0B,$00
+    db $01,$02,$00,$03,$04,$07,$02,$06,$0A,$0E,$36,$3C,$E9,$DA,$65,$B2
+    db $01,$00,$00,$02,$02,$05,$06,$01,$06,$09,$0E,$31,$3B,$E6,$F7,$4A
+    db $23,$23,$C7,$C5,$BD,$BB,$7B,$35,$EB,$25,$32,$AE,$D2,$4E,$F5,$48
+    db $DC,$00,$3B,$00,$07,$42,$FF,$8C,$EF,$16,$BE,$DD,$DE,$BD,$FD,$8A
+    db $64,$9B,$82,$7D,$78,$8C,$CE,$3E,$21,$C1,$87,$07,$08,$08,$10,$10
+    db $64,$00,$82,$00,$73,$00,$C1,$00,$3E,$00,$F8,$00,$F7,$00,$EF,$00
+    db $CE,$31,$89,$08,$C6,$C6,$32,$32,$09,$09,$81,$81,$83,$82,$C7,$C4
+    db $CE,$00,$F7,$00,$39,$00,$CD,$00,$F6,$00,$7E,$00,$7D,$00,$3B,$00
+    db $39,$8F,$BD,$93,$FD,$90,$2F,$63,$2E,$60,$7E,$91,$7B,$88,$FF,$00
+    db $BF,$76,$BF,$62,$FF,$2B,$6F,$D4,$6F,$DF,$FF,$AD,$FF,$F6,$FE,$52
+    db $B4,$4C,$B0,$70,$FC,$C2,$E2,$9D,$60,$1F,$7D,$E0,$CE,$10,$24,$08
+    db $E8,$F4,$F0,$CC,$FC,$16,$FE,$7F,$FC,$DF,$9E,$F6,$2C,$3C,$10,$18
+    db $00,$00,$04,$00,$82,$78,$F1,$0C,$F9,$06,$0D,$12,$04,$0B,$04,$0B
+    db $00,$00,$04,$00,$F2,$70,$F9,$08,$FD,$04,$0D,$00,$04,$00,$04,$00
+    db $04,$0E,$0E,$0C,$1C,$18,$58,$20,$E0,$00,$40,$80,$80,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$60,$40,$C0,$C0,$80,$00,$00,$00,$00,$00
+    db $FC,$0C,$98,$18,$21,$E1,$0F,$FF,$59,$77,$FB,$E6,$BA,$87,$B7,$84
+    db $F3,$00,$E7,$00,$1E,$C0,$C0,$30,$FF,$88,$FF,$10,$FF,$79,$BF,$6A
+    db $1C,$FB,$C9,$BE,$C4,$F3,$62,$79,$F4,$6B,$22,$B9,$35,$AA,$63,$AC
+    db $E7,$03,$F7,$4E,$FF,$0B,$7F,$87,$FF,$93,$BF,$D7,$BF,$C2,$EF,$97
+    db $83,$00,$8E,$01,$7D,$02,$1A,$25,$01,$1E,$02,$1C,$14,$E8,$F8,$18
+    db $83,$00,$8E,$00,$7D,$00,$1A,$00,$01,$00,$03,$00,$17,$00,$E7,$00
+    db $11,$F9,$FC,$0C,$9E,$7E,$41,$81,$0F,$0F,$10,$10,$21,$21,$46,$47
+    db $06,$00,$F3,$00,$81,$00,$7E,$00,$F0,$00,$EF,$00,$DE,$00,$B9,$00
+    db $07,$00,$06,$00,$02,$00,$06,$04,$1C,$00,$1C,$10,$08,$0C,$18,$0C
+    db $06,$06,$04,$00,$00,$0C,$04,$08,$18,$00,$18,$08,$08,$14,$18,$14
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$03,$03,$06,$05,$0E,$09
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$03,$07,$07,$0F
+    db $0E,$0D,$36,$39,$6D,$5B,$C1,$B5,$1B,$D7,$BB,$F7,$11,$55,$0B,$6D
+    db $03,$0E,$0F,$34,$3F,$62,$75,$EE,$DF,$64,$FF,$44,$55,$EE,$6F,$F4
+    db $F9,$B7,$30,$7E,$B3,$7C,$3E,$F2,$2E,$E1,$69,$A2,$63,$B8,$C0,$1E
+    db $FF,$06,$7E,$CF,$FF,$4D,$FF,$C5,$EE,$DE,$ED,$9C,$F7,$D0,$D1,$70
+    db $FF,$18,$EF,$08,$FD,$0C,$0F,$FE,$D7,$2A,$B1,$6D,$29,$E7,$95,$52
+    db $FF,$45,$FF,$76,$FD,$E2,$0F,$00,$DF,$08,$9D,$0E,$1F,$06,$AF,$02
+    db $D9,$A2,$D4,$62,$A9,$26,$FD,$1A,$F8,$2B,$F8,$2B,$F4,$63,$F8,$A7
+    db $FB,$2F,$FE,$3B,$AF,$5F,$EF,$76,$DB,$F7,$DB,$F7,$97,$FB,$DF,$77
+    db $01,$01,$00,$01,$00,$03,$C0,$01,$3C,$C3,$0F,$30,$02,$04,$18,$07
+    db $00,$01,$00,$01,$00,$00,$C0,$00,$3C,$00,$0F,$00,$03,$00,$18,$00
+    db $37,$F0,$F7,$EB,$1F,$9E,$0E,$0D,$0C,$AB,$08,$4F,$0D,$0A,$1F,$10
+    db $77,$8F,$1F,$98,$6F,$01,$F7,$03,$57,$07,$B7,$07,$F7,$07,$EF,$07
+    db $93,$20,$06,$6F,$2F,$DF,$1E,$DE,$58,$B8,$B8,$78,$B0,$70,$12,$50
+    db $BF,$7F,$70,$FF,$E0,$FF,$E1,$FF,$C7,$FF,$87,$FF,$8F,$FF,$AF,$FF
+    db $80,$20,$20,$C0,$C0,$E0,$40,$60,$00,$20,$00,$40,$00,$40,$00,$80
+    db $C0,$E0,$00,$C0,$00,$E0,$80,$E0,$C0,$E0,$80,$C0,$80,$C0,$00,$80
+    db $08,$00,$0C,$00,$07,$08,$03,$04,$61,$02,$2A,$55,$C9,$36,$E5,$1A
+    db $08,$00,$0C,$00,$07,$00,$03,$00,$61,$00,$2A,$00,$C9,$00,$E5,$00
+    db $04,$0B,$04,$0E,$0E,$0C,$1C,$18,$58,$20,$E0,$00,$40,$80,$80,$00
+    db $04,$00,$00,$00,$00,$00,$00,$00,$60,$40,$C0,$C0,$80,$00,$00,$00
+    db $31,$0E,$43,$00,$04,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $31,$00,$43,$00,$04,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $0C,$05,$06,$02,$03,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $03,$07,$01,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $31,$31,$43,$C3,$1E,$FE,$B3,$EE,$F6,$CD,$75,$0E,$6F,$08,$CD,$2A
+    db $CE,$00,$3C,$80,$81,$61,$FF,$10,$FF,$21,$FF,$F3,$7F,$D5,$FF,$76
+    db $8F,$8B,$7B,$77,$F6,$6A,$D7,$4A,$64,$5D,$A4,$9D,$EA,$91,$89,$F2
+    db $77,$00,$0F,$84,$FE,$19,$DF,$2D,$7D,$BB,$BD,$7B,$FB,$15,$FB,$7E
+    db $00,$04,$04,$12,$0C,$11,$00,$08,$06,$03,$03,$00,$00,$01,$01,$01
+    db $18,$1C,$0C,$1E,$0E,$1F,$07,$0F,$00,$02,$00,$00,$00,$01,$00,$01
+    db $14,$13,$08,$37,$08,$E6,$B5,$69,$0E,$FF,$1C,$FB,$9E,$C0,$1F,$FF
+    db $0F,$1F,$0F,$3F,$1E,$FF,$9D,$FA,$BF,$41,$3F,$C3,$3E,$FD,$7F,$80
+    db $0E,$F8,$4E,$B4,$9E,$E4,$3A,$C0,$7F,$80,$D6,$09,$A5,$98,$CB,$30
+    db $FE,$F3,$FE,$BB,$FE,$69,$FA,$DF,$FF,$B2,$DF,$6B,$BF,$5E,$FF,$BF
+    db $D9,$06,$DC,$03,$DC,$01,$86,$49,$27,$49,$13,$64,$89,$67,$81,$5E
+    db $DB,$EA,$DC,$FC,$DE,$B6,$CE,$FE,$6E,$DB,$77,$ED,$FE,$77,$E0,$7E
+    db $0E,$CD,$82,$43,$6B,$AA,$93,$52,$42,$83,$BE,$CF,$C1,$F9,$ED,$11
+    db $33,$01,$BD,$01,$D5,$81,$ED,$41,$7D,$00,$31,$80,$06,$C1,$0E,$00
+    db $FE,$10,$1B,$E8,$64,$80,$0C,$F2,$60,$EE,$82,$BD,$1B,$F9,$01,$6E
+    db $EF,$7F,$F4,$FC,$F8,$B8,$FC,$FE,$FC,$0E,$FE,$3F,$FE,$C3,$FF,$8F
+    db $0D,$03,$32,$0E,$4D,$3F,$0B,$80,$14,$0F,$24,$05,$32,$0C,$45,$18
+    db $0C,$00,$31,$01,$43,$00,$07,$07,$0F,$03,$15,$1B,$1F,$1F,$3E,$3E
+    db $F6,$E8,$DC,$3C,$C1,$BE,$EA,$F4,$4C,$E0,$90,$60,$60,$00,$80,$00
+    db $1F,$0F,$FF,$C3,$FE,$78,$FC,$18,$F0,$90,$E0,$80,$80,$80,$00,$00
+    db $5C,$D1,$5E,$C3,$C8,$41,$65,$21,$2F,$00,$2F,$00,$1C,$04,$07,$00
+    db $2E,$FF,$3C,$FF,$3E,$7F,$1E,$3F,$1F,$1F,$1F,$1F,$03,$07,$00,$00
+    db $00,$00,$00,$00,$00,$00,$C0,$C0,$F8,$38,$EC,$84,$FC,$44,$D8,$08
+    db $00,$00,$00,$00,$00,$00,$00,$C0,$C0,$F8,$78,$FC,$A8,$EC,$20,$28
+    db $00,$00,$00,$00,$04,$00,$82,$78,$F1,$0C,$F9,$06,$0D,$12,$04,$0B
+    db $00,$00,$00,$00,$04,$00,$F2,$70,$F9,$08,$FD,$04,$0D,$00,$04,$00
+    db $01,$02,$00,$03,$04,$07,$02,$06,$0B,$0F,$37,$3D,$E9,$DB,$65,$B3
+    db $01,$00,$00,$03,$03,$04,$07,$01,$07,$08,$0F,$30,$3B,$E6,$F7,$4A
+    db $C1,$FE,$B0,$2F,$10,$F7,$1C,$0B,$0C,$07,$0C,$06,$0A,$01,$08,$03
+    db $3F,$1F,$DF,$1F,$0F,$0F,$07,$0F,$03,$07,$03,$07,$07,$07,$07,$07
+    db $A6,$1C,$A6,$1C,$A2,$18,$59,$20,$55,$2A,$55,$2A,$7F,$00,$00,$00
+    db $78,$7C,$78,$7C,$7C,$7C,$3E,$3E,$3E,$3E,$2A,$2A,$00,$00,$00,$00
+    db $06,$00,$03,$00,$0F,$00,$FF,$00,$C7,$38,$79,$86,$9C,$63,$12,$11
+    db $06,$00,$03,$00,$0F,$00,$FF,$00,$C7,$00,$79,$00,$9C,$00,$EE,$00
+    db $78,$00,$FD,$00,$0D,$72,$B7,$08,$C3,$18,$81,$3D,$58,$EF,$3A,$84
+    db $78,$00,$FD,$00,$0D,$40,$F7,$60,$F7,$70,$D2,$71,$10,$E8,$7B,$F1
+    db $89,$67,$84,$F2,$E8,$D6,$E4,$D3,$4A,$75,$67,$58,$D7,$48,$6F,$F0
+    db $FF,$96,$FE,$0F,$FE,$27,$FF,$2F,$7F,$A5,$7F,$8E,$DF,$34,$FF,$9D
+    db $FB,$21,$5F,$C7,$5C,$C0,$FC,$23,$F7,$10,$FE,$00,$B0,$44,$D8,$0C
+    db $FF,$56,$DF,$A8,$DF,$BF,$FF,$5B,$FE,$EC,$FC,$A4,$B8,$FC,$B0,$3C
+    db $3A,$38,$D9,$39,$58,$98,$14,$04,$06,$3E,$07,$03,$03,$01,$80,$81
+    db $C6,$FF,$07,$3E,$67,$07,$1B,$03,$01,$03,$04,$01,$02,$00,$00,$80
+    db $C0,$F0,$68,$08,$E8,$38,$54,$5C,$7A,$46,$39,$01,$BC,$80,$8F,$80
+    db $E0,$10,$60,$F8,$F0,$C8,$D8,$A4,$FC,$BA,$FE,$FF,$7F,$FF,$7F,$FF
+    db $C0,$C0,$40,$C0,$B0,$70,$48,$B8,$A8,$58,$C8,$B8,$68,$98,$60,$E0
+    db $00,$C0,$80,$40,$C0,$30,$E0,$88,$B0,$C8,$80,$68,$D0,$E8,$E0,$98
+    db $CF,$4F,$3B,$00,$7C,$00,$14,$13,$62,$79,$FF,$02,$03,$00,$00,$00
+    db $B0,$FF,$FF,$FF,$FF,$FF,$EF,$FF,$87,$FF,$01,$03,$00,$00,$00,$00
+    db $8C,$8D,$64,$64,$12,$13,$02,$03,$06,$05,$8E,$89,$38,$F7,$13,$7D
+    db $72,$01,$9B,$01,$EC,$01,$FC,$01,$FB,$00,$77,$00,$CF,$06,$6F,$9C
+    db $6D,$0E,$CE,$01,$5B,$04,$3A,$E4,$93,$DD,$72,$1C,$73,$1E,$7B,$26
+    db $EF,$F0,$CF,$F0,$DF,$BD,$FE,$55,$DF,$6E,$7E,$AF,$7F,$ED,$7F,$C5
+    db $69,$B0,$39,$D0,$1E,$E8,$0F,$F1,$06,$FA,$0D,$F0,$1B,$E0,$67,$85
+    db $FF,$DE,$FF,$EF,$FF,$F7,$FF,$F2,$FF,$F9,$FF,$F3,$FF,$EF,$FB,$BE
+    db $A8,$04,$98,$04,$60,$00,$C0,$80,$00,$40,$80,$40,$80,$20,$80,$E0
+    db $D8,$DC,$E0,$64,$80,$80,$80,$00,$80,$C0,$80,$C0,$C0,$E0,$C0,$20
+    db $80,$80,$C0,$40,$00,$C0,$4C,$BC,$32,$C2,$1A,$C2,$44,$09,$04,$B1
+    db $00,$80,$80,$C0,$80,$C0,$C0,$FC,$FC,$FE,$FC,$FE,$FE,$FF,$FF,$FF
+    db $E3,$60,$79,$08,$0C,$00,$02,$00,$01,$00,$00,$00,$00,$00,$00,$80
+    db $1F,$7F,$07,$0F,$03,$03,$01,$01,$00,$00,$00,$00,$00,$00,$00,$80
+    db $F8,$84,$C4,$3A,$C0,$3E,$FA,$C0,$9C,$20,$48,$10,$20,$00,$00,$00
+    db $F8,$2C,$FC,$FE,$F8,$BE,$3C,$EC,$58,$78,$20,$30,$00,$00,$00,$00
+    db $02,$B0,$01,$0C,$70,$84,$08,$40,$80,$00,$00,$00,$00,$00,$00,$00
+    db $FD,$FD,$F8,$FC,$88,$8C,$80,$C0,$00,$00,$00,$00,$00,$00,$00,$00
+    db $0E,$0D,$36,$39,$6D,$5B,$C1,$B5,$1B,$D7,$BB,$F7,$11,$55,$0B,$6D
+    db $03,$0E,$0F,$34,$3F,$62,$75,$EE,$DF,$64,$FF,$44,$55,$EE,$6F,$F4
+    db $F9,$B7,$30,$7E,$B3,$7C,$3E,$F2,$2E,$E1,$69,$A2,$63,$B8,$C0,$1E
+    db $FF,$06,$7E,$CF,$FF,$4D,$FF,$C5,$EE,$DE,$ED,$9C,$F7,$D0,$D1,$70
+    db $FF,$18,$EF,$08,$FD,$0C,$0F,$FE,$D7,$2A,$B1,$6D,$29,$E7,$95,$52
+    db $FF,$45,$FF,$76,$FD,$E2,$0F,$00,$DF,$08,$9D,$0E,$1F,$06,$AF,$02
+    db $D9,$A2,$D4,$62,$A9,$26,$FD,$1A,$F8,$2B,$F8,$2B,$F4,$63,$F8,$A7
+    db $FB,$2F,$FE,$3B,$AF,$5F,$EF,$76,$DB,$F7,$DB,$F7,$97,$FB,$DF,$77
+    db $69,$B0,$39,$D0,$1E,$E8,$0F,$F1,$06,$FA,$0D,$F0,$1B,$E0,$67,$85
+    db $FF,$DE,$FF,$EF,$FF,$F7,$FF,$F2,$FF,$F9,$FF,$F3,$FF,$EF,$FB,$BE
+    db $A8,$04,$98,$04,$60,$00,$C0,$80,$00,$40,$80,$40,$80,$20,$80,$E0
+    db $D8,$DC,$E0,$64,$80,$80,$80,$00,$80,$C0,$80,$C0,$C0,$E0,$C0,$20
+    db $00,$04,$04,$12,$0C,$11,$00,$08,$06,$03,$03,$00,$00,$01,$01,$01
+    db $18,$1C,$0C,$1E,$0E,$1F,$07,$0F,$00,$02,$00,$00,$00,$01,$00,$01
+    db $14,$13,$08,$37,$08,$E6,$B5,$69,$0E,$FF,$1C,$FB,$9E,$C0,$1F,$FF
+    db $0F,$1F,$0F,$3F,$1E,$FF,$9D,$FA,$BF,$41,$3F,$C3,$3E,$FD,$7F,$80
+    db $93,$20,$06,$6F,$2F,$DF,$1E,$DE,$58,$B8,$B8,$78,$B0,$70,$12,$50
+    db $BF,$7F,$70,$FF,$E0,$FF,$E1,$FF,$C7,$FF,$87,$FF,$8F,$FF,$AF,$FF
+    db $80,$20,$20,$C0,$C0,$E0,$40,$60,$00,$20,$00,$40,$00,$40,$00,$80
+    db $C0,$E0,$00,$C0,$00,$E0,$80,$E0,$C0,$E0,$80,$C0,$80,$C0,$00,$80
+    db $C1,$FE,$B0,$2F,$10,$F7,$1C,$0B,$0C,$07,$0C,$06,$0A,$01,$08,$03
+    db $3F,$1F,$DF,$1F,$0F,$0F,$07,$0F,$03,$07,$03,$07,$07,$07,$07,$07
+    db $80,$80,$C0,$40,$00,$C0,$4C,$BC,$32,$C2,$1A,$C2,$44,$09,$04,$B1
+    db $00,$80,$80,$C0,$80,$C0,$C0,$FC,$FC,$FE,$FC,$FE,$FE,$FF,$FF,$FF
+    db $07,$00,$06,$00,$02,$00,$06,$04,$1C,$00,$1C,$10,$08,$0C,$18,$0C
+    db $06,$06,$04,$00,$00,$0C,$04,$08,$18,$00,$18,$08,$08,$14,$18,$14
+    db $E3,$60,$79,$08,$0C,$00,$02,$00,$01,$00,$00,$00,$00,$00,$00,$80
+    db $1F,$7F,$07,$0F,$03,$03,$01,$01,$00,$00,$00,$00,$00,$00,$00,$80
+    db $C0,$C0,$A0,$20,$20,$20,$00,$F0,$90,$40,$60,$40,$E0,$10,$80,$20
+    db $00,$C0,$C0,$E0,$C0,$E0,$40,$F0,$B0,$F0,$90,$D0,$40,$50,$40,$60
+    db $F6,$E8,$DC,$3C,$C1,$BE,$EA,$F4,$4C,$E0,$90,$60,$60,$00,$80,$00
+    db $1F,$0F,$FF,$C3,$FE,$78,$FC,$18,$F0,$90,$E0,$80,$80,$80,$00,$00
+    db $0E,$F8,$4E,$B4,$9E,$E4,$3A,$C0,$7F,$80,$D6,$09,$A5,$98,$CB,$30
+    db $FE,$F3,$FE,$BB,$FE,$69,$FA,$DF,$FF,$B2,$DF,$6B,$BF,$5E,$FF,$BF
+    db $D9,$06,$DC,$03,$DC,$01,$86,$49,$27,$49,$13,$64,$89,$67,$81,$5E
+    db $DB,$EA,$DC,$FC,$DE,$B6,$CE,$FE,$6E,$DB,$77,$ED,$FE,$77,$E0,$7E
+    db $0E,$CD,$82,$43,$6B,$AA,$93,$52,$42,$83,$BE,$CF,$C1,$F9,$ED,$11
+    db $33,$01,$BD,$01,$D5,$81,$ED,$41,$7D,$00,$31,$80,$06,$C1,$0E,$00
+    db $FE,$10,$1B,$E8,$64,$80,$0C,$F2,$60,$EE,$82,$BD,$1B,$F9,$01,$6E
+    db $EF,$7F,$F4,$FC,$F8,$B8,$FC,$FE,$FC,$0E,$FE,$3F,$FE,$C3,$FF,$8F
+    db $3A,$38,$D9,$39,$58,$98,$14,$04,$06,$3E,$07,$03,$03,$01,$80,$81
+    db $C6,$FF,$07,$3E,$67,$07,$1B,$03,$01,$03,$04,$01,$02,$00,$00,$80
+    db $C0,$F0,$68,$08,$E8,$38,$54,$5C,$7A,$46,$39,$01,$BC,$80,$8F,$80
+    db $E0,$10,$60,$F8,$F0,$C8,$D8,$A4,$FC,$BA,$FE,$FF,$7F,$FF,$7F,$FF
+    db $01,$01,$00,$01,$00,$03,$C0,$01,$3C,$C3,$0F,$30,$02,$04,$18,$07
+    db $00,$01,$00,$01,$00,$00,$C0,$00,$3C,$00,$0F,$00,$03,$00,$18,$00
+    db $37,$F0,$F7,$EB,$1F,$9E,$0E,$0D,$0C,$AB,$08,$4F,$0D,$0A,$1F,$10
+    db $77,$8F,$1F,$98,$6F,$01,$F7,$03,$57,$07,$B7,$07,$F7,$07,$EF,$07
+    db $5C,$D1,$5E,$C3,$C8,$41,$65,$21,$2F,$00,$2F,$00,$1C,$04,$07,$00
+    db $2E,$FF,$3C,$FF,$3E,$7F,$1E,$3F,$1F,$1F,$1F,$1F,$03,$07,$00,$00
+    db $00,$00,$00,$00,$00,$00,$C0,$C0,$F8,$38,$EC,$84,$FC,$44,$D8,$08
+    db $00,$00,$00,$00,$00,$00,$00,$C0,$C0,$F8,$78,$FC,$A8,$EC,$20,$28
+    db $0C,$05,$06,$02,$03,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $03,$07,$01,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $02,$B0,$01,$0C,$70,$84,$08,$40,$80,$00,$00,$00,$00,$00,$00,$00
+    db $FD,$FD,$F8,$FC,$88,$8C,$80,$C0,$00,$00,$00,$00,$00,$00,$00,$00
+    db $31,$0E,$43,$00,$04,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $31,$00,$43,$00,$04,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $CF,$4F,$3B,$00,$7C,$00,$14,$13,$62,$79,$FF,$02,$03,$00,$00,$00
+    db $B0,$FF,$FF,$FF,$FF,$FF,$EF,$FF,$87,$FF,$01,$03,$00,$00,$00,$00
+    db $0D,$03,$32,$0E,$4D,$3F,$0B,$80,$14,$0F,$24,$05,$32,$0C,$45,$18
+    db $0C,$00,$31,$01,$43,$00,$07,$07,$0F,$03,$15,$1B,$1F,$1F,$3E,$3E
+    db $A6,$1C,$A6,$1C,$A2,$18,$59,$20,$55,$2A,$55,$2A,$7F,$00,$00,$00
+    db $78,$7C,$78,$7C,$7C,$7C,$3E,$3E,$3E,$3E,$2A,$2A,$00,$00,$00,$00
+    db $08,$00,$0C,$00,$07,$08,$03,$04,$61,$02,$2A,$55,$C9,$36,$E5,$1A
+    db $08,$00,$0C,$00,$07,$00,$03,$00,$61,$00,$2A,$00,$C9,$00,$E5,$00
+    db $06,$00,$03,$00,$0F,$00,$FF,$00,$C7,$38,$79,$86,$9C,$63,$12,$11
+    db $06,$00,$03,$00,$0F,$00,$FF,$00,$C7,$00,$79,$00,$9C,$00,$EE,$00
+    db $6D,$0E,$CE,$01,$5B,$04,$3A,$E4,$93,$DD,$72,$1C,$73,$1E,$7B,$26
+    db $EF,$F0,$CF,$F0,$DF,$BD,$FE,$55,$DF,$6E,$7E,$AF,$7F,$ED,$7F,$C5
+    db $C0,$C0,$40,$C0,$B0,$70,$48,$B8,$A8,$58,$C8,$B8,$68,$98,$60,$E0
+    db $00,$C0,$80,$40,$C0,$30,$E0,$88,$B0,$C8,$80,$68,$D0,$E8,$E0,$98
+    db $78,$00,$FD,$00,$0D,$72,$B7,$08,$C3,$18,$81,$3D,$58,$EF,$3A,$84
+    db $78,$00,$FD,$00,$0D,$40,$F7,$60,$F7,$70,$D2,$71,$10,$E8,$7B,$F1
+    db $83,$00,$8E,$01,$7D,$02,$1A,$25,$01,$1E,$02,$1C,$14,$E8,$F8,$18
+    db $83,$00,$8E,$00,$7D,$00,$1A,$00,$01,$00,$03,$00,$17,$00,$E7,$00
+    db $01,$02,$00,$03,$04,$07,$02,$06,$0B,$0F,$37,$3D,$E9,$DB,$65,$B3
+    db $01,$00,$00,$03,$03,$04,$07,$01,$07,$08,$0F,$30,$3B,$E6,$F7,$4A
+    db $8F,$8B,$7B,$77,$F6,$6A,$D7,$4A,$64,$5D,$A4,$9D,$EA,$91,$89,$F2
+    db $77,$00,$0F,$84,$FE,$19,$DF,$2D,$7D,$BB,$BD,$7B,$FB,$15,$FB,$7E
+    db $11,$F9,$FC,$0C,$9E,$7E,$41,$81,$0F,$0F,$10,$10,$21,$21,$46,$47
+    db $06,$00,$F3,$00,$81,$00,$7E,$00,$F0,$00,$EF,$00,$DE,$00,$B9,$00
+    db $8C,$8D,$64,$64,$12,$13,$02,$03,$06,$05,$8E,$89,$38,$F7,$13,$7D
+    db $72,$01,$9B,$01,$EC,$01,$FC,$01,$FB,$00,$77,$00,$CF,$06,$6F,$9C
+    db $FB,$21,$5F,$C7,$5C,$C0,$FC,$23,$F7,$10,$FE,$00,$B0,$44,$D8,$0C
+    db $FF,$56,$DF,$A8,$DF,$BF,$FF,$5B,$FE,$EC,$FC,$A4,$B8,$FC,$B0,$3C
+    db $F8,$84,$C4,$3A,$C0,$3E,$FA,$C0,$9C,$20,$48,$10,$20,$00,$00,$00
+    db $F8,$2C,$FC,$FE,$F8,$BE,$3C,$EC,$58,$78,$20,$30,$00,$00,$00,$00
+    db $00,$00,$00,$00,$04,$00,$82,$78,$F1,$0C,$F9,$06,$0D,$12,$04,$0B
+    db $00,$00,$00,$00,$04,$00,$F2,$70,$F9,$08,$FD,$04,$0D,$00,$04,$00
+    db $04,$0B,$04,$0E,$0E,$0C,$1C,$18,$58,$20,$E0,$00,$40,$80,$80,$00
+    db $04,$00,$00,$00,$00,$00,$00,$00,$60,$40,$C0,$C0,$80,$00,$00,$00
+    db $31,$31,$43,$C3,$1E,$FE,$B3,$EE,$F6,$CD,$75,$0E,$6F,$08,$CD,$2A
+    db $CE,$00,$3C,$80,$81,$61,$FF,$10,$FF,$21,$FF,$F3,$7F,$D5,$FF,$76
+    db $89,$67,$84,$F2,$E8,$D6,$E4,$D3,$4A,$75,$67,$58,$D7,$48,$6F,$F0
+    db $FF,$96,$FE,$0F,$FE,$27,$FF,$2F,$7F,$A5,$7F,$8E,$DF,$34,$FF,$9D
+    db $00,$00,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$FC,$23,$3E,$04,$07,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00
+    db $30,$C0,$84,$78,$E3,$1C,$70,$0F,$3C,$03,$1E,$01,$0F,$00,$07,$00
+    db $F0,$D0,$FC,$78,$FF,$DD,$7F,$EF,$3F,$F3,$9F,$F9,$4F,$7C,$27,$3E
+    db $3C,$03,$1E,$01,$0F,$00,$07,$00,$03,$00,$01,$00,$00,$00,$00,$00
+    db $3F,$F3,$9F,$F9,$4F,$7C,$07,$3E,$23,$3F,$11,$1F,$08,$0F,$00,$07
+    db $08,$F0,$04,$F8,$04,$F8,$02,$FC,$82,$7C,$80,$7E,$C1,$3E,$C1,$3E
+    db $F8,$F0,$FC,$FC,$FC,$F8,$FE,$FE,$FE,$7C,$FE,$FE,$FF,$BE,$FF,$BE
+    db $80,$7E,$C1,$3E,$C1,$3E,$C0,$3F,$C0,$3F,$C0,$3F,$C0,$3F,$C1,$3E
+    db $FE,$FE,$FF,$BE,$FF,$BE,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$BE
+    db $60,$1F,$E1,$1E,$C0,$3E,$C2,$3C,$C0,$3C,$84,$78,$80,$78,$10,$E0
+    db $7F,$DF,$FF,$DE,$FE,$FE,$FE,$BC,$FC,$BC,$FC,$F8,$F8,$78,$F0,$E0
+    db $80,$00,$C8,$30,$33,$0C,$0C,$03,$03,$00,$01,$00,$00,$00,$00,$00
+    db $80,$00,$F8,$B0,$3F,$ED,$8F,$FB,$43,$7E,$11,$1F,$08,$0F,$04,$07
+    db $80,$00,$20,$C0,$10,$E0,$08,$F0,$80,$7C,$C0,$3E,$E0,$1F,$F0,$0F
+    db $80,$00,$E0,$E0,$F0,$E0,$F8,$F0,$FE,$7E,$FE,$3F,$FF,$9F,$FF,$CF
+    db $08,$F0,$04,$F8,$80,$7C,$80,$7E,$C1,$3E,$E0,$1F,$E0,$1F,$70,$0F
+    db $F8,$F8,$FC,$FC,$FC,$7E,$FF,$7F,$FF,$BE,$FF,$DF,$FF,$FF,$7F,$EF
+    db $0E,$01,$06,$01,$07,$00,$03,$00,$03,$00,$01,$00,$01,$00,$01,$00
+    db $8F,$FD,$07,$7F,$47,$7E,$03,$3F,$23,$3F,$21,$3F,$01,$1F,$01,$1F
+    db $0E,$01,$06,$01,$06,$01,$06,$01,$06,$01,$06,$01,$06,$01,$0E,$01
+    db $8F,$FD,$07,$7F,$07,$7F,$07,$7F,$47,$7F,$07,$3D,$07,$3D,$0F,$3D
+    db $0C,$03,$1C,$03,$18,$07,$38,$07,$31,$0E,$60,$1C,$C8,$30,$20,$C0
+    db $0F,$3B,$1F,$3B,$5F,$7F,$3F,$77,$3F,$6E,$FC,$DE,$F8,$B0,$E0,$C0
+    db $20,$C0,$C8,$30,$60,$1C,$31,$0E,$38,$07,$18,$07,$1C,$03,$0C,$03
+    db $E0,$C0,$F8,$B0,$FC,$DE,$3F,$6E,$3F,$77,$5F,$7F,$1F,$3B,$0F,$3B
+    db $18,$07,$18,$07,$1C,$03,$0C,$03,$0C,$03,$0C,$03,$0C,$03,$0C,$03
+    db $1F,$77,$1F,$7F,$1F,$7B,$0F,$7B,$0F,$7B,$8F,$FF,$0F,$FF,$0F,$FF
+    db $01,$00,$03,$00,$03,$00,$03,$00,$03,$00,$07,$00,$06,$01,$0E,$01
+    db $01,$1F,$23,$3F,$03,$3F,$03,$3F,$43,$7E,$47,$7E,$07,$7F,$8F,$FD
+    db $C0,$3F,$C1,$3E,$81,$7E,$82,$7C,$02,$FC,$04,$F8,$08,$F0,$00,$F0
+    db $FF,$FF,$FF,$BE,$FF,$FF,$FE,$7C,$FE,$FE,$FC,$F8,$F8,$F0,$F8,$F8
+    db $03,$00,$07,$00,$0F,$00,$1E,$01,$3C,$03,$78,$07,$F0,$0F,$E1,$1E
+    db $03,$1F,$27,$3E,$4F,$7C,$9F,$F9,$3F,$F3,$7F,$E7,$FF,$CF,$FF,$9F
+    db $00,$00,$00,$00,$01,$00,$03,$00,$0C,$03,$33,$0C,$C8,$30,$80,$00
+    db $04,$07,$08,$0F,$11,$1F,$43,$7E,$8F,$FB,$3F,$ED,$F8,$B0,$80,$00
+    db $08,$F0,$80,$78,$84,$78,$80,$7C,$C2,$3C,$C0,$3E,$C1,$3E,$C0,$3F
+    db $F8,$F0,$F8,$78,$FC,$78,$FC,$FC,$FE,$BC,$FE,$BE,$FF,$BE,$FF,$FF
+    db $C0,$3F,$C0,$3F,$C0,$3F,$C1,$3E,$C1,$3E,$80,$7E,$82,$7C,$82,$7C
+    db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$BE,$FF,$BE,$FE,$FE,$FE,$7C,$FE,$7C
+    db $00,$00,$01,$00,$01,$00,$03,$00,$07,$00,$07,$00,$0E,$01,$1C,$03
+    db $00,$0F,$11,$1F,$01,$1F,$23,$3F,$07,$3F,$47,$7E,$8F,$FD,$1F,$FB
+    db $C0,$3F,$C0,$3E,$82,$7C,$04,$F8,$00,$F0,$00,$E0,$40,$80,$80,$00
+    db $FF,$BF,$FE,$3F,$FE,$7E,$FC,$FC,$F0,$F8,$F0,$F0,$C0,$80,$80,$00
+    db $0F,$00,$1E,$01,$3C,$03,$78,$07,$E1,$1E,$C6,$38,$08,$F0,$60,$80
+    db $4F,$7C,$9F,$F9,$3F,$F3,$7F,$E7,$FF,$DE,$FE,$BA,$F8,$F0,$E0,$A0
+    db $00,$00,$00,$00,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$01,$04,$07,$23,$3E,$00,$FC,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$FC,$23,$3E,$04,$07,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00
+    db $30,$C0,$84,$78,$E3,$1C,$70,$0F,$3C,$03,$1E,$01,$0F,$00,$07,$00
+    db $F0,$D0,$FC,$78,$FF,$DD,$7F,$EF,$3F,$F3,$9F,$F9,$4F,$7C,$27,$3E
+    db $3C,$03,$1E,$01,$0F,$00,$07,$00,$03,$00,$01,$00,$00,$00,$00,$00
+    db $3F,$F3,$9F,$F9,$4F,$7C,$07,$3E,$23,$3F,$11,$1F,$08,$0F,$00,$07
+    db $08,$F0,$04,$F8,$04,$F8,$02,$FC,$82,$7C,$80,$7E,$C1,$3E,$C1,$3E
+    db $F8,$F0,$FC,$FC,$FC,$F8,$FE,$FE,$FE,$7C,$FE,$FE,$FF,$BE,$FF,$BE
+    db $80,$7E,$C1,$3E,$C1,$3E,$C0,$3F,$C0,$3F,$C0,$3F,$C0,$3F,$C1,$3E
+    db $FE,$FE,$FF,$BE,$FF,$BE,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$BE
+    db $60,$1F,$E1,$1E,$C0,$3E,$C2,$3C,$C0,$3C,$84,$78,$80,$78,$10,$E0
+    db $7F,$DF,$FF,$DE,$FE,$FE,$FE,$BC,$FC,$BC,$FC,$F8,$F8,$78,$F0,$E0
+    db $80,$00,$C8,$30,$33,$0C,$0C,$03,$03,$00,$01,$00,$00,$00,$00,$00
+    db $80,$00,$F8,$B0,$3F,$ED,$8F,$FB,$43,$7E,$11,$1F,$08,$0F,$04,$07
+    db $80,$00,$20,$C0,$10,$E0,$08,$F0,$80,$7C,$C0,$3E,$E0,$1F,$F0,$0F
+    db $80,$00,$E0,$E0,$F0,$E0,$F8,$F0,$FE,$7E,$FE,$3F,$FF,$9F,$FF,$CF
+    db $08,$F0,$04,$F8,$80,$7C,$80,$7E,$C1,$3E,$E0,$1F,$E0,$1F,$70,$0F
+    db $F8,$F8,$FC,$FC,$FC,$7E,$FF,$7F,$FF,$BE,$FF,$DF,$FF,$FF,$7F,$EF
+    db $0E,$01,$06,$01,$07,$00,$03,$00,$03,$00,$01,$00,$01,$00,$01,$00
+    db $8F,$FD,$07,$7F,$47,$7E,$03,$3F,$23,$3F,$21,$3F,$01,$1F,$01,$1F
+    db $0E,$01,$06,$01,$06,$01,$06,$01,$06,$01,$06,$01,$06,$01,$0E,$01
+    db $8F,$FD,$07,$7F,$07,$7F,$07,$7F,$47,$7F,$07,$3D,$07,$3D,$0F,$3D
+    db $0C,$03,$1C,$03,$18,$07,$38,$07,$31,$0E,$60,$1C,$C8,$30,$20,$C0
+    db $0F,$3B,$1F,$3B,$5F,$7F,$3F,$77,$3F,$6E,$FC,$DE,$F8,$B0,$E0,$C0
+    db $C0,$00,$B0,$40,$C8,$30,$60,$1C,$62,$1C,$30,$0E,$31,$0E,$31,$0E
+    db $C0,$C0,$F0,$50,$F8,$B0,$7C,$5C,$7E,$7C,$3E,$6E,$3F,$6E,$7F,$7E
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$01,$00,$03,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$01,$01,$03,$03,$03
+    db $70,$0E,$72,$0C,$F0,$0C,$E4,$18,$C0,$38,$C8,$30,$90,$60,$00,$E0
+    db $7E,$FE,$7E,$FC,$FC,$EC,$FC,$D8,$F8,$F8,$F8,$B0,$F0,$60,$E0,$E0
+    db $38,$07,$38,$07,$38,$07,$38,$07,$38,$07,$38,$07,$78,$07,$79,$06
+    db $7F,$77,$7F,$77,$7F,$7F,$3F,$7F,$3F,$7F,$3F,$7F,$7F,$77,$7F,$76
+    db $80,$00,$80,$00,$80,$00,$80,$00,$80,$00,$00,$00,$00,$00,$00,$00
+    db $80,$80,$80,$00,$80,$00,$80,$00,$80,$80,$00,$00,$00,$00,$00,$00
+    db $03,$00,$06,$01,$05,$02,$0A,$04,$1C,$00,$10,$00,$20,$00,$00,$00
+    db $03,$06,$07,$05,$07,$0A,$0E,$0E,$1C,$14,$10,$30,$20,$60,$00,$80
+    db $00,$C0,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$C0,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $40,$00,$40,$20,$20,$10,$38,$00,$10,$08,$1C,$00,$18,$04,$08,$04
+    db $40,$00,$60,$60,$30,$10,$38,$20,$18,$08,$1C,$10,$1C,$14,$0C,$14
+    db $08,$04,$18,$04,$1C,$00,$10,$08,$38,$00,$20,$10,$40,$20,$00,$40
+    db $0C,$14,$1C,$14,$1C,$10,$18,$38,$38,$20,$30,$10,$60,$60,$40,$40
+    db $10,$00,$10,$08,$08,$04,$0E,$00,$04,$02,$07,$00,$06,$01,$02,$01
+    db $10,$00,$18,$18,$0C,$04,$0E,$08,$06,$02,$07,$04,$07,$05,$03,$05
+    db $02,$01,$06,$01,$07,$00,$04,$02,$0E,$00,$08,$04,$10,$08,$00,$10
+    db $03,$05,$07,$05,$07,$04,$06,$0E,$0E,$08,$0C,$04,$18,$18,$10,$10
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$80,$80,$80,$00,$00,$00,$00,$81,$81,$80,$80,$40,$40,$71,$71
+    db $3B,$00,$1E,$01,$0F,$00,$03,$00,$01,$00,$00,$00,$00,$00,$00,$00
+    db $6E,$6E,$37,$37,$1E,$1E,$0F,$0F,$07,$07,$03,$03,$C3,$C3,$E1,$E1
+    db $00,$00,$00,$00,$80,$00,$C0,$00,$A0,$40,$F0,$00,$58,$20,$6C,$10
+    db $C0,$C0,$E0,$E0,$F0,$F0,$F8,$F8,$F8,$F8,$9C,$9C,$FC,$FC,$F6,$F6
+    db $00,$00,$00,$00,$00,$00,$02,$00,$01,$00,$00,$00,$00,$00,$00,$00
+    db $05,$05,$25,$25,$07,$07,$17,$17,$13,$13,$0B,$0B,$0D,$0D,$0F,$0F
+    db $51,$50,$00,$80,$A4,$A4,$02,$42,$10,$10,$84,$3E,$C8,$1C,$CD,$1D
+    db $3F,$FF,$3F,$FF,$1F,$FF,$9F,$FE,$D8,$F7,$C6,$FF,$64,$7F,$65,$7A
+    db $F0,$30,$A0,$60,$20,$E0,$E8,$F8,$3B,$7F,$03,$0B,$03,$03,$01,$01
+    db $70,$70,$BC,$E0,$3E,$E0,$EE,$F8,$7B,$FF,$0F,$FB,$03,$FF,$01,$FF
+    db $F8,$07,$BB,$47,$41,$3F,$38,$07,$1F,$00,$07,$00,$02,$01,$06,$01
+    db $24,$24,$C7,$C7,$FD,$FD,$E6,$E6,$FE,$FE,$3E,$3E,$1F,$1F,$0D,$0D
+    db $EB,$F4,$FB,$F5,$FA,$E9,$FC,$EF,$78,$F6,$61,$F4,$90,$E2,$C0,$19
+    db $EF,$EF,$EF,$EF,$9F,$9F,$DE,$DF,$CD,$CF,$7F,$7F,$F3,$FF,$E9,$F7
+    db $00,$81,$24,$3E,$48,$48,$22,$33,$00,$C2,$A8,$B8,$14,$FC,$28,$2C
+    db $81,$FF,$38,$D7,$40,$3F,$00,$7F,$40,$BF,$38,$DF,$04,$FF,$14,$FF
+    db $63,$E3,$4E,$CE,$09,$4F,$65,$F7,$90,$DC,$20,$F8,$80,$A0,$20,$60
+    db $1C,$FF,$F0,$CE,$08,$FF,$87,$7E,$A0,$7C,$80,$F8,$80,$E0,$60,$C0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$10,$18,$28,$39,$50,$71,$A9,$E9
+    db $00,$00,$00,$00,$01,$01,$03,$03,$1F,$1F,$3F,$37,$76,$6F,$E6,$DF
+    db $72,$7A,$7A,$7E,$0C,$0C,$18,$18,$A0,$F1,$40,$E7,$80,$DE,$80,$9E
+    db $02,$7D,$82,$FD,$F4,$FB,$E8,$F7,$D0,$FF,$20,$FF,$40,$FF,$80,$FF
+    db $1E,$1E,$08,$88,$00,$90,$10,$D0,$80,$C0,$80,$E1,$55,$F7,$23,$7F
+    db $1E,$3F,$18,$AE,$90,$A8,$90,$50,$D0,$C0,$C1,$31,$77,$E7,$6F,$FD
+    db $00,$40,$00,$40,$40,$40,$00,$00,$00,$20,$24,$24,$1C,$1E,$CA,$EE
+    db $40,$80,$40,$40,$40,$40,$00,$40,$38,$20,$FC,$24,$DE,$38,$EF,$96
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $20,$20,$20,$20,$20,$20,$60,$60,$60,$60,$60,$60,$60,$60,$E0,$E0
+    db $00,$00,$0C,$00,$07,$00,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $3D,$3D,$1F,$1F,$0F,$0F,$06,$06,$03,$03,$00,$00,$10,$10,$0C,$0C
+    db $C0,$00,$B0,$40,$D8,$20,$FC,$00,$00,$00,$03,$00,$05,$02,$07,$00
+    db $F3,$F3,$7D,$7D,$AF,$AF,$7F,$7F,$FF,$FF,$7F,$7F,$0E,$0E,$3F,$3F
+    db $32,$0C,$19,$06,$79,$06,$7D,$03,$2E,$11,$96,$09,$F9,$06,$7C,$83
+    db $EF,$EF,$F3,$F3,$FE,$FE,$CB,$CB,$F5,$F5,$EB,$EB,$F6,$F6,$BA,$BA
+    db $00,$00,$00,$00,$80,$00,$44,$9E,$AC,$CD,$5C,$E6,$27,$FB,$21,$FD
+    db $07,$07,$83,$83,$C1,$C1,$FE,$FF,$F3,$FD,$F9,$FE,$BD,$BF,$E7,$E7
+    db $E4,$3C,$AC,$AC,$D0,$D0,$2F,$20,$1F,$4C,$53,$D8,$6F,$F8,$10,$F8
+    db $E4,$DB,$60,$FF,$CF,$FF,$1C,$FC,$38,$FC,$37,$FF,$17,$FF,$97,$6F
+    db $C0,$C0,$00,$C0,$20,$20,$E0,$00,$E0,$84,$DC,$DC,$68,$68,$64,$04
+    db $C0,$B3,$00,$E0,$C0,$E0,$F8,$F8,$FC,$E4,$68,$DC,$94,$FC,$F8,$FC
+    db $06,$00,$08,$00,$30,$02,$70,$01,$A0,$40,$C0,$00,$00,$00,$00,$00
+    db $1F,$1F,$7F,$7F,$FE,$FF,$D9,$DB,$F0,$F1,$70,$70,$C0,$C0,$00,$00
+    db $09,$7D,$00,$FE,$3A,$7E,$74,$FE,$70,$FC,$02,$23,$00,$04,$09,$09
+    db $89,$F7,$12,$FD,$22,$FD,$C4,$BB,$18,$EF,$03,$FF,$04,$3F,$09,$16
+    db $30,$79,$01,$03,$02,$06,$80,$84,$01,$87,$80,$82,$00,$05,$01,$05
+    db $78,$8F,$00,$FF,$01,$FF,$8B,$DF,$87,$DD,$82,$5F,$00,$DF,$04,$9B
+    db $00,$C0,$40,$40,$80,$00,$80,$60,$40,$40,$00,$40,$80,$C0,$C0,$E0
+    db $00,$E0,$80,$C0,$C0,$C0,$A0,$E0,$C0,$60,$00,$C0,$00,$C0,$00,$E0
+    db $D1,$D1,$2D,$3D,$43,$77,$83,$E3,$88,$CE,$10,$1D,$38,$39,$31,$31
+    db $DE,$B7,$3A,$7F,$70,$FF,$E6,$FB,$CE,$FF,$1D,$FF,$39,$3D,$31,$31
+    db $00,$9F,$C0,$CE,$01,$91,$02,$2E,$04,$5D,$08,$19,$01,$01,$00,$00
+    db $C0,$FF,$40,$FF,$91,$EE,$2E,$D1,$5D,$A3,$19,$65,$01,$19,$00,$00
+    db $04,$3F,$00,$50,$20,$20,$40,$60,$60,$60,$30,$60,$0C,$60,$00,$00
+    db $35,$CB,$50,$AF,$20,$D0,$60,$A0,$60,$A0,$70,$D0,$58,$B8,$00,$7C
+    db $A6,$E7,$60,$72,$01,$20,$10,$00,$20,$10,$00,$00,$20,$00,$00,$00
+    db $F6,$6F,$61,$F7,$10,$72,$31,$30,$21,$31,$20,$01,$00,$00,$00,$20
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $04,$04,$08,$08,$48,$48,$18,$18,$58,$58,$50,$50,$70,$70,$F0,$F0
+    db $00,$00,$00,$00,$08,$00,$00,$00,$04,$00,$04,$00,$04,$00,$04,$00
+    db $0C,$0C,$1C,$1C,$1E,$1E,$3E,$3E,$3E,$3E,$3E,$3E,$9F,$9F,$5B,$5B
+    db $0C,$00,$0D,$00,$07,$00,$0B,$00,$02,$01,$07,$00,$01,$00,$03,$00
+    db $F7,$F7,$7B,$7B,$7E,$7E,$3E,$3E,$3F,$3F,$1E,$1E,$1F,$1F,$0F,$0F
+    db $02,$00,$02,$00,$02,$00,$06,$00,$06,$00,$0E,$00,$06,$00,$06,$00
+    db $0F,$0F,$0F,$0F,$0F,$0F,$1F,$1F,$9D,$9D,$1D,$1D,$5D,$5D,$5F,$5F
+    db $68,$10,$50,$38,$14,$3C,$20,$2C,$06,$A6,$01,$11,$CA,$AA,$C0,$90
+    db $CC,$CC,$FC,$FC,$D0,$DC,$60,$FC,$80,$FE,$CF,$7D,$C7,$FF,$E7,$FF
+    db $3F,$00,$7B,$04,$CF,$00,$41,$80,$80,$00,$00,$00,$00,$00,$00,$00
+    db $FF,$FF,$F5,$F5,$BE,$BE,$FF,$FF,$FF,$FF,$87,$87,$83,$83,$06,$06
+    db $01,$03,$02,$0F,$10,$36,$80,$90,$1C,$1C,$52,$1A,$09,$0D,$CC,$CF
+    db $00,$03,$08,$0F,$10,$3F,$70,$FF,$FC,$EF,$E2,$FF,$F1,$FF,$31,$FF
+    db $9C,$FF,$0C,$8E,$00,$00,$20,$3C,$40,$40,$40,$C0,$80,$80,$00,$08
+    db $71,$FF,$8E,$FF,$00,$FF,$38,$C7,$40,$BF,$40,$BF,$80,$7F,$08,$F5
+    db $B4,$F4,$C4,$C4,$50,$C0,$32,$82,$B1,$81,$EC,$CE,$F0,$F2,$40,$42
+    db $88,$7C,$B8,$7C,$BC,$FC,$FC,$FE,$DF,$DE,$FE,$FF,$F2,$FC,$C2,$72
+    db $00,$00,$10,$00,$00,$00,$00,$00,$10,$00,$00,$00,$20,$00,$00,$00
+    db $3C,$3C,$3C,$3C,$38,$38,$78,$78,$78,$78,$70,$70,$F0,$F0,$F0,$F0
+    db $A0,$00,$E0,$00,$70,$00,$58,$20,$FC,$00,$34,$08,$6E,$00,$76,$00
+    db $70,$70,$D9,$D9,$D8,$D8,$EE,$EE,$C7,$C7,$FB,$FB,$FF,$FF,$DD,$DD
+    db $0C,$00,$0C,$00,$4C,$00,$2C,$00,$18,$04,$1A,$04,$1A,$04,$1A,$04
+    db $BE,$BE,$F6,$F6,$F2,$F2,$7B,$7B,$7F,$7F,$BF,$BF,$FF,$FF,$F3,$F3
+    db $00,$00,$00,$00,$03,$00,$1E,$01,$07,$00,$00,$00,$00,$00,$00,$00
+    db $C3,$C3,$E3,$E3,$7F,$7F,$3D,$3D,$1F,$1F,$07,$07,$07,$07,$00,$00
+    db $00,$00,$00,$00,$00,$00,$01,$00,$02,$01,$07,$00,$00,$00,$00,$00
+    db $80,$80,$71,$71,$3B,$3B,$1B,$1B,$0F,$0F,$0D,$0D,$07,$07,$00,$00
+    db $02,$02,$00,$00,$00,$00,$03,$03,$1F,$1F,$3C,$7F,$20,$E0,$00,$0C
+    db $01,$03,$07,$07,$0F,$0F,$1C,$1F,$20,$3F,$1F,$63,$E0,$DF,$00,$FF
+    db $01,$01,$01,$05,$00,$0D,$30,$39,$21,$31,$41,$61,$61,$71,$20,$38
+    db $01,$E6,$05,$CA,$09,$F7,$31,$CF,$21,$5B,$61,$B3,$71,$B3,$31,$4A
+    db $04,$E6,$06,$C7,$42,$43,$41,$43,$01,$A1,$00,$41,$80,$80,$00,$00
+    db $26,$CB,$47,$AB,$43,$84,$41,$A7,$21,$E2,$40,$E3,$80,$41,$00,$81
+    db $01,$00,$80,$00,$60,$80,$B0,$40,$F9,$00,$01,$00,$06,$00,$0B,$04
+    db $C7,$C7,$EF,$EF,$FF,$FF,$5F,$5F,$FF,$FF,$FF,$FF,$FF,$FF,$3D,$3D
+    db $60,$80,$B0,$40,$48,$30,$64,$18,$E6,$18,$F5,$0E,$BA,$47,$59,$27
+    db $F0,$F0,$D8,$D8,$BC,$BC,$CE,$CE,$FB,$FB,$2F,$2F,$D7,$D7,$AF,$AF
+    db $00,$00,$10,$78,$B0,$34,$70,$98,$9E,$ED,$86,$F4,$EB,$F4,$FB,$F5
+    db $03,$03,$F9,$FF,$CC,$F7,$E6,$FB,$F6,$FF,$9F,$9F,$EF,$EF,$EF,$EF
+    db $50,$F0,$80,$B0,$30,$30,$08,$88,$51,$50,$00,$80,$A4,$A4,$02,$42
+    db $40,$70,$80,$F0,$00,$F0,$78,$E8,$3F,$FF,$3F,$FF,$1F,$FF,$9F,$FE
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $20,$20,$20,$20,$20,$20,$60,$60,$60,$60,$60,$60,$60,$60,$E0,$E0
+    db $08,$00,$00,$00,$04,$00,$04,$00,$04,$00,$04,$00,$06,$00,$06,$00
+    db $1E,$1E,$3E,$3E,$3E,$3E,$3E,$3E,$9F,$9F,$5B,$5B,$7B,$7B,$3D,$3D
+    db $0C,$00,$0D,$00,$07,$00,$0B,$00,$02,$01,$07,$00,$01,$00,$03,$00
+    db $F7,$F7,$7B,$7B,$7E,$7E,$3E,$3E,$3F,$3F,$1E,$1E,$1F,$1F,$0F,$0F
+    db $02,$00,$02,$00,$02,$00,$06,$00,$06,$00,$0E,$00,$06,$00,$06,$00
+    db $0F,$0F,$0F,$0F,$0F,$0F,$1F,$1F,$9D,$9D,$1D,$1D,$5D,$5D,$5F,$5F
+    db $C0,$00,$80,$40,$C0,$20,$E0,$00,$60,$00,$30,$00,$08,$10,$1C,$00
+    db $B0,$B0,$F0,$F0,$F8,$F8,$D8,$D8,$FC,$FC,$FE,$FE,$FE,$FE,$E7,$E7
+    db $01,$00,$01,$00,$09,$00,$05,$00,$03,$00,$03,$00,$03,$00,$03,$00
+    db $97,$97,$1E,$1E,$5E,$5E,$4F,$4F,$2F,$2F,$37,$37,$3F,$3F,$1E,$1E
+    db $00,$00,$00,$00,$00,$00,$00,$00,$03,$00,$32,$01,$1F,$00,$0F,$00
+    db $04,$04,$00,$00,$03,$03,$C7,$C7,$F7,$F7,$7D,$7D,$3E,$3E,$19,$19
+    db $F0,$30,$A0,$60,$20,$E0,$E8,$F8,$3B,$7F,$03,$0B,$03,$03,$01,$01
+    db $70,$70,$BC,$E0,$3E,$E0,$EE,$F8,$7B,$FF,$0F,$FB,$03,$FF,$01,$FF
+    db $C0,$C0,$00,$C0,$20,$20,$E0,$00,$E0,$84,$DC,$DC,$68,$68,$64,$04
+    db $C0,$B3,$00,$E0,$C0,$E0,$F8,$F8,$FC,$E4,$68,$DC,$94,$FC,$F8,$FC
+    db $3A,$7E,$74,$FE,$70,$FC,$02,$23,$00,$04,$09,$09,$02,$02,$01,$01
+    db $22,$FD,$C4,$BB,$18,$EF,$03,$FF,$04,$3F,$09,$16,$02,$01,$00,$03
+    db $63,$E3,$4E,$CE,$09,$4F,$65,$F7,$90,$DC,$20,$F8,$80,$A0,$20,$60
+    db $1C,$FF,$F0,$CE,$08,$FF,$87,$7E,$A0,$7C,$80,$F8,$80,$E0,$60,$C0
+    db $0F,$00,$1E,$01,$73,$00,$D0,$20,$E0,$00,$00,$00,$00,$00,$00,$00
+    db $FF,$FF,$FD,$FD,$EF,$EF,$BF,$BF,$FF,$FF,$E3,$E3,$E1,$E1,$03,$03
+    db $E4,$1B,$F0,$0F,$F8,$07,$3B,$47,$41,$3F,$38,$07,$1F,$00,$07,$00
+    db $DA,$DA,$6B,$6B,$A4,$A4,$C7,$C7,$FD,$FD,$E6,$E6,$FE,$FE,$BE,$BE
+    db $FA,$E9,$FC,$EF,$78,$F6,$61,$F4,$90,$E2,$C0,$19,$09,$7D,$00,$FE
+    db $9F,$9F,$DE,$DF,$CD,$CF,$7F,$7F,$F3,$FF,$E9,$F7,$89,$F7,$12,$FD
+    db $10,$10,$84,$3E,$C8,$1C,$CD,$1D,$E4,$3C,$AC,$AC,$D0,$D0,$2F,$20
+    db $D8,$F7,$C6,$FF,$64,$7F,$65,$7A,$E4,$DB,$60,$FF,$CF,$FF,$1C,$FC
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $04,$04,$08,$08,$48,$48,$18,$18,$58,$58,$50,$50,$70,$70,$F0,$F0
+    db $00,$00,$10,$00,$00,$00,$00,$00,$10,$00,$00,$00,$20,$00,$00,$00
+    db $3C,$3C,$3C,$3C,$38,$38,$78,$78,$78,$78,$70,$70,$F0,$F0,$F0,$F0
+    db $40,$00,$C0,$00,$E0,$00,$B0,$40,$F8,$00,$68,$10,$DC,$00,$EC,$00
+    db $E0,$E0,$B2,$B2,$B9,$B9,$DC,$DC,$8E,$8E,$F7,$F7,$FF,$FF,$BB,$BB
+    db $6E,$00,$76,$00,$3C,$02,$1E,$01,$0F,$00,$03,$00,$01,$00,$00,$00
+    db $FF,$FF,$DD,$DD,$6F,$6F,$37,$37,$3E,$3E,$1F,$1F,$0F,$0F,$07,$07
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$80,$80,$80,$00,$00,$00,$00,$81,$81,$80,$80,$40,$40,$71,$71
+    db $0C,$00,$4C,$00,$2C,$00,$18,$04,$1A,$04,$1A,$04,$1A,$04,$14,$0E
+    db $F6,$F6,$F2,$F2,$7B,$7B,$7F,$7F,$BF,$BF,$FF,$FF,$F3,$F3,$7F,$7F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$0F,$00,$03,$00
+    db $1F,$1F,$03,$03,$80,$80,$63,$63,$73,$73,$3F,$3F,$1E,$1E,$0F,$0F
+    db $0A,$07,$1B,$04,$18,$01,$20,$03,$C0,$09,$C1,$07,$81,$03,$00,$00
+    db $7F,$7F,$37,$37,$7E,$7F,$FC,$FF,$F8,$FF,$67,$6E,$C0,$C7,$C0,$C3
+    db $00,$00,$00,$00,$00,$00,$01,$00,$02,$01,$07,$00,$00,$00,$00,$00
+    db $C0,$C0,$71,$71,$3B,$3B,$1B,$1B,$0F,$0F,$0D,$0D,$07,$07,$00,$00
+    db $1F,$4C,$53,$D8,$6F,$F8,$10,$F8,$03,$0F,$22,$F6,$40,$42,$13,$9F
+    db $38,$FC,$37,$FF,$17,$FF,$97,$6F,$08,$FF,$C7,$BE,$00,$FF,$04,$FB
+    db $00,$C2,$A8,$B8,$14,$FC,$28,$2C,$30,$78,$00,$01,$01,$03,$00,$02
+    db $40,$BF,$38,$DF,$04,$FF,$14,$FF,$78,$8F,$00,$FF,$00,$7F,$05,$8F
+    db $00,$01,$01,$0B,$10,$33,$80,$90,$1C,$1C,$52,$1A,$09,$0D,$CC,$CF
+    db $00,$01,$08,$0B,$10,$3F,$70,$FF,$FC,$EE,$E2,$FF,$F1,$FF,$31,$FF
+    db $00,$8C,$0A,$1A,$14,$30,$04,$23,$0A,$3A,$00,$12,$04,$2E,$0E,$2F
+    db $80,$FF,$04,$FE,$0E,$FE,$5D,$FF,$3E,$EB,$10,$FE,$00,$FE,$20,$DF
+    db $CC,$CF,$39,$FF,$18,$1C,$00,$00,$40,$78,$80,$80,$80,$80,$00,$00
+    db $31,$FF,$E3,$FE,$1C,$FF,$00,$FF,$70,$8F,$80,$7E,$80,$7E,$00,$FC
+    db $10,$B8,$38,$BC,$B4,$F4,$C4,$C4,$50,$C0,$32,$82,$B1,$81,$EC,$CE
+    db $00,$F8,$80,$7C,$88,$7C,$B8,$7C,$BC,$FC,$FC,$FE,$DF,$DE,$FE,$FF
+    db $00,$00,$00,$00,$10,$18,$28,$39,$50,$71,$A9,$E9,$D1,$D1,$2D,$3D
+    db $01,$01,$03,$03,$1F,$1F,$3F,$37,$76,$6F,$E6,$DF,$DE,$B7,$3A,$7F
+    db $0F,$8F,$04,$C4,$80,$C8,$88,$E8,$40,$E0,$40,$70,$2A,$7B,$11,$3F
+    db $8F,$9F,$8C,$57,$C8,$D4,$C8,$28,$68,$E0,$60,$98,$3B,$F3,$37,$7E
+    db $80,$9E,$00,$9F,$C0,$CE,$01,$91,$02,$2E,$04,$5D,$08,$19,$01,$01
+    db $80,$FF,$C0,$FF,$40,$FF,$91,$EE,$2E,$D1,$5D,$A3,$19,$65,$01,$19
+    db $04,$3F,$00,$50,$20,$20,$40,$60,$60,$60,$30,$60,$0C,$60,$00,$00
+    db $35,$CB,$50,$AF,$20,$D0,$60,$A0,$60,$A0,$70,$D0,$58,$B8,$00,$7C
+    db $02,$17,$20,$66,$00,$20,$38,$38,$A4,$34,$12,$1A,$98,$9E,$72,$FE
+    db $10,$17,$20,$7F,$E0,$FF,$F8,$DD,$C4,$FE,$E2,$FF,$62,$FF,$C6,$FD
+    db $02,$02,$00,$00,$00,$00,$03,$03,$1F,$1F,$3C,$7F,$20,$E0,$00,$0C
+    db $01,$03,$07,$07,$0F,$0F,$1C,$1F,$20,$3F,$1F,$63,$E0,$DF,$00,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$02,$00,$06,$18,$1C,$10,$18,$20,$30
+    db $00,$E3,$00,$C3,$00,$C3,$02,$85,$04,$9B,$18,$27,$10,$2D,$30,$59
+    db $01,$31,$72,$7A,$7A,$7E,$0C,$0C,$18,$18,$A0,$F1,$40,$E7,$80,$DE
+    db $01,$FE,$02,$7D,$82,$FD,$F4,$FB,$E8,$F7,$D0,$FF,$20,$FF,$40,$FF
+    db $01,$41,$02,$C3,$03,$83,$81,$81,$80,$81,$00,$40,$00,$80,$00,$00
+    db $41,$A2,$43,$85,$83,$45,$81,$02,$80,$43,$40,$C1,$80,$C1,$00,$80
+    db $00,$20,$00,$20,$20,$20,$00,$00,$00,$10,$12,$92,$8E,$8F,$E5,$F7
+    db $20,$C0,$20,$20,$20,$20,$00,$20,$1C,$10,$FE,$92,$EF,$9C,$F7,$CB
+    db $D1,$D1,$2D,$3D,$43,$77,$83,$E3,$88,$CE,$10,$1D,$38,$39,$31,$31
+    db $DE,$B7,$3A,$7F,$70,$FF,$E6,$FB,$CE,$FF,$1D,$FF,$39,$3D,$31,$31
+    db $A6,$E7,$60,$72,$01,$20,$10,$00,$20,$10,$00,$00,$20,$00,$00,$00
+    db $F6,$6F,$61,$F7,$10,$72,$31,$30,$21,$31,$20,$01,$00,$00,$00,$20
+    db $EC,$00,$78,$04,$3C,$02,$1E,$00,$07,$00,$02,$01,$01,$00,$01,$00
+    db $BB,$BB,$DF,$DF,$6F,$6F,$3D,$3D,$1F,$1F,$0F,$0F,$0E,$0E,$87,$87
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$C0,$00,$60,$80
+    db $00,$00,$00,$00,$80,$80,$C0,$C0,$E0,$E0,$E0,$E0,$70,$70,$F0,$F0
+    db $00,$00,$00,$00,$04,$00,$02,$00,$01,$00,$01,$00,$01,$00,$01,$00
+    db $4B,$4B,$0F,$0F,$2F,$2F,$27,$27,$17,$17,$1B,$1B,$1F,$1F,$0F,$0F
+    db $C0,$00,$C0,$00,$C0,$00,$C0,$00,$80,$40,$A0,$40,$A0,$40,$A0,$40
+    db $E0,$E0,$60,$60,$20,$20,$B0,$B0,$F0,$F0,$F0,$F0,$F0,$F0,$30,$30
+    db $3F,$00,$7B,$04,$CE,$01,$41,$80,$80,$00,$00,$00,$00,$00,$00,$00
+    db $FF,$FF,$F4,$F4,$BF,$BF,$FF,$FF,$FF,$FF,$87,$87,$8E,$8E,$06,$06
+    db $C2,$3F,$E3,$1F,$EF,$1F,$07,$FF,$E3,$1F,$7D,$03,$1D,$03,$0A,$07
+    db $AE,$AE,$93,$93,$1F,$1F,$F6,$F6,$9B,$9B,$FB,$FB,$F9,$F9,$7F,$7F
+    db $E8,$A4,$F2,$BC,$E3,$D8,$87,$D0,$43,$88,$02,$66,$27,$F7,$00,$F8
+    db $7F,$7F,$7B,$7F,$35,$3D,$FD,$FD,$CF,$FF,$A5,$DF,$27,$DF,$48,$F7
+    db $0B,$0B,$00,$C1,$10,$78,$20,$70,$B4,$F4,$93,$B3,$30,$33,$C0,$C0
+    db $7F,$FB,$21,$DF,$98,$FF,$90,$FF,$94,$6B,$93,$EE,$00,$FF,$3F,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$10,$18,$28,$39,$50,$71,$A9,$E9
+    db $00,$00,$00,$00,$01,$01,$03,$03,$1F,$1F,$3F,$37,$76,$6F,$E6,$DF
+    db $72,$7A,$7A,$7E,$0C,$0C,$18,$18,$A0,$F1,$40,$E7,$80,$DE,$80,$9E
+    db $02,$7D,$82,$FD,$F4,$FB,$E8,$F7,$D0,$FF,$20,$FF,$40,$FF,$80,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $20,$20,$20,$20,$20,$20,$60,$60,$60,$60,$60,$60,$60,$60,$E0,$E0
+    db $08,$00,$00,$00,$04,$00,$04,$00,$04,$00,$04,$00,$06,$00,$06,$00
+    db $1E,$1E,$3E,$3E,$3E,$3E,$3E,$3E,$9F,$9F,$5B,$5B,$7B,$7B,$3D,$3D
+    db $00,$00,$40,$00,$C0,$00,$E0,$00,$B0,$40,$F8,$00,$68,$10,$DC,$00
+    db $C0,$C0,$E0,$E0,$B2,$B2,$B9,$B9,$DC,$DC,$8E,$8E,$F7,$F7,$FF,$FF
+    db $02,$00,$02,$00,$02,$00,$06,$00,$06,$00,$0E,$00,$06,$00,$06,$00
+    db $0F,$0F,$0F,$0F,$0F,$0F,$1F,$1F,$9D,$9D,$1D,$1D,$5D,$5D,$5F,$5F
+    db $00,$00,$00,$00,$03,$00,$32,$01,$1F,$00,$0F,$00,$00,$00,$00,$00
+    db $03,$03,$C7,$C7,$F7,$F7,$7D,$7D,$3E,$3E,$19,$19,$0F,$0F,$01,$01
+    db $01,$00,$80,$00,$60,$80,$B1,$40,$F9,$00,$00,$00,$06,$00,$0B,$04
+    db $CF,$CF,$F7,$F7,$FF,$FF,$5F,$5F,$FF,$FF,$FF,$FF,$FF,$FF,$FD,$FD
+    db $B0,$40,$C8,$30,$64,$18,$E6,$18,$F5,$0E,$BA,$47,$59,$27,$64,$1B
+    db $D8,$D8,$BC,$BC,$CE,$CE,$FB,$FB,$2F,$2F,$D7,$D7,$AF,$AF,$DA,$DA
+    db $01,$00,$10,$78,$B0,$34,$70,$98,$9E,$ED,$86,$F4,$EB,$F4,$FB,$F5
+    db $07,$07,$FB,$FF,$CD,$F7,$E6,$FB,$F6,$FF,$9F,$9F,$EF,$EF,$EF,$EF
+    db $40,$E0,$50,$F0,$80,$B0,$30,$30,$08,$08,$11,$90,$A0,$A0,$04,$44
+    db $F0,$F0,$40,$70,$80,$F0,$00,$F0,$78,$E8,$3F,$FF,$1F,$FF,$9F,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$02,$01,$07,$00,$00,$00
+    db $00,$00,$80,$80,$71,$71,$3B,$3B,$1B,$1B,$0F,$0F,$0D,$0D,$07,$07
+    db $1B,$04,$18,$01,$20,$03,$C0,$09,$C1,$07,$81,$03,$00,$00,$00,$00
+    db $37,$37,$7E,$7F,$FC,$FF,$F8,$FF,$67,$6E,$C0,$C7,$C0,$C3,$00,$00
+    db $E8,$F9,$D0,$FB,$C1,$F3,$01,$83,$08,$0F,$00,$10,$24,$27,$09,$09
+    db $88,$F7,$10,$EF,$60,$BF,$00,$FF,$0E,$FD,$10,$FF,$27,$5A,$08,$07
+    db $BF,$80,$7F,$32,$4F,$63,$BD,$E1,$41,$E0,$0C,$3C,$89,$D9,$01,$09
+    db $73,$F3,$E3,$F3,$DD,$FF,$5E,$FF,$5F,$BF,$23,$FF,$1E,$F9,$01,$FF
+    db $D1,$D1,$2D,$3D,$43,$77,$83,$E3,$88,$CE,$10,$1D,$38,$39,$31,$31
+    db $DE,$B7,$3A,$7F,$70,$FF,$E6,$FB,$CE,$FF,$1D,$FF,$39,$3D,$31,$31
+    db $00,$9F,$C0,$CE,$01,$91,$02,$2E,$04,$5D,$08,$19,$01,$01,$00,$00
+    db $C0,$FF,$40,$FF,$91,$EE,$2E,$D1,$5D,$A3,$19,$65,$01,$19,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $04,$04,$08,$08,$48,$48,$18,$18,$58,$58,$50,$50,$70,$70,$F0,$F0
+    db $00,$00,$10,$00,$00,$00,$00,$00,$10,$00,$00,$00,$20,$00,$00,$00
+    db $3C,$3C,$3C,$3C,$38,$38,$78,$78,$78,$78,$70,$70,$F0,$F0,$F0,$F0
+    db $0E,$00,$17,$00,$05,$02,$0F,$00,$03,$00,$06,$00,$07,$00,$03,$00
+    db $FD,$FD,$7D,$7D,$7E,$7E,$3C,$3C,$3F,$3F,$1F,$1F,$0D,$0D,$06,$06
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$80,$80,$80,$00,$00,$00,$00,$81,$81,$80,$80,$40,$40,$71,$71
+    db $00,$00,$00,$00,$02,$00,$01,$00,$0F,$00,$03,$00,$00,$00,$00,$00
+    db $83,$83,$63,$63,$73,$73,$3F,$3F,$1E,$1E,$0F,$0F,$03,$03,$03,$03
+    db $F0,$30,$A0,$60,$20,$E0,$E8,$F8,$3B,$7F,$03,$0B,$03,$03,$01,$01
+    db $70,$70,$BC,$E0,$3E,$E0,$EE,$F8,$7B,$FF,$0F,$FB,$03,$FF,$01,$FF
+    db $63,$E3,$4E,$CE,$09,$4F,$65,$F7,$90,$DC,$20,$F8,$80,$A0,$20,$60
+    db $1C,$FF,$F0,$CE,$08,$FF,$87,$7E,$A0,$7C,$80,$F8,$80,$E0,$60,$D0
+    db $00,$09,$11,$33,$80,$93,$1C,$1C,$52,$1A,$09,$0D,$CC,$CF,$39,$FF
+    db $08,$09,$10,$3B,$70,$FF,$FC,$EF,$E2,$FF,$F1,$FF,$31,$FF,$E3,$FE
+    db $08,$98,$14,$30,$04,$23,$0A,$3A,$00,$12,$04,$2E,$0E,$2F,$2D,$3D
+    db $84,$FE,$0E,$FE,$5D,$FF,$3E,$EB,$10,$FE,$00,$FE,$20,$DF,$22,$DF
+    db $02,$0E,$00,$00,$01,$01,$01,$01,$00,$00,$00,$00,$42,$63,$A1,$E7
+    db $0E,$0D,$00,$0F,$00,$01,$02,$03,$07,$07,$0F,$0F,$7F,$7F,$FC,$DF
+    db $C4,$C4,$50,$C0,$32,$82,$B1,$81,$EC,$CE,$F0,$F2,$40,$42,$02,$82
+    db $B8,$7C,$BC,$FC,$FC,$FE,$DF,$DE,$FE,$FF,$F2,$FC,$C2,$72,$82,$42
+    db $00,$C8,$88,$C8,$80,$E0,$40,$E0,$40,$70,$2A,$7B,$11,$3F,$02,$1F
+    db $88,$54,$C8,$C8,$C8,$20,$60,$E0,$60,$98,$3B,$F3,$37,$7E,$1A,$65
+    db $CA,$EE,$A6,$E7,$60,$72,$01,$20,$10,$00,$20,$10,$00,$00,$20,$00
+    db $EF,$96,$F6,$6F,$61,$F7,$10,$72,$31,$30,$21,$31,$20,$01,$00,$00
+    db $C0,$C0,$00,$C0,$20,$20,$E0,$00,$E0,$84,$DC,$DC,$68,$68,$64,$04
+    db $C0,$B3,$00,$E0,$C0,$E0,$F8,$F8,$FC,$E4,$68,$DC,$94,$FC,$F8,$FC
+    db $22,$33,$00,$C2,$A8,$B8,$14,$FC,$28,$2C,$30,$79,$01,$03,$00,$02
+    db $00,$7F,$40,$BF,$38,$DF,$04,$FF,$14,$FF,$78,$8F,$00,$FF,$05,$FF
+    db $04,$04,$00,$00,$00,$00,$07,$07,$3E,$3F,$78,$FE,$40,$C0,$00,$18
+    db $03,$07,$0F,$0F,$1F,$1F,$38,$3F,$41,$7F,$3E,$C7,$C0,$BF,$00,$FF
+    db $98,$9E,$72,$FE,$30,$38,$00,$00,$80,$F0,$00,$00,$00,$00,$00,$00
+    db $62,$FF,$C6,$FD,$38,$FF,$00,$FE,$E0,$1E,$00,$FC,$00,$FC,$00,$F8
+    db $06,$16,$02,$16,$01,$24,$C5,$E4,$87,$C6,$07,$87,$82,$C2,$80,$E4
+    db $15,$0B,$05,$3F,$27,$DF,$C6,$3E,$87,$6F,$87,$CF,$C6,$CB,$C4,$2A
+    db $01,$41,$01,$C1,$02,$83,$83,$83,$81,$81,$00,$41,$00,$80,$00,$00
+    db $41,$A2,$41,$82,$83,$45,$83,$05,$81,$42,$40,$C3,$80,$C1,$00,$81
+    db $00,$00,$00,$00,$00,$10,$12,$92,$8E,$8F,$E5,$F7,$53,$F3,$30,$39
+    db $00,$20,$00,$00,$1C,$10,$FE,$92,$EF,$9C,$F7,$CB,$FB,$B7,$30,$FB
+    db $04,$3F,$00,$50,$20,$20,$40,$60,$60,$60,$30,$60,$0C,$60,$00,$00
+    db $35,$CB,$50,$AF,$20,$D0,$60,$A0,$60,$A0,$70,$D0,$58,$B8,$00,$7C
+    db $00,$00,$00,$00,$06,$05,$1F,$1B,$3F,$3F,$0F,$2C,$3B,$0B,$2D,$6D
+    db $00,$00,$00,$00,$03,$07,$0F,$1F,$0E,$3F,$3F,$3F,$3D,$3F,$7B,$7F
+    db $00,$00,$00,$00,$C8,$F8,$98,$18,$C8,$D8,$E4,$24,$70,$54,$F2,$D6
+    db $00,$00,$80,$80,$B0,$F8,$E0,$F8,$F8,$F8,$FC,$FC,$BC,$FC,$AC,$FE
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$E0,$F8,$8E,$BF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$38,$F8,$7F,$FF
+    db $C0,$E0,$80,$FE,$07,$FB,$FE,$FA,$2F,$2F,$7F,$7F,$3F,$3F,$FF,$FF
+    db $20,$E0,$FE,$FE,$FC,$FF,$07,$FF,$D0,$FF,$80,$FF,$C0,$FF,$78,$FF
+    db $7B,$FD,$F7,$F7,$FC,$FF,$9F,$E7,$FE,$18,$E0,$80,$F4,$00,$9F,$DF
+    db $FE,$FF,$F8,$FF,$C7,$FF,$78,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$E0,$FF
+    db $00,$00,$00,$00,$C0,$80,$80,$80,$80,$80,$C0,$C0,$E0,$E0,$F0,$F0
+    db $00,$00,$00,$00,$40,$C0,$00,$80,$00,$80,$00,$C0,$00,$E0,$00,$F0
+
+org $9ECB00
+    db $EC,$00,$78,$04,$3C,$02,$1E,$00,$07,$00,$02,$01,$01,$00,$01,$00
+    db $BB,$BB,$DF,$DF,$6F,$6F,$3D,$3D,$1F,$1F,$0F,$0F,$0E,$0E,$87,$87
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$C0,$00,$60,$80
+    db $00,$00,$00,$00,$80,$80,$C0,$C0,$E0,$E0,$E0,$E0,$70,$70,$F0,$F0
+    db $10,$78,$B0,$34,$70,$98,$9E,$ED,$86,$F4,$EB,$F4,$FB,$F5,$FA,$E9
+    db $F9,$FD,$CC,$F7,$E6,$FB,$F6,$FF,$9F,$9F,$EF,$EF,$EF,$EF,$9F,$9F
+    db $28,$78,$40,$58,$30,$30,$08,$08,$11,$90,$A0,$A0,$04,$44,$02,$02
+    db $A0,$B8,$C0,$F8,$00,$F0,$78,$E8,$3F,$FF,$1F,$FF,$9F,$FF,$DF,$FE
+    db $3F,$00,$7B,$04,$CE,$01,$41,$80,$80,$00,$00,$00,$00,$00,$00,$00
+    db $FF,$FF,$F4,$F4,$BF,$BF,$FF,$FF,$FF,$FF,$87,$87,$8E,$8E,$06,$06
+    db $C2,$3F,$E3,$1F,$EF,$1F,$07,$FF,$E3,$1F,$7D,$03,$1D,$03,$0A,$07
+    db $AE,$AE,$93,$93,$1F,$1F,$F6,$F6,$9B,$9B,$FB,$FB,$F9,$F9,$7F,$7F
+    db $00,$01,$01,$0B,$10,$33,$80,$90,$1C,$1C,$52,$1A,$09,$0D,$CC,$CF
+    db $00,$01,$08,$0B,$10,$3F,$70,$FF,$FC,$EE,$E2,$FF,$F1,$FF,$31,$FF
+    db $A8,$B8,$14,$FC,$28,$2C,$30,$78,$00,$01,$01,$03,$00,$02,$00,$03
+    db $38,$DF,$04,$FF,$14,$FF,$78,$8F,$00,$FF,$00,$7F,$05,$8F,$03,$8E
+    db $00,$00,$00,$00,$00,$00,$00,$00,$10,$18,$28,$39,$50,$71,$A9,$E9
+    db $00,$00,$00,$00,$01,$01,$03,$03,$1F,$1F,$3F,$37,$76,$6F,$E6,$DF
+    db $72,$7A,$7A,$7E,$0C,$0C,$18,$18,$A0,$F1,$40,$E7,$80,$DE,$80,$9E
+    db $02,$7D,$82,$FD,$F4,$FB,$E8,$F7,$D0,$FF,$20,$FF,$40,$FF,$80,$FF
+    db $1E,$1E,$08,$88,$00,$90,$10,$D0,$80,$C0,$80,$E1,$55,$F7,$23,$7F
+    db $1E,$3F,$18,$AE,$90,$A8,$90,$50,$D0,$C0,$C1,$31,$77,$E7,$6F,$FD
+    db $00,$40,$00,$40,$40,$40,$00,$00,$00,$20,$24,$24,$1C,$1E,$CA,$EE
+    db $40,$80,$40,$40,$40,$40,$00,$40,$38,$20,$FC,$24,$DE,$38,$EF,$96
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $20,$20,$20,$20,$20,$20,$60,$60,$60,$60,$60,$60,$60,$60,$E0,$E0
+    db $00,$00,$08,$00,$00,$00,$04,$00,$04,$00,$04,$00,$04,$00,$06,$00
+    db $1C,$1C,$1E,$1E,$3E,$3E,$3E,$3E,$3E,$3E,$9F,$9F,$5B,$5B,$7B,$7B
+    db $00,$00,$40,$00,$C0,$00,$E0,$00,$B0,$40,$F8,$00,$68,$10,$DC,$00
+    db $C0,$C0,$E0,$E0,$B2,$B2,$B9,$B9,$DC,$DC,$8E,$8E,$F7,$F7,$FF,$FF
+    db $01,$00,$80,$00,$60,$80,$B1,$40,$F9,$00,$00,$00,$06,$00,$0B,$04
+    db $CF,$CF,$F7,$F7,$FF,$FF,$5F,$5F,$FF,$FF,$FF,$FF,$FF,$FF,$FD,$FD
+    db $B0,$40,$C8,$30,$64,$18,$E6,$18,$F5,$0E,$BA,$47,$59,$27,$64,$1B
+    db $D8,$D8,$BC,$BC,$CE,$CE,$FB,$FB,$2F,$2F,$D7,$D7,$AF,$AF,$DA,$DA
+    db $FC,$EF,$78,$F6,$61,$F4,$90,$E2,$C0,$19,$09,$7D,$00,$FE,$3A,$7E
+    db $DE,$DF,$CD,$CF,$7F,$7F,$F3,$FF,$E9,$F7,$89,$F7,$12,$FD,$22,$FD
+    db $80,$30,$C4,$1E,$C8,$1C,$ED,$3D,$AC,$AC,$D0,$D0,$2F,$20,$1F,$4C
+    db $C8,$F7,$66,$7F,$64,$7F,$E5,$DA,$60,$FF,$CF,$FF,$1C,$FC,$38,$FC
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$02,$01,$07,$00,$00,$00
+    db $00,$00,$80,$80,$71,$71,$3B,$3B,$1B,$1B,$0F,$0F,$0D,$0D,$07,$07
+    db $1B,$04,$18,$01,$20,$03,$C0,$09,$C1,$07,$81,$03,$00,$00,$00,$00
+    db $37,$37,$7E,$7F,$FC,$FF,$F8,$FF,$67,$6E,$C0,$C7,$C0,$C3,$00,$00
+    db $39,$FF,$18,$1C,$00,$00,$40,$78,$80,$80,$80,$80,$00,$00,$00,$10
+    db $E3,$FE,$1C,$FF,$00,$FF,$70,$8F,$80,$7E,$80,$7E,$00,$FC,$10,$E8
+    db $00,$01,$00,$02,$00,$02,$02,$03,$03,$0B,$01,$1B,$60,$72,$42,$62
+    db $01,$8F,$00,$8F,$02,$0D,$02,$0D,$0A,$15,$12,$6F,$63,$9F,$43,$B7
+    db $D1,$D1,$2D,$3D,$43,$77,$83,$E3,$88,$CE,$10,$1D,$38,$39,$31,$31
+    db $DE,$B7,$3A,$7F,$70,$FF,$E6,$FB,$CE,$FF,$1D,$FF,$39,$3D,$31,$31
+    db $00,$9F,$C0,$CE,$01,$91,$02,$2E,$04,$5D,$08,$19,$01,$01,$00,$00
+    db $C0,$FF,$40,$FF,$91,$EE,$2E,$D1,$5D,$A3,$19,$65,$01,$19,$00,$00
+    db $04,$3F,$00,$50,$20,$20,$40,$60,$60,$60,$30,$60,$0C,$60,$00,$00
+    db $35,$CB,$50,$AF,$20,$D0,$60,$A0,$60,$A0,$70,$D0,$58,$B8,$00,$7C
+    db $A6,$E7,$60,$72,$01,$20,$10,$00,$20,$10,$00,$00,$20,$00,$00,$00
+    db $F6,$6F,$61,$F7,$10,$72,$31,$30,$21,$31,$20,$01,$00,$00,$00,$20
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $04,$04,$08,$08,$48,$48,$18,$18,$58,$58,$50,$50,$70,$70,$F0,$F0
+    db $00,$00,$10,$00,$00,$00,$00,$00,$10,$00,$00,$00,$20,$00,$00,$00
+    db $3C,$3C,$3C,$3C,$38,$38,$78,$78,$78,$78,$70,$70,$F0,$F0,$F0,$F0
+    db $1A,$00,$0E,$00,$17,$00,$05,$02,$0F,$00,$03,$00,$06,$00,$07,$00
+    db $F7,$F7,$FD,$FD,$7D,$7D,$7E,$7E,$3C,$3C,$3F,$3F,$1F,$1F,$0D,$0D
+    db $02,$00,$02,$00,$02,$00,$06,$00,$06,$00,$0E,$00,$06,$00,$06,$00
+    db $0F,$0F,$0F,$0F,$0F,$0F,$1F,$1F,$9D,$9D,$1D,$1D,$5D,$5D,$5F,$5F
+    db $01,$00,$01,$00,$01,$00,$09,$00,$05,$00,$03,$00,$03,$00,$03,$00
+    db $17,$17,$97,$97,$1E,$1E,$5E,$5E,$4F,$4F,$2F,$2F,$37,$37,$3F,$3F
+    db $00,$00,$00,$00,$01,$00,$19,$00,$0F,$00,$07,$00,$00,$00,$00,$00
+    db $81,$81,$E3,$E3,$7B,$7B,$3E,$3E,$1F,$1F,$0C,$0C,$07,$07,$00,$00
+    db $F0,$30,$A0,$60,$20,$E0,$E8,$F8,$3B,$7F,$03,$0B,$03,$03,$01,$01
+    db $70,$70,$BC,$E0,$3E,$E0,$EE,$F8,$7B,$FF,$0F,$FB,$03,$FF,$01,$FF
+    db $D1,$FB,$C1,$F3,$08,$8F,$00,$10,$24,$27,$09,$09,$04,$06,$00,$18
+    db $10,$EF,$60,$BF,$0E,$FD,$10,$FF,$27,$5A,$08,$07,$00,$0F,$08,$17
+    db $4E,$CE,$09,$4F,$65,$F7,$90,$DC,$20,$F8,$80,$A0,$20,$60,$00,$C0
+    db $F0,$CE,$08,$FF,$87,$7E,$A0,$7C,$80,$F8,$80,$E0,$60,$C0,$00,$F0
+    db $0A,$1A,$14,$30,$04,$23,$0A,$3A,$00,$12,$04,$2E,$0E,$2F,$2D,$3D
+    db $04,$FE,$0E,$FE,$5D,$FF,$3E,$EB,$10,$FE,$00,$FE,$20,$DF,$22,$DF
+    db $01,$E1,$01,$C1,$40,$40,$40,$40,$00,$A0,$00,$40,$80,$80,$00,$00
+    db $21,$C2,$41,$A2,$40,$81,$40,$A1,$20,$E0,$40,$E0,$80,$40,$00,$80
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$80,$80,$80,$00,$00,$00,$00,$81,$81,$80,$80,$40,$40,$71,$71
+    db $0C,$00,$4C,$00,$2C,$00,$18,$04,$1A,$04,$1A,$04,$1A,$04,$14,$0E
+    db $F6,$F6,$F2,$F2,$7B,$7B,$7F,$7F,$BF,$BF,$FF,$FF,$F3,$F3,$7F,$7F
+    db $00,$00,$00,$00,$02,$00,$01,$00,$0F,$00,$03,$00,$00,$00,$00,$00
+    db $83,$83,$63,$63,$73,$73,$3F,$3F,$1E,$1E,$0F,$0F,$03,$03,$03,$03
+    db $C0,$C0,$20,$20,$E0,$00,$E0,$84,$DC,$DC,$68,$68,$64,$04,$18,$18
+    db $C0,$B3,$C0,$E0,$F8,$F8,$FC,$E4,$68,$DC,$94,$FC,$F8,$FC,$E0,$F8
+    db $4F,$63,$BD,$E1,$41,$E0,$0C,$3C,$89,$D9,$01,$09,$4C,$7E,$12,$5B
+    db $DD,$FF,$5E,$FF,$5F,$BF,$23,$FF,$1E,$F9,$01,$FF,$10,$EF,$14,$EF
+    db $02,$02,$00,$00,$00,$00,$03,$03,$1F,$1F,$3C,$7F,$20,$E0,$00,$0C
+    db $01,$03,$07,$07,$0F,$0F,$1C,$1F,$20,$3F,$1F,$63,$E0,$DF,$00,$FF
+    db $B4,$F4,$C4,$C4,$50,$C0,$32,$82,$B1,$81,$EC,$CE,$F0,$F2,$40,$42
+    db $88,$7C,$B8,$7C,$BC,$FC,$FC,$FE,$DF,$DE,$FE,$FF,$F2,$FC,$C2,$72
+    db $07,$86,$87,$C7,$82,$E2,$40,$E4,$44,$74,$20,$70,$20,$38,$15,$3D
+    db $87,$CF,$C7,$CF,$C6,$2B,$64,$EA,$64,$94,$34,$F0,$30,$4C,$1D,$79
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00
+    db $09,$09,$01,$01,$05,$05,$04,$04,$02,$02,$03,$03,$83,$83,$C1,$C1
+    db $18,$00,$18,$00,$98,$00,$58,$00,$30,$08,$34,$08,$34,$08,$34,$08
+    db $7C,$7C,$EC,$EC,$E4,$E4,$F6,$F6,$FE,$FE,$7E,$7E,$FE,$FE,$E6,$E6
+    db $00,$00,$01,$00,$19,$00,$0F,$00,$07,$00,$00,$00,$00,$00,$00,$00
+    db $E3,$E3,$7B,$7B,$3E,$3E,$1F,$1F,$0C,$0C,$07,$07,$00,$00,$20,$20
+    db $01,$00,$80,$00,$60,$80,$B1,$40,$F9,$00,$00,$00,$06,$00,$0B,$04
+    db $CF,$CF,$F7,$F7,$FF,$FF,$5F,$5F,$FF,$FF,$FF,$FF,$FF,$FF,$FD,$FD
+    db $11,$90,$A0,$A0,$04,$44,$02,$02,$80,$30,$C4,$1E,$C8,$1C,$ED,$3D
+    db $3F,$FF,$1F,$FF,$9F,$FF,$DF,$FE,$C8,$F7,$66,$7F,$64,$7F,$E5,$DA
+    db $F0,$30,$A0,$60,$20,$E0,$E8,$F8,$3B,$7F,$03,$0B,$03,$03,$01,$01
+    db $70,$70,$BC,$E0,$3E,$E0,$EE,$F8,$7B,$FF,$0F,$FB,$03,$FF,$01,$FF
+    db $BB,$47,$41,$3F,$38,$07,$1F,$00,$07,$00,$02,$01,$06,$01,$06,$00
+    db $C7,$C7,$FD,$FD,$E6,$E6,$FE,$FE,$BE,$BE,$9F,$9F,$0D,$0D,$1F,$1F
+    db $FB,$F5,$FA,$E9,$FC,$EF,$78,$F6,$61,$F4,$90,$E2,$C0,$19,$09,$7D
+    db $EF,$EF,$9F,$9F,$DE,$DF,$CD,$CF,$7F,$7F,$F3,$FF,$E9,$F7,$89,$F7
+    db $00,$81,$24,$3E,$48,$48,$22,$33,$00,$C2,$A8,$B8,$14,$FC,$28,$2C
+    db $81,$FF,$38,$D7,$40,$3F,$00,$7F,$40,$BF,$38,$DF,$04,$FF,$14,$FF
+    db $63,$E3,$4E,$CE,$09,$4F,$65,$F7,$90,$DC,$20,$F8,$80,$A0,$20,$60
+    db $1C,$FF,$F0,$CE,$08,$FF,$87,$7E,$A0,$7C,$80,$F8,$80,$E0,$60,$C0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$10,$18,$28,$39,$50,$71,$A9,$E9
+    db $00,$00,$00,$00,$01,$01,$03,$03,$1F,$1F,$3F,$37,$76,$6F,$E6,$DF
+    db $72,$7A,$7A,$7E,$0C,$0C,$18,$18,$A0,$F1,$40,$E7,$80,$DE,$80,$9E
+    db $02,$7D,$82,$FD,$F4,$FB,$E8,$F7,$D0,$FF,$20,$FF,$40,$FF,$80,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $20,$20,$20,$20,$20,$20,$60,$60,$60,$60,$60,$60,$60,$60,$E0,$E0
+    db $08,$00,$00,$00,$04,$00,$04,$00,$04,$00,$04,$00,$06,$00,$06,$00
+    db $1E,$1E,$3E,$3E,$3E,$3E,$3E,$3E,$9F,$9F,$5B,$5B,$7B,$7B,$3D,$3D
+    db $18,$00,$1A,$00,$0E,$00,$17,$00,$05,$02,$0F,$00,$03,$00,$06,$00
+    db $EE,$EE,$F7,$F7,$FD,$FD,$7D,$7D,$7E,$7E,$3C,$3C,$3F,$3F,$1F,$1F
+    db $C0,$00,$A2,$CF,$56,$E6,$2E,$F3,$93,$7D,$10,$FE,$1D,$FE,$7F,$FE
+    db $60,$60,$FF,$FF,$F9,$FE,$FC,$FF,$5E,$5F,$73,$73,$9D,$9D,$FD,$FD
+    db $28,$1C,$0A,$1E,$10,$96,$06,$06,$C1,$A1,$C2,$92,$74,$94,$60,$A8
+    db $FE,$FE,$68,$EE,$B0,$FE,$C0,$7E,$CF,$FD,$E7,$FF,$E3,$FF,$F3,$FF
+    db $00,$00,$00,$00,$00,$00,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $18,$18,$1C,$1C,$0F,$0F,$07,$07,$03,$03,$00,$00,$00,$00,$00,$00
+    db $0F,$00,$9E,$01,$73,$00,$D0,$20,$E0,$00,$00,$00,$00,$00,$00,$00
+    db $FF,$FF,$FD,$FD,$EF,$EF,$BF,$BF,$FF,$FF,$E1,$E1,$E3,$E3,$01,$01
+    db $A4,$AC,$CC,$CC,$30,$30,$2F,$60,$1F,$CC,$53,$D8,$6F,$F8,$10,$F8
+    db $64,$FB,$C0,$FF,$0F,$FF,$1C,$FC,$38,$FC,$37,$FF,$17,$FF,$97,$6F
+    db $C0,$C0,$00,$C0,$20,$20,$E0,$00,$E0,$84,$DC,$DC,$68,$68,$64,$04
+    db $C0,$B3,$00,$E0,$C0,$E0,$F8,$F8,$FC,$E4,$68,$DC,$94,$FC,$F8,$FC
+    db $08,$00,$30,$02,$70,$01,$A0,$40,$C0,$00,$00,$00,$00,$00,$00,$00
+    db $7F,$7F,$FE,$FF,$D9,$DB,$F0,$F1,$70,$70,$C0,$C0,$00,$00,$00,$00
+    db $00,$FE,$3A,$7E,$74,$FE,$70,$FC,$00,$20,$02,$03,$00,$04,$09,$09
+    db $12,$FD,$22,$FD,$C4,$BB,$18,$EF,$00,$FF,$03,$3F,$04,$3F,$09,$16
+    db $30,$78,$00,$00,$00,$01,$01,$03,$00,$02,$00,$03,$00,$01,$00,$02
+    db $78,$8F,$00,$FF,$00,$7F,$00,$8F,$05,$8F,$03,$8E,$01,$8F,$00,$0F
+    db $00,$00,$00,$E0,$A0,$A0,$40,$00,$40,$30,$A0,$A0,$00,$20,$40,$E0
+    db $00,$E0,$00,$F0,$40,$E0,$E0,$E0,$D0,$F0,$E0,$B0,$00,$E0,$00,$E0
+    db $D1,$D1,$2D,$3D,$43,$77,$83,$E3,$88,$CE,$10,$1D,$38,$39,$31,$31
+    db $DE,$B7,$3A,$7F,$70,$FF,$E6,$FB,$CE,$FF,$1D,$FF,$39,$3D,$31,$31
+    db $00,$9F,$C0,$CE,$01,$91,$02,$2E,$04,$5D,$08,$19,$01,$01,$00,$00
+    db $C0,$FF,$40,$FF,$91,$EE,$2E,$D1,$5D,$A3,$19,$65,$01,$19,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $04,$04,$08,$08,$48,$48,$18,$18,$58,$58,$50,$50,$70,$70,$F0,$F0
+    db $00,$00,$00,$00,$10,$00,$00,$00,$00,$00,$10,$00,$00,$00,$20,$00
+    db $3C,$3C,$3C,$3C,$3C,$3C,$38,$38,$78,$78,$78,$78,$70,$70,$F0,$F0
+    db $80,$00,$80,$00,$D0,$00,$60,$80,$F0,$00,$D0,$20,$BA,$00,$DA,$00
+    db $C0,$C0,$7D,$7D,$78,$78,$BE,$BE,$1F,$1F,$EF,$EF,$FF,$FF,$75,$75
+    db $00,$00,$02,$00,$02,$00,$02,$00,$06,$00,$06,$00,$0E,$00,$06,$00
+    db $0F,$0F,$0F,$0F,$0F,$0F,$0F,$0F,$1F,$1F,$9D,$9D,$1D,$1D,$5D,$5D
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $81,$81,$80,$80,$00,$00,$00,$00,$81,$81,$80,$80,$40,$40,$71,$71
+    db $64,$18,$E6,$18,$F5,$0E,$BA,$47,$59,$27,$64,$1B,$F0,$0F,$F8,$07
+    db $CE,$CE,$FB,$FB,$2F,$2F,$D7,$D7,$AF,$AF,$DA,$DA,$EB,$EB,$24,$24
+    db $00,$01,$01,$0B,$10,$33,$80,$90,$1C,$1C,$52,$1A,$09,$0D,$CC,$CF
+    db $00,$01,$08,$0B,$10,$3F,$70,$FF,$FC,$EE,$E2,$FF,$F1,$FF,$31,$FF
+    db $CC,$CF,$39,$FF,$18,$1C,$00,$00,$40,$78,$80,$80,$80,$80,$00,$00
+    db $31,$FF,$E3,$FE,$1C,$FF,$00,$FF,$70,$8F,$80,$7E,$80,$7E,$00,$FC
+    db $10,$B8,$38,$BC,$B4,$F4,$C4,$C4,$50,$C0,$32,$82,$B1,$81,$EC,$CE
+    db $00,$F8,$80,$7C,$88,$7C,$B8,$7C,$BC,$FC,$FC,$FE,$DF,$DE,$FE,$FF
+    db $C0,$E0,$00,$20,$00,$20,$20,$20,$00,$10,$12,$92,$8E,$8F,$E5,$F7
+    db $E0,$F0,$20,$C0,$20,$20,$20,$20,$1C,$30,$FE,$92,$EF,$9C,$F7,$CB
+    db $04,$3F,$00,$50,$20,$20,$40,$60,$60,$60,$30,$60,$0C,$60,$00,$00
+    db $35,$CB,$50,$AF,$20,$D0,$60,$A0,$60,$A0,$70,$D0,$58,$B8,$00,$7C
+    db $37,$00,$3B,$00,$1E,$01,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $FF,$FF,$6E,$6E,$37,$37,$07,$07,$03,$03,$41,$41,$01,$01,$30,$30
+    db $00,$00,$C0,$00,$E0,$00,$50,$20,$38,$00,$2C,$10,$36,$08,$19,$06
+    db $F0,$F0,$B8,$B8,$FC,$FC,$FC,$FC,$CE,$CE,$FE,$FE,$FB,$FB,$F7,$F7
+    db $00,$00,$00,$00,$00,$00,$01,$00,$02,$01,$07,$00,$00,$00,$00,$00
+    db $80,$80,$71,$71,$3B,$3B,$1B,$1B,$0F,$0F,$0D,$0D,$07,$07,$00,$00
+    db $02,$02,$00,$00,$00,$00,$03,$03,$1F,$1F,$3C,$7F,$20,$E0,$00,$0C
+    db $01,$03,$07,$07,$0F,$0F,$1C,$1F,$20,$3F,$1F,$63,$E0,$DF,$00,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$06,$18,$1E,$10,$18,$20,$30,$30,$38
+    db $00,$C3,$00,$C3,$00,$87,$06,$99,$18,$27,$10,$2F,$30,$59,$38,$59
+    db $01,$41,$02,$C3,$03,$83,$81,$81,$80,$81,$00,$40,$00,$80,$00,$00
+    db $41,$A2,$43,$85,$83,$45,$81,$02,$80,$43,$40,$C1,$80,$C1,$00,$80
+    db $0F,$CF,$84,$C4,$80,$E8,$48,$E8,$40,$70,$2A,$7B,$11,$3F,$02,$1F
+    db $8F,$5F,$CC,$D7,$C8,$34,$68,$E8,$68,$90,$3B,$F3,$37,$7E,$1A,$65
+    db $A6,$E7,$60,$72,$01,$20,$10,$00,$20,$10,$00,$00,$20,$00,$00,$00
+    db $F6,$6F,$61,$F7,$10,$72,$31,$30,$21,$31,$20,$01,$00,$00,$00,$20
+    db $00,$00,$00,$00,$04,$00,$02,$00,$01,$00,$01,$00,$01,$00,$01,$00
+    db $4B,$4B,$0F,$0F,$2F,$2F,$27,$27,$17,$17,$1B,$1B,$1F,$1F,$0F,$0F
+    db $C0,$00,$C0,$00,$C0,$00,$C0,$00,$80,$40,$A0,$40,$A0,$40,$A0,$40
+    db $E0,$E0,$60,$60,$20,$20,$B0,$B0,$F0,$F0,$F0,$F0,$F0,$F0,$30,$30
+    db $01,$00,$80,$00,$60,$80,$B0,$40,$F9,$00,$01,$00,$06,$00,$0B,$04
+    db $C7,$C7,$EF,$EF,$FF,$FF,$5F,$5F,$FF,$FF,$FF,$FF,$FF,$FF,$3D,$3D
+    db $60,$80,$B0,$40,$48,$30,$64,$18,$E6,$18,$F5,$0E,$BA,$47,$59,$27
+    db $F0,$F0,$D8,$D8,$BC,$BC,$CE,$CE,$FB,$FB,$2F,$2F,$D7,$D7,$AF,$AF
+    db $FB,$F5,$FA,$E9,$FC,$EF,$78,$F6,$61,$F4,$90,$E2,$C0,$19,$09,$7D
+    db $EF,$EF,$9F,$9F,$DE,$DF,$CD,$CF,$7F,$7F,$F3,$FF,$E9,$F7,$89,$F7
+    db $02,$42,$10,$10,$84,$3E,$C8,$1C,$CD,$1D,$E4,$3C,$AC,$AC,$D0,$D0
+    db $9F,$FE,$D8,$F7,$C6,$FF,$64,$7F,$65,$7A,$E4,$DB,$60,$FF,$CF,$FF
+    db $0A,$CB,$0C,$1E,$00,$00,$80,$80,$40,$40,$00,$C0,$40,$C0,$00,$00
+    db $05,$FF,$1E,$E3,$00,$BF,$80,$DF,$40,$E3,$41,$E3,$C0,$A3,$00,$E3
+    db $08,$18,$00,$00,$00,$38,$28,$68,$50,$C0,$10,$8C,$28,$E8,$00,$48
+    db $18,$F0,$00,$F8,$00,$FC,$10,$F8,$38,$F8,$74,$FC,$F8,$AC,$40,$F8
+    db $00,$00,$00,$00,$00,$00,$00,$00,$10,$18,$28,$39,$50,$71,$A9,$E9
+    db $00,$00,$00,$00,$01,$01,$03,$03,$1F,$1F,$3F,$37,$76,$6F,$E6,$DF
+    db $72,$7A,$7A,$7E,$0C,$0C,$18,$18,$A0,$F1,$40,$E7,$80,$DE,$80,$9E
+    db $02,$7D,$82,$FD,$F4,$FB,$E8,$F7,$D0,$FF,$20,$FF,$40,$FF,$80,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $20,$20,$20,$20,$20,$20,$60,$60,$60,$60,$60,$60,$60,$60,$E0,$E0
+    db $08,$00,$00,$00,$04,$00,$04,$00,$04,$00,$04,$00,$06,$00,$06,$00
+    db $1E,$1E,$3E,$3E,$3E,$3E,$3E,$3E,$9F,$9F,$5B,$5B,$7B,$7B,$3D,$3D
+    db $04,$00,$04,$00,$06,$00,$06,$00,$03,$00,$05,$00,$01,$00,$03,$00
+    db $9F,$9F,$5B,$5B,$7B,$7B,$3D,$3D,$3F,$3F,$1F,$1F,$1F,$1F,$0F,$0F
+    db $00,$00,$02,$00,$02,$00,$02,$00,$06,$00,$06,$00,$0E,$00,$06,$00
+    db $0F,$0F,$0F,$0F,$0F,$0F,$0F,$0F,$1F,$1F,$9D,$9D,$1D,$1D,$5D,$5D
+    db $A0,$00,$00,$80,$C0,$20,$E0,$00,$60,$00,$30,$00,$08,$10,$1C,$00
+    db $70,$70,$F0,$F0,$F8,$F8,$D8,$D8,$FC,$FC,$FE,$FE,$FE,$FE,$E7,$E7
+    db $01,$00,$00,$00,$10,$78,$B0,$34,$70,$98,$9E,$ED,$86,$F4,$EB,$F4
+    db $07,$07,$03,$03,$F9,$FF,$CC,$F7,$E6,$FB,$F6,$FF,$9F,$9F,$EF,$EF
+    db $40,$E0,$50,$F0,$80,$B0,$30,$30,$08,$88,$51,$50,$00,$80,$A4,$A4
+    db $F0,$F0,$40,$70,$80,$F0,$00,$F0,$78,$E8,$3F,$FF,$3F,$FF,$1F,$FF
+    db $0F,$00,$1E,$01,$73,$00,$D0,$20,$E0,$00,$00,$00,$00,$00,$00,$00
+    db $FF,$FF,$FD,$FD,$EF,$EF,$BF,$BF,$FF,$FF,$E3,$E3,$E1,$E1,$03,$03
+    db $E4,$1B,$F0,$0F,$F8,$07,$3B,$47,$41,$3F,$38,$07,$1F,$00,$07,$00
+    db $DA,$DA,$6B,$6B,$A4,$A4,$C7,$C7,$FD,$FD,$E6,$E6,$FE,$FE,$BE,$BE
+    db $00,$FE,$3A,$7E,$74,$FE,$70,$FC,$02,$23,$00,$04,$09,$09,$02,$02
+    db $12,$FD,$22,$FD,$C4,$BB,$18,$EF,$03,$FF,$04,$3F,$09,$16,$02,$01
+    db $2F,$20,$1F,$4C,$53,$D8,$6F,$F8,$10,$F8,$03,$0F,$22,$F6,$40,$42
+    db $1C,$FC,$38,$FC,$37,$FF,$17,$FF,$97,$6F,$08,$FF,$C7,$BE,$00,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$06,$18,$1E,$10,$18,$20,$30,$30,$38
+    db $00,$C3,$00,$C3,$00,$87,$06,$99,$18,$27,$10,$2F,$30,$59,$38,$59
+    db $10,$B8,$38,$BC,$B4,$F4,$C4,$C4,$50,$C0,$32,$82,$B1,$81,$EC,$CE
+    db $00,$F8,$80,$7C,$88,$7C,$B8,$7C,$BC,$FC,$FC,$FE,$DF,$DE,$FE,$FF
+    db $D1,$D1,$2D,$3D,$43,$77,$83,$E3,$88,$CE,$10,$1D,$38,$39,$31,$31
+    db $DE,$B7,$3A,$7F,$70,$FF,$E6,$FB,$CE,$FF,$1D,$FF,$39,$3D,$31,$31
+    db $00,$9F,$C0,$CE,$01,$91,$02,$2E,$04,$5D,$08,$19,$01,$01,$00,$00
+    db $C0,$FF,$40,$FF,$91,$EE,$2E,$D1,$5D,$A3,$19,$65,$01,$19,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $04,$04,$08,$08,$48,$48,$18,$18,$58,$58,$50,$50,$70,$70,$F0,$F0
+    db $00,$00,$10,$00,$00,$00,$00,$00,$10,$00,$00,$00,$20,$00,$00,$00
+    db $3C,$3C,$3C,$3C,$38,$38,$78,$78,$78,$78,$70,$70,$F0,$F0,$F0,$F0
+    db $00,$00,$80,$00,$80,$00,$C0,$00,$60,$80,$F0,$00,$D0,$20,$B8,$00
+    db $80,$80,$C0,$C0,$64,$64,$79,$79,$B8,$B8,$1E,$1E,$EF,$EF,$FF,$FF
+    db $0D,$02,$1B,$00,$1D,$00,$0F,$00,$03,$00,$01,$00,$00,$00,$00,$00
+    db $FE,$FE,$7F,$7F,$37,$37,$1B,$1B,$06,$06,$07,$07,$03,$03,$21,$21
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$80,$80,$80,$00,$00,$00,$00,$81,$81,$80,$80,$40,$40,$71,$71
+    db $00,$00,$00,$00,$00,$00,$00,$00,$03,$00,$32,$01,$1F,$00,$0F,$00
+    db $04,$04,$00,$00,$03,$03,$C7,$C7,$F7,$F7,$7D,$7D,$3E,$3E,$19,$19
+    db $F0,$30,$A0,$60,$20,$E0,$E8,$F8,$3B,$7F,$03,$0B,$03,$03,$01,$01
+    db $70,$70,$BC,$E0,$3E,$E0,$EE,$F8,$7B,$FF,$0F,$FB,$03,$FF,$01,$FF
+    db $C0,$C0,$00,$C0,$20,$20,$E0,$00,$E0,$84,$DC,$DC,$68,$68,$64,$04
+    db $C0,$B3,$00,$E0,$C0,$E0,$F8,$F8,$FC,$E4,$68,$DC,$94,$FC,$F8,$FC
+    db $0C,$00,$63,$E3,$4E,$CE,$09,$4F,$65,$F7,$90,$DC,$20,$F8,$80,$A0
+    db $FF,$FF,$1C,$FF,$F0,$CE,$08,$FF,$87,$7E,$A0,$7C,$80,$F8,$80,$E0
+    db $00,$01,$01,$0B,$10,$33,$80,$90,$1C,$1C,$52,$1A,$09,$0D,$CC,$CF
+    db $00,$01,$08,$0B,$10,$3F,$70,$FF,$FC,$EE,$E2,$FF,$F1,$FF,$31,$FF
+    db $9C,$FF,$0C,$8E,$00,$00,$20,$3C,$40,$40,$40,$C0,$80,$80,$00,$08
+    db $71,$FF,$8E,$FF,$00,$FF,$38,$C7,$40,$BF,$40,$BF,$80,$7E,$08,$F4
+    db $0E,$8C,$0F,$CF,$84,$C4,$80,$E8,$48,$E8,$40,$70,$2A,$7B,$11,$3F
+    db $8F,$9F,$8F,$5F,$CC,$D7,$C8,$34,$68,$E8,$68,$90,$3B,$F3,$37,$7E
+    db $04,$3F,$00,$50,$20,$20,$40,$60,$60,$60,$30,$60,$0C,$60,$00,$00
+    db $35,$CB,$50,$AF,$20,$D0,$60,$A0,$60,$A0,$70,$D0,$58,$B8,$00,$7C
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$0F,$00,$03,$00
+    db $1F,$1F,$03,$03,$80,$80,$63,$63,$73,$73,$3F,$3F,$1E,$1E,$0F,$0F
+    db $05,$03,$0D,$02,$0C,$00,$10,$01,$60,$04,$E0,$03,$40,$81,$80,$00
+    db $3F,$3F,$1B,$1B,$3F,$3F,$FE,$FF,$FC,$FF,$B3,$B7,$E0,$E3,$E0,$E1
+    db $00,$00,$00,$00,$00,$00,$01,$00,$02,$01,$07,$00,$00,$00,$00,$00
+    db $C0,$C0,$71,$71,$3B,$3B,$1B,$1B,$0F,$0F,$0D,$0D,$07,$07,$00,$00
+    db $22,$33,$00,$C2,$A8,$B8,$14,$FC,$28,$2C,$30,$78,$00,$00,$00,$01
+    db $00,$7F,$40,$BF,$38,$DF,$04,$FF,$14,$FF,$78,$8F,$00,$FF,$00,$7F
+    db $02,$02,$00,$00,$00,$00,$03,$03,$1F,$1F,$3C,$7F,$20,$E0,$00,$0C
+    db $01,$03,$07,$07,$0F,$0F,$1C,$1F,$20,$3F,$1F,$63,$E0,$DF,$00,$FF
+    db $01,$41,$02,$C3,$03,$83,$81,$81,$80,$81,$00,$40,$00,$80,$00,$00
+    db $41,$A2,$43,$85,$83,$45,$81,$02,$80,$43,$40,$C1,$80,$C1,$00,$80
+    db $00,$20,$00,$20,$20,$20,$00,$10,$12,$92,$8E,$8F,$E5,$F7,$53,$F3
+    db $20,$C0,$20,$20,$20,$20,$1C,$30,$FE,$92,$EF,$9C,$F7,$CB,$FB,$B7
+    db $A6,$E7,$60,$72,$01,$20,$10,$00,$20,$10,$00,$00,$20,$00,$00,$00
+    db $F6,$6F,$61,$F7,$10,$72,$31,$30,$21,$31,$20,$01,$00,$00,$00,$20
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$1F,$0C,$73,$30,$CF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$13,$0C,$48,$30
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$1F,$17,$F8,$00,$FF,$20,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$08,$07,$3F,$00,$40,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$F0,$90,$7E,$02,$FF,$00,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$60,$80,$FC,$00,$0F,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$80,$E0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $D0,$AC,$90,$6C,$10,$AC,$04,$3E,$14,$3E,$04,$1F,$0E,$1D,$0E,$17
+    db $08,$10,$08,$10,$08,$10,$18,$00,$08,$00,$08,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$03,$01,$0E,$0B,$34,$0B,$74,$6F,$90,$7E,$8A
+    db $00,$00,$00,$00,$00,$00,$00,$03,$00,$07,$00,$37,$00,$77,$80,$71
+    db $00,$39,$00,$1B,$01,$FE,$E4,$0B,$C3,$04,$C3,$05,$8F,$03,$1C,$01
+    db $10,$00,$00,$00,$00,$01,$08,$F0,$04,$F8,$04,$F8,$00,$F0,$01,$E6
+    db $5E,$B7,$1B,$EF,$A3,$5D,$8C,$7B,$BC,$5B,$E1,$DF,$70,$EF,$B8,$77
+    db $20,$00,$04,$00,$40,$80,$70,$00,$00,$00,$00,$00,$80,$00,$42,$00
+    db $C4,$BA,$14,$EA,$E0,$DC,$40,$BC,$20,$FC,$00,$F8,$00,$F8,$10,$EF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$C0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$01,$01,$02,$03,$04,$06,$09,$05,$1A,$0C,$33,$28,$56,$78,$86
+    db $00,$00,$00,$01,$00,$03,$01,$06,$0A,$04,$02,$0C,$14,$08,$04,$18
+    db $06,$0F,$06,$8F,$86,$CF,$0E,$D7,$8E,$73,$1E,$E1,$0E,$F1,$2C,$D2
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $34,$CF,$08,$FF,$A4,$FE,$C0,$BC,$80,$F0,$00,$80,$00,$00,$00,$00
+    db $48,$30,$04,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $0C,$FD,$03,$F8,$06,$BB,$0C,$1E,$02,$0D,$03,$04,$01,$03,$00,$01
+    db $01,$02,$08,$04,$00,$00,$00,$00,$04,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$39,$81,$63,$01,$C3,$80,$61,$E0,$7F,$18,$FF,$00,$1F,$00,$00
+    db $20,$C0,$40,$80,$80,$00,$00,$00,$00,$00,$07,$00,$00,$00,$00,$00
+    db $F0,$D8,$98,$EC,$90,$6C,$20,$D8,$10,$EC,$78,$96,$60,$FE,$00,$7D
+    db $00,$00,$00,$00,$08,$00,$10,$00,$E0,$00,$14,$00,$0C,$00,$20,$00
+    db $02,$0F,$00,$03,$00,$00,$00,$00,$00,$30,$10,$68,$68,$94,$9C,$6A
+    db $01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$30,$10,$60,$68,$80
+    db $20,$F0,$10,$F8,$08,$FC,$08,$7C,$14,$3E,$00,$1E,$0A,$1F,$02,$0F
+    db $C0,$00,$E0,$00,$70,$00,$30,$00,$08,$00,$0C,$00,$04,$00,$04,$00
+    db $07,$0C,$05,$0B,$05,$0B,$02,$05,$01,$07,$00,$03,$00,$01,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $3B,$C4,$16,$E8,$36,$D0,$E9,$D8,$06,$F8,$C2,$B9,$38,$F7,$4C,$BB
+    db $C0,$36,$E0,$0F,$C0,$0F,$10,$06,$08,$01,$00,$06,$00,$00,$30,$00
+    db $F8,$01,$F0,$43,$F0,$47,$20,$6F,$10,$FF,$09,$F7,$45,$BA,$C3,$78
+    db $01,$0E,$03,$3C,$07,$38,$4F,$90,$2F,$00,$16,$00,$0A,$00,$00,$04
+    db $D0,$AF,$60,$DF,$68,$B7,$C6,$BB,$80,$7F,$83,$3C,$07,$78,$8F,$73
+    db $29,$00,$92,$00,$81,$00,$20,$00,$40,$00,$00,$40,$00,$80,$00,$80
+    db $0B,$F5,$04,$8F,$03,$07,$00,$07,$00,$78,$60,$FC,$80,$FE,$00,$CC
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$18,$00,$04,$00,$C0,$30
+    db $C0,$E0,$20,$F0,$80,$E0,$40,$E0,$00,$40,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$01,$01,$03,$02,$0F,$00,$7E,$00,$FC,$00,$70,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$0C,$00,$70,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$0F,$0E,$11,$00,$3F,$05,$3F,$02,$3F,$02,$1F,$00,$08
+    db $00,$00,$00,$00,$01,$0E,$09,$00,$10,$00,$08,$00,$08,$00,$00,$00
+    db $31,$DC,$0C,$73,$00,$1F,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$F4,$00,$08,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$08,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$03,$04
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$03
+    db $00,$00,$00,$00,$00,$1F,$0C,$73,$30,$CF,$C0,$39,$81,$63,$01,$C3
+    db $00,$00,$00,$00,$00,$00,$13,$0C,$48,$30,$20,$C0,$40,$80,$80,$00
+    db $00,$00,$00,$1F,$17,$F8,$00,$FF,$20,$FF,$F0,$D8,$98,$EC,$90,$6C
+    db $00,$00,$00,$00,$08,$07,$3F,$00,$40,$00,$00,$00,$00,$00,$08,$00
+    db $00,$00,$00,$F0,$90,$7E,$02,$FF,$00,$FF,$02,$0F,$00,$03,$00,$00
+    db $00,$00,$00,$00,$60,$80,$FC,$00,$0F,$00,$01,$00,$00,$00,$00,$00
+    db $04,$3E,$14,$3E,$04,$1F,$0E,$1D,$0E,$17,$07,$0C,$05,$0B,$05,$0B
+    db $18,$00,$08,$00,$08,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $01,$0E,$0B,$34,$0B,$74,$6F,$90,$7E,$8A,$3B,$C4,$16,$E8,$36,$D0
+    db $00,$03,$00,$07,$00,$37,$00,$77,$80,$71,$C0,$36,$E0,$0F,$C0,$0F
+    db $E4,$0B,$C3,$04,$C3,$05,$8F,$03,$1C,$01,$F8,$01,$F0,$43,$F0,$47
+    db $08,$F0,$04,$F8,$04,$F8,$00,$F0,$01,$E6,$01,$0E,$03,$3C,$07,$38
+    db $8C,$7B,$BC,$5B,$E1,$DF,$70,$EF,$B8,$77,$D0,$AF,$60,$DF,$68,$B7
+    db $70,$00,$00,$00,$00,$00,$80,$00,$42,$00,$29,$00,$92,$00,$81,$00
+    db $40,$BC,$20,$FC,$00,$F8,$00,$F8,$10,$EF,$0B,$F5,$04,$8F,$03,$07
+    db $00,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$C0,$C0,$E0,$20,$F0,$80,$E0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$80,$80,$E0,$20,$F0,$10,$F8,$08,$FC
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$C0,$00,$E0,$00,$70,$00
+    db $08,$7C,$14,$3E,$00,$1E,$0A,$1F,$02,$0F,$06,$0F,$06,$8F,$86,$CF
+    db $30,$00,$08,$00,$0C,$00,$04,$00,$04,$00,$00,$00,$00,$00,$00,$00
+    db $0E,$D7,$8E,$73,$1E,$E1,$0E,$F1,$2C,$D2,$C4,$BA,$14,$EA,$E0,$DC
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$BC,$80,$F0,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $06,$09,$05,$1A,$0C,$33,$28,$56,$78,$86,$D0,$AC,$90,$6C,$10,$AC
+    db $01,$06,$0A,$04,$02,$0C,$14,$08,$04,$18,$08,$10,$08,$10,$08,$10
+    db $80,$61,$E0,$7F,$18,$FF,$00,$1F,$00,$00,$00,$00,$00,$00,$00,$03
+    db $00,$00,$00,$00,$07,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $20,$D8,$10,$EC,$78,$96,$60,$FE,$00,$7D,$00,$39,$00,$1B,$01,$FE
+    db $10,$00,$E0,$00,$14,$00,$0C,$00,$20,$00,$10,$00,$00,$00,$00,$01
+    db $00,$00,$00,$30,$10,$68,$68,$94,$9C,$6A,$5E,$B7,$1B,$EF,$A3,$5D
+    db $00,$00,$00,$00,$00,$30,$10,$60,$68,$80,$20,$00,$04,$00,$40,$80
+    db $02,$05,$01,$07,$00,$03,$00,$01,$00,$00,$00,$00,$00,$0F,$0E,$11
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$0E
+    db $E9,$D8,$06,$F8,$C2,$B9,$38,$F7,$4C,$BB,$34,$CF,$08,$FF,$A4,$FE
+    db $10,$06,$08,$01,$00,$06,$00,$00,$30,$00,$48,$30,$04,$00,$00,$00
+    db $20,$6F,$10,$FF,$09,$F7,$45,$BA,$C3,$78,$31,$DC,$0C,$73,$00,$1F
+    db $4F,$90,$2F,$00,$16,$00,$0A,$00,$00,$04,$00,$03,$00,$00,$00,$00
+    db $C6,$BB,$80,$7F,$83,$3C,$07,$78,$8F,$73,$0C,$FD,$03,$F8,$06,$BB
+    db $20,$00,$40,$00,$00,$40,$00,$80,$00,$80,$01,$02,$08,$04,$00,$00
+    db $00,$07,$00,$78,$60,$FC,$80,$FE,$00,$CC,$00,$F4,$00,$08,$00,$00
+    db $00,$00,$00,$00,$18,$00,$04,$00,$C0,$30,$00,$08,$00,$00,$00,$00
+    db $40,$E0,$00,$40,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$03,$02,$0F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$7E,$00,$FC,$00,$70,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $0C,$00,$70,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$3F,$05,$3F,$02,$3F,$02,$1F,$00,$08,$00,$00,$00,$00,$00,$00
+    db $09,$00,$10,$00,$08,$00,$08,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $0C,$1E,$02,$0D,$03,$04,$01,$03,$00,$01,$00,$00,$00,$00,$00,$00
+    db $00,$00,$04,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$1F,$0C,$73,$30,$CF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$13,$0C,$48,$30
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$1F,$17,$F8,$00,$FF,$20,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$08,$07,$3F,$00,$40,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$F0,$90,$7E,$02,$FF,$00,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$60,$80,$FC,$00,$0F,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$80,$E0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $D0,$AC,$90,$6C,$10,$AC,$04,$3E,$14,$3E,$04,$1F,$0E,$1D,$0E,$17
+    db $08,$10,$08,$10,$08,$10,$18,$00,$08,$00,$08,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$03,$01,$0E,$0B,$34,$0B,$74,$6F,$90,$7E,$8A
+    db $00,$00,$00,$00,$00,$00,$00,$03,$00,$07,$00,$37,$00,$77,$80,$71
+    db $00,$39,$00,$1B,$01,$FE,$E4,$0B,$C3,$04,$C3,$05,$8F,$03,$1C,$01
+    db $10,$00,$00,$00,$00,$01,$08,$F0,$04,$F8,$04,$F8,$00,$F0,$01,$E6
+    db $5E,$B7,$1B,$EF,$A3,$5D,$8C,$7B,$BC,$5B,$E1,$DF,$70,$EF,$B8,$77
+    db $20,$00,$04,$00,$40,$80,$70,$00,$00,$00,$00,$00,$80,$00,$42,$00
+    db $C4,$BA,$14,$EA,$E0,$DC,$40,$BC,$20,$FC,$00,$F8,$00,$F8,$10,$EF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$C0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$01,$01,$02,$03,$04,$06,$09,$05,$1A,$0C,$33,$28,$56,$78,$86
+    db $00,$00,$00,$01,$00,$03,$01,$06,$0A,$04,$02,$0C,$14,$08,$04,$18
+    db $06,$0F,$06,$8F,$86,$CF,$0E,$D7,$8E,$73,$1E,$E1,$0E,$F1,$2C,$D2
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $34,$CF,$08,$FF,$A4,$FE,$C0,$BC,$80,$F0,$00,$80,$00,$00,$00,$00
+    db $48,$30,$04,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $0C,$FD,$03,$F8,$06,$BB,$0C,$1E,$02,$0D,$03,$04,$01,$03,$00,$01
+    db $01,$02,$08,$04,$00,$00,$00,$00,$04,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$39,$81,$63,$01,$C3,$80,$61,$E0,$7F,$18,$FF,$00,$1F,$00,$00
+    db $20,$C0,$40,$80,$80,$00,$00,$00,$00,$00,$07,$00,$00,$00,$00,$00
+    db $F0,$D8,$98,$EC,$90,$6C,$20,$D8,$10,$EC,$78,$96,$60,$FE,$00,$7D
+    db $00,$00,$00,$00,$08,$00,$10,$00,$E0,$00,$14,$00,$0C,$00,$20,$00
+    db $02,$0F,$00,$03,$00,$00,$00,$00,$00,$30,$10,$68,$68,$94,$9C,$6A
+    db $01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$30,$10,$60,$68,$80
+    db $20,$F0,$10,$F8,$08,$FC,$08,$7C,$14,$3E,$00,$1E,$0A,$1F,$02,$0F
+    db $C0,$00,$E0,$00,$70,$00,$30,$00,$08,$00,$0C,$00,$04,$00,$04,$00
+    db $07,$0C,$05,$0B,$05,$0B,$02,$05,$01,$07,$00,$03,$00,$01,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $3B,$C4,$16,$E8,$36,$D0,$E9,$D8,$06,$F8,$C2,$B9,$38,$F7,$4C,$BB
+    db $C0,$36,$E0,$0F,$C0,$0F,$10,$06,$08,$01,$00,$06,$00,$00,$30,$00
+    db $F8,$01,$F0,$43,$F0,$47,$20,$6F,$10,$FF,$09,$F7,$45,$BA,$C3,$78
+    db $01,$0E,$03,$3C,$07,$38,$4F,$90,$2F,$00,$16,$00,$0A,$00,$00,$04
+    db $D0,$AF,$60,$DF,$68,$B7,$C6,$BB,$80,$7F,$83,$3C,$07,$78,$8F,$73
+    db $29,$00,$92,$00,$81,$00,$20,$00,$40,$00,$00,$40,$00,$80,$00,$80
+    db $0B,$F5,$04,$8F,$03,$07,$00,$07,$00,$78,$60,$FC,$80,$FE,$00,$CC
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$18,$00,$04,$00,$C0,$30
+    db $C0,$E0,$20,$F0,$80,$E0,$40,$E0,$00,$40,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$01,$01,$03,$02,$0F,$00,$7E,$00,$FC,$00,$70,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$0C,$00,$70,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$0F,$0E,$11,$00,$3F,$05,$3F,$02,$3F,$02,$1F,$00,$08
+    db $00,$00,$00,$00,$01,$0E,$09,$00,$10,$00,$08,$00,$08,$00,$00,$00
+    db $31,$DC,$0C,$73,$00,$1F,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$F4,$00,$08,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$08,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$1F,$0C,$73,$30,$CF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$13,$0C,$48,$30
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$1F,$17,$F8,$00,$FF,$20,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$08,$07,$3F,$00,$40,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$F0,$90,$7E,$02,$FF,$00,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$60,$80,$FC,$00,$0F,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$80,$E0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $D0,$AC,$90,$6C,$10,$AC,$04,$3E,$14,$3E,$04,$1F,$0E,$1D,$0E,$17
+    db $08,$10,$08,$10,$08,$10,$18,$00,$08,$00,$08,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$03,$01,$0E,$0B,$34,$0B,$74,$6F,$90,$7E,$8A
+    db $00,$00,$00,$00,$00,$00,$00,$03,$00,$07,$00,$37,$00,$77,$80,$71
+    db $00,$39,$00,$1B,$01,$FE,$E4,$0B,$C3,$04,$C3,$05,$8F,$03,$1C,$01
+    db $10,$00,$00,$00,$00,$01,$08,$F0,$04,$F8,$04,$F8,$00,$F0,$01,$E6
+    db $5E,$B7,$1B,$EF,$A3,$5D,$8C,$7B,$BC,$5B,$E1,$DF,$70,$EF,$B8,$77
+    db $20,$00,$04,$00,$40,$80,$70,$00,$00,$00,$00,$00,$80,$00,$42,$00
+    db $C4,$BA,$14,$EA,$E0,$DC,$40,$BC,$20,$FC,$00,$F8,$00,$F8,$10,$EF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$C0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$01,$01,$02,$03,$04,$06,$09,$05,$1A,$0C,$33,$28,$56,$78,$86
+    db $00,$00,$00,$01,$00,$03,$01,$06,$0A,$04,$02,$0C,$14,$08,$04,$18
+    db $06,$0F,$06,$8F,$86,$CF,$0E,$D7,$8E,$73,$1E,$E1,$0E,$F1,$2C,$D2
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $34,$CF,$08,$FF,$A4,$FE,$C0,$BC,$80,$F0,$00,$80,$00,$00,$00,$00
+    db $48,$30,$04,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $0C,$FD,$03,$F8,$06,$BB,$0C,$1E,$02,$0D,$03,$04,$01,$03,$00,$01
+    db $01,$02,$08,$04,$00,$00,$00,$00,$04,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$39,$81,$63,$01,$C3,$80,$61,$E0,$7F,$18,$FF,$00,$1F,$00,$00
+    db $20,$C0,$40,$80,$80,$00,$00,$00,$00,$00,$07,$00,$00,$00,$00,$00
+    db $F0,$D8,$98,$EC,$90,$6C,$20,$D8,$10,$EC,$78,$96,$60,$FE,$00,$7D
+    db $00,$00,$00,$00,$08,$00,$10,$00,$E0,$00,$14,$00,$0C,$00,$20,$00
+    db $02,$0F,$00,$03,$00,$00,$00,$00,$00,$30,$10,$68,$68,$94,$9C,$6A
+    db $01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$30,$10,$60,$68,$80
+    db $20,$F0,$10,$F8,$08,$FC,$08,$7C,$14,$3E,$00,$1E,$0A,$1F,$02,$0F
+    db $C0,$00,$E0,$00,$70,$00,$30,$00,$08,$00,$0C,$00,$04,$00,$04,$00
+    db $07,$0C,$05,$0B,$05,$0B,$02,$05,$01,$07,$00,$03,$00,$01,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $3B,$C4,$16,$E8,$36,$D0,$E9,$D8,$06,$F8,$C2,$B9,$38,$F7,$4C,$BB
+    db $C0,$36,$E0,$0F,$C0,$0F,$10,$06,$08,$01,$00,$06,$00,$00,$30,$00
+    db $F8,$01,$F0,$43,$F0,$47,$20,$6F,$10,$FF,$09,$F7,$45,$BA,$C3,$78
+    db $01,$0E,$03,$3C,$07,$38,$4F,$90,$2F,$00,$16,$00,$0A,$00,$00,$04
+    db $D0,$AF,$60,$DF,$68,$B7,$C6,$BB,$80,$7F,$83,$3C,$07,$78,$8F,$73
+    db $29,$00,$92,$00,$81,$00,$20,$00,$40,$00,$00,$40,$00,$80,$00,$80
+    db $0B,$F5,$04,$8F,$03,$07,$00,$07,$00,$78,$60,$FC,$80,$FE,$00,$CC
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$18,$00,$04,$00,$C0,$30
+    db $C0,$E0,$20,$F0,$80,$E0,$40,$E0,$00,$40,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$01,$01,$03,$02,$0F,$00,$7E,$00,$FC,$00,$70,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$0C,$00,$70,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$0F,$0E,$11,$00,$3F,$05,$3F,$02,$3F,$02,$1F,$00,$08
+    db $00,$00,$00,$00,$01,$0E,$09,$00,$10,$00,$08,$00,$08,$00,$00,$00
+    db $31,$DC,$0C,$73,$00,$1F,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$F4,$00,$08,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$08,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$06,$07,$0D,$1F,$AE,$3E,$FD,$FD
+    db $00,$00,$00,$00,$00,$00,$00,$00,$07,$07,$1A,$1F,$9D,$BF,$13,$FF
+    db $00,$00,$00,$00,$00,$00,$B4,$FC,$7F,$FF,$E8,$EF,$D1,$F1,$DF,$4F
+    db $00,$00,$00,$00,$00,$00,$4C,$FC,$9C,$FF,$77,$FF,$BE,$FF,$FF,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$C0,$E0,$20,$F0,$F0,$F8,$F8
+    db $00,$00,$00,$00,$00,$00,$00,$00,$C0,$C0,$C0,$E0,$00,$F0,$80,$F8
+    db $7C,$FC,$6E,$3E,$57,$CF,$B8,$E6,$D2,$F7,$7F,$FF,$26,$67,$BD,$F7
+    db $FC,$FC,$D6,$FE,$F9,$FF,$DE,$FE,$6D,$FF,$BA,$FF,$DD,$FF,$5E,$FF
+    db $FE,$F3,$D5,$D7,$E6,$F7,$35,$B8,$23,$B6,$3B,$B7,$FB,$35,$D3,$D5
+    db $1F,$FF,$2F,$FF,$3B,$FF,$EF,$FF,$FD,$FF,$FC,$FF,$FE,$FF,$6E,$FF
+    db $7D,$DF,$C8,$AD,$39,$A6,$FE,$BE,$FD,$7E,$FF,$FD,$FF,$E5,$8F,$FB
+    db $EE,$FF,$7F,$FF,$DF,$FF,$41,$FF,$A3,$FF,$7A,$FF,$3B,$FF,$7C,$FF
+    db $00,$00,$00,$01,$00,$01,$01,$01,$03,$03,$03,$03,$01,$03,$01,$03
+    db $00,$00,$01,$01,$01,$01,$01,$01,$02,$03,$03,$03,$03,$03,$03,$03
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$19,$1E,$BB,$BC
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$03,$17,$1F,$27,$BF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$B9,$FF,$F7,$7F,$5F,$7D
+    db $00,$00,$00,$00,$00,$00,$00,$00,$1C,$1C,$47,$FF,$8F,$FF,$BE,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$C0,$E0,$E8,$81,$FE
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$C0,$C0,$98,$F8,$7F,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$C0,$C0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$C0
+    db $00,$00,$01,$01,$0B,$0B,$0F,$0F,$0F,$1F,$1F,$1F,$0F,$17,$09,$39
+    db $00,$00,$00,$01,$08,$0B,$08,$0F,$18,$1F,$09,$1F,$19,$1F,$37,$3F
+    db $F3,$7F,$64,$EC,$6B,$F3,$F6,$F7,$DC,$EF,$FD,$EB,$9A,$DE,$D5,$DD
+    db $EC,$FF,$FB,$FF,$DF,$FF,$CF,$FF,$BF,$FF,$DF,$FF,$7F,$FF,$2E,$FF
+    db $6F,$43,$BF,$BC,$EF,$6F,$F9,$F9,$FB,$D3,$FF,$F9,$EF,$BE,$97,$FD
+    db $BC,$FF,$43,$FF,$98,$FF,$AF,$FF,$7E,$FF,$3E,$FF,$7F,$FF,$7E,$FF
+    db $2C,$1C,$90,$BE,$C8,$DE,$94,$3E,$AA,$EE,$7E,$7F,$B7,$BF,$FB,$9F
+    db $F8,$FC,$EE,$FE,$76,$FE,$EA,$FE,$F4,$FE,$D3,$FF,$F8,$FF,$EC,$FF
+    db $F3,$7F,$64,$EC,$6B,$F3,$F6,$F7,$DC,$EF,$FD,$EB,$9A,$DE,$D5,$DD
+    db $EC,$FF,$FB,$FF,$DF,$FF,$CF,$FF,$BF,$FF,$DF,$FF,$7F,$FF,$2E,$FF
+    db $78,$7B,$EE,$F2,$EE,$A0,$0F,$8F,$2F,$A3,$EC,$BF,$D2,$B3,$3E,$B1
+    db $F7,$FF,$DF,$FF,$7F,$FF,$FC,$FF,$DC,$FF,$DF,$FF,$7F,$FF,$CF,$FF
+    db $7E,$9F,$87,$07,$0F,$0F,$FB,$FB,$F7,$CF,$8D,$83,$A7,$B0,$34,$DE
+    db $E1,$FF,$F8,$FF,$F0,$FF,$1C,$FF,$3B,$FF,$FE,$FF,$FF,$FF,$EF,$FF
+    db $00,$00,$80,$80,$C0,$C0,$E0,$E0,$B0,$B0,$70,$70,$78,$F8,$DE,$3F
+    db $00,$00,$00,$80,$00,$C0,$00,$E0,$C0,$F0,$F0,$F0,$B8,$F8,$E7,$FF
+    db $29,$39,$69,$71,$29,$71,$7F,$41,$7F,$71,$77,$FD,$3D,$FD,$9D,$F9
+    db $37,$3F,$1F,$7F,$5E,$7F,$7E,$7F,$6E,$7F,$EE,$FF,$FF,$FF,$77,$FF
+    db $7F,$EE,$BE,$28,$E7,$F7,$C7,$D1,$EF,$D3,$AE,$DE,$EE,$FE,$D7,$4A
+    db $FD,$FF,$FF,$FF,$5A,$FF,$7E,$FF,$7D,$FF,$75,$FF,$75,$FF,$FD,$FF
+    db $94,$39,$EF,$ED,$3F,$56,$FB,$CB,$F6,$AD,$73,$55,$FB,$AF,$7D,$22
+    db $FF,$FF,$1E,$FF,$EF,$FF,$37,$FF,$DB,$FF,$AF,$FF,$54,$FF,$DF,$FF
+    db $0F,$0F,$0B,$0B,$0B,$1B,$0B,$17,$0F,$37,$04,$3C,$04,$1C,$64,$7C
+    db $00,$0F,$04,$0F,$14,$1F,$1C,$1F,$3C,$3F,$3F,$3F,$3F,$3F,$1F,$7F
+    db $FD,$FA,$F7,$FC,$F3,$F9,$6F,$7B,$7E,$66,$77,$76,$D5,$F6,$FE,$DD
+    db $37,$FF,$6B,$FF,$6F,$FF,$D6,$FF,$DF,$FF,$ED,$FF,$EF,$FF,$FB,$FF
+    db $C9,$FB,$DF,$FE,$FB,$B9,$7C,$FB,$59,$CE,$DF,$F1,$BF,$A6,$FF,$95
+    db $FF,$FF,$BF,$FF,$7E,$FF,$EF,$FF,$F7,$FF,$EE,$FF,$D9,$FF,$FB,$FF
+    db $BF,$87,$DE,$7F,$40,$FF,$9F,$AF,$FF,$F0,$FC,$89,$7F,$7F,$FF,$F8
+    db $78,$FF,$BF,$FF,$FF,$FF,$F0,$FF,$0F,$FF,$7F,$FF,$C0,$FF,$07,$FF
+    db $F7,$CF,$1C,$8B,$0B,$C0,$DB,$1C,$FF,$3A,$1F,$E3,$D9,$DF,$EE,$EF
+    db $3C,$FF,$F7,$FF,$FF,$FF,$EF,$FF,$C7,$FF,$FD,$FF,$7F,$FF,$1F,$FF
+    db $FE,$FE,$FE,$FE,$3F,$FF,$4E,$BF,$F7,$2B,$D1,$8F,$EE,$C5,$E2,$67
+    db $F0,$FE,$3E,$FE,$CF,$FF,$F3,$FF,$DC,$FF,$FE,$FF,$7B,$FF,$BD,$FF
+    db $00,$00,$00,$00,$00,$00,$40,$C0,$80,$E0,$C0,$C0,$40,$C0,$00,$E0
+    db $00,$00,$00,$00,$00,$00,$C0,$C0,$E0,$E0,$00,$C0,$C0,$C0,$E0,$E0
+    db $34,$7C,$76,$7C,$F2,$FC,$FD,$F0,$7F,$FA,$3B,$FE,$3A,$F6,$9E,$FC
+    db $4F,$7F,$4F,$7F,$EF,$FF,$EF,$FF,$F7,$FF,$F7,$FF,$FF,$FF,$7F,$FF
+    db $FE,$FF,$F6,$F9,$F7,$F9,$F4,$FE,$F4,$FE,$36,$3C,$67,$58,$66,$59
+    db $9D,$FF,$9F,$FF,$9F,$FF,$9B,$FF,$9B,$FF,$DB,$FF,$FF,$FF,$FF,$FF
+    db $FB,$69,$DF,$5F,$DF,$B7,$BF,$FE,$FA,$EE,$FB,$EB,$BA,$FB,$FB,$AB
+    db $B6,$FF,$A5,$FF,$69,$FF,$4B,$FF,$57,$FF,$55,$FF,$57,$FF,$5F,$FF
+    db $BF,$2F,$F3,$ED,$BF,$F6,$D9,$D9,$BF,$5C,$BF,$FD,$4D,$FF,$4D,$FE
+    db $F1,$FF,$9E,$FF,$7F,$FF,$BE,$FF,$E3,$FF,$FE,$FF,$FF,$FF,$FF,$FF
+    db $BB,$5B,$DD,$ED,$EF,$E7,$FB,$3D,$D9,$FF,$F9,$AA,$AC,$A5,$FE,$B5
+    db $E7,$FF,$73,$FF,$39,$FF,$CF,$FF,$2E,$FF,$D7,$FF,$5B,$FF,$4B,$FF
+    db $79,$B9,$9A,$FB,$BF,$CF,$7F,$7F,$52,$5A,$ED,$E5,$FB,$EF,$FF,$2B
+    db $DE,$FF,$ED,$FF,$FC,$FF,$E6,$FF,$FF,$FF,$3B,$FF,$7D,$FF,$FD,$FF
+    db $80,$60,$C0,$E0,$60,$D0,$F0,$D0,$C0,$F0,$E0,$E0,$70,$F0,$B0,$F0
+    db $E0,$E0,$20,$E0,$B0,$F0,$60,$F0,$30,$F0,$90,$F0,$80,$F0,$C0,$F0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$1B,$1F,$17,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$04,$1F,$EC,$FF
+    db $06,$07,$94,$9D,$FE,$FF,$AD,$7E,$7B,$FD,$73,$F7,$64,$EC,$ED,$F1
+    db $01,$07,$1B,$9F,$7B,$FF,$F3,$FF,$F6,$FF,$ED,$FF,$FB,$FF,$DF,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$03,$03,$07,$07,$2F,$0F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$03,$10,$17,$30,$3F
+    db $27,$F7,$7E,$CD,$DB,$FF,$9F,$1F,$1C,$1D,$3B,$7C,$E7,$FC,$E0,$D8
+    db $D8,$FF,$B3,$FF,$27,$FF,$FE,$FF,$FB,$FF,$F7,$FF,$DF,$FF,$BF,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$01,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$C0,$E0,$A8,$90,$B8,$C4,$68,$54,$69,$C6,$B0,$6F,$C1,$37
+    db $00,$00,$E0,$00,$10,$E0,$04,$D8,$84,$D8,$06,$F8,$0F,$F0,$04,$FB
+    db $1E,$0B,$41,$56,$20,$75,$42,$30,$32,$2F,$61,$2C,$1B,$7C,$1F,$75
+    db $3D,$36,$36,$69,$14,$6B,$10,$6F,$0E,$71,$1C,$F3,$04,$FB,$05,$FA
+    db $2B,$6C,$37,$6C,$D7,$B6,$C0,$A6,$28,$62,$9E,$51,$0D,$C2,$65,$D3
+    db $00,$FF,$00,$FF,$82,$7D,$92,$7D,$11,$FF,$20,$FF,$22,$FD,$12,$ED
+    db $00,$00,$00,$01,$01,$01,$00,$03,$01,$03,$01,$07,$02,$07,$04,$0E
+    db $00,$01,$00,$03,$00,$03,$00,$07,$00,$07,$00,$0F,$00,$0F,$00,$1F
+    db $B8,$63,$72,$29,$56,$8C,$11,$4B,$E5,$BB,$88,$3D,$4C,$7D,$A4,$BF
+    db $01,$FE,$09,$F6,$2C,$F3,$A9,$F6,$19,$E6,$19,$E6,$39,$C6,$C9,$76
+    db $B2,$A8,$41,$DB,$B9,$76,$19,$FF,$68,$1F,$F6,$0D,$D3,$26,$6A,$23
+    db $49,$F7,$2A,$F5,$06,$F9,$C7,$38,$03,$FC,$01,$FE,$00,$FF,$00,$FF
+    db $54,$97,$28,$FA,$06,$FC,$22,$CC,$23,$C6,$03,$E1,$41,$E0,$00,$E0
+    db $8B,$7C,$E6,$1C,$70,$0C,$48,$04,$84,$02,$A0,$03,$A0,$01,$A0,$00
+    db $21,$3D,$50,$6A,$A1,$C0,$42,$81,$02,$85,$03,$03,$06,$07,$00,$07
+    db $CD,$00,$8A,$81,$00,$03,$01,$06,$85,$02,$02,$01,$04,$03,$07,$00
+    db $31,$E8,$20,$78,$42,$F7,$9C,$B6,$97,$BA,$20,$0F,$4B,$CD,$89,$67
+    db $88,$77,$48,$B7,$27,$D8,$62,$DD,$40,$FF,$5C,$F3,$9C,$73,$36,$D9
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$30,$E0,$40,$80,$18,$10
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$60,$00,$E0,$E0,$F0
+    db $C1,$81,$C0,$80,$70,$C0,$B8,$70,$B4,$88,$0C,$00,$40,$C0,$70,$A0
+    db $00,$81,$00,$80,$00,$C0,$00,$F0,$00,$C8,$C0,$E0,$20,$F0,$80,$60
+    db $01,$01,$01,$01,$02,$02,$04,$04,$04,$05,$08,$0B,$0C,$0E,$00,$00
+    db $00,$00,$00,$00,$01,$01,$03,$02,$02,$00,$05,$00,$02,$00,$00,$00
+    db $00,$00,$00,$00,$01,$02,$00,$07,$09,$0C,$01,$07,$2E,$29,$16,$1B
+    db $00,$00,$00,$01,$02,$01,$06,$01,$04,$0B,$1F,$18,$13,$38,$2F,$32
+    db $5A,$26,$A8,$84,$25,$8C,$B4,$8D,$D3,$8B,$4D,$CF,$EA,$4D,$2B,$6C
+    db $05,$FB,$07,$FB,$06,$FB,$06,$FB,$00,$FF,$04,$FB,$04,$FB,$04,$FB
+    db $B8,$63,$72,$29,$56,$8C,$11,$4B,$E5,$BB,$88,$3D,$4C,$7D,$A4,$BF
+    db $01,$FE,$09,$F6,$2C,$F3,$A9,$F6,$19,$E6,$19,$E6,$39,$C6,$C9,$76
+    db $42,$FC,$8C,$E6,$E9,$A5,$84,$C4,$60,$20,$31,$51,$79,$49,$86,$BA
+    db $3D,$C3,$21,$DF,$12,$FF,$7B,$BF,$9F,$FF,$8E,$FF,$86,$FF,$59,$E7
+    db $03,$09,$0A,$0E,$0E,$1A,$05,$1C,$1A,$20,$48,$78,$58,$73,$A0,$BF
+    db $05,$1E,$02,$1D,$12,$0D,$14,$0B,$00,$1F,$08,$17,$03,$1C,$47,$08
+    db $E3,$CE,$81,$F4,$52,$E7,$2D,$B8,$AC,$36,$25,$BA,$51,$C9,$C2,$4E
+    db $94,$7B,$AE,$5B,$8D,$7A,$D0,$6F,$42,$FD,$4A,$F5,$29,$F6,$2E,$F1
+    db $A5,$33,$43,$11,$28,$ED,$B8,$DA,$1E,$39,$12,$5D,$2D,$A8,$7C,$FE
+    db $00,$FF,$20,$FF,$C8,$37,$18,$E7,$40,$FF,$24,$FB,$10,$FF,$6A,$95
+    db $00,$E0,$80,$40,$80,$40,$00,$A0,$00,$40,$C0,$40,$00,$40,$00,$00
+    db $A0,$00,$40,$80,$40,$80,$20,$C0,$00,$E0,$00,$E0,$00,$E0,$00,$40
+    db $00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $09,$EF,$30,$B7,$10,$05,$08,$0C,$08,$04,$00,$00,$00,$00,$00,$00
+    db $76,$99,$AE,$19,$0D,$18,$04,$18,$04,$08,$00,$00,$00,$00,$00,$00
+    db $04,$00,$FA,$F8,$0E,$EC,$F6,$6C,$C6,$BC,$06,$AC,$C3,$82,$C3,$82
+    db $F8,$F8,$04,$FC,$C0,$3C,$08,$F4,$B8,$44,$A8,$44,$00,$82,$00,$82
+    db $18,$E0,$A8,$C4,$11,$6A,$47,$78,$6C,$50,$76,$58,$7B,$DC,$F0,$57
+    db $40,$A4,$40,$BE,$A8,$D6,$A8,$D0,$80,$F8,$88,$F4,$04,$FA,$0E,$F9
+    db $BA,$7A,$20,$B8,$30,$28,$00,$10,$00,$00,$00,$00,$00,$00,$00,$00
+    db $6A,$94,$A8,$10,$28,$10,$10,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$04,$07,$00,$02,$2C,$2B
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$03,$04,$0E,$0D,$13,$38
+    db $2A,$11,$2C,$1B,$10,$0D,$4D,$53,$94,$42,$52,$C6,$FA,$46,$A9,$E5
+    db $01,$3E,$03,$3C,$01,$3E,$02,$FD,$03,$FD,$03,$FD,$03,$FD,$80,$7F
+    db $01,$00,$01,$04,$05,$06,$01,$0C,$06,$0F,$07,$1C,$12,$7B,$24,$75
+    db $00,$03,$00,$0F,$00,$0F,$02,$1F,$00,$1F,$00,$3F,$00,$FF,$07,$FA
+    db $3E,$E9,$E6,$8B,$C9,$A7,$5A,$37,$4B,$22,$96,$EF,$45,$EC,$61,$EA
+    db $08,$F7,$02,$FD,$24,$DB,$B4,$CB,$A0,$DF,$65,$9A,$C6,$3B,$CC,$37
+    db $3D,$A3,$DA,$84,$14,$CF,$09,$B2,$B2,$9B,$24,$15,$90,$91,$81,$81
+    db $40,$FF,$05,$FB,$CA,$35,$B4,$4F,$45,$FE,$CB,$FE,$6E,$FF,$7E,$FF
+    db $60,$10,$18,$00,$88,$80,$C0,$80,$60,$80,$A0,$10,$40,$A0,$04,$E8
+    db $00,$90,$80,$C0,$40,$E0,$00,$80,$00,$90,$00,$F0,$A0,$58,$A0,$58
+    db $24,$3D,$06,$4D,$28,$1F,$50,$B6,$53,$36,$C9,$C2,$90,$F3,$22,$DB
+    db $31,$0E,$49,$36,$05,$FA,$AC,$5B,$28,$5F,$94,$7F,$27,$DC,$CF,$34
+    db $3D,$F2,$2D,$04,$14,$06,$48,$E2,$85,$DD,$F7,$5B,$07,$CE,$C4,$77
+    db $F0,$0F,$00,$FF,$00,$FF,$E4,$1F,$59,$A6,$03,$FC,$10,$FF,$09,$FE
+    db $00,$00,$00,$00,$00,$00,$10,$10,$18,$1C,$15,$12,$1E,$11,$1A,$35
+    db $00,$00,$00,$00,$00,$00,$10,$00,$0C,$30,$02,$7C,$21,$36,$01,$36
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$01,$00,$01
+    db $00,$00,$00,$00,$00,$01,$01,$02,$04,$07,$05,$07,$1A,$1B,$24,$27
+    db $00,$00,$00,$00,$01,$00,$00,$01,$00,$01,$00,$01,$04,$00,$18,$10
+    db $5A,$5D,$84,$98,$88,$B0,$00,$60,$00,$80,$01,$01,$00,$01,$00,$00
+    db $21,$20,$60,$40,$50,$00,$A0,$00,$80,$00,$01,$00,$01,$00,$00,$00
+    db $20,$60,$30,$00,$20,$20,$20,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $40,$20,$00,$20,$00,$20,$00,$20,$00,$00,$00,$00,$00,$00,$00,$00
+    db $16,$19,$1E,$0B,$46,$53,$21,$76,$80,$61,$65,$59,$C4,$5E,$33,$F8
+    db $2F,$30,$3F,$32,$35,$6E,$16,$69,$20,$DF,$19,$E6,$3C,$E3,$08,$F7
+    db $ED,$4F,$2A,$6D,$2B,$6C,$2B,$6C,$F7,$AC,$AF,$6D,$40,$CD,$11,$84
+    db $04,$FB,$04,$FB,$04,$FB,$00,$FF,$80,$7F,$04,$FB,$24,$FB,$62,$FF
+    db $5F,$4F,$55,$F6,$32,$D7,$D3,$4A,$AA,$83,$82,$0B,$06,$BF,$0D,$F4
+    db $2C,$F3,$94,$6B,$95,$6A,$4C,$B7,$85,$7E,$04,$FF,$30,$CF,$F2,$0F
+    db $23,$FA,$14,$7D,$0D,$A5,$1A,$76,$DB,$87,$C1,$6F,$46,$A1,$1F,$80
+    db $4C,$B7,$AA,$D7,$72,$DF,$E1,$9F,$00,$FF,$2C,$D3,$A0,$5F,$80,$7F
+    db $8B,$0A,$4B,$CE,$B7,$52,$13,$C6,$9A,$3C,$92,$EF,$90,$FF,$82,$FC
+    db $74,$FF,$B0,$7F,$48,$BF,$4C,$BB,$24,$DB,$66,$91,$77,$80,$38,$C0
+    db $78,$80,$A0,$C0,$D0,$E0,$98,$A0,$A0,$B8,$80,$B0,$60,$C0,$20,$C0
+    db $00,$C0,$40,$A0,$20,$C0,$60,$D0,$50,$E8,$70,$C0,$00,$C0,$80,$40
+    db $02,$79,$0A,$2B,$08,$03,$00,$02,$04,$06,$04,$02,$00,$00,$00,$00
+    db $5D,$26,$2D,$06,$07,$0C,$06,$0C,$02,$04,$02,$04,$00,$00,$00,$00
+    db $4B,$EA,$5F,$FE,$2F,$DF,$11,$9D,$18,$14,$00,$08,$00,$00,$00,$00
+    db $84,$7F,$9A,$65,$9A,$65,$95,$08,$14,$08,$08,$00,$00,$00,$00,$00
+    db $00,$80,$4C,$B8,$10,$E0,$80,$80,$04,$00,$7A,$78,$85,$74,$7F,$B6
+    db $80,$00,$A0,$18,$C0,$38,$78,$F8,$F8,$F8,$84,$FC,$62,$9E,$00,$FE
+    db $E3,$9E,$06,$AC,$C6,$84,$C3,$82,$C3,$82,$C1,$81,$E0,$80,$70,$E0
+    db $9C,$62,$A8,$44,$00,$84,$00,$82,$00,$82,$00,$81,$00,$80,$00,$E0
+    db $00,$00,$00,$00,$00,$00,$01,$01,$03,$03,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $62,$DC,$70,$CE,$40,$7C,$A0,$7C,$70,$2C,$10,$A8,$00,$90,$80,$50
+    db $18,$E0,$0A,$F0,$14,$E0,$14,$E0,$0C,$F0,$08,$F0,$00,$F8,$00,$F8
+    db $B0,$50,$40,$10,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$F8,$00,$F8,$80,$58,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$06,$18,$1F,$43,$49,$3A,$37
+    db $00,$00,$00,$00,$00,$00,$00,$00,$06,$01,$26,$39,$38,$77,$C6,$F1
+    db $1A,$35,$6A,$11,$78,$17,$20,$1B,$BC,$83,$2A,$86,$20,$0C,$A9,$18
+    db $01,$36,$01,$7E,$07,$78,$03,$FC,$02,$FD,$05,$FB,$07,$FB,$0E,$F7
+    db $00,$00,$00,$00,$00,$01,$01,$07,$02,$07,$0B,$09,$0A,$1E,$0E,$7A
+    db $00,$01,$00,$01,$00,$07,$00,$0F,$00,$0F,$05,$1E,$12,$0D,$2A,$15
+    db $2F,$B4,$16,$C1,$65,$F3,$D8,$8E,$22,$BD,$44,$5E,$E6,$FE,$A4,$CF
+    db $00,$FF,$29,$FE,$0B,$FC,$06,$F9,$0C,$F3,$7C,$A3,$8C,$73,$91,$7E
+    db $63,$3B,$0D,$78,$A8,$7E,$A0,$3F,$7B,$E9,$82,$A1,$32,$92,$58,$68
+    db $24,$DF,$20,$DF,$46,$B9,$0F,$F0,$40,$BF,$FC,$5F,$CD,$7F,$87,$FF
+    db $8B,$24,$DB,$3B,$A6,$41,$A9,$78,$98,$28,$04,$B8,$AE,$B0,$04,$32
+    db $00,$FC,$00,$FF,$58,$B9,$40,$BC,$60,$DE,$50,$E8,$50,$E8,$D0,$EF
+    db $28,$5B,$69,$7B,$C2,$E7,$0C,$F9,$21,$59,$02,$39,$0A,$2B,$08,$0B
+    db $56,$2D,$56,$2D,$88,$7F,$F3,$0E,$4B,$36,$1D,$26,$2D,$06,$07,$0C
+    db $0F,$81,$22,$63,$C4,$79,$D2,$5E,$27,$C3,$C3,$6F,$45,$E7,$5A,$FB
+    db $80,$7F,$60,$9F,$3A,$C7,$04,$FB,$8B,$7C,$01,$FE,$88,$7F,$95,$6E
+    db $00,$00,$00,$00,$00,$00,$00,$00,$08,$08,$18,$1C,$14,$12,$1F,$10
+    db $00,$00,$00,$00,$00,$00,$00,$00,$08,$00,$0C,$30,$02,$3C,$20,$32
+    db $01,$01,$00,$01,$03,$01,$00,$01,$07,$02,$00,$06,$11,$07,$07,$2E
+    db $00,$01,$00,$01,$00,$03,$00,$03,$00,$0F,$01,$0F,$00,$3F,$00,$7F
+    db $18,$18,$00,$00,$00,$00,$80,$00,$80,$00,$00,$00,$00,$00,$00,$00
+    db $00,$18,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $98,$30,$10,$20,$18,$30,$18,$08,$10,$00,$00,$00,$00,$00,$00,$00
+    db $20,$10,$00,$20,$20,$10,$00,$18,$00,$10,$00,$00,$00,$00,$00,$00
+    db $59,$2E,$39,$6D,$00,$BD,$09,$A3,$97,$4D,$2E,$FD,$90,$C6,$FA,$86
+    db $FE,$C9,$F4,$9B,$BC,$43,$A0,$5F,$44,$BB,$EC,$13,$41,$BF,$81,$7F
+    db $A0,$93,$BF,$3E,$A5,$BE,$AA,$B6,$DF,$62,$BE,$E4,$7E,$74,$94,$6C
+    db $05,$FE,$08,$F7,$12,$ED,$10,$EF,$00,$FE,$00,$FC,$10,$EC,$20,$DC
+    db $B2,$C1,$54,$F1,$A1,$C2,$80,$FE,$83,$6D,$0A,$5E,$01,$03,$35,$0F
+    db $01,$3E,$11,$6E,$00,$3F,$1D,$23,$6C,$03,$5D,$03,$00,$1F,$02,$7D
+    db $82,$F7,$63,$48,$54,$7F,$BB,$D0,$10,$6B,$45,$28,$8F,$68,$12,$D1
+    db $2D,$DA,$9C,$F7,$AA,$D5,$00,$FF,$AB,$D4,$28,$D7,$68,$97,$50,$AF
+    db $B0,$80,$89,$B9,$E7,$DB,$05,$B0,$70,$E5,$E6,$7B,$A4,$7F,$A0,$7F
+    db $4F,$FF,$56,$EF,$18,$E7,$52,$EF,$07,$FA,$19,$E6,$1D,$E0,$0D,$F0
+    db $28,$34,$62,$5D,$7F,$D0,$F4,$D8,$F6,$38,$22,$AC,$A8,$EE,$00,$EC
+    db $D4,$EB,$84,$F9,$00,$F8,$08,$F4,$08,$F4,$9C,$70,$94,$7A,$DC,$30
+    db $08,$03,$04,$06,$08,$04,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $07,$0C,$02,$0C,$04,$08,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $5F,$BE,$1E,$DF,$11,$1D,$10,$08,$00,$10,$00,$00,$00,$00,$00,$00
+    db $3A,$C5,$D5,$0A,$15,$0A,$08,$10,$10,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$80,$80,$60,$38,$D0,$00,$00,$18,$10,$C0,$C0
+    db $00,$00,$00,$00,$80,$00,$40,$20,$80,$70,$E0,$F0,$E0,$F0,$38,$F8
+    db $3C,$F8,$D4,$D0,$AC,$58,$1C,$F0,$18,$30,$08,$00,$18,$10,$18,$10
+    db $80,$78,$08,$F8,$50,$A8,$E0,$10,$20,$10,$00,$00,$00,$10,$00,$10
+    db $00,$00,$03,$03,$04,$04,$1A,$1A,$24,$27,$C3,$D4,$80,$B8,$40,$70
+    db $00,$00,$00,$00,$03,$00,$05,$04,$18,$18,$28,$00,$58,$00,$30,$00
+    db $91,$2E,$58,$17,$62,$3F,$10,$3E,$38,$96,$10,$68,$C0,$18,$80,$54
+    db $0C,$F0,$05,$F8,$0D,$F0,$0A,$F0,$02,$F8,$08,$F0,$08,$F0,$04,$F8
+    db $30,$50,$40,$10,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$F8,$00,$F8,$00,$30,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01
+    db $00,$00,$00,$00,$38,$38,$20,$28,$10,$2C,$7C,$E0,$AC,$52,$E8,$44
+    db $00,$00,$00,$00,$18,$60,$08,$70,$4C,$60,$00,$E8,$02,$FC,$04,$F8
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$03,$07,$21,$3E
+    db $00,$00,$00,$00,$00,$00,$00,$01,$00,$01,$00,$03,$04,$03,$04,$03
+    db $01,$00,$04,$06,$01,$1E,$09,$3A,$3E,$FC,$01,$73,$7C,$BF,$B5,$B7
+    db $00,$07,$00,$1F,$00,$7F,$04,$FF,$01,$FF,$80,$FF,$31,$CE,$BB,$4C
+    db $13,$FE,$78,$FD,$FF,$C8,$46,$29,$81,$6F,$B1,$6F,$44,$B7,$9E,$F9
+    db $0E,$F1,$04,$FB,$08,$F7,$A0,$DF,$64,$9B,$6C,$93,$81,$7E,$91,$6E
+    db $7A,$53,$69,$16,$03,$62,$03,$86,$31,$A6,$B9,$04,$13,$CF,$04,$78
+    db $41,$BE,$00,$FF,$10,$FF,$72,$FD,$46,$F9,$02,$FF,$C8,$37,$7B,$87
+    db $26,$1F,$F8,$FB,$01,$E3,$0C,$79,$00,$79,$02,$7B,$16,$15,$1C,$0F
+    db $19,$26,$A6,$5D,$CC,$3F,$72,$0F,$4F,$36,$7F,$04,$19,$0E,$03,$1C
+    db $0F,$FC,$09,$C0,$AF,$61,$65,$F1,$D0,$5D,$34,$DD,$87,$43,$87,$F7
+    db $7C,$83,$40,$BF,$60,$9F,$30,$CF,$0E,$F3,$00,$FF,$1B,$FC,$0B,$FC
+    db $F1,$3F,$F2,$3D,$D4,$3F,$58,$27,$58,$17,$40,$3F,$50,$BE,$30,$AE
+    db $0E,$F1,$0C,$F2,$0C,$F0,$07,$F8,$04,$F8,$0D,$F0,$0A,$F0,$02,$F0
+    db $7A,$9C,$53,$94,$4B,$EC,$98,$7E,$90,$3E,$08,$30,$10,$20,$38,$10
+    db $84,$7A,$8C,$7A,$D4,$3A,$64,$1A,$0E,$30,$00,$30,$20,$00,$00,$30
+    db $00,$00,$03,$03,$00,$00,$0A,$09,$09,$1B,$10,$0D,$10,$19,$39,$74
+    db $00,$00,$00,$03,$03,$03,$07,$0E,$07,$1C,$05,$3A,$09,$76,$04,$FB
+    db $8B,$75,$F0,$2F,$F1,$43,$E1,$C1,$41,$81,$43,$C3,$61,$C0,$F0,$20
+    db $34,$CB,$0F,$E0,$02,$C1,$00,$C1,$00,$81,$00,$C3,$00,$C0,$00,$20
+    db $00,$00,$03,$03,$1C,$1C,$72,$73,$41,$5E,$20,$38,$00,$00,$00,$00
+    db $00,$00,$00,$00,$03,$03,$0C,$00,$20,$00,$18,$00,$00,$00,$00,$00
+    db $43,$4A,$44,$7A,$8D,$E4,$7D,$98,$C5,$7C,$CD,$E8,$45,$99,$4B,$9B
+    db $08,$47,$B0,$CF,$60,$9F,$B0,$0F,$F0,$4F,$20,$DF,$80,$7F,$00,$FF
+    db $80,$7C,$C2,$0D,$24,$1F,$0D,$6C,$20,$E0,$56,$CE,$E3,$FF,$3C,$FE
+    db $1C,$E0,$0D,$F0,$11,$EE,$32,$DF,$3F,$DF,$69,$B7,$8C,$73,$90,$6F
+    db $E6,$FA,$3D,$3C,$68,$70,$80,$FE,$80,$3F,$07,$0E,$00,$03,$18,$27
+    db $02,$0D,$CC,$13,$80,$0F,$1E,$01,$3E,$01,$0E,$01,$02,$3D,$23,$1C
+    db $A9,$B3,$B1,$7B,$08,$51,$20,$BA,$AF,$BB,$8D,$B4,$29,$14,$C2,$B4
+    db $A5,$5E,$4C,$B7,$67,$BE,$5F,$E5,$40,$FF,$50,$EF,$94,$EB,$34,$CB
+    db $90,$B4,$04,$AC,$94,$D8,$EC,$20,$96,$5A,$BA,$74,$21,$FD,$BA,$70
+    db $3F,$CB,$33,$DF,$63,$BF,$13,$FF,$29,$F7,$05,$FB,$8C,$73,$01,$FF
+    db $DB,$2F,$82,$6C,$89,$8E,$03,$0C,$09,$0C,$52,$5D,$B9,$F6,$FB,$2C
+    db $24,$DB,$11,$FF,$74,$FA,$F4,$FA,$F4,$FB,$A9,$F6,$02,$FC,$04,$F8
+    db $10,$07,$18,$1D,$10,$0A,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $0F,$18,$04,$19,$0A,$10,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $BF,$FE,$B5,$76,$3F,$BC,$5D,$7E,$66,$56,$00,$40,$00,$00,$00,$00
+    db $20,$DF,$7A,$8D,$A8,$17,$4A,$35,$56,$21,$40,$00,$00,$00,$00,$00
+    db $30,$8C,$80,$30,$00,$A8,$60,$20,$00,$40,$00,$00,$00,$00,$00,$00
+    db $0C,$F0,$10,$E0,$08,$F0,$00,$F0,$00,$60,$00,$E0,$00,$00,$00,$00
+    db $10,$10,$20,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$10,$00,$20,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$80,$60,$00,$00,$00,$C0,$80,$00,$00,$80,$80
+    db $00,$00,$00,$00,$00,$80,$00,$80,$80,$80,$00,$80,$C0,$C0,$40,$C0
+    db $A0,$80,$C0,$80,$C0,$00,$80,$00,$00,$00,$80,$00,$00,$00,$00,$00
+    db $40,$C0,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $40,$20,$70,$00,$80,$00,$80,$00,$00,$00,$00,$80,$00,$80,$C0,$00
+    db $00,$A0,$00,$80,$00,$00,$00,$00,$00,$C0,$00,$C0,$00,$C0,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$12,$12,$00,$01,$14,$8F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$04,$16,$3F,$3E,$7B,$F4
+    db $00,$00,$00,$00,$00,$00,$01,$03,$05,$03,$05,$C3,$3D,$D2,$22,$65
+    db $00,$00,$00,$01,$01,$01,$00,$03,$00,$07,$C0,$0F,$C0,$3F,$00,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$04,$06
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$05,$01,$1F,$2D,$2F,$48,$F2
+    db $00,$00,$00,$00,$00,$00,$00,$03,$00,$0F,$00,$3F,$10,$7F,$80,$7F
+    db $01,$00,$01,$01,$03,$07,$10,$6E,$5B,$CF,$BF,$98,$CB,$85,$70,$6D
+    db $00,$01,$00,$07,$00,$6F,$01,$FF,$00,$FF,$40,$FF,$35,$FA,$0C,$F3
+    db $DE,$F9,$0E,$C7,$84,$1E,$04,$C1,$34,$EF,$2F,$B9,$E5,$0B,$C5,$7D
+    db $3F,$C0,$4B,$BE,$1A,$E5,$C0,$3F,$E4,$1B,$A8,$57,$00,$FF,$42,$BF
+    db $51,$5F,$3C,$FD,$00,$73,$1F,$69,$00,$39,$02,$5B,$36,$31,$14,$17
+    db $5C,$03,$C3,$3E,$65,$1E,$60,$1F,$0B,$36,$5F,$04,$39,$0E,$0B,$1C
+    db $E4,$DB,$01,$FA,$07,$A6,$85,$20,$75,$F0,$45,$F9,$30,$DD,$84,$4D
+    db $1B,$E4,$BA,$45,$26,$D9,$20,$DF,$30,$CF,$B8,$47,$0E,$F3,$10,$FF
+    db $95,$73,$11,$7E,$D9,$3C,$D8,$3F,$71,$9F,$52,$3F,$58,$A7,$70,$3F
+    db $4A,$BD,$62,$9D,$04,$FB,$07,$F8,$0E,$F1,$0E,$F0,$04,$F8,$0F,$F0
+    db $01,$02,$25,$26,$CD,$EA,$5C,$33,$3F,$E4,$1F,$CC,$71,$F6,$9B,$7C
+    db $FE,$FD,$DA,$FD,$12,$FD,$81,$FE,$C0,$3E,$C0,$3E,$EE,$18,$44,$3A
+    db $40,$40,$E0,$E0,$00,$A0,$C0,$A0,$B0,$40,$20,$50,$C0,$20,$00,$E0
+    db $40,$00,$60,$80,$20,$C0,$20,$80,$00,$60,$10,$E0,$20,$C0,$E0,$00
+    db $00,$00,$0F,$0F,$10,$10,$08,$0F,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$0F,$00,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $1C,$F8,$38,$70,$70,$60,$20,$00,$60,$40,$60,$40,$40,$40,$00,$00
+    db $E0,$18,$40,$30,$00,$60,$00,$00,$00,$40,$00,$40,$00,$40,$00,$00
+    db $DE,$F9,$0E,$C7,$84,$1E,$04,$C1,$34,$EF,$2F,$B9,$E5,$0B,$C5,$7D
+    db $3F,$C0,$4B,$BE,$1A,$E5,$C0,$3F,$E4,$1B,$A8,$57,$00,$FF,$42,$BF
+    db $CB,$C0,$7A,$C1,$DA,$C6,$44,$8C,$9C,$9D,$23,$3E,$DD,$67,$7C,$46
+    db $80,$7F,$01,$FE,$03,$FD,$07,$FB,$0A,$F7,$10,$EF,$03,$FC,$02,$FD
+    db $59,$5E,$09,$0F,$FA,$FC,$20,$DE,$20,$0F,$01,$01,$01,$01,$0E,$10
+    db $20,$01,$F1,$C2,$00,$03,$06,$01,$0F,$00,$01,$00,$01,$16,$10,$0F
+    db $77,$D7,$47,$47,$71,$0E,$00,$17,$0E,$AC,$1A,$DE,$57,$DA,$52,$CE
+    db $56,$A9,$44,$BB,$0A,$F5,$1A,$ED,$91,$7F,$A5,$7B,$A0,$7F,$2C,$F3
+    db $07,$FC,$2A,$F5,$63,$FF,$24,$E5,$03,$68,$25,$B7,$B7,$95,$13,$74
+    db $BC,$43,$F1,$0E,$62,$9D,$47,$BA,$CC,$B7,$D8,$6F,$48,$FF,$48,$BF
+    db $20,$F0,$F6,$E4,$06,$F9,$85,$52,$11,$0E,$36,$1B,$20,$2B,$0E,$0F
+    db $8E,$7F,$00,$FF,$38,$C7,$52,$AD,$CE,$F1,$C1,$FE,$D5,$FE,$F1,$FE
+    db $00,$07,$31,$1F,$20,$13,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $1F,$38,$0E,$31,$11,$22,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $85,$FD,$4E,$CF,$6A,$ED,$7B,$7C,$BA,$F9,$83,$6C,$08,$C8,$00,$00
+    db $05,$FA,$52,$BD,$F0,$1F,$44,$3B,$90,$6F,$2C,$D3,$C8,$05,$00,$01
+    db $01,$7E,$64,$3F,$20,$5E,$60,$1C,$00,$60,$80,$60,$80,$80,$00,$00
+    db $0C,$F0,$1B,$E0,$16,$E0,$1C,$E0,$20,$C0,$20,$C0,$00,$E0,$00,$C0
+    db $81,$26,$10,$7A,$10,$60,$20,$20,$70,$20,$60,$20,$00,$00,$00,$00
+    db $1C,$3A,$4A,$30,$40,$20,$00,$20,$00,$60,$00,$60,$00,$00,$00,$00
+    db $10,$E0,$80,$F8,$8C,$94,$02,$00,$40,$C0,$A4,$60,$D4,$F0,$74,$D0
+    db $E0,$00,$28,$D0,$60,$FC,$F0,$FC,$B8,$78,$58,$B8,$08,$F8,$88,$78
+    db $FE,$CD,$7C,$D8,$08,$B0,$78,$50,$5C,$50,$38,$88,$90,$08,$DC,$C0
+    db $41,$BC,$C0,$38,$00,$F0,$80,$F0,$80,$F0,$40,$C8,$40,$E8,$00,$E0
+    db $48,$80,$40,$00,$80,$40,$00,$40,$80,$40,$60,$00,$00,$00,$00,$00
+    db $00,$80,$00,$80,$00,$E0,$00,$E0,$00,$40,$00,$00,$00,$00,$00,$00
+    db $00,$C0,$00,$E0,$25,$6D,$60,$D0,$E0,$20,$88,$80,$80,$80,$20,$20
+    db $C0,$00,$E0,$10,$02,$FF,$0C,$FF,$18,$FC,$70,$F8,$70,$F8,$C0,$F0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$01,$00,$02,$02,$02,$07
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$02,$03,$05,$07,$08,$0F
+    db $80,$E0,$10,$B0,$60,$D0,$E0,$20,$88,$80,$50,$60,$20,$20,$80,$E0
+    db $20,$D0,$80,$7F,$0C,$FF,$18,$FC,$70,$F8,$88,$FC,$C0,$F0,$20,$D0
+    db $03,$12,$05,$3F,$01,$0E,$04,$1B,$00,$0F,$01,$06,$00,$03,$00,$01
+    db $0C,$0F,$30,$07,$00,$03,$1C,$00,$0C,$00,$07,$00,$03,$00,$01,$00
+
+org $A2C800
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$0F,$0F,$08,$08
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$07,$01
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$02,$02,$EE,$EF,$00,$07
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$10,$00,$F8,$61
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$0F,$37,$77,$AC,$79
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$0F,$00,$3F,$48,$3F,$08,$F7
+    db $00,$00,$00,$00,$00,$00,$00,$00,$04,$53,$00,$F7,$DF,$C7,$E7,$10
+    db $00,$00,$00,$00,$00,$00,$00,$3B,$00,$FF,$00,$FF,$20,$FF,$08,$FF
+    db $02,$02,$10,$10,$47,$23,$05,$3E,$C3,$F1,$81,$AF,$8A,$F1,$9A,$72
+    db $00,$02,$07,$17,$1C,$7F,$1F,$E0,$33,$CF,$6E,$D1,$71,$8E,$72,$8D
+    db $00,$00,$41,$60,$09,$50,$81,$5C,$B9,$78,$5E,$A0,$34,$31,$35,$C3
+    db $00,$00,$A0,$C1,$D0,$AF,$40,$3F,$E0,$1F,$80,$7F,$00,$FF,$01,$FE
+    db $00,$63,$72,$97,$0B,$E2,$01,$67,$4D,$47,$D0,$1F,$02,$1F,$86,$7F
+    db $4F,$3C,$88,$7F,$C4,$3F,$7C,$1B,$76,$39,$2C,$F3,$7C,$E3,$78,$87
+    db $41,$B6,$02,$54,$06,$04,$D3,$C0,$0F,$E0,$D7,$66,$41,$74,$31,$94
+    db $36,$C9,$54,$AB,$04,$FB,$40,$BF,$E0,$1F,$20,$DF,$18,$EF,$40,$FF
+    db $47,$A3,$3A,$FC,$2A,$F6,$B2,$78,$B3,$61,$C0,$7C,$44,$7B,$69,$9E
+    db $98,$7F,$85,$7B,$C5,$3B,$09,$F7,$00,$FF,$3F,$C3,$1B,$E4,$1A,$E1
+    db $1E,$33,$40,$43,$1D,$1E,$40,$47,$9B,$9C,$35,$E8,$F0,$CF,$FA,$34
+    db $C0,$FF,$BE,$FD,$E2,$FD,$BC,$FB,$64,$FA,$08,$F7,$02,$FD,$04,$F9
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$08,$08,$34,$34
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$08,$30,$04,$38
+    db $04,$02,$E1,$20,$B1,$70,$D6,$F4,$E8,$68,$3A,$D8,$1C,$78,$38,$70
+    db $F8,$FE,$18,$FE,$4C,$BC,$88,$7C,$04,$FC,$C4,$3C,$60,$18,$40,$30
+    db $18,$30,$B8,$90,$38,$00,$A0,$10,$90,$00,$80,$00,$00,$00,$00,$00
+    db $80,$F0,$00,$D0,$80,$C0,$00,$50,$00,$00,$00,$00,$00,$80,$00,$80
+    db $00,$07,$00,$02,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $06,$00,$02,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $5F,$FF,$61,$1E,$00,$0E,$00,$01,$01,$05,$1C,$21,$74,$EB,$7E,$FF
+    db $01,$02,$00,$03,$0E,$01,$01,$00,$05,$10,$21,$1E,$E9,$16,$81,$7E
+    db $BF,$BF,$56,$06,$15,$8E,$14,$A6,$0E,$CD,$F0,$7C,$06,$9B,$C6,$9C
+    db $BF,$40,$07,$F9,$88,$77,$8B,$7D,$B0,$7F,$07,$FB,$61,$FE,$18,$E7
+    db $AD,$A2,$80,$FC,$93,$F8,$28,$76,$27,$E7,$00,$E9,$62,$51,$FF,$BD
+    db $12,$FD,$7C,$83,$78,$87,$E0,$9F,$46,$B9,$CF,$36,$9D,$EE,$00,$FF
+    db $F6,$8F,$72,$85,$00,$FE,$A0,$F0,$B7,$E4,$86,$78,$07,$10,$30,$1F
+    db $86,$79,$00,$FF,$C1,$3F,$0F,$FF,$00,$FF,$78,$87,$D0,$EF,$CE,$F1
+    db $49,$CD,$96,$9E,$A5,$FB,$7B,$67,$7E,$C6,$3E,$CC,$1C,$B0,$70,$50
+    db $01,$FE,$0D,$F3,$18,$E7,$01,$FE,$00,$FF,$C0,$3C,$00,$F0,$80,$F0
+    db $04,$9A,$01,$1F,$03,$03,$0D,$0F,$05,$0B,$00,$02,$00,$00,$00,$00
+    db $90,$0F,$1F,$00,$02,$01,$0C,$03,$0B,$04,$02,$00,$00,$00,$00,$00
+    db $3B,$B8,$FA,$FD,$D1,$E1,$D9,$E2,$50,$4B,$98,$C1,$0C,$0D,$00,$08
+    db $58,$E7,$18,$E7,$00,$FF,$A0,$5F,$01,$FE,$C1,$3E,$01,$1E,$00,$1C
+    db $C1,$FF,$00,$FF,$24,$F9,$00,$F3,$00,$E3,$01,$01,$03,$00,$02,$00
+    db $37,$C0,$37,$C0,$C9,$00,$93,$00,$E2,$01,$00,$01,$00,$02,$00,$02
+    db $7E,$71,$0D,$90,$E8,$F0,$88,$B0,$C0,$10,$80,$00,$00,$00,$00,$00
+    db $00,$F9,$70,$E8,$10,$E8,$70,$C0,$10,$00,$00,$00,$00,$00,$00,$00
+    db $00,$54,$F8,$64,$AE,$50,$68,$C4,$90,$6C,$80,$38,$84,$78,$30,$BC
+    db $24,$78,$04,$E0,$00,$F8,$04,$F8,$2C,$D0,$38,$C0,$78,$80,$CC,$70
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01
+    db $30,$00,$40,$40,$E0,$80,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$40,$00,$80,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$50,$50
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$50,$41,$FF,$5C,$3D,$CD,$D6,$6A,$68,$63,$EE,$B0,$DF
+    db $00,$90,$00,$FF,$00,$FF,$82,$FF,$C0,$3F,$61,$9F,$D8,$37,$0F,$F0
+    db $00,$00,$02,$01,$49,$93,$0E,$7D,$E8,$7A,$78,$1E,$B9,$4F,$0C,$C1
+    db $00,$00,$00,$9B,$00,$FF,$01,$FE,$06,$FD,$86,$F9,$4F,$B0,$C0,$3F
+    db $90,$90,$00,$00,$68,$3B,$38,$A5,$3B,$46,$11,$BF,$A5,$52,$02,$4E
+    db $00,$90,$F8,$F8,$D7,$EC,$B5,$42,$7E,$A1,$AC,$53,$10,$EF,$00,$FF
+    db $00,$00,$00,$00,$01,$81,$0F,$83,$3B,$E4,$96,$8C,$79,$06,$48,$03
+    db $00,$00,$00,$01,$82,$03,$80,$5F,$00,$FE,$00,$FF,$02,$FD,$03,$FC
+    db $17,$34,$0C,$1F,$03,$1B,$08,$34,$06,$3D,$00,$18,$12,$13,$3C,$1B
+    db $34,$03,$13,$0C,$10,$0F,$27,$1B,$30,$0F,$1B,$07,$1F,$0C,$03,$7C
+    db $91,$29,$1B,$BB,$54,$73,$31,$E6,$81,$FC,$C0,$85,$45,$E5,$D5,$70
+    db $26,$DF,$04,$FF,$A8,$DF,$C6,$39,$1C,$E3,$05,$FA,$25,$DA,$30,$CF
+    db $E8,$1F,$59,$B4,$B1,$7C,$A0,$3E,$2E,$5B,$E0,$DF,$81,$FF,$26,$F9
+    db $03,$FC,$04,$FB,$0C,$F3,$0F,$F1,$19,$E6,$19,$E0,$3F,$C0,$C1,$00
+    db $80,$84,$06,$07,$E0,$E3,$0D,$4E,$78,$B6,$F2,$4D,$7C,$3A,$56,$D9
+    db $7B,$FF,$F8,$FF,$1F,$FC,$B0,$FF,$86,$79,$01,$FE,$02,$FD,$28,$F1
+    db $00,$00,$C0,$C0,$20,$A0,$C0,$20,$80,$40,$60,$80,$80,$40,$00,$80
+    db $00,$80,$40,$80,$20,$C0,$20,$40,$40,$00,$00,$C0,$40,$80,$80,$00
+    db $84,$CC,$4E,$C8,$CC,$44,$44,$88,$9C,$00,$C0,$00,$00,$80,$00,$00
+    db $20,$FC,$A0,$78,$20,$F4,$00,$A8,$00,$00,$00,$80,$00,$C0,$00,$80
+    db $83,$DC,$28,$01,$08,$1E,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$3F,$01,$7E,$02,$1C,$00,$3C,$00,$00,$00,$00,$00,$00,$00,$00
+    db $AF,$AF,$00,$60,$06,$3E,$04,$13,$03,$00,$00,$00,$00,$00,$00,$04
+    db $50,$10,$5F,$06,$21,$00,$10,$00,$00,$00,$00,$00,$00,$00,$04,$03
+    db $00,$00,$E0,$F2,$4B,$77,$AA,$F5,$33,$D3,$04,$E0,$02,$71,$22,$BC
+    db $00,$00,$02,$01,$84,$0B,$00,$3F,$13,$6C,$E0,$1F,$71,$0E,$B9,$07
+    db $07,$EE,$44,$9F,$88,$BC,$C8,$AF,$3C,$A4,$55,$2D,$89,$3A,$D6,$35
+    db $56,$B9,$A8,$77,$70,$CF,$37,$D8,$83,$7F,$22,$DF,$24,$DF,$29,$DE
+    db $6F,$58,$40,$9F,$F4,$FF,$6A,$5C,$50,$BE,$C1,$44,$8D,$82,$96,$1D
+    db $48,$B7,$18,$E7,$C0,$3F,$85,$FB,$2E,$D1,$34,$FB,$72,$FD,$61,$FE
+    db $6E,$5C,$59,$B9,$9E,$D7,$80,$8F,$DF,$18,$CF,$18,$4F,$A3,$1B,$D4
+    db $40,$BF,$00,$FF,$21,$FE,$43,$FC,$00,$FF,$18,$E7,$80,$7F,$A0,$7C
+    db $D0,$2F,$B4,$F7,$82,$82,$6C,$F4,$74,$EC,$B2,$FE,$CA,$1A,$0A,$32
+    db $0F,$F0,$39,$CE,$BD,$7F,$03,$FF,$2B,$D7,$69,$97,$11,$2F,$31,$0F
+    db $41,$4E,$41,$3F,$06,$4F,$03,$0D,$01,$03,$07,$07,$05,$03,$01,$0F
+    db $3E,$71,$3E,$41,$40,$0F,$0D,$02,$03,$00,$07,$00,$00,$07,$0F,$00
+    db $47,$90,$25,$B9,$0A,$9A,$10,$66,$BD,$BC,$98,$BD,$D1,$E4,$79,$43
+    db $10,$EF,$18,$E7,$24,$FF,$00,$FF,$4C,$F3,$48,$F7,$A0,$5F,$00,$FF
+    db $00,$F9,$00,$63,$00,$03,$03,$02,$07,$02,$04,$00,$00,$00,$00,$00
+    db $99,$00,$62,$01,$02,$01,$00,$02,$00,$06,$00,$04,$00,$00,$00,$00
+    db $8D,$B0,$A9,$B0,$88,$70,$00,$20,$00,$00,$00,$00,$00,$00,$00,$00
+    db $70,$C8,$50,$E8,$60,$10,$20,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$80,$80,$00,$00,$C0,$80,$40,$60,$40,$80,$80,$80,$00,$80,$00
+    db $80,$00,$00,$00,$40,$80,$00,$C0,$00,$C0,$00,$80,$00,$00,$00,$00
+    db $02,$1E,$1F,$1C,$1C,$10,$30,$30,$70,$40,$40,$40,$00,$00,$00,$00
+    db $1D,$03,$00,$1C,$00,$10,$00,$30,$00,$40,$00,$40,$00,$00,$00,$00
+    db $80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $01,$19,$00,$0C,$00,$03,$01,$00,$00,$00,$00,$00,$00,$00,$04,$0D
+    db $16,$02,$0B,$01,$02,$00,$00,$00,$00,$00,$00,$00,$00,$00,$0D,$00
+    db $C0,$C0,$24,$24,$48,$CE,$B2,$7D,$4A,$3D,$0D,$75,$01,$30,$00,$2C
+    db $00,$00,$C0,$80,$30,$00,$01,$06,$00,$0F,$65,$1A,$30,$0F,$2C,$C3
+    db $00,$00,$00,$00,$00,$00,$00,$90,$D0,$FC,$88,$5F,$73,$77,$9B,$19
+    db $00,$00,$00,$00,$00,$10,$80,$7C,$00,$FF,$20,$FF,$70,$8F,$18,$E7
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$C0,$E0,$12,$44,$63,$9F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$C0,$00,$F6,$80,$FF,$00,$FF
+    db $15,$DD,$1E,$01,$0E,$BD,$D1,$8F,$02,$A1,$63,$7F,$7F,$9E,$58,$70
+    db $DA,$27,$1D,$F8,$B7,$4C,$8F,$70,$00,$FF,$60,$9F,$00,$FF,$80,$FF
+    db $00,$80,$00,$60,$A6,$41,$D5,$F3,$8B,$06,$73,$0C,$64,$01,$88,$F7
+    db $80,$00,$60,$80,$00,$F7,$00,$FF,$00,$FF,$00,$FF,$01,$FE,$07,$F8
+    db $02,$FD,$07,$1F,$04,$1B,$02,$0E,$07,$07,$1E,$1E,$17,$2F,$01,$09
+    db $FC,$03,$18,$07,$10,$0F,$0E,$01,$06,$01,$19,$07,$26,$19,$08,$03
+    db $8B,$E2,$65,$B0,$0A,$31,$37,$96,$20,$6C,$F2,$F1,$A3,$C9,$A4,$53
+    db $62,$9D,$10,$EF,$10,$EF,$48,$FF,$A0,$DF,$30,$CF,$00,$FF,$40,$BF
+    db $19,$29,$C5,$36,$D5,$3A,$B1,$7F,$72,$E0,$83,$FD,$CC,$B4,$99,$76
+    db $26,$DF,$28,$DF,$02,$FD,$0E,$F1,$01,$FF,$1C,$E3,$33,$CF,$76,$89
+    db $50,$DE,$81,$04,$9B,$84,$28,$3F,$03,$05,$08,$09,$C5,$C6,$31,$BF
+    db $2E,$F1,$74,$FB,$64,$FB,$C7,$F8,$F8,$FF,$F7,$FE,$38,$FF,$46,$F9
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$18,$18,$16,$16
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$08,$00
+    db $00,$00,$30,$30,$50,$50,$A0,$D0,$C0,$20,$30,$40,$C0,$20,$00,$E0
+    db $00,$20,$10,$60,$90,$E0,$10,$E0,$20,$00,$00,$E0,$20,$C0,$E0,$00
+    db $30,$10,$20,$10,$30,$00,$01,$01,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$90,$00,$10,$00,$00,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00
+    db $07,$0E,$02,$0F,$09,$15,$04,$3C,$01,$18,$10,$10,$3E,$1B,$C0,$4F
+    db $0A,$05,$09,$06,$14,$0B,$23,$1F,$18,$07,$1F,$0F,$03,$7C,$3F,$F0
+    db $D1,$1E,$08,$D4,$CF,$FF,$30,$73,$48,$F3,$C1,$9C,$40,$E5,$E5,$64
+    db $1C,$E3,$93,$6F,$20,$DF,$CC,$BF,$03,$FC,$1C,$E3,$25,$DA,$24,$DB
+    db $35,$F4,$59,$6F,$80,$EF,$23,$CF,$C6,$5F,$C8,$BC,$28,$A7,$5C,$2C
+    db $E8,$1F,$84,$FB,$37,$D8,$57,$B8,$38,$E7,$30,$CF,$97,$78,$23,$DF
+    db $35,$3C,$FC,$0F,$0C,$F3,$26,$A4,$B7,$48,$45,$DE,$F0,$FF,$36,$4C
+    db $C2,$FF,$03,$FC,$F3,$0C,$A4,$5B,$00,$FF,$5C,$A3,$80,$7F,$C1,$BF
+    db $87,$8F,$D8,$1F,$9F,$30,$9F,$70,$87,$4F,$3F,$A8,$88,$90,$38,$10
+    db $60,$FF,$03,$FC,$10,$EF,$30,$CF,$20,$FF,$40,$F8,$40,$F0,$80,$D0
+    db $B0,$BF,$46,$C7,$50,$E1,$34,$EC,$B4,$9C,$95,$7D,$15,$24,$0E,$7C
+    db $BD,$42,$39,$FE,$0E,$FF,$6B,$97,$0B,$F7,$62,$1F,$22,$1E,$70,$0C
+    db $02,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $03,$00,$00,$01,$00,$00,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00
+    db $46,$2F,$8C,$73,$40,$0F,$20,$E9,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$FF,$03,$FC,$0C,$F0,$09,$F0,$00,$60,$00,$00,$00,$00,$00,$00
+    db $03,$FD,$85,$FC,$39,$C7,$02,$06,$05,$0D,$04,$1B,$38,$11,$70,$20
+    db $E4,$03,$1C,$03,$C4,$03,$01,$07,$0A,$07,$13,$08,$01,$30,$00,$60
+    db $E5,$DA,$C9,$30,$D2,$EC,$78,$42,$28,$C4,$4C,$80,$40,$80,$00,$00
+    db $18,$E6,$00,$FE,$2C,$D3,$80,$E6,$C0,$06,$80,$40,$00,$80,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$84,$44,$58,$E8
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$38,$FC,$36,$DE
+    db $00,$80,$80,$00,$00,$C0,$80,$40,$40,$40,$40,$00,$00,$00,$00,$00
+    db $80,$00,$00,$00,$C0,$00,$00,$C0,$00,$C0,$00,$00,$00,$00,$00,$00
+    db $3E,$3C,$7C,$40,$C0,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$3C,$00,$40,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$60,$60,$58,$58,$04,$64,$03,$33
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$00,$58,$08,$2C,$04
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$03,$00,$01,$02,$03,$06,$02,$19,$09,$00,$1F,$00,$03,$01,$07
+    db $02,$01,$01,$00,$03,$00,$01,$0F,$06,$1F,$1F,$00,$03,$00,$04,$03
+    db $98,$5D,$44,$C7,$23,$9F,$19,$1E,$C8,$73,$18,$EC,$54,$BC,$D1,$E4
+    db $41,$BE,$3A,$FD,$8C,$73,$E0,$FF,$63,$9C,$E4,$1B,$8C,$73,$04,$FB
+    db $93,$6F,$C5,$C7,$39,$3E,$44,$3A,$18,$E9,$38,$97,$85,$B5,$6B,$44
+    db $0F,$F0,$38,$FF,$C2,$FD,$09,$F7,$E6,$1F,$87,$78,$B2,$4F,$44,$BB
+    db $B1,$94,$56,$49,$93,$F3,$0F,$F0,$61,$FE,$D4,$E4,$06,$99,$18,$FB
+    db $88,$7F,$80,$FF,$4C,$BF,$70,$8F,$FE,$01,$04,$FB,$00,$FF,$FB,$04
+    db $00,$00,$2A,$C6,$34,$FC,$D1,$CE,$C1,$71,$81,$F6,$D9,$13,$E2,$95
+    db $00,$E0,$00,$FE,$03,$FF,$2F,$F1,$31,$CE,$F7,$09,$12,$ED,$81,$7E
+    db $00,$00,$00,$00,$40,$40,$80,$80,$50,$D0,$C0,$38,$C0,$AC,$34,$E8
+    db $00,$00,$00,$00,$80,$C0,$60,$E0,$A0,$70,$B8,$00,$EC,$90,$E0,$1E
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$0C
+    db $26,$09,$20,$77,$00,$09,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $01,$7E,$06,$F8,$09,$70,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $82,$43,$F8,$FF,$F2,$0D,$E5,$F8,$53,$6C,$38,$C2,$68,$84,$4C,$80
+    db $3C,$FF,$03,$FC,$0C,$F3,$00,$FE,$AC,$D2,$C0,$27,$80,$46,$00,$80
+    db $DA,$F6,$DA,$0E,$0A,$3E,$0A,$12,$06,$3E,$3D,$3C,$FE,$C0,$C0,$00
+    db $35,$CB,$05,$3B,$31,$0F,$11,$0F,$39,$07,$02,$3E,$00,$C0,$00,$00
+    db $04,$1C,$0A,$06,$05,$03,$02,$01,$00,$03,$40,$D1,$78,$E2,$25,$F9
+    db $13,$02,$01,$00,$00,$00,$00,$00,$03,$00,$D1,$08,$A2,$5C,$99,$66
+    db $80,$80,$60,$60,$80,$F0,$50,$EC,$76,$AF,$0C,$8A,$17,$C6,$09,$C1
+    db $00,$00,$80,$00,$00,$00,$0C,$73,$20,$DF,$89,$77,$C6,$39,$C1,$3E
+    db $01,$02,$00,$01,$07,$07,$05,$0B,$01,$07,$00,$00,$01,$01,$00,$00
+    db $02,$01,$01,$00,$07,$00,$08,$07,$07,$00,$00,$01,$01,$00,$00,$00
+    db $09,$CC,$82,$AC,$CD,$D5,$B8,$BB,$DC,$FC,$D1,$A4,$32,$89,$43,$37
+    db $04,$FB,$94,$7B,$A2,$7F,$48,$F7,$8C,$73,$20,$DF,$80,$7F,$00,$FF
+    db $65,$0B,$F2,$0E,$B5,$CD,$6D,$1E,$9C,$3B,$20,$7C,$E1,$DE,$4E,$BA
+    db $08,$F7,$09,$F7,$02,$FF,$00,$FF,$03,$FC,$0C,$F3,$1E,$E1,$39,$C7
+    db $8E,$8F,$55,$6B,$74,$97,$60,$A1,$46,$C1,$8A,$0F,$81,$82,$64,$64
+    db $70,$FF,$88,$F7,$0B,$FC,$9D,$7E,$B9,$7E,$71,$FE,$7C,$FF,$9B,$FF
+    db $2C,$CC,$8C,$F3,$93,$1F,$26,$A4,$71,$03,$E6,$0F,$27,$DC,$C7,$A0
+    db $0C,$F3,$00,$FF,$60,$FF,$98,$7F,$00,$FF,$00,$FF,$CC,$33,$10,$FF
+    db $5A,$3E,$71,$E0,$CE,$81,$19,$00,$E3,$FC,$2C,$EF,$D1,$31,$B4,$78
+    db $00,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$EF,$10,$0E,$FF,$03,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$80,$E0,$40,$F8,$34,$7E
+    db $00,$00,$00,$00,$00,$00,$00,$80,$00,$E0,$00,$F8,$00,$FE,$00,$FF
+    db $CE,$2E,$B2,$7A,$7C,$C2,$48,$94,$3C,$40,$00,$F8,$00,$E0,$A0,$C0
+    db $12,$FC,$02,$FC,$02,$E4,$04,$F8,$40,$B8,$F8,$00,$60,$80,$40,$80
+    db $00,$FF,$41,$FE,$1A,$E6,$01,$07,$02,$0E,$05,$1D,$3C,$13,$70,$21
+    db $F3,$00,$0E,$01,$E6,$01,$04,$03,$09,$07,$12,$0F,$03,$30,$01,$60
+    db $1B,$D7,$C7,$4C,$9C,$88,$9C,$08,$28,$10,$30,$00,$00,$00,$01,$01
+    db $A0,$7F,$20,$FC,$40,$E8,$00,$48,$00,$10,$00,$00,$00,$00,$00,$01
+    db $00,$60,$40,$20,$20,$20,$A0,$80,$80,$00,$00,$00,$00,$00,$00,$00
+    db $A0,$C0,$80,$E0,$80,$E0,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$01,$01,$03,$00,$07,$02,$0D,$01,$07,$18,$0E
+    db $00,$00,$00,$00,$01,$00,$02,$01,$06,$01,$09,$06,$04,$03,$0E,$31
+    db $0A,$06,$05,$03,$80,$87,$80,$A3,$E0,$8A,$14,$67,$60,$77,$92,$1D
+    db $01,$00,$00,$00,$84,$00,$A2,$11,$0A,$F1,$67,$98,$87,$F8,$68,$F7
+    db $C0,$C0,$00,$E0,$A0,$D0,$E0,$58,$2C,$3F,$52,$0B,$3D,$1B,$44,$A5
+    db $00,$00,$00,$00,$10,$E0,$58,$A7,$20,$DF,$04,$FF,$18,$E7,$24,$DB
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$E0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$E0,$00,$F8
+    db $DF,$58,$83,$B4,$CE,$C1,$23,$8F,$5C,$3F,$6C,$F3,$C9,$37,$00,$FF
+    db $20,$FF,$80,$7F,$C0,$3F,$00,$FF,$01,$FE,$03,$FC,$37,$C8,$CE,$00
+    db $19,$F9,$64,$E6,$D7,$D8,$D7,$AB,$08,$B8,$10,$C0,$F1,$51,$4C,$CC
+    db $87,$7E,$19,$FF,$20,$FF,$08,$F7,$B7,$4F,$CF,$3F,$0E,$FF,$33,$7F
+    db $8D,$B1,$EE,$F9,$52,$BC,$48,$7F,$09,$11,$C4,$24,$5E,$E0,$2C,$51
+    db $B1,$4E,$08,$F7,$80,$7F,$B0,$CF,$D6,$EF,$23,$DF,$20,$DF,$90,$EF
+    db $9E,$20,$1C,$3B,$A0,$DE,$C7,$42,$45,$BF,$FF,$FA,$41,$00,$BF,$FC
+    db $3D,$D1,$2F,$D8,$9E,$61,$42,$BD,$00,$FF,$00,$FF,$00,$FF,$00,$FF
+    db $80,$80,$00,$80,$00,$C0,$40,$80,$A0,$E0,$0C,$02,$D3,$2F,$2F,$18
+    db $00,$80,$80,$00,$C0,$00,$00,$E0,$00,$E0,$01,$FF,$00,$FF,$00,$FC
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$E0,$E0,$40,$40
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$C0,$20,$C0,$40,$80
+    db $00,$00,$40,$40,$60,$60,$18,$58,$04,$24,$02,$32,$05,$1D,$15,$0D
+    db $00,$00,$00,$00,$00,$00,$60,$00,$18,$08,$2C,$04,$12,$02,$02,$00
+    db $1B,$7B,$1D,$1F,$3D,$32,$06,$11,$08,$06,$04,$00,$04,$0F,$00,$00
+    db $64,$1F,$18,$07,$22,$1D,$10,$0F,$00,$1F,$00,$0F,$00,$1F,$00,$1F
+    db $1B,$1F,$7E,$66,$E7,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $04,$1B,$01,$67,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C0,$40,$0E,$FB,$00,$1F,$02,$3D,$0E,$1F,$10,$0E,$68,$7A,$5C,$BD
+    db $3F,$FF,$F3,$0C,$1F,$00,$3C,$03,$00,$1F,$00,$1F,$79,$07,$9A,$67
+    db $0F,$7F,$49,$F1,$C2,$1D,$C0,$67,$A1,$E4,$8C,$25,$96,$C4,$2E,$C0
+    db $B0,$CF,$02,$FF,$1C,$E3,$27,$D8,$64,$9B,$25,$DA,$44,$BB,$40,$BF
+    db $0E,$1E,$F5,$FD,$2C,$D7,$C0,$57,$C3,$AF,$06,$BF,$68,$2C,$70,$8F
+    db $FE,$E1,$02,$FF,$52,$AD,$2B,$FC,$37,$D8,$B8,$47,$10,$FF,$8E,$71
+    db $D0,$F8,$C0,$50,$BC,$40,$99,$9E,$79,$87,$0E,$F6,$A6,$23,$74,$8F
+    db $00,$F8,$20,$FC,$00,$FF,$60,$FF,$80,$7F,$F1,$0F,$21,$DE,$07,$F8
+    db $00,$7F,$06,$09,$00,$01,$00,$03,$01,$07,$3F,$14,$08,$00,$00,$00
+    db $71,$00,$09,$00,$01,$00,$02,$01,$04,$03,$00,$3C,$00,$00,$00,$00
+    db $10,$E8,$FC,$BC,$3E,$83,$F8,$FF,$15,$1A,$4C,$F3,$34,$C0,$24,$42
+    db $E7,$1F,$83,$7F,$00,$FF,$03,$FC,$E8,$F7,$B3,$48,$C0,$23,$00,$43
+    db $94,$9B,$48,$74,$26,$D5,$B1,$73,$67,$02,$C7,$02,$0A,$84,$18,$00
+    db $69,$F6,$92,$EF,$C8,$3F,$08,$FF,$10,$9A,$00,$92,$00,$C4,$00,$00
+    db $C4,$FF,$F9,$05,$F6,$8E,$F5,$FE,$F6,$01,$06,$0B,$02,$07,$02,$0C
+    db $9C,$63,$01,$FE,$01,$FF,$0C,$F3,$01,$0E,$09,$06,$04,$03,$0C,$03
+    db $69,$92,$87,$E8,$20,$3F,$20,$3C,$88,$90,$80,$98,$90,$88,$88,$88
+    db $00,$FF,$E8,$17,$DF,$E0,$DC,$E0,$70,$E0,$68,$F0,$60,$F8,$60,$F8
+    db $80,$40,$00,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $40,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$40,$00,$90,$F0,$A2,$62,$0C,$B4,$0A,$8E
+    db $00,$00,$00,$00,$00,$80,$00,$C0,$00,$F0,$5C,$BE,$BA,$4E,$8D,$73
+    db $02,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $48,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$05,$00,$02,$06,$00,$03,$00,$01
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$07,$05,$03,$03,$00,$01,$00
+    db $04,$0C,$06,$1F,$13,$6E,$00,$3B,$CB,$FB,$08,$04,$64,$C7,$12,$FF
+    db $0C,$00,$1B,$04,$48,$37,$2B,$14,$74,$8F,$E3,$FF,$9B,$7C,$F8,$07
+    db $1D,$0F,$02,$3F,$85,$1A,$83,$2A,$20,$B8,$82,$B8,$31,$EC,$D4,$D3
+    db $00,$00,$30,$82,$10,$8F,$2A,$C5,$38,$C7,$38,$C7,$80,$7F,$2B,$FC
+    db $00,$00,$00,$80,$00,$80,$00,$C0,$E0,$E0,$80,$58,$F0,$D8,$28,$3C
+    db $00,$00,$00,$00,$80,$00,$40,$A0,$80,$78,$20,$FC,$C0,$3C,$20,$DF
+    db $C1,$10,$46,$A0,$14,$2D,$3B,$DE,$12,$6D,$00,$9F,$04,$1F,$01,$06
+    db $00,$FF,$00,$FF,$00,$FF,$00,$FF,$6D,$92,$87,$00,$18,$00,$06,$00
+    db $E7,$1F,$34,$F4,$F5,$FA,$11,$EE,$02,$E6,$6C,$D0,$24,$E4,$0E,$F6
+    db $00,$FF,$0B,$FF,$00,$FF,$6E,$91,$E5,$1B,$D3,$2F,$1B,$3F,$F1,$0F
+    db $2C,$70,$91,$96,$5D,$BF,$D0,$4F,$96,$9F,$02,$0C,$71,$4D,$13,$39
+    db $E0,$9F,$74,$EB,$23,$DC,$20,$FF,$68,$F7,$ED,$F3,$8C,$F3,$C8,$F7
+    db $D0,$EC,$81,$72,$A2,$2F,$D3,$24,$AB,$37,$30,$F7,$B0,$C9,$1B,$3E
+    db $AF,$53,$73,$8D,$2F,$D0,$07,$FA,$25,$DB,$37,$C8,$01,$FE,$C0,$FF
+    db $60,$60,$A0,$A0,$10,$D0,$08,$E8,$08,$48,$14,$34,$2A,$1A,$22,$12
+    db $00,$00,$40,$00,$A0,$00,$D0,$10,$70,$10,$08,$08,$04,$00,$0C,$00
+    db $00,$00,$02,$01,$01,$00,$01,$03,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$03,$00,$03,$00,$07,$00,$07,$00,$03,$00,$00,$00,$00,$00,$00
+    db $90,$30,$06,$00,$FE,$01,$15,$8F,$B7,$C8,$10,$65,$23,$3C,$80,$1F
+    db $00,$F8,$00,$FE,$00,$FF,$00,$FF,$80,$7E,$E4,$9B,$DC,$E3,$6F,$F0
+    db $02,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $06,$0B,$02,$0F,$05,$19,$DB,$DF,$FD,$05,$0F,$00,$00,$00,$00,$00
+    db $09,$06,$0C,$03,$18,$07,$04,$DB,$02,$07,$00,$00,$00,$00,$00,$00
+    db $00,$03,$01,$02,$00,$01,$0F,$17,$03,$0F,$03,$07,$03,$03,$05,$06
+    db $02,$01,$02,$01,$01,$00,$17,$08,$09,$06,$06,$01,$01,$06,$06,$01
+    db $2C,$D1,$EC,$FE,$12,$E6,$88,$8C,$81,$AC,$55,$68,$BB,$FA,$71,$F7
+    db $D1,$2E,$02,$FD,$06,$F9,$84,$7B,$54,$FB,$88,$F7,$14,$EF,$B0,$4F
+    db $49,$89,$26,$DF,$0A,$75,$9C,$8D,$48,$76,$64,$05,$CB,$15,$6A,$95
+    db $16,$FF,$C0,$3F,$75,$8A,$82,$7F,$77,$89,$03,$FE,$14,$EB,$11,$EE
+    db $C8,$DF,$6C,$E6,$D5,$55,$0A,$75,$09,$F8,$E7,$F9,$53,$EC,$05,$96
+    db $C0,$3F,$20,$DF,$22,$FF,$A0,$DF,$76,$8F,$78,$87,$0C,$F3,$86,$79
+    db $01,$00,$00,$00,$00,$07,$1F,$05,$0D,$08,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$05,$02,$00,$1D,$00,$08,$00,$00,$00,$00,$00,$00
+    db $58,$EC,$1E,$CE,$7F,$F1,$1C,$1F,$45,$FA,$1C,$E3,$36,$40,$04,$02
+    db $E3,$1F,$81,$7F,$00,$FF,$E1,$FE,$B8,$47,$E3,$18,$00,$41,$00,$03
+    db $5F,$60,$02,$0C,$4C,$FB,$12,$EA,$5B,$3A,$E4,$01,$47,$82,$0B,$06
+    db $80,$FF,$FC,$F3,$10,$EF,$E4,$1F,$04,$FF,$00,$9B,$00,$92,$00,$86
+    db $BF,$2D,$50,$F0,$6F,$FE,$F2,$4F,$7A,$86,$F6,$EE,$7A,$1F,$16,$01
+    db $00,$FF,$00,$FF,$80,$7F,$4C,$B3,$02,$FD,$01,$FF,$04,$1B,$01,$0E
+    db $00,$00,$00,$00,$00,$80,$40,$00,$00,$80,$90,$E0,$94,$F0,$D5,$4F
+    db $00,$00,$00,$80,$00,$C0,$00,$C0,$00,$F0,$00,$F0,$00,$FC,$20,$FF
+    db $00,$00,$40,$40,$80,$80,$A0,$A0,$A0,$60,$00,$B0,$C0,$B0,$50,$E0
+    db $80,$80,$80,$C0,$60,$E0,$40,$E0,$40,$20,$B0,$40,$B0,$40,$00,$F0
+    db $00,$00,$00,$00,$00,$00,$E0,$E0,$B0,$30,$C0,$20,$80,$40,$80,$00
+    db $00,$00,$00,$00,$80,$E0,$00,$E0,$30,$40,$20,$40,$40,$80,$00,$00
+    db $18,$00,$00,$00,$00,$00,$01,$01,$01,$01,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$01,$00,$01,$00,$00,$00,$00,$00,$00
+    db $88,$94,$80,$98,$10,$08,$50,$50,$50,$00,$00,$00,$00,$00,$00,$00
+    db $74,$E0,$68,$F0,$E0,$F8,$80,$F0,$80,$80,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$1F,$09,$0A,$1A,$03,$0F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$1E,$15,$0F,$0C,$03
+    db $00,$00,$00,$00,$08,$18,$08,$F8,$0C,$FA,$0A,$EC,$2A,$EC,$24,$06
+    db $00,$00,$00,$00,$18,$00,$F0,$08,$AA,$55,$A4,$5B,$D4,$3B,$D8,$FF
+    db $85,$E7,$8B,$41,$CE,$E7,$01,$18,$6F,$EF,$0B,$FF,$D5,$69,$C3,$83
+    db $E4,$1B,$00,$FF,$06,$F9,$F8,$E7,$17,$F8,$A3,$5C,$2A,$D7,$3C,$FF
+    db $00,$00,$00,$80,$00,$40,$00,$C0,$40,$E0,$40,$F0,$60,$70,$48,$58
+    db $00,$80,$00,$E0,$80,$E0,$00,$F0,$00,$F0,$00,$F8,$00,$F8,$20,$FC
+    db $57,$6F,$3F,$03,$08,$17,$21,$40,$26,$3B,$07,$09,$00,$17,$00,$07
+    db $6B,$14,$03,$7C,$00,$BF,$00,$FF,$00,$FF,$08,$37,$15,$00,$04,$00
+    db $16,$00,$3D,$F0,$1E,$01,$FC,$03,$0F,$BF,$7E,$DF,$62,$9D,$10,$FD
+    db $40,$FF,$00,$FF,$01,$FE,$00,$FF,$00,$FF,$00,$FF,$9D,$62,$FD,$02
+    db $C2,$41,$00,$03,$1C,$11,$84,$8B,$00,$0E,$85,$82,$54,$FF,$02,$FD
+    db $3C,$FF,$FF,$FC,$E1,$FE,$73,$FC,$F6,$F9,$7A,$FD,$83,$7C,$74,$8B
+    db $34,$C4,$D6,$E9,$80,$63,$0F,$14,$CC,$50,$C4,$0F,$8E,$03,$01,$E8
+    db $04,$FB,$01,$FE,$01,$FE,$64,$FB,$20,$FF,$30,$FF,$00,$FF,$40,$BF
+    db $00,$00,$00,$00,$00,$00,$60,$60,$A0,$A0,$30,$F0,$10,$D0,$10,$50
+    db $00,$00,$00,$00,$00,$00,$00,$00,$40,$00,$80,$00,$A0,$00,$20,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$40,$60,$E0,$00,$80
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$C0,$00,$E0,$E0,$60
+    db $1E,$61,$1B,$00,$02,$01,$02,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $41,$3C,$00,$00,$00,$01,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$80,$80,$80,$B0,$F0,$D0,$10,$90,$70,$80,$40
+    db $00,$00,$00,$00,$00,$80,$40,$F0,$00,$F0,$10,$20,$70,$80,$40,$00
+    db $85,$9B,$F5,$FD,$BE,$0E,$18,$00,$04,$00,$00,$00,$00,$00,$00,$00
+    db $18,$87,$08,$F7,$01,$0F,$07,$07,$00,$00,$00,$00,$00,$00,$00,$00
+    db $01,$16,$00,$0F,$0F,$16,$60,$EF,$5C,$3E,$3C,$7E,$34,$34,$7F,$7E
+    db $16,$01,$07,$08,$10,$0F,$E8,$07,$1C,$63,$49,$37,$3B,$0F,$40,$3F
+    db $84,$9F,$10,$FF,$52,$AE,$62,$FC,$B1,$36,$C0,$E7,$1D,$C4,$B4,$C7
+    db $EB,$74,$C6,$39,$01,$FF,$1C,$E3,$36,$C9,$27,$D8,$44,$BB,$47,$B8
+    db $40,$6F,$CE,$5F,$F6,$1F,$21,$D2,$A0,$AF,$D6,$D7,$A2,$5A,$7B,$8D
+    db $32,$DD,$37,$E8,$03,$FC,$10,$EF,$5C,$F3,$2E,$F9,$44,$BF,$84,$7B
+    db $40,$B8,$B4,$80,$D0,$1C,$38,$DE,$9A,$EE,$9F,$0F,$1A,$FD,$30,$CE
+    db $00,$FC,$40,$FC,$20,$FE,$C0,$3F,$E0,$1F,$00,$FF,$95,$6A,$CE,$31
+    db $00,$03,$00,$00,$00,$00,$00,$00,$0A,$01,$07,$06,$02,$00,$00,$00
+    db $03,$00,$00,$00,$00,$00,$00,$00,$01,$0A,$00,$06,$00,$00,$00,$00
+    db $0A,$F4,$05,$FD,$63,$1D,$1E,$31,$07,$F3,$6F,$ED,$B7,$76,$00,$7F
+    db $24,$0B,$A2,$07,$1C,$03,$30,$0F,$20,$DF,$10,$FF,$48,$3F,$7E,$01
+    db $AD,$15,$75,$85,$32,$81,$0F,$01,$0B,$06,$0A,$00,$00,$00,$00,$00
+    db $02,$FF,$8A,$4F,$00,$CD,$00,$C1,$00,$06,$00,$00,$00,$00,$00,$00
+    db $36,$7E,$FB,$07,$3D,$E3,$F9,$B7,$3B,$0F,$1A,$07,$06,$0B,$02,$0F
+    db $E0,$9F,$04,$FB,$03,$FC,$00,$BF,$04,$0B,$06,$01,$09,$06,$0D,$02
+    db $28,$68,$48,$28,$64,$24,$14,$34,$1E,$7E,$08,$7E,$18,$EE,$8C,$EB
+    db $10,$10,$10,$10,$18,$00,$08,$00,$40,$00,$60,$08,$E8,$14,$EB,$14
+    db $28,$48,$48,$E8,$D0,$B0,$EC,$DC,$20,$D8,$20,$68,$B0,$EC,$F8,$50
+    db $70,$B8,$F0,$18,$68,$98,$50,$CC,$F8,$00,$68,$90,$04,$F8,$00,$FC
+    db $04,$0C,$F6,$00,$0F,$C0,$8A,$E7,$53,$64,$80,$15,$23,$BC,$B1,$BE
+    db $00,$FC,$00,$FE,$00,$FF,$80,$7F,$E0,$9F,$74,$EB,$CC,$73,$4E,$F1
+    db $00,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $88,$91,$20,$18,$80,$90,$A0,$00,$20,$00,$00,$00,$00,$00,$00,$00
+    db $61,$F0,$D8,$E0,$40,$F0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$04,$04,$0A,$0A,$02,$0A,$02,$0A,$02,$0A
+    db $00,$00,$00,$00,$00,$00,$00,$00,$04,$00,$04,$00,$0C,$00,$0C,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$06,$00,$02,$06,$00,$02,$00,$03,$00,$07,$02,$07
+    db $00,$00,$00,$00,$00,$07,$05,$03,$03,$01,$03,$00,$03,$04,$05,$02
+    db $00,$02,$01,$2F,$42,$5E,$CB,$F7,$0A,$3B,$CA,$83,$68,$A5,$09,$FF
+    db $02,$00,$2F,$00,$4C,$12,$61,$9E,$F1,$CE,$25,$FE,$B2,$5F,$F6,$09
+    db $00,$F1,$C7,$E3,$05,$10,$E5,$69,$30,$F4,$53,$BF,$F3,$EF,$47,$0B
+    db $70,$8F,$03,$FC,$E0,$FF,$19,$F6,$8C,$7B,$A3,$5C,$0D,$F2,$30,$FF
+    db $00,$80,$80,$80,$40,$C0,$00,$A0,$C0,$60,$40,$70,$00,$E0,$60,$70
+    db $80,$00,$00,$C0,$00,$E0,$40,$E0,$00,$F0,$00,$F0,$00,$F8,$00,$F8
+    db $60,$40,$0A,$35,$0E,$33,$00,$0F,$00,$0F,$02,$0F,$00,$07,$01,$02
+    db $00,$FF,$00,$FF,$30,$4F,$0E,$01,$0B,$00,$0D,$00,$06,$00,$02,$00
+    db $0D,$50,$FC,$03,$90,$EF,$FF,$BF,$4C,$BE,$01,$FE,$20,$FB,$17,$F9
+    db $00,$FF,$03,$FC,$02,$FD,$00,$FF,$B1,$4F,$FC,$03,$BB,$04,$88,$17
+    db $0A,$07,$02,$0F,$63,$47,$32,$2D,$80,$F4,$AE,$92,$A6,$F8,$18,$E4
+    db $F1,$FE,$F8,$F7,$84,$FB,$CC,$F3,$15,$EB,$51,$EF,$19,$E7,$E0,$1F
+    db $C5,$3B,$C1,$9B,$70,$B1,$11,$A5,$23,$F5,$FF,$96,$23,$56,$E0,$FB
+    db $38,$C7,$9A,$65,$31,$CE,$05,$FA,$27,$DA,$11,$EE,$87,$FA,$03,$FC
+    db $00,$80,$00,$00,$00,$00,$A0,$20,$00,$80,$80,$80,$20,$A0,$00,$C0
+    db $00,$80,$80,$80,$C0,$C0,$C0,$E0,$C0,$40,$60,$E0,$C0,$60,$C0,$00
+    db $00,$60,$00,$E0,$C0,$80,$40,$40,$40,$00,$70,$80,$80,$78,$78,$B8
+    db $60,$80,$60,$80,$00,$C0,$00,$C0,$00,$E0,$00,$F0,$00,$F8,$04,$FE
+    db $66,$D7,$D0,$F3,$A0,$63,$C1,$C6,$04,$02,$E4,$04,$08,$00,$00,$00
+    db $99,$6E,$2D,$DE,$1F,$FC,$38,$FE,$F2,$FC,$00,$0C,$00,$00,$00,$00
+    db $04,$0C,$05,$0D,$1C,$04,$05,$8D,$87,$1F,$80,$1F,$84,$1B,$63,$72
+    db $02,$02,$02,$02,$03,$00,$82,$40,$10,$80,$18,$C0,$18,$C6,$72,$8D
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$80,$00,$80,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $31,$57,$0E,$7F,$1C,$3D,$18,$19,$5E,$7F,$03,$2F,$3E,$02,$29,$17
+    db $54,$23,$4E,$31,$24,$1B,$16,$2F,$60,$1F,$29,$56,$02,$3D,$01,$FE
+    db $89,$77,$31,$F3,$51,$3E,$50,$73,$00,$E3,$BD,$C4,$04,$07,$3E,$E1
+    db $22,$DD,$00,$FF,$3E,$C1,$B3,$CC,$63,$9C,$44,$BB,$47,$F8,$01,$FE
+    db $40,$6F,$04,$9F,$6E,$BF,$C0,$E7,$02,$15,$69,$EF,$D7,$24,$F5,$6E
+    db $33,$DC,$FE,$61,$07,$F8,$23,$DC,$F1,$EE,$19,$F6,$0C,$FB,$0A,$F5
+    db $60,$70,$D0,$98,$A0,$88,$B8,$20,$70,$B8,$20,$DC,$74,$1C,$77,$D6
+    db $00,$F8,$20,$FC,$40,$FC,$40,$F8,$80,$7C,$C0,$3E,$00,$FE,$48,$BF
+    db $01,$00,$30,$06,$38,$3F,$16,$02,$00,$02,$00,$01,$00,$03,$01,$00
+    db $00,$00,$06,$30,$00,$3F,$01,$03,$03,$01,$01,$00,$02,$01,$00,$00
+    db $84,$74,$4C,$F4,$52,$DE,$F8,$C8,$BC,$A4,$3E,$F2,$B0,$4F,$F7,$08
+    db $7B,$0F,$F3,$0F,$41,$BF,$07,$FF,$43,$FF,$C1,$3F,$47,$B8,$08,$07
+    db $C1,$A7,$9B,$9B,$2B,$04,$FB,$1E,$BF,$63,$93,$01,$01,$00,$00,$01
+    db $1A,$FD,$63,$FC,$00,$DF,$00,$1F,$00,$63,$00,$01,$00,$00,$01,$00
+    db $55,$1F,$CF,$C7,$A2,$60,$D6,$30,$D7,$38,$D8,$FC,$27,$E4,$61,$52
+    db $01,$FE,$00,$FF,$00,$FF,$20,$DF,$10,$EF,$08,$F7,$DC,$3B,$4E,$BD
+    db $14,$01,$23,$1C,$20,$00,$00,$00,$01,$00,$00,$00,$00,$00,$00,$00
+    db $00,$0F,$00,$1C,$00,$0C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$01,$74,$77,$3E,$07,$07,$03,$03,$01,$01,$00,$00,$00,$00,$00
+    db $01,$00,$03,$74,$01,$06,$00,$03,$00,$01,$00,$00,$00,$00,$00,$00
+    db $5A,$8E,$4B,$B3,$32,$CE,$10,$20,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$6E,$83,$74,$CE,$30,$20,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$03,$00,$01
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$03,$00,$00,$00
+    db $2E,$2F,$1E,$3E,$03,$0F,$3F,$03,$6B,$D3,$40,$42,$03,$18,$0D,$76
+    db $28,$17,$21,$1F,$08,$37,$03,$FC,$03,$FC,$00,$FF,$00,$7F,$70,$0F
+    db $28,$99,$69,$7A,$80,$71,$A8,$C3,$10,$00,$34,$E7,$3E,$21,$F9,$00
+    db $10,$EF,$9A,$E5,$31,$CE,$43,$BC,$40,$FF,$07,$F8,$01,$FE,$00,$FF
+    db $A1,$DD,$A2,$30,$21,$29,$2F,$E1,$11,$F5,$DF,$BF,$D3,$4F,$05,$51
+    db $1D,$E2,$40,$FF,$51,$FE,$91,$7E,$8D,$7A,$23,$DC,$2B,$F4,$6B,$BE
+    db $80,$00,$00,$C0,$C0,$C0,$40,$C0,$80,$A0,$C0,$60,$40,$60,$40,$F0
+    db $00,$80,$40,$80,$00,$E0,$00,$E0,$C0,$70,$00,$F0,$00,$F0,$00,$F0
+    db $D0,$70,$CA,$6A,$E0,$A1,$F5,$95,$95,$74,$25,$DC,$91,$4F,$34,$4B
+    db $0F,$FF,$15,$FF,$1E,$FF,$0A,$FF,$2A,$DF,$9A,$67,$46,$39,$00,$EF
+    db $39,$1F,$03,$3C,$9B,$3C,$93,$EC,$00,$A5,$71,$97,$73,$85,$50,$83
+    db $C5,$FA,$E4,$DB,$20,$DF,$60,$9F,$A8,$5F,$89,$7E,$89,$7E,$0C,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$C0,$C0,$40,$40,$40,$40,$40,$40
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$80,$00,$80,$80
+    db $40,$40,$40,$40,$40,$40,$00,$00,$40,$40,$40,$C0,$60,$E0,$00,$C0
+    db $80,$00,$80,$80,$80,$80,$C0,$00,$80,$00,$00,$00,$00,$00,$00,$80
+    db $F0,$70,$14,$D0,$00,$FC,$82,$DA,$C0,$28,$0C,$28,$D5,$AD,$3C,$74
+    db $00,$F8,$E0,$3C,$F0,$0C,$DC,$26,$2C,$D4,$2E,$D6,$BA,$57,$5A,$B6
+    db $0C,$0C,$06,$02,$05,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$0C,$00,$02,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $76,$88,$0A,$5F,$8E,$F2,$92,$E5,$0E,$F0,$44,$9B,$04,$00,$00,$00
+    db $80,$7E,$C0,$BF,$71,$8F,$60,$9D,$F0,$0D,$9B,$00,$00,$00,$00,$00
+    db $A0,$06,$32,$9D,$02,$8D,$22,$E2,$14,$E0,$90,$FA,$C6,$FF,$1C,$FB
+    db $06,$E0,$DD,$62,$F8,$77,$D8,$3F,$EB,$1F,$7D,$87,$11,$EE,$01,$FE
+    db $00,$C1,$C3,$C1,$C2,$E1,$E1,$83,$A1,$C7,$E1,$97,$81,$C7,$13,$F9
+    db $C0,$00,$40,$80,$60,$80,$00,$F0,$44,$A0,$14,$E0,$04,$E3,$F9,$06
+    db $01,$1F,$01,$1F,$04,$1F,$00,$0F,$00,$07,$04,$03,$C0,$1B,$61,$3F
+    db $1C,$03,$14,$03,$13,$00,$0B,$00,$04,$00,$03,$00,$1B,$C0,$0F,$30
+    db $38,$87,$E1,$7E,$9E,$7F,$1A,$EE,$86,$EA,$41,$A6,$1F,$C5,$91,$51
+    db $07,$F8,$04,$FB,$20,$DF,$E1,$1F,$E9,$17,$26,$59,$E0,$3F,$6E,$BF
+    db $87,$B7,$C0,$7E,$D9,$BF,$84,$CE,$89,$A6,$91,$9A,$D4,$19,$95,$F0
+    db $68,$DF,$3E,$C1,$0E,$F1,$47,$B9,$66,$D9,$72,$ED,$31,$EE,$60,$9F
+    db $C0,$60,$C0,$70,$80,$20,$40,$B0,$40,$00,$D0,$60,$C0,$70,$C0,$70
+    db $00,$F0,$00,$F0,$40,$F8,$00,$F8,$80,$F8,$00,$F0,$00,$F8,$00,$F8
+    db $3A,$02,$00,$00,$0E,$01,$17,$0B,$07,$00,$00,$00,$00,$00,$00,$00
+    db $05,$C7,$00,$0F,$00,$01,$00,$0B,$00,$00,$00,$00,$00,$00,$00,$00
+    db $06,$77,$99,$BD,$BC,$4C,$FA,$C6,$79,$27,$76,$3B,$3A,$1E,$0D,$0D
+    db $A0,$DF,$20,$DF,$00,$FF,$04,$FB,$06,$39,$02,$3D,$00,$1F,$0B,$16
+    db $00,$01,$00,$00,$00,$00,$00,$03,$08,$1B,$19,$0A,$04,$3F,$1E,$1E
+    db $01,$00,$00,$00,$00,$00,$03,$00,$1A,$01,$0A,$11,$36,$09,$12,$0D
+    db $3C,$0E,$15,$05,$05,$0D,$01,$1F,$0F,$00,$03,$00,$01,$00,$02,$01
+    db $00,$0F,$0A,$0F,$0A,$07,$1E,$01,$00,$07,$00,$00,$00,$00,$00,$01
+    db $18,$A0,$22,$9E,$D0,$72,$F0,$5C,$34,$18,$E0,$08,$20,$80,$9E,$C0
+    db $36,$C6,$1C,$E2,$12,$EC,$04,$F8,$00,$FC,$00,$FC,$00,$FC,$80,$7E
+    db $1E,$28,$1A,$FC,$B6,$DE,$EC,$EC,$F0,$70,$49,$08,$28,$01,$06,$00
+    db $29,$17,$E5,$1B,$41,$BF,$03,$FF,$0F,$7F,$34,$3F,$00,$03,$00,$00
+    db $00,$00,$00,$00,$80,$80,$80,$80,$40,$40,$80,$80,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$C0,$00,$C0,$40,$80,$80,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$0C,$14,$02,$08,$03,$0B
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$10,$0E,$0C,$06,$0D,$06
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$64,$04,$FC
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$64,$00,$DC,$20
+    db $00,$02,$01,$02,$00,$03,$03,$03,$05,$05,$03,$07,$0A,$01,$03,$14
+    db $02,$00,$02,$01,$02,$01,$02,$01,$05,$02,$04,$0B,$01,$2E,$00,$3F
+    db $02,$3E,$92,$BC,$B1,$DF,$EC,$FB,$C2,$DD,$07,$23,$48,$EB,$E2,$DE
+    db $2D,$13,$AD,$13,$CF,$30,$E3,$1C,$00,$FF,$C0,$FF,$13,$FC,$0E,$F1
+    db $08,$4E,$10,$E2,$0B,$38,$6C,$9D,$32,$7F,$A9,$07,$43,$F5,$C2,$1A
+    db $52,$BD,$EC,$1F,$24,$DF,$83,$7E,$49,$B6,$15,$FA,$B8,$4F,$35,$EF
+    db $30,$00,$80,$30,$70,$58,$50,$70,$40,$50,$F0,$D8,$80,$B0,$20,$78
+    db $00,$F0,$10,$E0,$48,$B0,$40,$B8,$60,$BC,$C0,$38,$80,$78,$00,$FC
+    db $00,$07,$C2,$01,$62,$79,$61,$1F,$1C,$0E,$03,$12,$09,$3D,$03,$1F
+    db $05,$00,$01,$C0,$19,$60,$07,$18,$00,$0F,$1C,$0F,$36,$0B,$0C,$13
+    db $4D,$F5,$42,$BE,$42,$E5,$19,$C6,$97,$55,$D0,$B0,$D0,$50,$C2,$42
+    db $F2,$0F,$39,$47,$24,$5B,$E6,$39,$68,$BF,$0F,$FF,$2F,$FF,$3D,$FF
+    db $27,$7D,$16,$F9,$24,$59,$85,$1B,$F1,$38,$CC,$17,$05,$08,$58,$DD
+    db $4D,$B2,$E1,$1E,$41,$BE,$21,$FE,$00,$FF,$24,$FB,$10,$FF,$81,$7E
+    db $F0,$E0,$20,$A0,$28,$D0,$10,$38,$04,$A4,$10,$40,$70,$B0,$E4,$94
+    db $00,$F8,$C0,$70,$C0,$38,$20,$D8,$B8,$5C,$58,$B8,$E8,$58,$78,$8C
+    db $00,$00,$00,$00,$00,$00,$00,$00,$04,$04,$02,$0A,$04,$1C,$02,$32
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$0C,$00,$10,$00,$2C,$04
+    db $5B,$2C,$7D,$16,$0B,$01,$03,$01,$01,$00,$C1,$C0,$60,$22,$78,$3F
+    db $00,$2F,$00,$17,$00,$01,$00,$01,$00,$00,$00,$C0,$02,$21,$07,$38
+    db $23,$C4,$68,$ED,$90,$9F,$01,$0E,$A9,$96,$40,$71,$40,$00,$00,$00
+    db $DC,$3B,$14,$FB,$67,$F8,$FE,$F1,$06,$F1,$11,$60,$00,$00,$00,$00
+    db $02,$3E,$92,$BC,$B1,$DF,$EC,$FB,$C2,$DD,$07,$23,$48,$EB,$E2,$DE
+    db $2D,$13,$AD,$13,$CF,$30,$E3,$1C,$00,$FF,$C0,$FF,$13,$FC,$0E,$F1
+    db $28,$D8,$4C,$6E,$54,$18,$14,$58,$C4,$EA,$90,$71,$22,$7F,$3C,$5B
+    db $80,$78,$26,$D8,$A8,$F6,$A8,$F6,$32,$DC,$21,$DC,$17,$E8,$43,$BC
+    db $1A,$14,$00,$15,$04,$12,$07,$0A,$01,$07,$00,$0F,$02,$0F,$00,$07
+    db $00,$3F,$00,$3F,$10,$0F,$08,$07,$06,$01,$0A,$01,$09,$00,$05,$00
+    db $D0,$D8,$4F,$E1,$14,$30,$4F,$89,$B7,$88,$8E,$D0,$F4,$3B,$1A,$FF
+    db $C8,$37,$51,$BE,$00,$FF,$01,$FE,$00,$FF,$00,$FF,$03,$FC,$C0,$3F
+    db $70,$BF,$CC,$FF,$05,$2F,$85,$AA,$91,$5A,$FC,$B7,$35,$50,$51,$7C
+    db $0B,$F4,$26,$D9,$E6,$D9,$62,$DD,$32,$ED,$17,$E8,$C0,$BF,$88,$F7
+    db $E0,$B0,$60,$70,$80,$50,$50,$30,$40,$10,$D0,$60,$C0,$60,$80,$F0
+    db $00,$F8,$00,$F8,$20,$F8,$80,$F8,$80,$F8,$00,$F0,$00,$F0,$00,$F8
+    db $1D,$03,$07,$00,$02,$01,$0C,$02,$04,$01,$00,$00,$00,$00,$00,$00
+    db $02,$0D,$00,$01,$01,$00,$00,$03,$00,$03,$00,$01,$00,$00,$00,$00
+    db $61,$A2,$2B,$EE,$8A,$79,$21,$9A,$D4,$2F,$B9,$1E,$00,$01,$42,$02
+    db $1C,$FF,$50,$BF,$55,$AE,$96,$6D,$0B,$B4,$00,$1F,$1E,$3F,$00,$1F
+    db $DC,$EE,$D5,$36,$D6,$33,$C9,$38,$9C,$F8,$67,$E8,$E9,$EC,$CD,$A8
+    db $80,$7F,$00,$FF,$20,$DF,$30,$CF,$10,$EF,$80,$7F,$D8,$37,$18,$F7
+    db $70,$90,$00,$E0,$40,$D0,$C0,$B0,$80,$F0,$00,$40,$40,$40,$C0,$00
+    db $C8,$18,$F0,$10,$50,$A0,$30,$C0,$30,$C0,$00,$E0,$00,$C0,$00,$E0
+    db $04,$14,$34,$14,$54,$34,$44,$24,$28,$E8,$18,$F8,$68,$B8,$40,$78
+    db $08,$00,$08,$08,$08,$08,$18,$00,$90,$00,$80,$40,$80,$60,$40,$A0
+    db $1B,$0D,$18,$0C,$0F,$07,$08,$00,$03,$00,$00,$00,$00,$00,$00,$00
+    db $04,$0B,$04,$0B,$00,$07,$07,$07,$00,$00,$00,$00,$00,$00,$00,$00
+    db $60,$80,$A0,$C0,$E0,$20,$70,$30,$68,$98,$A8,$48,$90,$30,$00,$00
+    db $00,$E0,$00,$E0,$10,$F0,$00,$B8,$00,$9C,$48,$B0,$30,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$00,$01
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$01,$0A
+    db $00,$01,$00,$01,$00,$41,$60,$27,$20,$EF,$76,$7B,$7B,$7E,$D2,$D7
+    db $01,$00,$01,$00,$41,$00,$27,$40,$AB,$44,$59,$26,$58,$A7,$20,$FF
+    db $80,$00,$80,$80,$40,$08,$60,$7C,$44,$DB,$49,$8F,$43,$C3,$15,$C6
+    db $00,$80,$00,$C0,$88,$C0,$B4,$C8,$B3,$6C,$A4,$7B,$E9,$3E,$EA,$3D
+    db $00,$00,$00,$00,$00,$00,$00,$01,$00,$83,$80,$82,$00,$04,$09,$85
+    db $00,$00,$00,$00,$00,$00,$01,$00,$82,$00,$81,$00,$07,$01,$82,$02
+    db $02,$07,$80,$07,$C4,$83,$C4,$63,$44,$33,$32,$1F,$09,$2C,$17,$75
+    db $05,$00,$05,$80,$01,$C0,$22,$40,$12,$20,$07,$18,$30,$1F,$68,$1F
+    db $EE,$70,$56,$B8,$18,$FF,$9D,$EE,$C1,$2D,$46,$EA,$30,$8E,$AF,$29
+    db $00,$FF,$80,$7F,$C3,$3C,$E0,$1F,$2A,$D7,$A9,$57,$CD,$73,$50,$FF
+    db $34,$6D,$B2,$1F,$49,$E7,$83,$31,$E2,$BE,$91,$FF,$18,$5E,$0B,$5E
+    db $43,$BE,$09,$F6,$B5,$5A,$7C,$CF,$11,$EF,$4E,$B1,$CC,$B3,$CC,$B3
+    db $B0,$18,$50,$70,$40,$50,$D0,$F8,$A0,$B0,$00,$70,$C0,$60,$C0,$E0
+    db $08,$F0,$40,$B8,$60,$B8,$C0,$3C,$80,$78,$00,$F8,$00,$F0,$00,$F0
+    db $00,$00,$00,$00,$07,$00,$05,$03,$00,$00,$00,$00,$00,$00,$08,$08
+    db $00,$01,$00,$00,$00,$00,$00,$03,$00,$00,$00,$00,$00,$00,$00,$08
+    db $5F,$61,$02,$18,$A0,$2C,$AE,$CE,$EE,$33,$3D,$13,$3D,$13,$3D,$13
+    db $80,$FF,$61,$FF,$19,$77,$0C,$F3,$00,$3F,$00,$1F,$02,$1D,$02,$1D
+    db $00,$00,$00,$00,$00,$00,$C0,$C0,$40,$40,$80,$80,$80,$80,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$00,$00,$00,$00,$00,$00
+    db $40,$80,$80,$C0,$20,$A0,$80,$00,$80,$80,$40,$40,$00,$00,$00,$00
+    db $00,$C0,$00,$C0,$C0,$60,$C0,$C0,$40,$C0,$80,$C0,$80,$80,$00,$00
+    db $0A,$05,$30,$1C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $05,$18,$04,$18,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $02,$08,$05,$0A,$08,$0B,$00,$02,$02,$0D,$03,$05,$01,$07,$00,$0F
+    db $00,$0F,$00,$1F,$00,$1F,$00,$0F,$0C,$03,$04,$03,$02,$01,$0A,$01
+    db $E1,$6B,$22,$F1,$FA,$37,$28,$AE,$05,$50,$8A,$18,$6D,$89,$4B,$E4
+    db $10,$FF,$89,$7E,$31,$CE,$26,$D9,$08,$FF,$00,$FF,$01,$FE,$00,$FF
+    db $A5,$76,$F5,$DE,$88,$DC,$09,$3F,$16,$25,$84,$E7,$04,$1D,$A5,$5C
+    db $0A,$FD,$08,$F7,$C4,$3B,$23,$DC,$29,$DE,$E9,$1E,$12,$EF,$52,$AF
+    db $09,$05,$15,$2D,$0A,$FA,$08,$78,$34,$9C,$22,$BE,$18,$04,$60,$38
+    db $02,$82,$22,$80,$E4,$00,$44,$20,$80,$70,$A0,$58,$00,$F8,$28,$D0
+    db $07,$75,$6F,$1D,$19,$06,$0C,$03,$3A,$05,$21,$14,$04,$09,$03,$00
+    db $38,$4F,$10,$2F,$04,$0B,$01,$06,$05,$02,$04,$1B,$00,$1F,$00,$04
+    db $46,$C5,$41,$41,$88,$88,$85,$89,$2C,$A9,$40,$DF,$14,$C9,$D6,$B8
+    db $38,$FF,$BE,$FF,$77,$FF,$72,$FF,$51,$FE,$AF,$70,$A9,$76,$28,$D7
+    db $52,$6C,$62,$F4,$DB,$4D,$D3,$65,$06,$F3,$BF,$EB,$98,$66,$31,$46
+    db $CD,$B3,$A5,$5B,$0C,$F3,$24,$DB,$20,$DF,$28,$D7,$07,$F9,$86,$F9
+    db $20,$A0,$A0,$60,$80,$20,$40,$80,$00,$80,$00,$C0,$C0,$80,$80,$80
+    db $40,$F0,$00,$F0,$00,$E0,$00,$E0,$00,$C0,$00,$E0,$00,$E0,$00,$C0
+    db $0C,$04,$06,$02,$03,$01,$03,$01,$03,$01,$03,$01,$01,$00,$00,$00
+    db $00,$04,$00,$02,$00,$01,$00,$01,$00,$01,$00,$01,$00,$00,$00,$00
+    db $31,$1F,$06,$AE,$19,$ED,$7D,$B1,$80,$B9,$FA,$FB,$82,$03,$60,$27
+    db $01,$1E,$A8,$17,$EB,$16,$83,$7E,$1F,$E6,$05,$FE,$7C,$7F,$1B,$3C
+    db $08,$5D,$E8,$A1,$60,$B4,$CB,$E5,$C6,$6D,$47,$6D,$76,$68,$69,$3F
+    db $8D,$F2,$21,$DE,$24,$DB,$07,$FA,$0B,$F6,$0E,$F5,$0D,$F1,$0E,$F1
+    db $9C,$89,$68,$8E,$64,$8A,$28,$88,$90,$20,$4C,$B0,$34,$98,$38,$CC
+    db $01,$FE,$02,$FC,$02,$FC,$00,$FC,$00,$F8,$80,$7C,$80,$7C,$C0,$3C
+    db $58,$88,$54,$AC,$2A,$D2,$26,$0E,$00,$00,$00,$00,$00,$00,$00,$00
+    db $84,$6C,$80,$6E,$D0,$2F,$0E,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$08,$0C,$14,$04,$1D,$5D,$5E
+    db $00,$00,$00,$00,$00,$00,$00,$00,$08,$00,$14,$08,$15,$08,$56,$29
+    db $00,$00,$00,$00,$00,$00,$10,$20,$10,$30,$08,$A0,$0C,$ED,$90,$F7
+    db $00,$00,$00,$00,$00,$00,$20,$10,$20,$18,$B0,$18,$75,$98,$6E,$99
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$07,$82,$07,$C0,$87,$C4,$63,$44,$33,$60,$3F,$14,$5F,$2A,$E9
+    db $05,$00,$05,$80,$05,$C0,$21,$40,$12,$20,$0E,$30,$67,$38,$D1,$3E
+    db $56,$C4,$CB,$64,$6F,$B0,$16,$F8,$98,$FF,$9D,$6E,$82,$DB,$4D,$15
+    db $00,$FF,$00,$FF,$80,$7F,$C0,$3F,$E3,$1C,$60,$9F,$54,$AF,$92,$EF
+    db $43,$72,$8A,$93,$A4,$5D,$35,$6C,$B4,$1D,$4A,$E7,$81,$2F,$C7,$73
+    db $74,$8F,$94,$6F,$52,$AF,$42,$BF,$0B,$F6,$B1,$5E,$75,$DA,$29,$DE
+    db $05,$FD,$1A,$CE,$12,$1E,$58,$04,$A0,$38,$70,$58,$50,$70,$C0,$90
+    db $E2,$10,$C0,$38,$10,$E8,$00,$F8,$28,$D0,$48,$B0,$40,$B8,$A0,$78
+    db $0E,$05,$02,$03,$30,$00,$2D,$11,$1D,$0E,$0E,$03,$03,$01,$83,$81
+    db $01,$06,$04,$0F,$03,$07,$00,$13,$00,$0F,$00,$03,$00,$01,$00,$81
+    db $A6,$CB,$B0,$43,$79,$8A,$14,$46,$03,$65,$EB,$6D,$EC,$36,$D4,$36
+    db $48,$B7,$44,$BF,$04,$FF,$88,$FF,$49,$BE,$41,$BE,$00,$FF,$00,$FF
+    db $00,$00,$00,$02,$03,$02,$00,$02,$00,$05,$01,$02,$01,$02,$00,$07
+    db $00,$02,$00,$07,$00,$07,$00,$07,$04,$03,$02,$01,$02,$01,$05,$00
+    db $68,$D8,$74,$94,$80,$E0,$90,$30,$00,$E0,$80,$40,$00,$00,$00,$00
+    db $F4,$4C,$C8,$1C,$F8,$18,$20,$D0,$60,$80,$40,$80,$00,$80,$00,$00
+    db $83,$EC,$0D,$F6,$96,$63,$16,$2A,$1D,$23,$15,$09,$03,$07,$00,$00
+    db $20,$DF,$F0,$0F,$60,$1F,$21,$1B,$20,$1B,$08,$07,$07,$00,$00,$00
+    db $3E,$7F,$B4,$15,$48,$BA,$78,$9C,$1D,$5B,$14,$B7,$C2,$88,$A5,$CC
+    db $56,$A9,$08,$FF,$24,$DF,$02,$FF,$18,$E7,$13,$EC,$04,$FF,$00,$FF
+    db $91,$E6,$D2,$B3,$04,$F0,$E9,$5D,$39,$6D,$42,$EF,$04,$1E,$8C,$17
+    db $6C,$9B,$39,$CE,$3A,$CF,$02,$FF,$46,$BB,$E4,$1B,$12,$ED,$11,$EE
+    db $00,$E0,$60,$E0,$C0,$C0,$40,$A1,$42,$81,$85,$03,$0A,$56,$84,$BC
+    db $E0,$00,$20,$C0,$40,$80,$A1,$40,$80,$60,$00,$C0,$51,$81,$B3,$00
+    db $00,$00,$30,$70,$10,$D0,$20,$A0,$20,$20,$40,$40,$80,$80,$80,$80
+    db $00,$00,$40,$00,$A0,$00,$40,$00,$C0,$40,$80,$80,$00,$00,$00,$00
+    db $0F,$EA,$DE,$3B,$6E,$1A,$36,$0A,$E2,$1E,$88,$56,$15,$23,$18,$07
+    db $70,$9F,$20,$5F,$11,$2F,$01,$1F,$15,$0B,$15,$6B,$02,$7D,$02,$25
+    db $61,$5D,$9E,$92,$8C,$8A,$06,$04,$21,$23,$97,$A5,$31,$67,$42,$3F
+    db $9A,$E7,$61,$FF,$71,$FF,$F9,$FF,$DE,$FD,$48,$FF,$84,$FB,$BC,$C3
+    db $25,$FD,$32,$BE,$11,$BC,$A7,$DD,$88,$D2,$6A,$31,$4E,$94,$1D,$C6
+    db $93,$6E,$9C,$63,$98,$67,$98,$67,$95,$6F,$34,$CF,$90,$6F,$80,$7F
+    db $20,$70,$40,$E0,$80,$E0,$80,$C0,$00,$C0,$80,$80,$00,$80,$00,$00
+    db $00,$F8,$00,$F0,$00,$F0,$00,$E0,$00,$E0,$00,$C0,$00,$C0,$00,$80
+    db $C3,$41,$C3,$41,$60,$35,$63,$3D,$6F,$36,$70,$37,$5F,$1F,$20,$00
+    db $00,$41,$00,$41,$15,$22,$1D,$22,$10,$2F,$03,$3C,$20,$3F,$1F,$1F
+    db $D4,$36,$57,$B2,$B2,$F3,$CB,$D1,$2D,$B1,$A4,$31,$15,$21,$5A,$64
+    db $20,$DF,$20,$DF,$20,$DF,$00,$FF,$60,$DF,$60,$DF,$E0,$DF,$A0,$DF
+    db $F8,$AE,$D8,$3E,$86,$34,$4C,$F4,$42,$0C,$04,$AE,$82,$6A,$78,$D0
+    db $A0,$5F,$20,$DF,$38,$CF,$70,$8E,$08,$F6,$28,$D6,$6C,$96,$BC,$6C
+    db $18,$08,$02,$01,$0C,$07,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $07,$0F,$00,$07,$01,$06,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$80,$00,$00,$00,$00
+    db $0E,$FF,$03,$5D,$0A,$35,$04,$1F,$00,$0F,$00,$01,$00,$03,$00,$01
+    db $C1,$0E,$40,$07,$38,$02,$18,$00,$0C,$00,$00,$00,$03,$00,$01,$00
+    db $38,$FB,$1A,$E1,$08,$F1,$0B,$F8,$03,$E3,$01,$E0,$D2,$7A,$42,$E7
+    db $83,$7C,$E5,$1E,$E2,$1F,$60,$1F,$3C,$1F,$0E,$1F,$85,$5F,$98,$1F
+    db $CB,$F5,$04,$FB,$2E,$D1,$80,$80,$22,$CD,$82,$6D,$0E,$F3,$31,$F9
+    db $00,$FF,$80,$7F,$C1,$3E,$00,$FF,$CD,$32,$28,$D7,$B0,$4F,$88,$77
+    db $02,$22,$08,$7C,$C8,$4C,$8D,$78,$0C,$F8,$48,$31,$27,$C7,$D4,$F4
+    db $E0,$DF,$83,$FF,$03,$FF,$62,$9F,$E3,$1F,$06,$FF,$08,$FF,$0B,$FF
+    db $00,$00,$00,$00,$00,$00,$80,$00,$00,$00,$80,$00,$00,$00,$40,$40
+    db $00,$80,$00,$00,$00,$00,$00,$C0,$C0,$C0,$00,$C0,$80,$C0,$80,$E1
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$80
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80
+    db $01,$7F,$01,$FE,$62,$F2,$59,$B0,$01,$E9,$05,$6C,$4C,$BB,$59,$EF
+    db $0E,$01,$8C,$03,$84,$2F,$C6,$1F,$96,$1F,$52,$1F,$C2,$1D,$86,$19
+    db $90,$6C,$A8,$96,$56,$39,$8A,$FD,$C1,$7C,$12,$CD,$06,$D1,$90,$6B
+    db $6C,$93,$06,$F9,$A1,$DE,$20,$DF,$20,$DF,$C0,$3F,$D0,$2F,$6B,$94
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $03,$F2,$05,$7F,$01,$0E,$04,$1B,$00,$0F,$01,$06,$00,$03,$00,$01
+    db $CC,$0F,$70,$07,$00,$03,$1C,$00,$0C,$00,$07,$00,$03,$00,$01,$00
+    db $B0,$47,$18,$E3,$87,$63,$06,$E3,$03,$C0,$34,$E5,$A5,$EE,$45,$A6
+    db $4F,$B8,$C5,$3E,$50,$BF,$59,$3E,$1C,$3F,$0B,$3E,$10,$3F,$D8,$1F
+    db $04,$FE,$57,$A8,$11,$02,$60,$9E,$0C,$93,$0D,$F2,$61,$CE,$77,$C9
+    db $01,$FF,$80,$7F,$02,$FD,$9E,$61,$13,$EC,$F2,$0D,$0C,$F3,$88,$77
+    db $00,$40,$81,$F3,$00,$7A,$04,$2E,$06,$AE,$06,$F8,$6C,$90,$0B,$E7
+    db $81,$C3,$70,$8F,$71,$8F,$21,$DF,$A1,$5F,$F1,$0F,$03,$FF,$00,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$C0,$00,$00,$00,$00,$80,$00,$00
+    db $80,$C0,$00,$80,$00,$80,$80,$80,$00,$E0,$C0,$E0,$40,$E3,$C1,$E7
+    db $09,$F6,$41,$BC,$59,$B0,$01,$E9,$05,$6C,$1A,$FD,$59,$EF,$09,$F6
+    db $84,$0B,$CA,$07,$C6,$1F,$96,$1F,$52,$1F,$81,$1E,$86,$19,$84,$0B
+    db $A9,$D4,$10,$5B,$8A,$FD,$C0,$7E,$12,$CE,$29,$87,$91,$6A,$A9,$94
+    db $44,$BB,$C3,$BC,$20,$DF,$20,$DF,$C1,$3F,$00,$FF,$6A,$95,$04,$FB
+    db $20,$20,$00,$00,$20,$20,$04,$20,$00,$10,$39,$69,$18,$F0,$0E,$D6
+    db $00,$30,$20,$30,$10,$38,$18,$3E,$0E,$7F,$46,$3F,$C7,$3F,$C1,$3F
+    db $00,$00,$00,$00,$00,$00,$08,$00,$44,$60,$32,$D7,$34,$A5,$99,$E9
+    db $00,$60,$00,$60,$20,$74,$34,$7C,$18,$FF,$89,$7E,$0A,$FF,$46,$BF
+    db $DD,$8B,$20,$E3,$06,$C5,$13,$CF,$11,$F2,$20,$FF,$33,$ED,$00,$7B
+    db $00,$FF,$9F,$7C,$F9,$3E,$C0,$3F,$0C,$1F,$00,$20,$16,$00,$7B,$00
+    db $08,$37,$36,$41,$22,$DC,$50,$BD,$A5,$7A,$40,$B9,$28,$9F,$D9,$56
+    db $21,$DE,$41,$BE,$C0,$3F,$81,$7E,$02,$FD,$B9,$46,$87,$78,$26,$F9
+    db $87,$64,$28,$5E,$00,$BD,$A5,$7A,$4A,$F1,$85,$32,$10,$FA,$B3,$AD
+    db $48,$BF,$42,$BD,$81,$7E,$02,$FD,$00,$FF,$32,$CD,$CA,$35,$48,$F7
+    db $FB,$16,$04,$83,$08,$CF,$A7,$5E,$26,$E5,$00,$FF,$62,$9F,$00,$F7
+    db $04,$FB,$7A,$FD,$B3,$7C,$40,$BF,$18,$3E,$00,$00,$68,$00,$F7,$00
+    db $10,$1C,$14,$11,$48,$39,$40,$A7,$E0,$1F,$00,$FE,$40,$BC,$2A,$94
+    db $13,$00,$3F,$24,$64,$1B,$F3,$BF,$EF,$3F,$BF,$7F,$FC,$7B,$3F,$FB
+    db $9B,$7C,$D1,$37,$80,$6E,$23,$ED,$16,$D9,$4B,$23,$02,$BE,$10,$E6
+    db $FF,$E6,$37,$EE,$A6,$FF,$CE,$FE,$8E,$FE,$EC,$FB,$75,$E8,$77,$EE
+    db $AE,$97,$3A,$90,$40,$16,$40,$0F,$10,$CB,$48,$F7,$00,$7F,$D8,$27
+    db $19,$48,$5E,$CB,$EE,$5B,$5A,$F7,$3E,$77,$BF,$7F,$3F,$BF,$FF,$FF
+    db $CD,$E8,$49,$A6,$88,$67,$BC,$53,$36,$E8,$1F,$E0,$1D,$E2,$10,$CF
+    db $75,$BE,$6F,$FF,$6F,$FF,$FF,$EF,$DE,$E1,$D7,$E8,$DF,$E7,$FF,$EF
+    db $E5,$72,$51,$AE,$A9,$4E,$10,$E7,$04,$FB,$0C,$F3,$0C,$B3,$00,$99
+    db $DF,$3F,$FF,$1F,$A7,$DF,$F7,$FF,$F7,$7F,$D7,$3F,$33,$DF,$DB,$FF
+    db $71,$86,$8F,$EF,$05,$F5,$07,$68,$0F,$60,$42,$21,$18,$6B,$4D,$72
+    db $77,$EB,$E4,$7B,$ED,$7A,$7F,$FA,$7F,$FA,$3B,$FE,$3B,$F4,$B6,$FD
+    db $DC,$BB,$9B,$6C,$AD,$1E,$47,$F8,$92,$BC,$2A,$F5,$36,$F1,$56,$81
+    db $FE,$47,$FF,$73,$BF,$71,$3F,$DD,$AF,$5D,$FF,$CF,$DF,$E7,$FF,$FF
+    db $88,$78,$48,$A0,$C0,$D0,$C0,$E0,$20,$C0,$80,$20,$00,$00,$00,$80
+    db $E8,$70,$E8,$78,$C0,$30,$80,$60,$A0,$40,$E0,$20,$80,$40,$00,$80
+    db $00,$00,$00,$00,$01,$01,$01,$01,$02,$0B,$10,$0F,$65,$2D,$8C,$60
+    db $00,$00,$00,$00,$00,$01,$05,$06,$23,$2C,$7E,$71,$44,$5A,$AE,$D3
+    db $63,$21,$F3,$50,$C7,$9D,$9F,$9D,$3D,$C3,$F4,$CA,$0E,$AE,$0C,$92
+    db $63,$5E,$FB,$8F,$8F,$32,$A7,$7A,$FC,$3F,$FC,$3E,$AE,$50,$FC,$CE
+    db $85,$7C,$6F,$D8,$46,$9B,$8D,$04,$1B,$0E,$09,$09,$01,$07,$17,$06
+    db $9D,$63,$3F,$E7,$54,$CD,$9F,$91,$15,$13,$0A,$07,$0E,$08,$19,$1D
+    db $FF,$60,$FF,$40,$3F,$00,$7F,$C0,$8F,$FD,$5C,$EC,$5E,$20,$CC,$18
+    db $BF,$DF,$FF,$BF,$BF,$FF,$3F,$FF,$87,$4A,$0E,$81,$F1,$81,$FE,$E4
+    db $00,$00,$00,$00,$00,$00,$00,$00,$04,$04,$04,$08,$14,$1C,$08,$48
+    db $00,$00,$00,$00,$00,$00,$00,$00,$04,$00,$08,$08,$34,$28,$0C,$74
+    db $91,$F4,$0D,$2F,$08,$0F,$B0,$8E,$79,$1A,$98,$3B,$C0,$3F,$80,$BF
+    db $B7,$49,$2A,$95,$AF,$14,$9E,$1F,$57,$C7,$C7,$5F,$DF,$BF,$3F,$FF
+    db $23,$7F,$1C,$23,$98,$0E,$89,$CB,$63,$14,$BA,$BE,$0D,$C0,$41,$67
+    db $40,$7F,$1F,$7F,$D4,$A3,$42,$BF,$7B,$A7,$96,$61,$EF,$BA,$62,$1D
+    db $24,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $3C,$3C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$9D,$08,$14,$11,$09,$00,$06,$01,$00,$00,$00,$00,$00,$00,$00
+    db $99,$E5,$1C,$00,$16,$19,$07,$06,$01,$01,$00,$00,$00,$00,$00,$00
+    db $10,$6A,$5B,$27,$3C,$00,$9C,$80,$C4,$38,$04,$34,$08,$08,$00,$00
+    db $73,$AE,$7C,$3B,$FF,$33,$D4,$38,$FC,$82,$30,$2C,$02,$0E,$00,$00
+    db $C3,$AD,$40,$41,$24,$37,$02,$42,$01,$00,$00,$00,$00,$00,$00,$00
+    db $5A,$E7,$BB,$5E,$66,$91,$08,$7B,$31,$31,$00,$00,$00,$00,$00,$00
+    db $A4,$DB,$C8,$7F,$2C,$D8,$77,$61,$67,$29,$32,$54,$77,$28,$26,$31
+    db $75,$EE,$3E,$E1,$EC,$33,$5E,$3B,$63,$1C,$23,$5D,$77,$49,$16,$39
+    db $04,$B8,$41,$3D,$B2,$4C,$58,$7F,$90,$7F,$E0,$3F,$C0,$3F,$DE,$61
+    db $9C,$7F,$5E,$FF,$B7,$DF,$57,$AF,$BF,$4F,$7F,$9F,$BF,$DF,$DF,$BF
+    db $28,$97,$82,$EF,$41,$87,$82,$D5,$56,$D8,$05,$CA,$6D,$AA,$3C,$E3
+    db $E6,$7D,$DF,$7D,$CF,$7C,$77,$8E,$AE,$F7,$C7,$FF,$EF,$D7,$9F,$FF
+    db $7E,$41,$64,$5B,$C0,$BE,$90,$66,$C4,$D9,$98,$3C,$8C,$44,$50,$BD
+    db $7F,$9F,$3F,$FF,$7F,$FF,$F7,$FF,$94,$6F,$05,$7F,$CA,$35,$6B,$95
+    db $00,$00,$03,$81,$04,$82,$13,$86,$1B,$FB,$31,$66,$C0,$7D,$84,$BA
+    db $03,$83,$02,$82,$05,$86,$19,$9E,$05,$FC,$95,$FA,$A0,$1F,$DE,$3F
+    db $6A,$DD,$30,$12,$10,$AC,$20,$98,$80,$00,$40,$E0,$80,$00,$00,$40
+    db $3F,$80,$F2,$AE,$B0,$4C,$68,$F8,$80,$F0,$E0,$20,$80,$40,$40,$C0
+    db $4C,$08,$1A,$1E,$1C,$1A,$1C,$13,$1E,$11,$07,$10,$09,$14,$09,$05
+    db $74,$5A,$1E,$20,$2E,$24,$1E,$0D,$1E,$0F,$1F,$0F,$0B,$17,$09,$0E
+    db $26,$18,$15,$61,$CF,$B0,$7E,$96,$A2,$CA,$88,$F8,$B8,$B0,$80,$D0
+    db $7F,$41,$7F,$1E,$5F,$83,$A7,$00,$04,$1F,$00,$08,$90,$40,$B0,$48
+    db $F6,$0E,$79,$82,$44,$FE,$53,$20,$2E,$C4,$05,$04,$05,$04,$05,$05
+    db $FE,$F0,$7F,$FD,$E6,$19,$D7,$35,$2F,$69,$05,$0B,$07,$09,$07,$08
+    db $84,$7C,$48,$CC,$F8,$18,$98,$C0,$40,$D0,$80,$E0,$40,$40,$00,$80
+    db $FC,$80,$74,$B0,$FC,$84,$D8,$28,$D0,$20,$20,$E0,$00,$C0,$80,$80
+    db $52,$C6,$1C,$38,$2C,$10,$30,$88,$08,$10,$50,$A0,$40,$60,$60,$60
+    db $96,$39,$34,$CE,$3C,$C2,$98,$78,$C8,$F8,$D0,$F0,$A0,$C0,$00,$C0
+    db $43,$BE,$85,$FA,$80,$F8,$02,$F8,$80,$74,$48,$A8,$A0,$30,$20,$C0
+    db $FD,$7E,$FF,$7D,$7C,$FE,$FA,$FE,$F4,$F8,$CC,$F4,$D0,$D0,$E0,$20
+    db $0D,$05,$05,$01,$03,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $0C,$0B,$05,$06,$03,$02,$01,$01,$00,$00,$00,$00,$00,$00,$00,$00
+    db $02,$03,$02,$0B,$11,$0F,$6B,$3B,$9E,$62,$63,$D8,$30,$36,$20,$8C
+    db $06,$05,$23,$2C,$7E,$71,$4E,$54,$BC,$D3,$3B,$85,$B2,$4E,$A4,$5C
+    db $80,$80,$00,$00,$80,$80,$00,$80,$00,$80,$00,$00,$00,$00,$00,$00
+    db $80,$00,$80,$80,$80,$00,$80,$00,$80,$80,$00,$00,$00,$00,$00,$00
+    db $01,$06,$01,$05,$04,$0D,$07,$07,$14,$06,$11,$15,$18,$14,$15,$2A
+    db $03,$07,$05,$02,$09,$0A,$08,$06,$17,$1A,$15,$0A,$1C,$0B,$1F,$25
+    db $00,$00,$00,$80,$00,$80,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$80,$80,$00,$80,$00,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $08,$87,$97,$30,$F7,$10,$7F,$08,$7C,$83,$F4,$CB,$21,$3E,$42,$DD
+    db $AF,$7F,$E7,$DF,$F7,$EF,$7F,$F7,$FF,$77,$F7,$3F,$DF,$BF,$DF,$BF
+    db $01,$3E,$20,$59,$C4,$7F,$02,$FF,$24,$BB,$7A,$A5,$30,$EF,$C8,$0F
+    db $39,$FF,$7F,$BD,$DB,$BD,$DB,$BD,$9F,$FF,$DF,$FF,$FF,$DF,$C7,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$02,$01,$03,$0F,$1F,$0C,$0F,$C9
+    db $00,$00,$00,$00,$00,$00,$00,$01,$03,$02,$0F,$08,$1B,$11,$B7,$CC
+    db $20,$99,$C2,$B9,$90,$F8,$40,$E0,$00,$00,$00,$00,$00,$00,$00,$00
+    db $BC,$6F,$63,$7F,$08,$F8,$20,$E0,$00,$00,$00,$00,$00,$00,$00,$00
+    db $50,$B8,$80,$10,$40,$A0,$80,$40,$00,$00,$03,$00,$1A,$25,$C4,$E5
+    db $48,$F8,$90,$F0,$E0,$60,$C0,$40,$00,$80,$03,$03,$3B,$3C,$60,$9F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$08,$08,$52,$28,$49,$37
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$F8,$F2,$76,$7F,$F8
+    db $62,$24,$44,$7C,$44,$24,$F8,$8C,$30,$60,$40,$40,$C0,$40,$40,$00
+    db $66,$5A,$1C,$30,$F8,$9C,$FC,$04,$D0,$E0,$D0,$30,$C0,$00,$C0,$40
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $01,$FE,$9F,$64,$95,$46,$BF,$66,$C4,$AC,$30,$DD,$10,$CF,$A8,$5F
+    db $FF,$FF,$DF,$FB,$FD,$EB,$9B,$F5,$DD,$53,$77,$CB,$DF,$E3,$FF,$E3
+    db $C0,$3F,$8C,$D3,$C4,$D7,$FC,$FF,$9F,$EF,$D3,$0F,$BB,$F7,$28,$2F
+    db $D7,$EF,$8F,$6F,$D3,$2F,$DF,$01,$D6,$19,$BD,$BE,$AC,$1F,$8F,$77
+    db $A0,$80,$DF,$D6,$36,$C9,$B4,$35,$C8,$58,$C8,$10,$C8,$B0,$C8,$38
+    db $E2,$63,$BB,$00,$FF,$DB,$F4,$CB,$D8,$B0,$D8,$30,$F8,$70,$F8,$F0
+    db $28,$D0,$88,$70,$08,$80,$28,$F0,$88,$70,$98,$68,$18,$60,$18,$E0
+    db $F8,$F0,$D8,$B0,$F8,$D0,$F8,$C0,$F8,$E0,$F8,$F0,$78,$F0,$F8,$F0
+    db $00,$00,$00,$00,$00,$00,$00,$08,$00,$11,$20,$70,$7C,$73,$D8,$EB
+    db $00,$00,$00,$00,$00,$00,$01,$09,$00,$19,$30,$4F,$4F,$3F,$F7,$3B
+    db $00,$00,$00,$00,$00,$00,$42,$45,$29,$29,$36,$FE,$32,$EF,$34,$DB
+    db $00,$00,$00,$00,$00,$00,$00,$47,$C6,$A9,$FC,$03,$CA,$FD,$8F,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$40,$00,$00,$28,$E7,$22,$C7,$58,$A1
+    db $00,$00,$00,$00,$00,$00,$00,$40,$00,$40,$DD,$3F,$FA,$AD,$DB,$A4
+    db $00,$00,$0D,$05,$08,$08,$32,$1B,$32,$2C,$40,$17,$34,$E3,$04,$BF
+    db $02,$03,$0A,$09,$0D,$07,$3A,$25,$3E,$1F,$4F,$BF,$57,$FF,$C3,$7F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$02,$7E,$18,$A7,$1C,$2E
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$41,$7F,$9F,$FF,$70,$87
+    db $00,$00,$00,$01,$01,$01,$00,$00,$02,$03,$05,$07,$02,$06,$14,$0B
+    db $00,$00,$00,$01,$01,$00,$00,$01,$07,$04,$07,$00,$16,$19,$0D,$16
+    db $41,$E0,$96,$A4,$11,$9C,$23,$5E,$50,$1A,$2C,$CB,$F7,$C3,$0B,$EF
+    db $BF,$71,$D7,$68,$43,$FE,$E9,$BE,$5A,$AD,$C9,$77,$43,$BC,$ED,$F6
+    db $DC,$72,$70,$FF,$7F,$56,$3D,$24,$FD,$21,$7F,$C0,$FF,$36,$3F,$36
+    db $8F,$FF,$5F,$A0,$7E,$A9,$3E,$CB,$DF,$A2,$BF,$C8,$C9,$C8,$49,$C8
+    db $7D,$A3,$86,$80,$D5,$4A,$FB,$60,$CE,$71,$50,$B7,$D7,$AF,$18,$EF
+    db $DD,$FE,$FF,$2F,$D7,$AF,$3B,$C7,$FF,$AB,$F5,$AB,$6B,$B4,$7E,$B1
+    db $12,$49,$96,$AF,$09,$76,$0E,$32,$E2,$3F,$A8,$5F,$A0,$57,$E4,$93
+    db $F3,$BF,$F3,$5D,$F9,$9F,$AE,$DD,$F5,$CE,$FF,$E7,$EF,$F7,$F7,$7F
+    db $41,$CB,$C3,$24,$98,$DA,$46,$81,$21,$22,$52,$FC,$00,$00,$00,$01
+    db $82,$7F,$EB,$57,$D0,$67,$C7,$78,$07,$FD,$E2,$9E,$00,$00,$01,$01
+    db $00,$00,$00,$00,$00,$00,$00,$00,$02,$01,$02,$1E,$48,$1F,$30,$53
+    db $00,$00,$00,$00,$00,$00,$00,$00,$02,$03,$01,$3F,$75,$42,$3A,$47
+    db $0E,$04,$0C,$0C,$00,$3C,$DC,$7C,$78,$80,$C0,$E8,$40,$10,$20,$20
+    db $0C,$08,$0E,$12,$FC,$C0,$98,$A0,$78,$84,$68,$10,$40,$B0,$80,$E0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$02,$22
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$04,$26
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$30,$58
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$78
+    db $00,$00,$00,$00,$00,$00,$20,$40,$10,$F0,$3B,$DB,$45,$DA,$27,$F7
+    db $00,$00,$00,$00,$00,$00,$20,$A0,$F0,$80,$B6,$C0,$B5,$DA,$BF,$D8
+    db $00,$00,$03,$01,$06,$03,$0E,$1C,$06,$60,$C0,$89,$C0,$78,$20,$70
+    db $01,$01,$03,$02,$07,$04,$1B,$10,$5F,$64,$C9,$37,$84,$BC,$10,$F0
+    db $12,$B4,$B5,$D2,$00,$7F,$42,$FB,$C3,$3E,$C6,$1A,$F6,$1B,$F4,$83
+    db $9E,$AF,$A7,$5F,$E3,$1F,$71,$8F,$FB,$CD,$D6,$ED,$FD,$E6,$FE,$77
+    db $71,$8D,$45,$7B,$8E,$B0,$0E,$E2,$B6,$5A,$6F,$DB,$80,$53,$63,$95
+    db $FC,$6F,$BF,$7E,$BE,$7F,$FE,$FD,$B6,$CD,$3E,$C4,$B6,$AC,$FC,$8D
+    db $00,$0F,$11,$1C,$00,$10,$30,$57,$60,$1F,$04,$79,$58,$47,$00,$5C
+    db $0E,$01,$03,$11,$3E,$21,$75,$4B,$67,$1F,$5C,$3F,$5C,$3B,$58,$65
+    db $35,$AD,$65,$FC,$CD,$5C,$07,$9D,$38,$8E,$68,$2F,$65,$94,$62,$80
+    db $B6,$DA,$F0,$9A,$56,$BA,$93,$FA,$31,$FB,$F5,$C1,$F9,$C7,$EF,$5A
+    db $82,$EC,$D2,$E6,$A4,$F8,$7A,$C8,$A4,$C8,$60,$94,$38,$50,$E8,$00
+    db $FE,$7C,$FE,$2C,$EC,$16,$FA,$96,$7C,$D0,$FC,$74,$E8,$30,$E8,$F8
+    db $00,$00,$00,$00,$00,$00,$00,$00,$04,$04,$0C,$08,$0C,$2C,$04,$3C
+    db $00,$00,$00,$00,$00,$00,$00,$00,$04,$00,$00,$08,$0C,$30,$FC,$C0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$06,$02
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$06,$04
+    db $90,$D0,$E0,$30,$40,$80,$C0,$80,$80,$00,$00,$00,$00,$00,$00,$00
+    db $70,$20,$F0,$10,$E0,$A0,$C0,$40,$80,$80,$00,$00,$00,$00,$00,$00
+    db $F0,$EF,$6B,$FE,$AC,$81,$77,$CE,$15,$AA,$87,$78,$86,$7B,$33,$5E
+    db $1F,$04,$9D,$07,$6D,$BF,$ED,$3B,$DF,$78,$FF,$F8,$FF,$F9,$AF,$79
+    db $19,$B5,$39,$6F,$E8,$1F,$A0,$1F,$AE,$61,$E1,$3C,$92,$6B,$CF,$46
+    db $9F,$6E,$3E,$C7,$FF,$07,$FF,$4F,$AF,$5F,$ED,$93,$9C,$F7,$CD,$81
+    db $48,$7B,$47,$60,$20,$36,$04,$00,$01,$00,$01,$05,$06,$04,$12,$0A
+    db $51,$26,$27,$58,$32,$0D,$1C,$1C,$01,$01,$07,$04,$0B,$09,$1A,$15
+    db $80,$80,$00,$00,$00,$80,$28,$50,$80,$C5,$00,$DB,$EE,$63,$DC,$93
+    db $80,$40,$00,$80,$80,$80,$6C,$73,$C1,$3F,$DB,$3D,$EE,$9D,$5E,$ED
+    db $01,$31,$C1,$E7,$E1,$AE,$80,$C7,$4B,$33,$09,$F1,$E7,$68,$FA,$AE
+    db $23,$5C,$C5,$3A,$DC,$6F,$38,$C7,$CB,$B4,$89,$76,$EF,$14,$AD,$56
+    db $04,$88,$E4,$FD,$4E,$B0,$17,$F6,$FD,$FC,$FE,$48,$F9,$3A,$B8,$A7
+    db $EC,$14,$FA,$05,$FE,$F1,$EB,$15,$FF,$01,$C6,$39,$FF,$04,$5F,$04
+    db $CA,$30,$AF,$40,$1B,$67,$0F,$F0,$03,$3A,$C5,$FE,$F1,$7E,$B3,$7C
+    db $FB,$F5,$FE,$F5,$7F,$FC,$7D,$7E,$BD,$72,$FF,$18,$EF,$9C,$DE,$ED
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $70,$C3,$50,$3B,$70,$8F,$15,$E3,$A8,$76,$C4,$3A,$20,$E9,$04,$F9
+    db $FB,$37,$6E,$9F,$F7,$CE,$F7,$FE,$DA,$3F,$FA,$0F,$CA,$FF,$6D,$9E
+    db $85,$39,$E6,$1F,$16,$51,$B4,$63,$1E,$C3,$81,$47,$36,$DC,$73,$8A
+    db $FF,$CC,$FF,$C8,$D7,$EB,$57,$E8,$7F,$E8,$6F,$FA,$5F,$E3,$DB,$74
+    db $0A,$01,$00,$04,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $1F,$13,$07,$00,$01,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $B8,$48,$35,$05,$90,$60,$40,$60,$00,$00,$00,$00,$00,$00,$00,$00
+    db $F7,$68,$B3,$44,$F1,$09,$28,$58,$00,$00,$00,$00,$00,$00,$00,$00
+    db $40,$B0,$02,$71,$42,$9E,$C8,$9F,$10,$93,$88,$DB,$C7,$E0,$44,$1A
+    db $E0,$F0,$62,$F3,$C1,$7F,$75,$82,$BA,$47,$F1,$06,$E7,$18,$5A,$E5
+    db $E8,$6C,$70,$8C,$A0,$E8,$40,$30,$00,$20,$80,$80,$00,$00,$00,$80
+    db $A4,$90,$7C,$84,$68,$10,$50,$B0,$A0,$E0,$80,$40,$00,$80,$80,$80
+    db $10,$08,$00,$10,$10,$3C,$1C,$1C,$28,$38,$2C,$78,$50,$28,$C8,$F0
+    db $10,$1C,$10,$0C,$2C,$20,$20,$10,$34,$08,$3C,$44,$78,$10,$F8,$08
+    db $00,$00,$00,$00,$01,$01,$00,$01,$01,$01,$02,$00,$00,$03,$0C,$0F
+    db $00,$00,$00,$00,$01,$00,$01,$00,$01,$00,$02,$03,$07,$04,$07,$08
+    db $4C,$73,$07,$EE,$2D,$04,$04,$08,$01,$04,$0C,$04,$0C,$02,$39,$3F
+    db $F7,$8C,$3B,$D4,$AC,$A3,$04,$0B,$01,$06,$0C,$0B,$16,$11,$79,$46
+    db $05,$DC,$10,$AF,$8E,$A6,$76,$E8,$56,$CD,$FC,$C7,$F8,$80,$7F,$04
+    db $3D,$F3,$F7,$1B,$6E,$D9,$FC,$9D,$5B,$BC,$7D,$BA,$FF,$7A,$7E,$F8
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$01,$00,$00,$01,$01
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$00,$01,$00,$01,$01,$00
+    db $00,$00,$01,$01,$04,$02,$0B,$FE,$19,$74,$20,$7D,$8C,$50,$3E,$A3
+    db $01,$01,$02,$02,$05,$06,$81,$FC,$0F,$F8,$D0,$0F,$EC,$1F,$9F,$41
+    db $27,$B8,$18,$FC,$F3,$3B,$3B,$C2,$82,$A3,$07,$46,$07,$86,$02,$01
+    db $3F,$C7,$E9,$07,$F7,$08,$FD,$1A,$A7,$60,$41,$C3,$85,$83,$06,$05
+    db $4F,$C6,$83,$87,$03,$07,$16,$08,$2D,$99,$2A,$D2,$92,$63,$08,$34
+    db $09,$C3,$8E,$08,$0C,$89,$3F,$A1,$BF,$02,$87,$40,$C4,$8E,$84,$C4
+    db $9F,$F4,$BC,$C1,$DB,$60,$CC,$1F,$16,$BD,$3C,$77,$D8,$13,$35,$11
+    db $9E,$0A,$04,$02,$E3,$81,$DB,$E5,$9F,$63,$CB,$37,$DF,$47,$3E,$26
+    db $40,$E2,$CA,$F4,$04,$E4,$38,$E0,$50,$A0,$00,$80,$00,$C0,$C0,$C0
+    db $B8,$3E,$3E,$FA,$E0,$F8,$DC,$EC,$F0,$D0,$80,$E0,$C0,$80,$C0,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$DA,$10,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $CA,$36,$70,$70,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $02,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $02,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $60,$6C,$10,$70,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $7C,$84,$50,$60,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $35,$16,$16,$14,$04,$00,$04,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $3F,$21,$16,$0A,$04,$08,$04,$04,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$01,$01,$03,$01,$02,$03,$29,$71,$81,$81,$10,$83
+    db $00,$00,$00,$00,$02,$00,$02,$00,$03,$00,$00,$78,$FF,$00,$FF,$00
+    db $20,$00,$60,$60,$E0,$80,$80,$00,$01,$DB,$0E,$7F,$5C,$10,$E0,$B8
+    db $00,$00,$80,$80,$60,$00,$80,$40,$E8,$02,$E1,$10,$DC,$20,$EC,$00
+    db $40,$00,$60,$60,$40,$00,$E0,$80,$40,$00,$00,$00,$00,$00,$00,$00
+    db $40,$60,$00,$00,$60,$00,$60,$20,$C0,$00,$00,$80,$00,$00,$00,$00
+    db $E5,$42,$01,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $A4,$10,$41,$42,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $FC,$5A,$7F,$6C,$06,$39,$45,$0A,$CE,$01,$0F,$00,$1B,$3B,$7F,$64
+    db $E7,$00,$C7,$00,$57,$88,$FF,$00,$DF,$30,$17,$10,$06,$20,$98,$00
+    db $2C,$D8,$6C,$94,$65,$02,$13,$A7,$3A,$CF,$DE,$CA,$F4,$84,$28,$40
+    db $8C,$00,$FC,$00,$7C,$82,$F0,$0C,$55,$80,$66,$00,$00,$08,$EC,$14
+    db $00,$01,$02,$01,$02,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $01,$00,$02,$00,$03,$00,$01,$02,$00,$00,$00,$00,$00,$00,$00,$00
+    db $50,$D0,$60,$40,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $60,$00,$60,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$3C,$00,$3C,$00,$3C,$00,$3C,$00,$00,$00,$00,$00
+    db $3C,$3C,$3C,$3C,$E7,$E7,$C3,$C3,$C3,$C3,$E7,$E7,$3C,$3C,$3C,$3C
+    db $E8,$60,$8C,$29,$AE,$2D,$D0,$7D,$D8,$4E,$8C,$29,$AE,$2D,$D0,$7D
+    db $D8,$4E,$E8,$60,$AE,$2D,$D0,$7D,$D8,$4E,$E8,$60,$8C,$29,$D0,$7D
+    db $D8,$4E,$E8,$60,$8C,$29,$AE,$2D,$D8,$4E,$E8,$60,$8C,$29,$AE,$2D
+    db $D0,$7D
+
+org $A9B400
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$07,$03,$01,$04,$02,$03,$07
+    db $00,$00,$00,$00,$00,$00,$00,$00,$04,$07,$06,$00,$07,$00,$06,$00
+    db $04,$00,$0C,$08,$04,$0C,$28,$3C,$F8,$C4,$20,$08,$80,$90,$C0,$20
+    db $04,$04,$00,$08,$2C,$30,$54,$40,$3C,$84,$68,$98,$10,$F0,$E0,$20
+    db $00,$00,$00,$00,$00,$00,$04,$15,$02,$62,$62,$6D,$26,$C7,$8F,$D5
+    db $00,$00,$00,$00,$00,$00,$08,$1D,$27,$58,$58,$2F,$7F,$80,$CF,$30
+    db $04,$06,$00,$00,$01,$01,$82,$43,$36,$6A,$D0,$86,$08,$8E,$F8,$C7
+    db $06,$01,$00,$00,$00,$00,$03,$C0,$D7,$39,$FC,$03,$FE,$11,$FE,$09
+    db $00,$01,$01,$85,$5C,$56,$30,$87,$D0,$00,$50,$E0,$10,$E0,$10,$80
+    db $01,$00,$C2,$44,$AA,$01,$F1,$4F,$D0,$A0,$F0,$A0,$D0,$A0,$F0,$40
+    db $20,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $E0,$00,$C0,$00,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $45,$F3,$63,$9F,$EC,$5B,$9D,$63,$1D,$86,$36,$1A,$17,$6C,$06,$4C
+    db $D1,$08,$FB,$C8,$F7,$88,$DF,$A0,$BF,$E1,$BF,$E4,$4F,$B1,$EA,$97
+    db $D0,$A0,$B0,$80,$50,$90,$C0,$40,$A1,$00,$83,$07,$89,$0F,$27,$51
+    db $F0,$40,$30,$E0,$50,$A0,$C0,$20,$E0,$00,$C3,$84,$86,$C0,$AF,$F0
+    db $D0,$20,$00,$00,$00,$00,$00,$00,$00,$01,$03,$06,$0E,$3D,$32,$15
+    db $F2,$8A,$08,$18,$00,$00,$01,$01,$07,$06,$01,$04,$03,$78,$66,$09
+    db $EC,$03,$7D,$06,$6C,$4B,$C9,$9E,$33,$C9,$9A,$D9,$DB,$0C,$35,$3A
+    db $EF,$91,$7F,$41,$6F,$10,$9B,$24,$F2,$3A,$7B,$02,$FF,$40,$18,$00
+    db $00,$00,$10,$04,$08,$1C,$18,$1C,$20,$30,$20,$18,$68,$70,$70,$10
+    db $00,$00,$14,$1C,$1C,$00,$04,$00,$38,$00,$38,$00,$38,$08,$70,$80
+    db $3C,$51,$12,$16,$18,$1C,$08,$04,$00,$00,$00,$00,$00,$00,$00,$00
+    db $3D,$A6,$1C,$00,$18,$04,$0C,$04,$00,$00,$00,$00,$00,$00,$00,$00
+    db $04,$06,$00,$00,$01,$01,$82,$43,$36,$6A,$D0,$86,$08,$8E,$F8,$C7
+    db $06,$01,$00,$00,$00,$00,$03,$C0,$D7,$39,$FC,$03,$FE,$11,$FE,$09
+    db $09,$81,$4A,$E1,$0A,$65,$B8,$B7,$33,$4A,$0F,$93,$DC,$B7,$BF,$CF
+    db $88,$4F,$EE,$92,$EE,$1B,$BC,$4B,$79,$AF,$DE,$BD,$DC,$69,$BD,$40
+    db $77,$B8,$5B,$DB,$7F,$35,$08,$59,$00,$4D,$2B,$5C,$60,$91,$13,$03
+    db $FF,$00,$D8,$24,$B8,$40,$07,$F0,$93,$E2,$33,$C3,$FF,$80,$DF,$28
+    db $D5,$2B,$E4,$9E,$DC,$D2,$72,$2C,$39,$C6,$38,$C2,$41,$BE,$16,$E5
+    db $F7,$0C,$5D,$22,$4F,$31,$3A,$DD,$7C,$C3,$FA,$CD,$BD,$43,$D6,$29
+    db $D0,$A0,$B0,$80,$50,$90,$C0,$40,$A1,$00,$83,$07,$89,$0F,$27,$51
+    db $F0,$40,$30,$E0,$50,$A0,$C0,$20,$E0,$00,$C3,$84,$86,$C0,$AF,$F0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $44,$D3,$BD,$72,$7C,$67,$BB,$81,$F7,$D1,$FC,$83,$A1,$5E,$1C,$36
+    db $92,$E9,$BF,$C8,$7F,$98,$3D,$78,$1C,$80,$65,$03,$BF,$63,$FA,$07
+    db $08,$7E,$40,$70,$48,$78,$30,$C0,$90,$00,$20,$A0,$C0,$40,$00,$00
+    db $16,$E0,$A0,$1C,$B8,$00,$F0,$08,$D0,$F0,$80,$C0,$E0,$20,$00,$80
+    db $58,$3C,$1C,$60,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $6C,$02,$7C,$00,$30,$30,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $02,$2D,$1F,$2E,$02,$06,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $30,$19,$1C,$20,$02,$04,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $01,$01,$02,$01,$02,$03,$04,$02,$04,$0B,$02,$0D,$01,$02,$02,$00
+    db $01,$00,$01,$02,$02,$00,$07,$00,$0D,$0B,$0F,$0A,$03,$04,$03,$02
+    db $07,$B7,$8B,$50,$C3,$2E,$E1,$5A,$7A,$07,$DA,$44,$3D,$A2,$DF,$A1
+    db $B4,$08,$D8,$8F,$EB,$55,$F1,$2F,$F8,$FF,$DB,$3F,$9D,$4F,$9F,$3E
+    db $80,$80,$80,$80,$00,$80,$30,$A0,$F0,$60,$18,$90,$E8,$40,$A8,$70
+    db $80,$00,$80,$00,$80,$00,$90,$40,$A0,$90,$28,$C0,$E8,$90,$A8,$50
+    db $04,$08,$EC,$AC,$A0,$20,$80,$80,$08,$88,$A0,$38,$B8,$82,$A6,$29
+    db $04,$0A,$28,$D4,$00,$E0,$00,$80,$98,$60,$76,$82,$75,$80,$C6,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$60,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$80,$20
+    db $A1,$E4,$5C,$E8,$45,$E0,$0D,$56,$29,$90,$9F,$E1,$13,$EC,$95,$48
+    db $DA,$69,$DB,$23,$DA,$30,$B4,$F1,$65,$F2,$72,$E5,$EB,$E6,$E5,$EF
+    db $53,$32,$65,$08,$BD,$18,$95,$52,$57,$40,$76,$05,$DE,$85,$E7,$50
+    db $2F,$C1,$9F,$25,$07,$45,$2D,$5F,$9F,$6D,$FA,$0D,$6F,$E0,$0F,$07
+    db $25,$01,$02,$05,$06,$04,$03,$00,$00,$00,$01,$01,$01,$01,$81,$C1
+    db $3A,$33,$01,$02,$01,$00,$00,$02,$01,$01,$00,$01,$00,$01,$40,$81
+    db $40,$3C,$80,$7E,$B2,$4C,$E0,$00,$C2,$0C,$97,$08,$BF,$00,$7F,$80
+    db $7F,$FE,$FE,$FF,$FF,$FF,$60,$FF,$4F,$7F,$3F,$5F,$7F,$7F,$7F,$7F
+    db $10,$70,$70,$30,$60,$20,$C0,$A0,$60,$20,$00,$00,$80,$80,$00,$00
+    db $F0,$80,$F0,$C0,$60,$C0,$E0,$40,$00,$A0,$80,$00,$00,$00,$E0,$20
+    db $03,$01,$03,$02,$05,$00,$15,$1D,$1B,$19,$7F,$60,$65,$0C,$ED,$B4
+    db $03,$02,$03,$00,$01,$07,$0D,$12,$7B,$44,$7F,$1F,$34,$1B,$81,$1F
+    db $73,$7B,$BD,$20,$D6,$D5,$7E,$07,$DC,$AC,$3D,$20,$4C,$04,$37,$04
+    db $A1,$1E,$A4,$5E,$3B,$EC,$05,$FA,$EB,$17,$C2,$00,$7B,$82,$2F,$CA
+    db $5E,$A2,$6E,$26,$FC,$00,$68,$00,$A0,$D8,$A4,$04,$58,$90,$D6,$A6
+    db $BE,$5C,$EE,$D8,$FC,$E0,$70,$FC,$FC,$24,$40,$1C,$E0,$44,$68,$C2
+    db $00,$00,$00,$00,$00,$00,$00,$00,$B0,$A0,$BC,$C8,$DC,$EC,$16,$8E
+    db $00,$00,$00,$00,$00,$00,$00,$00,$B0,$00,$D8,$24,$B0,$48,$68,$90
+    db $80,$00,$00,$80,$80,$00,$00,$80,$80,$00,$80,$00,$00,$00,$00,$00
+    db $80,$80,$80,$00,$80,$00,$80,$00,$80,$00,$80,$00,$00,$80,$00,$80
+    db $15,$51,$DB,$20,$DF,$24,$87,$D0,$B2,$E4,$80,$80,$60,$60,$08,$00
+    db $AA,$C1,$DB,$FF,$DF,$FB,$89,$7F,$04,$FB,$48,$C8,$E0,$00,$38,$C8
+    db $30,$C0,$D0,$10,$80,$00,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $D0,$30,$E0,$10,$80,$40,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    db $FA,$01,$D0,$AB,$BF,$00,$8E,$00,$97,$26,$D8,$A8,$A4,$70,$9E,$3D
+    db $F6,$8F,$9C,$60,$D9,$FF,$FE,$FD,$31,$CF,$25,$D3,$9F,$68,$F8,$00
+    db $D8,$20,$7C,$90,$E1,$11,$83,$00,$C7,$00,$3F,$62,$C8,$25,$6B,$7F
+    db $D8,$60,$74,$6C,$60,$FD,$3C,$C3,$F4,$AD,$BC,$D7,$39,$16,$82,$1C
+    db $FC,$03,$F9,$06,$9C,$40,$E3,$58,$BA,$01,$B3,$80,$32,$41,$A3,$08
+    db $FF,$DF,$FF,$DF,$DE,$BF,$FD,$BF,$BB,$FF,$33,$FF,$77,$BF,$BF,$C7
+    db $F0,$00,$58,$50,$74,$1C,$38,$C0,$FA,$02,$C4,$02,$8C,$00,$03,$1D
+    db $B0,$D0,$28,$C8,$78,$E4,$F4,$F8,$FC,$FA,$E0,$FC,$DC,$FE,$3E,$FD
+    db $35,$C0,$40,$0A,$26,$12,$33,$0D,$52,$0C,$FC,$10,$DC,$34,$70,$10
+    db $CF,$CE,$FF,$D7,$DD,$3B,$9B,$7C,$5E,$FC,$FE,$6A,$F4,$68,$38,$E8
+    db $20,$40,$00,$40,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00
+    db $A0,$00,$00,$C0,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01
+    db $80,$00,$40,$40,$E1,$00,$C0,$60,$A3,$02,$02,$02,$AD,$6D,$38,$57
+    db $00,$41,$C1,$80,$80,$A1,$81,$00,$E3,$80,$E6,$81,$5C,$93,$FD,$82
+    db $A8,$20,$5E,$80,$77,$48,$7F,$C0,$DB,$71,$ED,$08,$EB,$00,$BE,$40
+    db $20,$5F,$3F,$7F,$BF,$7F,$3F,$7F,$76,$0F,$73,$7E,$FD,$7C,$7E,$3C
+    db $C4,$48,$FF,$C8,$AB,$1B,$4B,$A4,$70,$48,$74,$30,$FF,$00,$83,$6E
+    db $FC,$B0,$FF,$00,$03,$FC,$41,$FF,$01,$FF,$C3,$FF,$FF,$FF,$04,$19
+    db $52,$40,$CE,$4C,$48,$C1,$81,$08,$17,$D0,$3D,$05,$F0,$0E,$A3,$43
+    db $1E,$6D,$D3,$20,$D8,$27,$07,$FF,$0E,$FC,$FE,$F8,$F7,$F1,$7C,$00
+    db $1F,$D6,$87,$40,$EB,$E1,$1C,$85,$2A,$12,$77,$20,$22,$4D,$10,$08
+    db $69,$AF,$8F,$7F,$1F,$B2,$2D,$D2,$2E,$1D,$57,$4F,$1D,$42,$18,$04
+    db $20,$03,$74,$50,$EA,$0A,$CC,$0B,$34,$74,$2C,$88,$40,$40,$00,$00
+    db $FF,$90,$2E,$E3,$F5,$EC,$FF,$E0,$6C,$9A,$28,$D4,$20,$E0,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$04,$04,$07,$01,$02,$01,$03,$05
+    db $00,$00,$00,$00,$00,$00,$00,$00,$04,$00,$06,$01,$02,$01,$02,$05
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$00,$00,$00,$00
+    db $00,$80,$00,$80,$00,$80,$80,$00,$80,$00,$00,$80,$00,$00,$00,$00
+    db $AE,$10,$58,$AE,$81,$3E,$4E,$10,$98,$70,$00,$00,$00,$00,$00,$00
+    db $29,$FE,$75,$FF,$35,$FF,$A0,$FF,$08,$F8,$00,$00,$00,$00,$00,$00
+    db $C0,$20,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $F0,$4C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $0B,$02,$1C,$05,$16,$09,$17,$3D,$03,$37,$60,$4F,$2B,$78,$2A,$73
+    db $07,$0C,$13,$1C,$07,$18,$22,$3F,$0E,$39,$5E,$71,$43,$77,$09,$77
+    db $8F,$0E,$8E,$07,$17,$3E,$1F,$0E,$0F,$1A,$12,$0C,$27,$08,$33,$3C
+    db $14,$BB,$10,$BE,$09,$3E,$11,$3F,$03,$3D,$08,$3F,$09,$3F,$1A,$2F
+    db $C8,$20,$E8,$00,$78,$10,$B8,$58,$E8,$30,$30,$38,$18,$30,$B0,$20
+    db $78,$E8,$38,$E8,$28,$E8,$30,$68,$10,$68,$48,$B0,$C8,$90,$00,$E8
+    db $0F,$00,$0D,$10,$0A,$08,$0D,$04,$3D,$3E,$3D,$36,$33,$3E,$37,$3F
+    db $05,$0F,$01,$1F,$09,$06,$0B,$0F,$3B,$07,$3B,$1E,$23,$1E,$03,$3E
+    db $9E,$7A,$D9,$CF,$17,$A9,$BD,$2E,$0C,$B3,$57,$1B,$0E,$3F,$40,$16
+    db $09,$E4,$D6,$30,$57,$FA,$6F,$D0,$2D,$D2,$2D,$76,$0D,$70,$10,$7F
+    db $48,$48,$6E,$29,$4C,$75,$82,$99,$B4,$42,$82,$A3,$7F,$FC,$8F,$FB
+    db $B0,$48,$D7,$20,$36,$59,$9B,$2C,$EE,$33,$63,$C5,$81,$42,$FD,$00
+    db $19,$E5,$28,$C3,$43,$7C,$14,$E0,$1F,$C7,$03,$9D,$E4,$5F,$E0,$B3
+    db $16,$ED,$3F,$C0,$7D,$B2,$E9,$66,$B0,$CF,$D8,$87,$F4,$0F,$64,$FF
+    db $19,$01,$1A,$8B,$0C,$7E,$4F,$D4,$B7,$D8,$BB,$3A,$BF,$6A,$9F,$20
+    db $86,$FF,$E0,$FF,$F1,$FF,$1A,$3F,$0F,$87,$CD,$F3,$93,$FC,$F6,$DF
+    db $54,$3C,$5C,$32,$DB,$FD,$1A,$CA,$D7,$1B,$2B,$E3,$28,$F3,$D0,$09
+    db $1E,$62,$22,$7E,$CA,$B4,$1D,$E2,$57,$E8,$24,$D9,$17,$EB,$37,$E9
+    db $1C,$12,$1F,$0D,$EE,$2D,$A3,$68,$63,$67,$0A,$9F,$20,$72,$00,$40
+    db $14,$0F,$8A,$97,$FF,$13,$DF,$19,$D4,$15,$26,$4C,$0B,$F3,$F8,$E8
+    db $00,$40,$D2,$92,$FB,$92,$1E,$C5,$D5,$3E,$35,$47,$B3,$9C,$01,$41
+    db $9C,$E0,$2C,$F4,$0D,$FC,$A0,$FC,$EB,$FC,$FB,$04,$D6,$21,$8E,$F9
+    db $52,$FE,$75,$96,$ED,$CC,$61,$7C,$5B,$39,$71,$7A,$79,$84,$CB,$0B
+    db $C2,$BD,$5C,$FB,$17,$3B,$93,$BF,$A6,$77,$07,$8A,$F2,$02,$05,$F8
+    db $37,$3A,$2B,$1F,$06,$0F,$02,$07,$09,$0D,$03,$03,$00,$00,$00,$00
+    db $15,$3F,$2B,$1C,$04,$1F,$07,$0F,$0F,$03,$01,$00,$00,$00,$00,$00
+    db $76,$B1,$DD,$3D,$27,$87,$DE,$F5,$CD,$ED,$F4,$E6,$19,$FA,$1A,$63
+    db $47,$9A,$E0,$C2,$55,$FB,$41,$FF,$C2,$FF,$18,$0F,$EB,$15,$6A,$55
+    db $FF,$E7,$67,$EF,$F6,$0E,$76,$F7,$C8,$3D,$CD,$75,$12,$E3,$04,$C7
+    db $F7,$5F,$75,$9F,$72,$FF,$77,$BE,$DD,$EB,$49,$B4,$53,$B0,$C4,$43
+    db $9F,$10,$8D,$F4,$5B,$86,$41,$1E,$36,$1C,$FE,$BA,$39,$FF,$3C,$E6
+    db $46,$FF,$9A,$E3,$CF,$30,$68,$77,$13,$2D,$DF,$3C,$BA,$FD,$C1,$FE
+    db $00,$00,$00,$00,$00,$00,$00,$02,$16,$00,$3A,$05,$1D,$22,$AD,$01
+    db $00,$00,$00,$00,$00,$06,$0A,$0F,$39,$2F,$62,$5F,$61,$5F,$E8,$1F
+    db $01,$04,$F9,$1B,$FB,$39,$C8,$1C,$12,$DA,$22,$7A,$A1,$3B,$82,$43
+    db $01,$08,$08,$F4,$31,$CE,$6A,$F7,$D0,$EF,$86,$81,$E4,$98,$BE,$C1
+    db $00,$00,$00,$80,$00,$C0,$C0,$F8,$C8,$E0,$50,$F0,$02,$46,$07,$07
+    db $00,$00,$80,$20,$C0,$30,$78,$80,$A0,$58,$AC,$10,$58,$60,$00,$0D
+    db $00,$00,$00,$00,$03,$02,$06,$05,$04,$05,$04,$04,$0C,$0A,$17,$14
+    db $00,$00,$01,$01,$01,$00,$00,$05,$00,$03,$02,$03,$01,$0B,$08,$1B
+    db $0C,$08,$0E,$06,$37,$23,$3B,$19,$0D,$09,$2E,$44,$4F,$0F,$07,$0E
+    db $08,$04,$07,$69,$23,$14,$1D,$26,$19,$14,$00,$6E,$35,$4A,$17,$20
+    db $54,$33,$0C,$66,$88,$24,$D8,$60,$88,$28,$10,$78,$58,$68,$50,$A0
+    db $3C,$E7,$38,$E6,$70,$EC,$30,$E8,$78,$E0,$E0,$E8,$20,$E8,$38,$E8
+    db $1A,$59,$9E,$6D,$45,$C5,$89,$1D,$BF,$52,$FE,$72,$14,$EF,$30,$0B
+    db $59,$A7,$93,$7F,$02,$FF,$27,$FE,$0E,$FD,$4A,$BD,$9C,$73,$7C,$F7
+    db $A1,$D8,$C8,$20,$7C,$C3,$FA,$07,$B2,$05,$0F,$8B,$12,$85,$1B,$08
+    db $61,$9E,$C8,$F7,$AD,$12,$79,$86,$F3,$DE,$79,$86,$7B,$84,$FF,$C2
+    db $04,$0F,$02,$01,$04,$04,$01,$00,$04,$00,$05,$01,$07,$01,$0A,$07
+    db $06,$08,$02,$04,$03,$06,$07,$02,$03,$06,$02,$06,$00,$06,$02,$0C
+    db $00,$15,$04,$14,$8B,$97,$1D,$9D,$8B,$19,$A1,$20,$81,$26,$BD,$2E
+    db $0C,$1B,$08,$1B,$02,$99,$00,$9B,$04,$9D,$16,$BD,$10,$BD,$12,$BD
+    db $00,$04,$05,$02,$0F,$07,$03,$17,$0D,$03,$00,$07,$02,$01,$00,$00
+    db $04,$00,$02,$05,$07,$08,$0F,$10,$0B,$0C,$07,$00,$01,$02,$00,$00
+    db $1C,$0F,$08,$15,$15,$0F,$01,$05,$00,$04,$01,$03,$01,$04,$0E,$02
+    db $2B,$34,$15,$0A,$0B,$14,$06,$0B,$00,$0F,$02,$07,$00,$07,$00,$0F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01
+    db $14,$04,$3E,$16,$1F,$0B,$1F,$25,$25,$05,$02,$05,$21,$06,$7B,$1A
+    db $04,$30,$17,$29,$0B,$14,$05,$3A,$1D,$22,$0B,$10,$01,$28,$19,$E4
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$07,$0E,$07,$0B,$03,$01,$07
+    db $00,$00,$00,$00,$00,$00,$00,$00,$07,$00,$07,$08,$0F,$00,$07,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$80,$E0,$80,$C0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$40,$80,$60,$E0,$00,$D0,$20
+    db $6A,$DE,$A5,$9A,$D7,$6A,$EF,$01,$E3,$0F,$18,$00,$3E,$58,$A1,$61
+    db $A1,$7C,$A5,$5E,$17,$38,$FB,$1C,$31,$C0,$F9,$F6,$67,$9C,$5B,$84
+    db $81,$80,$80,$80,$C0,$01,$C1,$00,$17,$07,$30,$00,$60,$11,$C7,$10
+    db $01,$00,$80,$00,$C0,$01,$C1,$00,$07,$D8,$40,$B0,$D2,$4D,$DC,$20
+    db $C0,$AD,$D5,$C1,$10,$8C,$A5,$68,$DB,$C8,$3D,$05,$04,$68,$DA,$E0
+    db $0B,$B6,$07,$BC,$07,$FD,$22,$9D,$02,$BD,$42,$D9,$00,$DA,$22,$DC
+    db $07,$44,$0A,$C1,$00,$8F,$00,$0F,$01,$05,$01,$01,$01,$05,$05,$00
+    db $3F,$C0,$3F,$E0,$0F,$80,$8F,$80,$06,$0B,$00,$0F,$00,$07,$01,$07
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01
+    db $3C,$20,$34,$01,$4C,$7C,$00,$58,$58,$B8,$59,$E9,$90,$70,$AB,$FD
+    db $08,$35,$18,$25,$18,$65,$18,$61,$80,$E9,$10,$E9,$3A,$CA,$A7,$50
+    db $00,$3A,$7C,$04,$38,$30,$90,$40,$70,$20,$20,$E0,$E0,$60,$80,$C0
+    db $F8,$0E,$BC,$60,$38,$C0,$D0,$E0,$70,$D0,$E0,$00,$E0,$80,$C0,$00
+    db $00,$01,$01,$01,$00,$00,$00,$00,$10,$18,$30,$00,$7C,$20,$98,$4C
+    db $00,$00,$00,$01,$00,$00,$00,$00,$08,$10,$20,$28,$30,$44,$50,$A0
+    db $37,$0A,$23,$7F,$04,$81,$02,$1A,$C1,$8C,$4C,$1A,$26,$94,$61,$22
+    db $F0,$9F,$44,$CF,$3E,$20,$93,$1C,$42,$0D,$7D,$82,$B5,$48,$EE,$11
+    db $B9,$74,$3E,$BF,$B9,$54,$63,$03,$09,$C3,$C9,$BE,$2C,$66,$DB,$6A
+    db $0B,$1F,$D1,$02,$E2,$00,$85,$78,$C0,$3F,$F0,$3F,$08,$9F,$05,$C3
+    db $00,$00,$00,$00,$E0,$C0,$30,$D0,$18,$38,$1C,$FC,$08,$EC,$81,$6F
+    db $00,$00,$00,$00,$60,$80,$E0,$00,$E0,$00,$F0,$00,$EC,$10,$E6,$18
+    db $8E,$58,$35,$A4,$BE,$51,$9D,$31,$48,$D3,$C0,$C0,$00,$00,$00,$40
+    db $13,$20,$49,$87,$BD,$EF,$14,$EF,$10,$EF,$C0,$00,$60,$80,$60,$90
+    db $00,$00,$07,$02,$03,$04,$07,$00,$13,$0B,$30,$28,$71,$46,$56,$43
+    db $00,$01,$06,$01,$0C,$0B,$0C,$13,$1B,$04,$10,$0F,$01,$5F,$00,$3F
+    db $AD,$1C,$10,$38,$04,$DE,$43,$62,$DB,$60,$34,$63,$79,$42,$86,$A1
+    db $2D,$F2,$C1,$CF,$31,$C0,$1F,$E1,$3B,$C4,$D6,$89,$FA,$85,$99,$66
+    db $02,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $01,$02,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C8,$D8,$08,$08,$10,$18,$10,$08,$08,$00,$15,$05,$18,$09,$11,$09
+    db $60,$00,$24,$34,$14,$00,$04,$10,$18,$04,$08,$11,$00,$15,$00,$15
+    db $1F,$71,$15,$C1,$97,$E0,$A7,$88,$65,$80,$3D,$C0,$37,$80,$75,$82
+    db $E0,$00,$2A,$C4,$A0,$48,$D0,$40,$57,$C8,$CF,$D0,$D4,$D8,$9D,$98
+    db $B7,$F7,$9F,$80,$DF,$88,$90,$AA,$F6,$00,$E6,$18,$74,$41,$05,$00
+    db $2A,$CD,$7F,$1B,$77,$5B,$5F,$77,$76,$DF,$7E,$07,$B7,$78,$04,$06
+    db $E8,$74,$EE,$F2,$FA,$E2,$EC,$26,$72,$04,$B4,$C0,$C8,$E0,$FE,$D2
+    db $46,$AC,$04,$EC,$07,$E5,$2A,$D4,$1A,$F0,$A0,$7B,$87,$78,$E1,$3F
+    db $0C,$01,$0E,$06,$0C,$0C,$1D,$16,$19,$1E,$16,$1E,$B6,$EE,$FD,$EC
+    db $01,$0F,$07,$08,$0A,$07,$1B,$0E,$11,$0E,$02,$1D,$26,$59,$06,$1B
+    db $00,$01,$01,$00,$00,$01,$01,$00,$01,$01,$00,$01,$01,$00,$00,$01
+    db $00,$01,$00,$01,$00,$01,$00,$01,$01,$00,$00,$01,$00,$01,$00,$01
+    db $21,$8B,$AB,$2F,$4D,$EF,$A2,$40,$A9,$B9,$BA,$A9,$74,$58,$32,$49
+    db $36,$C8,$B2,$C0,$78,$83,$3D,$C2,$56,$C1,$B3,$44,$DC,$A1,$7B,$84
+    db $C0,$40,$02,$03,$03,$01,$F5,$8A,$7E,$72,$4C,$80,$E0,$06,$51,$40
+    db $03,$42,$81,$00,$C0,$40,$F7,$08,$0E,$F1,$00,$FF,$00,$FF,$8F,$FF
+    db $F4,$D0,$40,$50,$56,$8D,$6E,$4C,$76,$5E,$0F,$E1,$3B,$05,$17,$54
+    db $FC,$00,$CF,$B2,$0B,$F0,$B4,$03,$B7,$09,$81,$7E,$ED,$C2,$28,$80
+    db $FC,$CB,$75,$B4,$DE,$D4,$FE,$ED,$FD,$5D,$39,$7E,$80,$2D,$A9,$31
+    db $1E,$21,$DC,$0F,$85,$2B,$4E,$33,$09,$F7,$7F,$F0,$AB,$57,$B9,$48
+    db $1F,$F3,$06,$D0,$66,$29,$AF,$C6,$22,$4C,$BE,$84,$B9,$DE,$18,$F4
+    db $0A,$FC,$39,$EF,$8C,$F3,$6B,$90,$7A,$B4,$2B,$BC,$EB,$1C,$21,$FE
+    db $1D,$7B,$80,$2B,$4B,$3D,$49,$1E,$0E,$3B,$0F,$18,$07,$0F,$00,$03
+    db $12,$E4,$03,$FC,$6A,$34,$48,$77,$1C,$2F,$17,$07,$00,$08,$03,$02
+    db $37,$31,$63,$8B,$18,$E2,$6A,$88,$06,$04,$05,$09,$00,$01,$02,$00
+    db $C5,$08,$1C,$E5,$5B,$E5,$07,$F0,$83,$81,$03,$08,$03,$00,$00,$00
+    db $00,$C0,$30,$00,$E8,$00,$9C,$1C,$D0,$28,$BA,$42,$C4,$02,$C3,$0D
+    db $40,$00,$40,$90,$D0,$E8,$80,$F4,$7C,$F0,$FC,$FA,$E0,$FC,$DE,$FD
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $1E,$20,$AA,$18,$FF,$CA,$5E,$20,$E2,$92,$FA,$46,$BC,$40,$50,$68
+    db $9F,$5E,$9F,$46,$93,$5C,$3D,$9D,$56,$2C,$3C,$72,$FC,$30,$FC,$94
+    db $80,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$80,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$80,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$80,$80,$00,$80,$00,$00,$80,$00,$00,$00,$00,$00,$00
+    db $00,$3C,$21,$5E,$F1,$00,$63,$05,$EF,$80,$5F,$60,$30,$10,$0F,$20
+    db $9F,$FE,$FF,$3E,$31,$3E,$96,$AF,$1F,$9F,$1F,$5F,$10,$4F,$DE,$9F
+    db $00,$00,$80,$80,$00,$80,$80,$00,$80,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$80,$80,$00,$80,$00,$80,$00,$00,$80,$00,$80,$00,$80
+    db $D8,$00,$6E,$96,$D0,$83,$DE,$0A,$65,$C0,$DC,$FC,$10,$C0,$80,$00
+    db $20,$04,$F0,$22,$7F,$C0,$D5,$F0,$FF,$30,$BC,$42,$D0,$28,$00,$80
+    db $00,$00,$00,$00,$40,$80,$80,$00,$80,$80,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$80,$40,$C0,$00,$00,$80,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$70,$70,$76,$7A
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$00,$70,$80,$7E,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$38,$08,$5E
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$00,$38,$04,$3E,$40
+    db $00,$00,$00,$00,$00,$00,$04,$00,$06,$01,$06,$02,$19,$11,$37,$23
+    db $00,$00,$00,$00,$00,$03,$04,$03,$0C,$0B,$0E,$01,$08,$07,$01,$0E
+    db $13,$06,$12,$08,$03,$7C,$07,$28,$0D,$02,$25,$02,$27,$60,$6F,$64
+    db $FC,$00,$FD,$80,$78,$04,$25,$18,$0B,$38,$0B,$38,$3B,$44,$7F,$10
+    db $F6,$51,$CF,$40,$E0,$28,$75,$20,$D1,$0A,$42,$81,$03,$02,$01,$01
+    db $2C,$00,$3F,$0B,$1A,$07,$D5,$2F,$3F,$01,$45,$04,$00,$80,$00,$01
+    db $06,$0B,$0F,$05,$0B,$0F,$0C,$00,$01,$0D,$0D,$05,$0B,$0B,$03,$04
+    db $09,$0C,$06,$09,$0A,$04,$07,$08,$06,$08,$02,$08,$08,$04,$07,$08
+    db $22,$04,$64,$40,$FD,$71,$57,$58,$05,$D2,$24,$28,$29,$28,$94,$48
+    db $0A,$70,$42,$38,$E2,$1C,$A0,$0E,$2D,$00,$C7,$28,$DF,$00,$FB,$00
+    db $C0,$00,$60,$40,$40,$40,$80,$10,$30,$00,$00,$68,$88,$00,$A8,$00
+    db $00,$40,$20,$A0,$60,$80,$A0,$C0,$30,$E0,$78,$E0,$08,$F0,$78,$30
+    db $59,$C7,$B6,$4C,$BB,$6A,$D4,$6A,$C2,$60,$69,$02,$00,$00,$00,$00
+    db $32,$C0,$41,$B8,$DA,$05,$F2,$8D,$9E,$62,$1F,$E1,$00,$00,$00,$00
+    db $70,$90,$48,$50,$B8,$10,$60,$A0,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$10,$BC,$00,$E8,$80,$E0,$10,$40,$C0,$00,$00,$00,$00,$00,$00
+    db $B3,$33,$13,$2F,$E9,$77,$E8,$63,$0F,$F5,$1C,$81,$E7,$90,$E6,$12
+    db $7C,$80,$5E,$00,$6F,$80,$68,$97,$03,$02,$FE,$00,$79,$0E,$F4,$09
+    db $00,$00,$80,$80,$40,$C0,$E3,$C0,$E1,$02,$6E,$84,$14,$04,$B0,$02
+    db $00,$00,$80,$00,$80,$00,$23,$00,$E1,$02,$66,$09,$60,$9C,$ED,$01
+    db $09,$3B,$02,$03,$00,$01,$00,$00,$03,$01,$02,$01,$06,$00,$01,$07
+    db $34,$00,$02,$00,$00,$02,$03,$00,$00,$02,$00,$02,$03,$04,$03,$04
+    db $21,$0F,$24,$65,$92,$F1,$BA,$62,$84,$52,$A8,$30,$A6,$14,$3A,$14
+    db $0B,$14,$06,$59,$16,$C9,$06,$C8,$00,$EA,$36,$CA,$02,$EA,$14,$62
+    db $5E,$66,$90,$FC,$F8,$AC,$FC,$F4,$F8,$C8,$1F,$18,$41,$11,$54,$A0
+    db $5E,$20,$9C,$60,$2C,$50,$00,$54,$04,$04,$2F,$C0,$81,$FE,$20,$1F
+    db $11,$09,$18,$00,$58,$74,$B1,$A0,$E6,$6D,$AD,$2C,$27,$86,$37,$A0
+    db $18,$11,$11,$00,$31,$40,$FF,$00,$2B,$10,$D4,$02,$E7,$18,$28,$C0
+    db $01,$07,$08,$00,$05,$03,$00,$02,$01,$01,$00,$00,$00,$00,$00,$00
+    db $02,$0C,$00,$0F,$05,$02,$03,$01,$00,$00,$00,$00,$00,$00,$00,$00
+    db $75,$E2,$FC,$5D,$7C,$FE,$B8,$8F,$E2,$FD,$30,$DA,$00,$00,$00,$00
+    db $9E,$01,$AC,$03,$0C,$83,$0F,$F0,$3B,$04,$FA,$81,$00,$00,$00,$00
+    db $F0,$00,$C0,$40,$70,$80,$B0,$40,$90,$00,$30,$F0,$60,$00,$C0,$20
+    db $70,$78,$40,$38,$78,$70,$58,$20,$60,$60,$F0,$00,$60,$80,$20,$00
+    db $9E,$32,$2F,$47,$28,$49,$AD,$45,$04,$0B,$04,$02,$00,$00,$00,$00
+    db $49,$00,$18,$E3,$07,$F0,$29,$EA,$03,$08,$00,$02,$00,$00,$00,$00
+    db $00,$00,$01,$00,$00,$00,$02,$01,$07,$C5,$5C,$72,$24,$3D,$1E,$18
+    db $00,$01,$00,$01,$00,$03,$06,$04,$C2,$20,$83,$00,$26,$01,$20,$00
+    db $C0,$C0,$30,$30,$18,$F8,$7B,$B8,$42,$10,$3F,$28,$7A,$00,$3C,$80
+    db $C0,$00,$C0,$00,$20,$00,$03,$00,$EA,$05,$C0,$00,$C6,$01,$86,$41
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$80,$80,$00,$40
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$00,$80,$00
+    db $2A,$1E,$24,$72,$7B,$59,$41,$1E,$78,$78,$3A,$19,$7F,$0E,$1B,$3C
+    db $28,$00,$50,$48,$68,$04,$20,$40,$47,$00,$24,$40,$33,$40,$27,$00
+    db $AB,$90,$F1,$84,$85,$EA,$FB,$2A,$7F,$4E,$D7,$28,$EE,$86,$02,$8D
+    db $C8,$00,$F4,$00,$E8,$00,$04,$20,$B2,$00,$00,$00,$51,$08,$E1,$1C
+    db $00,$00,$40,$00,$80,$80,$40,$80,$C0,$40,$C0,$40,$C0,$C0,$80,$00
+    db $40,$80,$C0,$00,$C0,$00,$80,$00,$C0,$00,$00,$40,$20,$00,$80,$40
+    db $00,$01,$01,$01,$02,$03,$03,$02,$00,$01,$00,$03,$03,$03,$01,$03
+    db $01,$00,$03,$02,$00,$03,$03,$00,$03,$00,$01,$02,$02,$01,$03,$00
+    db $30,$50,$A0,$10,$20,$A0,$00,$60,$70,$80,$00,$C0,$00,$E0,$D0,$20
+    db $F0,$E0,$E0,$50,$E0,$C0,$40,$E0,$F0,$D0,$E0,$F0,$E0,$F0,$F8,$E8
+    db $DD,$A1,$0E,$F1,$1C,$E3,$98,$4A,$E0,$FC,$03,$F2,$1B,$E6,$8B,$F2
+    db $7E,$1E,$BF,$5E,$BD,$5E,$FA,$05,$74,$03,$F9,$77,$FD,$73,$FD,$73
+    db $80,$58,$C0,$82,$3C,$00,$2D,$C3,$1A,$6D,$F8,$2E,$81,$7F,$5F,$90
+    db $00,$78,$70,$7E,$BC,$7E,$7C,$1C,$76,$80,$FF,$C0,$C7,$F0,$FF,$E7
+    db $00,$00,$00,$00,$00,$00,$80,$80,$20,$C0,$70,$10,$28,$F8,$EC,$10
+    db $00,$00,$00,$00,$00,$00,$80,$00,$E0,$00,$E0,$50,$10,$20,$AC,$14
+    db $11,$08,$0B,$0A,$07,$01,$00,$07,$01,$00,$00,$00,$01,$00,$00,$00
+    db $11,$0F,$0D,$02,$07,$02,$03,$04,$01,$00,$01,$00,$01,$00,$01,$01
+    db $C6,$01,$C0,$07,$C6,$01,$2E,$C1,$2E,$C1,$AA,$45,$6A,$85,$19,$F6
+    db $EF,$D7,$EF,$D7,$EF,$D7,$EF,$D7,$EF,$D7,$EF,$D7,$6F,$57,$1F,$07
+    db $F9,$E5,$41,$5D,$71,$4D,$70,$4C,$60,$5C,$A2,$9C,$EE,$90,$EC,$B0
+    db $5E,$1C,$FF,$1C,$FF,$1C,$FE,$1D,$FE,$1D,$BE,$5D,$BE,$5D,$BF,$5C
+    db $70,$0F,$52,$2C,$72,$00,$57,$21,$E2,$10,$E6,$28,$1F,$44,$1C,$E3
+    db $FC,$72,$FB,$76,$FF,$76,$FE,$76,$ED,$70,$D9,$61,$B8,$1C,$5C,$1D
+    db $F5,$81,$50,$8D,$72,$89,$B9,$46,$90,$2E,$F9,$18,$D0,$3A,$FA,$F9
+    db $09,$02,$61,$2F,$0B,$07,$C7,$03,$C4,$EB,$D9,$86,$10,$2F,$26,$DF
+    db $00,$00,$00,$00,$01,$00,$05,$07,$56,$3E,$80,$10,$F0,$D0,$40,$D0
+    db $00,$00,$00,$00,$03,$03,$2D,$3A,$6C,$5A,$E0,$BC,$F8,$28,$70,$A0
+    db $00,$00,$00,$00,$00,$00,$80,$80,$00,$00,$80,$40,$70,$B0,$40,$80
+    db $00,$00,$00,$00,$00,$00,$00,$80,$40,$C0,$A0,$E0,$E0,$D0,$E0,$F0
+    db $18,$C0,$86,$9E,$16,$4E,$BC,$82,$F0,$CE,$B8,$04,$78,$14,$60,$00
+    db $B8,$7E,$9E,$78,$1E,$F8,$7C,$FE,$74,$BA,$FC,$F8,$68,$FC,$EC,$F8
+    db $30,$30,$80,$40,$08,$30,$DC,$F8,$D8,$58,$CC,$74,$74,$B0,$30,$18
+    db $90,$E0,$A0,$F0,$18,$E8,$64,$9C,$D8,$A4,$98,$EC,$4C,$E4,$EC,$30
+    db $1C,$3C,$76,$8A,$3F,$49,$44,$39,$08,$FF,$00,$01,$04,$00,$10,$00
+    db $24,$DB,$75,$FF,$B6,$FF,$65,$FD,$01,$FF,$12,$FF,$14,$37,$12,$36
+    db $09,$4E,$11,$95,$13,$FC,$5A,$B5,$0A,$B3,$90,$71,$10,$30,$50,$70
+    db $09,$F0,$72,$AA,$12,$0A,$4E,$4B,$5F,$4C,$81,$90,$40,$10,$00,$50
+    db $02,$01,$00,$01,$03,$01,$00,$01,$00,$01,$00,$00,$00,$00,$00,$00
+    db $03,$00,$01,$02,$03,$02,$01,$00,$00,$01,$01,$01,$00,$00,$00,$00
+    db $90,$68,$8E,$BE,$04,$9A,$C0,$F9,$37,$B8,$9D,$BA,$26,$61,$3F,$2D
+    db $B8,$F0,$BC,$72,$FE,$7C,$6C,$1F,$6F,$DF,$B7,$4F,$67,$1F,$7E,$41
+    db $32,$4B,$F7,$8E,$89,$78,$30,$D0,$90,$44,$21,$C6,$46,$81,$C6,$01
+    db $7D,$F3,$FB,$71,$FB,$04,$BE,$41,$FF,$84,$EF,$D7,$EF,$D7,$EF,$D7
+    db $57,$80,$CE,$29,$8A,$4F,$25,$1A,$4B,$34,$11,$0B,$B5,$AB,$F9,$E6
+    db $FF,$E7,$C7,$F7,$B7,$41,$ED,$13,$EF,$10,$BF,$5C,$1E,$5C,$5F,$1C
+    db $34,$5A,$DC,$7E,$89,$07,$5F,$70,$27,$48,$E5,$43,$D3,$35,$6E,$91
+    db $84,$02,$81,$D9,$FD,$D8,$AE,$DC,$E4,$1C,$F5,$0C,$DC,$20,$EE,$70
+    db $00,$01,$00,$00,$81,$00,$80,$80,$83,$40,$01,$03,$F3,$B3,$D6,$87
+    db $00,$01,$01,$01,$81,$80,$01,$80,$43,$02,$C1,$82,$01,$84,$2E,$89
+    db $04,$D8,$D8,$A7,$79,$C6,$99,$66,$40,$BF,$D0,$0F,$47,$D8,$49,$4F
+    db $42,$61,$F8,$78,$39,$79,$D9,$99,$60,$C0,$FF,$FF,$07,$FF,$91,$FE
+    db $99,$28,$0F,$F8,$C6,$39,$E4,$19,$01,$FF,$02,$FD,$A8,$97,$C0,$C7
+    db $F7,$01,$07,$0F,$C7,$C6,$E4,$E6,$00,$01,$FE,$FF,$7F,$FF,$DF,$3F
+    db $89,$F6,$00,$7A,$35,$FF,$FD,$09,$F6,$09,$3B,$85,$EE,$FB,$14,$2B
+    db $02,$80,$87,$98,$35,$4A,$FD,$F6,$FE,$F7,$FE,$7F,$DD,$06,$1F,$F7
+    db $41,$09,$7B,$49,$5F,$37,$0E,$C3,$47,$F5,$D1,$20,$54,$BD,$53,$AF
+    db $E0,$FF,$F2,$3F,$BB,$0C,$6D,$9F,$56,$AB,$F3,$FF,$E7,$F8,$F4,$FB
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$4E,$3E,$C7,$47
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$4C,$72,$38,$1C
+    db $00,$E0,$04,$7C,$D8,$A0,$94,$E4,$0E,$3C,$4A,$74,$8A,$96,$94,$E8
+    db $E0,$F0,$E8,$F4,$78,$FC,$34,$F8,$B6,$7A,$9A,$FE,$BE,$78,$3C,$FE
+    db $60,$9C,$A8,$10,$E0,$20,$F0,$20,$00,$40,$00,$C0,$10,$80,$50,$E0
+    db $68,$F4,$E8,$F8,$E0,$D0,$F0,$D0,$C0,$A0,$C0,$00,$F0,$00,$30,$D0
+    db $65,$7D,$73,$B8,$F8,$75,$75,$81,$20,$49,$0C,$04,$00,$00,$00,$00
+    db $A1,$5E,$FF,$07,$9D,$02,$7E,$9D,$23,$4D,$08,$0F,$00,$00,$00,$00
+    db $72,$18,$04,$30,$94,$A1,$15,$AE,$0A,$38,$01,$80,$40,$00,$00,$60
+    db $73,$E7,$27,$0E,$14,$9F,$91,$94,$0A,$07,$01,$81,$40,$C0,$80,$E0
+    db $18,$18,$80,$80,$00,$00,$80,$00,$00,$00,$C0,$00,$80,$00,$00,$00
+    db $E4,$1C,$70,$A0,$10,$E0,$00,$00,$80,$00,$C0,$40,$80,$80,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$02,$03,$1C,$3E,$76,$89
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$02,$23,$00,$77,$9F
+    db $00,$00,$11,$18,$2F,$BD,$C2,$93,$36,$5E,$1E,$F9,$84,$F6,$0E,$F0
+    db $08,$08,$1B,$02,$AF,$10,$D7,$6D,$3E,$C1,$37,$00,$FD,$78,$FE,$FF
+    db $08,$EA,$15,$74,$02,$B3,$B3,$B8,$83,$92,$4D,$D6,$B5,$26,$CE,$38
+    db $CB,$75,$C3,$FF,$E2,$DD,$CB,$77,$EB,$7D,$9B,$7D,$F7,$59,$CF,$F1
+    db $92,$94,$E2,$0C,$DA,$B5,$A0,$60,$75,$69,$90,$D5,$13,$5C,$3B,$4D
+    db $86,$7F,$F7,$EF,$CE,$77,$DE,$F7,$5E,$B3,$A9,$77,$2F,$F1,$BA,$F7
+    db $00,$00,$00,$80,$80,$80,$00,$20,$CE,$F6,$BE,$8A,$64,$EC,$47,$AC
+    db $00,$00,$80,$00,$A0,$10,$50,$A0,$EE,$10,$76,$CC,$EC,$10,$47,$28
+    db $81,$47,$AF,$05,$16,$D8,$20,$D6,$5B,$BB,$66,$2E,$22,$AB,$91,$15
+    db $F3,$0C,$EB,$56,$CE,$F1,$F6,$FC,$D9,$E4,$CA,$FD,$AE,$5C,$9C,$EF
+    db $12,$C7,$40,$74,$3A,$05,$3B,$44,$39,$66,$53,$30,$1E,$01,$1F,$00
+    db $7E,$AD,$8C,$EF,$7E,$6F,$3F,$7F,$1F,$7F,$67,$5F,$3F,$3F,$3F,$3F
+    db $01,$00,$01,$06,$01,$00,$00,$05,$04,$07,$06,$05,$01,$00,$16,$0D
+    db $05,$07,$01,$07,$03,$07,$03,$07,$05,$03,$03,$05,$01,$03,$17,$19
+    db $88,$1F,$F8,$B7,$E0,$FF,$00,$FF,$00,$31,$7F,$4F,$84,$B6,$00,$00
+    db $D7,$67,$4F,$4F,$1F,$9F,$FF,$FF,$FF,$FF,$4E,$B1,$F0,$4F,$00,$00
+    db $02,$F8,$00,$FF,$00,$FD,$04,$FD,$0E,$FD,$A1,$E2,$4D,$DF,$AA,$E7
+    db $FE,$FF,$FF,$FF,$FD,$FF,$F9,$FF,$F7,$F9,$43,$FF,$C6,$39,$7B,$DD
+    db $06,$3E,$2D,$15,$14,$07,$06,$02,$00,$00,$02,$00,$02,$01,$01,$00
+    db $5B,$61,$28,$33,$10,$1B,$06,$05,$00,$03,$02,$03,$02,$03,$01,$01
+    db $33,$25,$BB,$28,$09,$D8,$41,$65,$24,$AD,$D3,$42,$70,$B2,$C8,$04
+    db $9A,$77,$B3,$57,$47,$33,$E4,$1B,$FD,$12,$B1,$5F,$F2,$4D,$C9,$7F
+    db $00,$01,$00,$03,$06,$03,$04,$07,$03,$06,$00,$03,$00,$03,$00,$01
+    db $01,$00,$03,$01,$05,$01,$03,$01,$05,$01,$03,$01,$03,$00,$00,$01
+    db $11,$73,$05,$2D,$08,$3F,$26,$34,$02,$0A,$01,$02,$03,$02,$00,$00
+    db $21,$52,$2C,$13,$27,$1F,$16,$29,$18,$15,$03,$01,$01,$03,$00,$00
+    db $0F,$20,$3B,$16,$07,$08,$03,$00,$00,$05,$07,$03,$01,$02,$05,$00
+    db $1F,$3F,$39,$27,$07,$0F,$03,$07,$02,$05,$05,$04,$01,$02,$05,$07
+    db $16,$1D,$4D,$62,$2F,$18,$42,$74,$05,$1E,$00,$0C,$00,$00,$00,$00
+    db $2F,$31,$23,$51,$27,$7F,$72,$0D,$13,$1F,$0C,$0C,$00,$00,$00,$00
+    db $00,$00,$00,$10,$10,$10,$10,$00,$00,$10,$08,$01,$17,$0A,$0B,$08
+    db $00,$10,$10,$00,$00,$00,$00,$00,$00,$10,$1A,$0B,$17,$08,$1F,$03
+    db $00,$00,$05,$0F,$12,$02,$25,$48,$51,$86,$99,$EF,$A1,$14,$E4,$4A
+    db $00,$00,$0B,$00,$15,$1F,$9F,$C7,$37,$8F,$07,$60,$CF,$40,$9E,$1D
+    db $1A,$05,$1A,$04,$0F,$01,$1E,$01,$0E,$00,$08,$11,$0A,$0F,$13,$00
+    db $1E,$1E,$1E,$1F,$1E,$1E,$1F,$0E,$1F,$1F,$0F,$1E,$15,$00,$17,$1D
+    db $7B,$CC,$AB,$6C,$A3,$C4,$EE,$01,$98,$27,$2E,$91,$8A,$75,$34,$BB
+    db $77,$13,$C7,$F3,$7F,$E3,$E7,$73,$71,$43,$FF,$0D,$CE,$0C,$56,$E6
+    db $10,$00,$08,$18,$10,$18,$18,$18,$00,$00,$14,$08,$04,$18,$10,$18
+    db $10,$00,$08,$10,$10,$08,$18,$00,$10,$10,$0C,$04,$1C,$04,$0C,$04
+    db $1D,$02,$1E,$02,$1F,$1C,$1E,$00,$0E,$01,$05,$00,$04,$00,$00,$00
+    db $1D,$1E,$1E,$1D,$1B,$01,$1F,$19,$0F,$08,$05,$01,$04,$04,$00,$00
+    db $09,$00,$16,$1A,$14,$1F,$13,$15,$18,$0E,$1E,$06,$17,$0B,$16,$0A
+    db $13,$05,$16,$09,$19,$00,$03,$1C,$16,$19,$1A,$1D,$1D,$1E,$1D,$1E
+    db $04,$5A,$CC,$B1,$AF,$73,$DD,$02,$F2,$0D,$F6,$05,$F1,$C8,$F2,$65
+    db $BE,$9D,$FD,$1E,$DC,$1E,$DD,$FE,$DB,$C4,$DF,$C1,$75,$83,$DF,$13
+    db $17,$02,$12,$0E,$15,$0F,$09,$16,$19,$02,$15,$0D,$1A,$07,$0F,$13
+    db $1F,$19,$1D,$1B,$1D,$1A,$19,$1F,$19,$1F,$1C,$1B,$1C,$19,$1F,$1C
+    db $93,$AC,$DB,$26,$34,$07,$D4,$BB,$00,$C9,$95,$C8,$93,$A3,$99,$A0
+    db $D3,$73,$F9,$FB,$34,$F8,$6C,$F4,$2E,$F6,$9D,$77,$90,$7F,$D9,$7F
+    db $00,$10,$14,$18,$18,$04,$18,$08,$00,$00,$10,$00,$00,$00,$10,$10
+    db $10,$0C,$0C,$04,$08,$04,$10,$08,$00,$10,$10,$00,$10,$00,$00,$00
+    db $38,$4C,$17,$C3,$36,$EB,$BF,$93,$D9,$24,$FF,$32,$34,$C6,$02,$80
+    db $B1,$7F,$37,$FC,$9D,$72,$AE,$51,$FF,$00,$DF,$25,$BE,$78,$02,$82
+    db $EC,$64,$4D,$CA,$B5,$A6,$0C,$16,$AB,$46,$52,$51,$E4,$E2,$2A,$B0
+    db $AC,$D2,$DB,$31,$B3,$59,$AA,$D9,$AD,$D9,$38,$CD,$96,$68,$5E,$E4
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$98,$58,$9C,$1E,$B6,$C2,$37,$CE,$B1,$1E,$50,$F3,$8F,$49
+    db $00,$00,$90,$E8,$61,$33,$78,$39,$F3,$39,$FB,$00,$C3,$0C,$F7,$EE
+    db $00,$00,$00,$00,$00,$00,$00,$80,$80,$00,$58,$38,$E4,$98,$04,$E2
+    db $00,$00,$00,$00,$00,$00,$00,$C0,$80,$E0,$C0,$C8,$6C,$00,$7E,$00
+    db $4E,$58,$56,$31,$1E,$0D,$09,$00,$06,$01,$00,$07,$02,$00,$00,$00
+    db $56,$2F,$77,$4F,$3F,$21,$0D,$03,$07,$00,$02,$05,$03,$00,$03,$02
+    db $00,$80,$40,$C0,$80,$00,$00,$C0,$80,$60,$10,$D0,$38,$70,$20,$D0
+    db $00,$80,$40,$80,$80,$E0,$C0,$E0,$E0,$D0,$50,$E0,$58,$E8,$38,$E8
+    db $63,$30,$6D,$97,$0C,$C1,$8F,$43,$3D,$02,$2F,$68,$2E,$09,$39,$10
+    db $D1,$DC,$7A,$FC,$7D,$BE,$8C,$FF,$7F,$7F,$27,$5F,$27,$1F,$3F,$2F
+    db $66,$5B,$57,$BB,$FD,$5A,$36,$85,$F9,$E4,$B7,$D4,$97,$64,$F3,$40
+    db $FF,$0C,$6C,$0E,$E5,$2E,$AF,$60,$79,$83,$2B,$8B,$B3,$AB,$BF,$B3
+    db $98,$04,$99,$04,$79,$84,$FB,$06,$27,$DB,$90,$A1,$E0,$1F,$27,$D9
+    db $FF,$9C,$FF,$9C,$FF,$9C,$FF,$9C,$3F,$1C,$8B,$44,$E0,$E0,$26,$27
+    db $0B,$C6,$8E,$40,$1C,$C0,$71,$88,$C3,$0C,$52,$4D,$60,$8E,$0F,$D7
+    db $FF,$CC,$FF,$CC,$FF,$CC,$F6,$C8,$F3,$C3,$B0,$10,$61,$72,$0F,$28
+    db $B9,$40,$BB,$44,$90,$0C,$F9,$08,$F0,$3F,$61,$89,$2A,$9A,$66,$4E
+    db $81,$87,$87,$83,$65,$2B,$09,$06,$30,$0F,$A0,$3F,$F2,$0D,$50,$8F
+    db $40,$60,$C0,$40,$00,$80,$20,$00,$80,$40,$60,$60,$00,$A0,$90,$E0
+    db $80,$E0,$E0,$A0,$80,$40,$E0,$20,$C0,$00,$40,$A0,$20,$C0,$D0,$30
+    db $00,$00,$00,$40,$F8,$88,$40,$D0,$1C,$30,$D6,$08,$1A,$A2,$1A,$DE
+    db $40,$20,$E0,$00,$F8,$00,$D0,$20,$FC,$00,$FE,$00,$BA,$C4,$B2,$E4
+    db $90,$C0,$C0,$B0,$30,$40,$C8,$E0,$78,$D0,$80,$78,$04,$4E,$60,$79
+    db $30,$E0,$E0,$30,$F0,$20,$A8,$78,$F8,$20,$D8,$34,$5E,$B8,$34,$0F
+    db $CA,$D3,$E8,$B0,$8B,$AB,$96,$32,$DD,$22,$ED,$90,$1C,$26,$02,$20
+    db $48,$3F,$E9,$1F,$D3,$3C,$AD,$5A,$FF,$00,$7F,$80,$7E,$58,$02,$22
+    db $80,$0C,$00,$06,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $B0,$FC,$00,$06,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $1C,$A4,$DA,$D0,$12,$B6,$06,$52,$9A,$1E,$60,$EA,$87,$14,$0C,$FC
+    db $7A,$C8,$CA,$2C,$0E,$68,$D0,$2A,$D4,$2A,$EC,$12,$87,$78,$9F,$50
+    db $00,$00,$00,$00,$05,$06,$1A,$0A,$33,$00,$2D,$33,$D1,$8D,$14,$23
+    db $00,$00,$00,$00,$03,$00,$19,$17,$4B,$47,$C7,$90,$E6,$20,$CF,$CC
+    db $2E,$48,$EA,$8C,$B7,$38,$44,$A0,$02,$81,$43,$9B,$9F,$03,$9B,$07
+    db $F7,$EF,$77,$EF,$EF,$42,$FF,$00,$FF,$00,$FC,$9C,$FC,$9C,$FC,$9C
+    db $FF,$92,$76,$4B,$FB,$CF,$7A,$6E,$6D,$80,$9C,$30,$9E,$62,$DE,$13
+    db $75,$20,$F0,$30,$30,$3A,$B5,$1B,$7D,$83,$EE,$C1,$FF,$C4,$EF,$CC
+    db $01,$01,$00,$81,$01,$81,$40,$80,$C3,$22,$D5,$71,$BE,$56,$3D,$C1
+    db $00,$01,$01,$80,$01,$40,$01,$00,$23,$00,$47,$14,$04,$01,$01,$82
+    db $48,$38,$20,$80,$18,$38,$78,$88,$C0,$B8,$60,$10,$C0,$00,$C0,$30
+    db $78,$E0,$60,$F8,$38,$E0,$78,$F0,$D0,$68,$F0,$E0,$D0,$E0,$E0,$D0
+    db $0F,$1A,$06,$08,$12,$03,$05,$10,$06,$09,$07,$11,$12,$1C,$1F,$01
+    db $05,$13,$07,$0B,$11,$1C,$05,$1E,$07,$1E,$0F,$1E,$16,$0F,$1F,$16
+    db $CF,$10,$12,$4D,$C2,$BD,$A2,$3D,$AA,$B7,$5C,$C7,$70,$AF,$20,$6D
+    db $B3,$A3,$FB,$81,$66,$04,$82,$72,$F8,$5A,$5C,$B8,$5C,$F0,$2D,$D2
+    db $80,$7F,$B0,$0F,$06,$BE,$C4,$F5,$C3,$F6,$E0,$05,$60,$87,$10,$10
+    db $C0,$80,$BF,$FF,$06,$F9,$C5,$3A,$31,$0F,$ED,$13,$6C,$B7,$00,$1F
+    db $1C,$F3,$2C,$DD,$04,$33,$CC,$C2,$B0,$F6,$20,$D6,$01,$F7,$00,$08
+    db $0D,$1E,$F9,$E3,$E7,$F8,$4C,$BD,$00,$F1,$30,$F1,$11,$F0,$00,$F8
+    db $B7,$7D,$A4,$55,$E0,$DC,$88,$2E,$12,$36,$23,$F4,$88,$52,$4B,$30
+    db $BE,$C3,$F7,$B8,$35,$FA,$89,$F0,$51,$88,$0E,$2A,$AF,$AC,$4B,$4A
+    db $E0,$E0,$B0,$F0,$40,$60,$20,$20,$20,$00,$E0,$00,$00,$00,$80,$00
+    db $E0,$10,$40,$90,$B0,$40,$D0,$30,$E0,$20,$E0,$E0,$00,$00,$80,$80
+    db $00,$00,$00,$00,$00,$00,$06,$06,$0E,$16,$5C,$4C,$28,$78,$70,$10
+    db $00,$00,$00,$00,$02,$02,$06,$18,$1C,$2A,$78,$14,$78,$00,$70,$20
+    db $3E,$11,$3B,$E4,$0F,$00,$8F,$F7,$07,$18,$01,$00,$01,$00,$00,$00
+    db $3F,$26,$CF,$87,$1F,$FF,$EE,$10,$2F,$3E,$01,$00,$01,$01,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $20,$30,$10,$10,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$20,$00,$10,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$03,$07,$1C,$03,$0E,$3F,$6C,$3F,$70,$6F,$0D,$79
+    db $00,$00,$00,$00,$04,$00,$1E,$01,$31,$00,$53,$13,$1F,$1F,$69,$16
+    db $57,$5F,$96,$ED,$0C,$B6,$8A,$71,$03,$FC,$00,$FD,$06,$FD,$D4,$F4
+    db $5F,$20,$1B,$80,$FD,$38,$FE,$FE,$FF,$FF,$FD,$FF,$FB,$FD,$A5,$7B
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$08,$5F,$7D
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$0B,$02,$7F,$00
+    db $08,$3F,$00,$18,$01,$07,$00,$07,$05,$07,$01,$00,$00,$00,$00,$00
+    db $36,$09,$00,$18,$07,$00,$05,$03,$03,$04,$01,$01,$00,$00,$00,$00
+    db $25,$EF,$18,$5B,$4A,$7A,$03,$D3,$D8,$FE,$85,$6F,$F4,$B6,$02,$19
+    db $67,$98,$72,$2D,$69,$B7,$F3,$EC,$4C,$33,$EB,$1C,$7E,$89,$2E,$31
+    db $2C,$14,$04,$06,$06,$02,$01,$00,$03,$01,$01,$00,$00,$01,$00,$00
+    db $29,$32,$00,$0B,$06,$05,$03,$02,$03,$02,$01,$01,$01,$01,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$03,$03,$02,$0C,$1F,$3C,$0B
+    db $00,$00,$00,$00,$00,$00,$00,$00,$03,$00,$03,$00,$10,$00,$37,$07
+    db $00,$00,$00,$00,$00,$00,$00,$00,$60,$80,$64,$E4,$9C,$C4,$86,$20
+    db $00,$00,$00,$00,$00,$00,$80,$80,$F0,$08,$FC,$00,$3C,$00,$DE,$C0
+    db $40,$E0,$60,$80,$A0,$20,$60,$00,$60,$80,$E8,$58,$44,$EC,$58,$F0
+    db $F0,$10,$E0,$00,$A0,$40,$E0,$40,$F0,$50,$F0,$28,$B8,$14,$6A,$9E
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $01,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C8,$7A,$42,$4C,$69,$0C,$2C,$14,$01,$18,$0F,$13,$02,$11,$07,$10
+    db $96,$00,$7C,$00,$7F,$41,$3F,$00,$22,$34,$0E,$1C,$17,$0E,$0F,$1F
+    db $15,$19,$2D,$5E,$75,$99,$E4,$47,$12,$4C,$7F,$AD,$6E,$80,$60,$34
+    db $0B,$00,$13,$49,$0F,$80,$9A,$00,$BF,$12,$56,$12,$DF,$40,$C7,$08
+    db $80,$C0,$C0,$88,$34,$CC,$32,$58,$E7,$B9,$FA,$95,$1C,$1D,$18,$00
+    db $20,$60,$00,$38,$B4,$10,$66,$80,$6A,$C0,$E8,$48,$EB,$04,$FE,$01
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$18,$18,$18,$38
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$18,$20,$70,$08
+    db $0F,$10,$07,$1B,$01,$0C,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $13,$03,$1E,$00,$0D,$0C,$01,$01,$00,$00,$00,$00,$00,$00,$00,$00
+    db $C6,$CF,$90,$B3,$0C,$3F,$01,$0F,$00,$02,$00,$03,$00,$00,$00,$00
+    db $DD,$38,$B0,$4C,$80,$7C,$81,$7C,$00,$3E,$00,$03,$00,$00,$00,$00
+    db $78,$7F,$C0,$C3,$05,$7F,$09,$3F,$06,$1F,$17,$1F,$03,$05,$02,$01
+    db $07,$07,$BF,$3F,$7F,$00,$13,$2C,$1D,$02,$0A,$11,$07,$00,$02,$03
+    db $3F,$81,$CF,$BF,$16,$75,$AA,$EB,$66,$73,$57,$D0,$26,$70,$42,$C6
+    db $BF,$C0,$6B,$B0,$75,$88,$E9,$14,$6D,$94,$DD,$20,$6E,$90,$A8,$14
+    db $3E,$52,$28,$01,$13,$0D,$01,$03,$0C,$05,$01,$8D,$C1,$41,$CE,$05
+    db $7E,$04,$3D,$06,$1B,$06,$0D,$02,$0F,$02,$05,$0A,$09,$46,$0F,$02
+    db $00,$00,$00,$00,$00,$00,$80,$00,$80,$80,$80,$80,$80,$80,$00,$80
+    db $00,$00,$00,$00,$00,$00,$80,$80,$80,$00,$80,$00,$80,$00,$00,$80
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $1B,$04,$0B,$08,$06,$04,$01,$01,$03,$00,$07,$05,$07,$01,$06,$09
+    db $1B,$17,$0F,$01,$03,$01,$02,$04,$03,$06,$07,$02,$07,$02,$1F,$12
+    db $3C,$D0,$DC,$80,$7C,$80,$C7,$B8,$C9,$FE,$A1,$BE,$40,$5F,$C0,$E7
+    db $2F,$0C,$6F,$0C,$AF,$04,$47,$04,$C1,$28,$90,$60,$50,$A0,$40,$3C
+    db $FE,$6A,$FA,$69,$A2,$10,$A5,$10,$F1,$47,$11,$F6,$43,$BF,$02,$FD
+    db $97,$90,$97,$92,$FF,$92,$FE,$90,$F8,$91,$08,$00,$43,$40,$07,$02
+    db $F8,$18,$78,$8F,$FE,$82,$E8,$14,$E0,$20,$82,$02,$DD,$9F,$5D,$FF
+    db $11,$06,$09,$06,$0E,$0C,$5C,$02,$26,$18,$42,$3C,$AE,$11,$77,$88
+    db $88,$0D,$B2,$4B,$F7,$06,$32,$5C,$00,$00,$00,$00,$00,$00,$00,$00
+    db $E8,$37,$FF,$00,$F9,$00,$7A,$25,$00,$00,$00,$00,$00,$00,$00,$00
+    db $62,$B2,$21,$39,$0C,$F0,$00,$68,$04,$20,$20,$20,$00,$00,$00,$00
+    db $DD,$60,$E6,$01,$02,$00,$1C,$90,$44,$04,$00,$20,$00,$00,$00,$00
+    db $01,$02,$04,$0F,$1C,$1E,$11,$1E,$00,$0F,$0E,$0D,$01,$03,$01,$01
+    db $03,$00,$08,$00,$02,$03,$0F,$00,$0F,$00,$03,$08,$00,$02,$01,$00
+    db $00,$00,$00,$00,$20,$80,$60,$C0,$A0,$A0,$A0,$80,$6D,$E9,$3D,$44
+    db $80,$40,$C0,$00,$60,$00,$80,$00,$C0,$00,$C0,$00,$02,$00,$C2,$00
+    db $00,$00,$0C,$0C,$04,$0C,$18,$00,$08,$00,$10,$1C,$0E,$12,$84,$42
+    db $00,$00,$0C,$00,$18,$04,$18,$00,$18,$00,$0C,$00,$9E,$80,$8E,$00
+    db $2A,$1C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $3F,$20,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $AC,$57,$2E,$B6,$61,$9D,$7D,$41,$30,$3E,$72,$3D,$54,$B7,$7E,$A6
+    db $81,$00,$81,$40,$66,$A0,$26,$00,$01,$40,$78,$00,$A4,$08,$D9,$00
+    db $61,$A3,$B3,$C3,$DC,$C5,$DC,$C6,$B8,$40,$34,$C6,$22,$FA,$04,$B8
+    db $07,$00,$07,$00,$22,$01,$26,$00,$86,$00,$0E,$00,$1C,$00,$82,$40
+    db $00,$38,$08,$28,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $04,$C0,$00,$28,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $01,$02,$1F,$03,$02,$01,$00,$01,$02,$01,$01,$00,$00,$00,$00,$00
+    db $00,$1F,$1C,$1F,$08,$0F,$06,$07,$02,$03,$01,$01,$00,$00,$00,$00
+    db $43,$C2,$E6,$19,$1F,$63,$6A,$9E,$E5,$79,$30,$B9,$52,$72,$51,$04
+    db $03,$FD,$06,$FF,$02,$FD,$02,$FD,$01,$FE,$44,$FF,$00,$FF,$40,$7F
+    db $EB,$42,$F6,$62,$49,$40,$22,$40,$12,$30,$35,$0C,$64,$89,$7F,$53
+    db $01,$FF,$81,$FF,$01,$FF,$81,$FF,$30,$CF,$A4,$FB,$AD,$52,$53,$AC
+    db $1B,$02,$25,$3C,$F6,$0C,$45,$31,$44,$06,$F2,$20,$35,$00,$BF,$42
+    db $18,$FD,$84,$FB,$00,$FF,$00,$FF,$88,$FF,$09,$FF,$01,$FF,$BD,$7F
+    db $67,$4C,$FF,$18,$EA,$0D,$DB,$10,$12,$C1,$70,$04,$8B,$0E,$F1,$06
+    db $30,$FF,$60,$FF,$60,$FF,$70,$EF,$02,$FF,$83,$FF,$88,$F7,$F0,$EF
+    db $74,$73,$A2,$00,$2D,$CC,$74,$A1,$2B,$D2,$AF,$63,$E3,$75,$18,$0F
+    db $1A,$ED,$B6,$FF,$04,$FB,$00,$FF,$11,$EF,$14,$FF,$52,$AF,$00,$FF
+    db $C0,$0F,$6F,$78,$8D,$33,$C9,$F9,$70,$F8,$EF,$80,$7B,$E0,$78,$60
+    db $30,$FF,$07,$FF,$C0,$FF,$06,$FF,$00,$FF,$71,$FF,$01,$FF,$88,$F8
+    db $00,$E0,$C0,$60,$40,$80,$40,$00,$00,$00,$00,$00,$00,$00,$04,$00
+    db $00,$E0,$80,$E0,$00,$C0,$40,$C0,$80,$80,$00,$00,$00,$00,$04,$04
+    db $20,$0F,$5F,$06,$01,$18,$F8,$58,$A8,$30,$F0,$50,$10,$40,$60,$C0
+    db $30,$3F,$4A,$7D,$35,$FD,$20,$F8,$48,$F8,$80,$F0,$B0,$D0,$00,$E0
+    db $42,$02,$41,$00,$A0,$50,$18,$20,$3A,$02,$1D,$02,$00,$01,$01,$01
+    db $C1,$C3,$21,$E1,$80,$F0,$08,$38,$20,$3E,$18,$1F,$02,$03,$00,$01
+    db $6D,$23,$F2,$10,$42,$62,$5B,$6D,$31,$75,$F2,$08,$A4,$41,$20,$44
+    db $10,$FF,$46,$B9,$E6,$99,$70,$1B,$6C,$1B,$1C,$F3,$09,$FE,$89,$EF
+    db $F0,$8E,$74,$00,$76,$34,$65,$F5,$BC,$15,$37,$88,$1F,$36,$B9,$F8
+    db $3D,$02,$68,$97,$5E,$A3,$F3,$0E,$D4,$2B,$84,$6B,$34,$CB,$99,$65
+    db $01,$00,$8F,$02,$3F,$47,$FC,$E0,$F8,$F0,$20,$00,$76,$02,$E0,$99
+    db $81,$81,$0C,$8F,$00,$FF,$04,$FC,$08,$F8,$60,$E0,$02,$FD,$24,$FF
+    db $50,$C0,$40,$C0,$80,$00,$00,$00,$0C,$07,$6C,$26,$F1,$0B,$F3,$85
+    db $30,$F0,$20,$E0,$80,$80,$00,$00,$08,$0F,$42,$7F,$1F,$FE,$79,$FE
+    db $00,$00,$00,$00,$01,$01,$03,$02,$01,$00,$02,$00,$00,$02,$03,$00
+    db $00,$00,$00,$00,$02,$03,$01,$02,$02,$03,$00,$03,$04,$07,$04,$07
+    db $B4,$A4,$38,$14,$14,$08,$08,$14,$C2,$88,$A0,$C0,$00,$80,$00,$00
+    db $10,$FC,$08,$3C,$08,$1C,$00,$1C,$62,$EE,$00,$E0,$40,$C0,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $10,$1A,$1C,$14,$07,$04,$0F,$04,$01,$00,$00,$00,$00,$00,$0E,$00
+    db $20,$3F,$00,$1F,$00,$0F,$08,$0F,$00,$01,$01,$01,$00,$00,$0E,$0E
+    db $62,$92,$BE,$2A,$5B,$3E,$2D,$00,$6B,$91,$00,$20,$44,$39,$0C,$00
+    db $00,$FF,$3E,$C1,$37,$C8,$89,$F6,$01,$FE,$88,$FF,$41,$7E,$08,$0F
+    db $A3,$1C,$71,$2E,$C0,$DF,$61,$9E,$20,$5F,$25,$AA,$73,$A0,$7C,$02
+    db $BF,$7F,$1F,$FF,$FF,$3F,$BF,$7F,$3F,$FF,$DF,$7F,$07,$FF,$20,$FF
+    db $F2,$0E,$D1,$35,$C4,$03,$C8,$10,$62,$00,$EA,$5D,$2D,$05,$DA,$DA
+    db $F0,$EF,$D5,$EA,$EE,$F1,$78,$E7,$FA,$F7,$2C,$F3,$00,$FB,$BF,$00
+    db $B7,$5A,$61,$0F,$73,$C8,$62,$8E,$9D,$4C,$CE,$72,$68,$D0,$40,$40
+    db $A4,$7F,$10,$FF,$04,$FF,$12,$FD,$21,$FF,$40,$BE,$48,$B8,$80,$C0
+    db $A8,$08,$50,$A0,$E1,$01,$87,$83,$08,$02,$1B,$06,$30,$08,$D8,$70
+    db $60,$F8,$08,$F8,$00,$E1,$04,$87,$0D,$0F,$11,$1F,$24,$3C,$88,$F8
+    db $0A,$00,$57,$07,$BE,$B9,$49,$F0,$34,$0E,$02,$00,$00,$00,$00,$00
+    db $0A,$0E,$64,$7B,$00,$FF,$98,$E7,$ED,$F3,$0A,$0E,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $03,$00,$04,$06,$06,$03,$03,$01,$02,$00,$02,$02,$03,$00,$07,$00
+    db $00,$03,$00,$07,$00,$07,$03,$06,$01,$07,$00,$07,$02,$07,$03,$04
+    db $E4,$80,$06,$40,$77,$01,$F4,$90,$98,$14,$FB,$D1,$20,$30,$E0,$00
+    db $28,$EF,$0A,$CF,$D0,$37,$04,$F6,$1C,$EF,$EA,$1B,$A0,$D0,$10,$F0
+    db $AC,$0C,$9D,$00,$CA,$87,$41,$C6,$80,$81,$A7,$A7,$06,$E5,$04,$20
+    db $EC,$F0,$93,$9F,$C8,$4F,$07,$C7,$11,$F1,$84,$7B,$87,$FB,$3C,$3C
+    db $FE,$44,$0B,$02,$C4,$80,$19,$1E,$C9,$82,$F8,$A8,$70,$18,$20,$48
+    db $81,$FF,$0C,$0F,$04,$FC,$E1,$FF,$3C,$FF,$81,$79,$48,$70,$50,$78
+    db $90,$68,$00,$00,$00,$00,$00,$00,$40,$00,$0F,$13,$65,$20,$3E,$19
+    db $02,$FA,$C0,$C0,$00,$00,$00,$00,$40,$C1,$01,$FE,$5E,$7F,$20,$3F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$80,$00,$20,$00,$A0,$40,$A8,$D0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$C0,$C0,$00,$E0,$C0,$F0,$68,$F8
+    db $01,$01,$06,$03,$05,$06,$01,$01,$00,$01,$03,$07,$06,$02,$01,$03
+    db $06,$07,$08,$0F,$01,$07,$02,$03,$0A,$0F,$08,$0F,$05,$07,$02,$03
+    db $60,$C0,$68,$A0,$16,$24,$57,$EA,$BE,$D0,$E5,$6E,$7D,$D4,$3A,$B2
+    db $A0,$E0,$58,$F8,$3A,$FE,$9D,$FF,$67,$FF,$91,$FF,$22,$FF,$CD,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$40,$80,$70,$78,$9E,$FC,$E5,$3B
+    db $00,$00,$00,$00,$00,$00,$00,$00,$40,$C0,$88,$F8,$62,$FE,$1C,$FF
+    db $00,$00,$00,$00,$00,$00,$03,$00,$20,$21,$60,$61,$64,$41,$6F,$46
+    db $01,$01,$00,$01,$00,$01,$02,$03,$00,$23,$01,$62,$05,$66,$0A,$6D
+    db $5A,$C2,$80,$16,$92,$88,$5E,$08,$2E,$04,$CE,$C6,$80,$02,$80,$00
+    db $14,$FA,$9C,$E2,$8C,$76,$0C,$F6,$1E,$F0,$4E,$A8,$80,$C2,$A0,$E0
+    db $00,$00,$00,$00,$00,$01,$01,$00,$00,$01,$00,$01,$03,$03,$07,$04
+    db $00,$00,$00,$00,$00,$01,$00,$01,$00,$01,$00,$01,$00,$03,$01,$07
+    db $10,$40,$A0,$68,$64,$8C,$AA,$70,$1E,$80,$DC,$08,$DC,$20,$48,$20
+    db $70,$B0,$E8,$90,$D8,$F4,$D6,$FA,$7A,$9E,$90,$7C,$00,$FC,$F4,$F8
+    db $87,$78,$E1,$82,$93,$0D,$B4,$0F,$0E,$19,$0C,$82,$DD,$26,$43,$8A
+    db $00,$FF,$74,$FF,$00,$FF,$70,$FF,$00,$FF,$04,$FF,$59,$FF,$04,$FF
+    db $01,$01,$03,$02,$00,$03,$01,$01,$00,$03,$00,$00,$00,$01,$01,$02
+    db $00,$01,$05,$07,$04,$07,$02,$03,$02,$03,$00,$00,$01,$01,$02,$03
+    db $05,$B3,$74,$E0,$7D,$D5,$7E,$F3,$C4,$B2,$E1,$7D,$0B,$E8,$3B,$90
+    db $66,$FF,$88,$FF,$24,$FB,$84,$FF,$61,$FF,$8E,$FF,$F7,$FF,$0C,$FF
+    db $1A,$0C,$06,$66,$DC,$FE,$90,$7D,$65,$D2,$8D,$69,$98,$18,$C8,$0A
+    db $46,$FF,$98,$FF,$01,$FF,$61,$FE,$0C,$FF,$09,$F6,$C7,$FF,$0A,$F5
+    db $6B,$92,$2B,$51,$DB,$43,$79,$20,$7F,$00,$F7,$1A,$1B,$52,$EA,$06
+    db $00,$FD,$C0,$BF,$5A,$BD,$D9,$FF,$D9,$FF,$C9,$FF,$CD,$FF,$49,$FF
+    db $C0,$40,$68,$08,$E0,$80,$70,$40,$7C,$0C,$79,$04,$1C,$20,$5A,$06
+    db $80,$E0,$C0,$F8,$70,$F8,$B0,$FC,$16,$7A,$DD,$FB,$59,$FF,$5E,$B9
+    db $0F,$01,$03,$09,$1E,$00,$2A,$1F,$51,$30,$76,$82,$F6,$06,$FE,$C0
+    db $0A,$0F,$06,$0F,$16,$1F,$21,$3E,$09,$7E,$30,$FF,$70,$FF,$B0,$7F
+    db $9C,$5F,$7E,$CE,$2F,$0E,$E7,$91,$F5,$7F,$0F,$6B,$45,$3C,$18,$65
+    db $20,$FF,$80,$FF,$30,$3F,$0E,$FF,$80,$FF,$04,$7F,$02,$7F,$70,$7F
+    db $9F,$E7,$8B,$0B,$57,$6A,$1C,$66,$06,$0B,$F6,$09,$42,$E0,$25,$24
+    db $28,$FF,$24,$FF,$85,$FF,$80,$FE,$08,$F7,$8A,$F7,$03,$FF,$C7,$FB
+    db $00,$00,$00,$00,$00,$00,$00,$00,$02,$03,$08,$0F,$04,$3B,$20,$DC
+    db $00,$00,$00,$00,$00,$00,$00,$00,$01,$02,$07,$09,$37,$0F,$DC,$3F
+    db $00,$00,$00,$00,$40,$20,$00,$F0,$10,$D0,$40,$C0,$20,$00,$60,$00
+    db $00,$00,$00,$00,$70,$50,$D0,$20,$40,$F0,$80,$E0,$A0,$E0,$00,$E0
+    db $00,$00,$00,$00,$90,$10,$11,$11,$73,$34,$5D,$39,$82,$46,$93,$5D
+    db $00,$00,$08,$08,$88,$90,$00,$99,$14,$EB,$3D,$E6,$67,$F9,$6E,$FF
+    db $02,$03,$15,$1B,$A8,$1E,$E7,$59,$56,$B5,$47,$0B,$FB,$27,$06,$02
+    db $01,$02,$0A,$15,$B7,$CF,$3D,$FE,$D5,$EB,$1D,$FE,$C2,$FD,$00,$FF
+    db $E7,$B8,$7D,$A4,$BF,$93,$39,$56,$07,$BF,$5C,$CC,$C0,$C0,$90,$07
+    db $18,$FF,$01,$FD,$40,$FF,$8F,$FF,$78,$FF,$80,$FC,$20,$E0,$98,$9F
+    db $7F,$91,$02,$55,$0E,$35,$72,$7B,$82,$45,$C7,$4F,$47,$00,$F7,$89
+    db $00,$FF,$C3,$FF,$18,$FF,$B0,$CF,$00,$FF,$20,$FF,$9F,$FF,$80,$7F
+    db $83,$FB,$20,$E1,$4C,$46,$E1,$7D,$6E,$E1,$FA,$E4,$20,$C1,$91,$5E
+    db $7A,$FD,$C0,$FF,$43,$BF,$3E,$DF,$F8,$9F,$C0,$3F,$E1,$FF,$8F,$FF
+    db $00,$20,$80,$E0,$80,$40,$80,$00,$00,$00,$80,$00,$C0,$80,$C0,$40
+    db $40,$E0,$00,$E0,$00,$C0,$00,$80,$00,$00,$00,$C0,$00,$C0,$00,$C0
+    db $47,$AA,$BE,$96,$3F,$10,$A0,$5F,$4D,$B7,$CF,$29,$01,$2E,$C9,$9E
+    db $43,$FC,$48,$FF,$88,$FF,$BF,$FF,$B0,$FF,$30,$FF,$36,$FF,$A1,$7F
+    db $DB,$56,$7F,$77,$C7,$00,$F0,$03,$E8,$07,$40,$79,$DA,$2D,$70,$07
+    db $CD,$3E,$76,$89,$00,$FF,$F7,$FF,$00,$FF,$87,$FF,$70,$FF,$8E,$FF
+    db $02,$83,$34,$93,$56,$35,$EC,$B5,$4E,$89,$C1,$40,$0D,$26,$64,$73
+    db $EC,$7F,$9C,$67,$02,$FF,$B1,$4E,$08,$F7,$60,$BF,$29,$DF,$55,$AE
+    db $86,$F3,$30,$DE,$30,$E0,$DE,$E0,$66,$00,$64,$90,$F0,$10,$E0,$E0
+    db $0C,$FF,$E0,$FE,$10,$F0,$02,$FE,$FA,$FE,$0C,$FC,$E0,$F0,$10,$F0
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$83
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$83,$04
+    db $00,$00,$00,$00,$00,$00,$02,$03,$00,$0F,$09,$36,$82,$FA,$50,$E1
+    db $00,$00,$00,$00,$00,$00,$01,$02,$0F,$01,$36,$0F,$7E,$9D,$80,$7F
+    db $00,$00,$04,$04,$8C,$CC,$DD,$F9,$EC,$42,$64,$6A,$8A,$D8,$17,$A0
+    db $00,$00,$00,$04,$40,$CC,$00,$FD,$20,$FF,$88,$F7,$1A,$E7,$4A,$FF
+    db $E0,$14,$0A,$44,$2E,$40,$B8,$C0,$C8,$A2,$C0,$4A,$EA,$EC,$C6,$00
+    db $A6,$F8,$38,$CE,$6A,$9E,$C6,$3A,$06,$78,$0E,$F0,$AC,$52,$46,$F8
+    db $03,$04,$0E,$02,$08,$16,$0A,$14,$27,$06,$C5,$21,$EA,$42,$6A,$A3
+    db $01,$07,$03,$0D,$03,$1D,$2C,$3B,$1E,$39,$85,$FA,$22,$FD,$43,$FC
+    db $78,$1F,$1E,$E1,$2F,$32,$40,$32,$54,$24,$4A,$92,$18,$01,$4A,$F1
+    db $80,$FF,$00,$FF,$40,$FF,$88,$7F,$04,$FB,$92,$6D,$04,$FF,$90,$6F
+    db $2C,$30,$6C,$9C,$E0,$20,$72,$B6,$82,$8D,$8D,$08,$06,$82,$83,$84
+    db $20,$DF,$00,$FF,$20,$DF,$36,$C9,$0D,$F2,$0C,$F3,$02,$FD,$07,$F8
+    db $EF,$93,$0B,$A2,$18,$0C,$02,$00,$8C,$C0,$95,$20,$67,$48,$B9,$B6
+    db $F9,$4C,$42,$FD,$40,$FF,$00,$FF,$C1,$3F,$A5,$5F,$7F,$9F,$BF,$4F
+    db $80,$70,$60,$D0,$40,$E0,$00,$00,$C0,$00,$80,$00,$00,$00,$1E,$15
+    db $08,$F8,$00,$F0,$00,$E0,$00,$E0,$40,$C0,$00,$80,$04,$06,$04,$3B
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$80
+    db $91,$82,$0B,$A0,$27,$7A,$6A,$6E,$E8,$58,$61,$00,$47,$A4,$33,$77
+    db $70,$CF,$70,$CF,$3A,$C5,$67,$91,$3C,$00,$73,$8F,$FC,$0B,$F0,$0F
+    db $BC,$64,$A0,$60,$63,$A2,$0B,$05,$16,$0E,$F0,$68,$C0,$00,$C1,$81
+    db $00,$FC,$29,$D9,$00,$E3,$88,$8F,$10,$1E,$84,$FC,$20,$E0,$40,$C1
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$08,$30,$04,$18
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$68,$58,$1C,$64
+    db $02,$00,$01,$02,$03,$00,$06,$00,$02,$05,$07,$04,$04,$00,$02,$04
+    db $02,$06,$00,$07,$01,$07,$03,$07,$02,$07,$02,$07,$02,$07,$01,$07
+    db $2E,$64,$AC,$67,$C2,$7B,$98,$6E,$98,$70,$AE,$70,$F0,$C8,$F8,$08
+    db $C2,$FE,$18,$FF,$04,$FF,$F0,$FE,$08,$F8,$00,$FE,$04,$FC,$F0,$F8
+    db $F2,$01,$30,$45,$D4,$20,$16,$82,$5D,$59,$08,$08,$3B,$29,$D0,$18
+    db $05,$FA,$81,$FE,$00,$F7,$10,$F7,$75,$8E,$48,$F3,$33,$CA,$D0,$28
+    db $55,$10,$BB,$C7,$D1,$D0,$30,$70,$7B,$22,$EF,$EF,$F8,$80,$5D,$30
+    db $C7,$5B,$CB,$3C,$93,$6F,$60,$9F,$39,$C7,$0F,$F0,$00,$FF,$80,$FF
+    db $F9,$7C,$B6,$71,$FE,$F0,$81,$A1,$F7,$9C,$FC,$D1,$DF,$2B,$07,$FB
+    db $76,$8F,$78,$CF,$60,$9F,$80,$7F,$48,$BF,$80,$7D,$00,$FF,$1C,$FF
+    db $5F,$52,$48,$60,$73,$8C,$11,$21,$B3,$5C,$60,$91,$4E,$21,$90,$6C
+    db $58,$AF,$61,$9F,$05,$FF,$84,$FF,$00,$FF,$01,$FE,$01,$FE,$80,$FF
+    db $E2,$A6,$00,$82,$E0,$C0,$D0,$C0,$F0,$A0,$16,$C4,$9D,$42,$0C,$82
+    db $62,$D4,$40,$F2,$20,$F0,$20,$F8,$50,$FC,$2C,$FA,$2B,$FD,$4A,$FD
+    db $DB,$21,$DD,$00,$9F,$09,$2D,$22,$06,$01,$F5,$79,$E4,$18,$A5,$6C
+    db $40,$FF,$40,$FF,$C0,$FF,$A0,$DF,$88,$FF,$B1,$CE,$E4,$DB,$AC,$D3
+    db $DF,$AC,$60,$47,$1B,$0A,$20,$9E,$7D,$FC,$96,$6C,$1D,$A5,$BE,$50
+    db $A8,$57,$40,$BF,$44,$FF,$80,$7F,$82,$7F,$10,$FF,$40,$FF,$01,$FF
+    db $74,$41,$77,$20,$01,$04,$07,$02,$01,$71,$F6,$60,$83,$C4,$46,$80
+    db $01,$7E,$41,$7E,$10,$1F,$04,$07,$88,$F9,$22,$DE,$09,$CF,$44,$C7
+    db $40,$2E,$41,$4E,$1F,$78,$37,$01,$1E,$01,$70,$10,$23,$17,$89,$1C
+    db $7F,$9F,$5E,$BF,$66,$9F,$02,$FF,$01,$FE,$76,$49,$11,$28,$35,$AA
+    db $74,$6D,$25,$B8,$C2,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$C0
+    db $92,$FF,$4C,$F3,$42,$C6,$00,$00,$00,$00,$00,$00,$00,$00,$20,$E0
+    db $80,$C0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $80,$40,$00,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $79,$82,$BB,$F8,$5B,$10,$34,$28,$42,$8C,$07,$80,$4F,$4A,$11,$5E
+    db $91,$4F,$F0,$0F,$DA,$EB,$04,$3C,$50,$DF,$24,$E7,$0A,$F5,$96,$EF
+    db $0D,$04,$6E,$21,$EA,$05,$B0,$20,$10,$60,$10,$20,$81,$02,$0F,$C6
+    db $08,$0F,$22,$DF,$10,$FF,$C8,$F8,$10,$F0,$C0,$F8,$10,$9F,$88,$4F
+    db $00,$00,$00,$00,$80,$E0,$20,$80,$80,$80,$40,$00,$C0,$00,$00,$C0
+    db $00,$00,$00,$00,$60,$80,$80,$60,$00,$C0,$00,$C0,$00,$C0,$00,$C0
+    db $80,$00,$00,$00,$00,$00,$C0,$00,$00,$00,$80,$80,$00,$80,$00,$00
+    db $00,$80,$00,$00,$00,$C0,$00,$C0,$00,$00,$00,$80,$00,$80,$00,$00
+    db $83,$80,$80,$00,$00,$00,$00,$00,$01,$01,$01,$00,$01,$00,$00,$00
+    db $02,$83,$80,$80,$00,$00,$00,$00,$00,$01,$00,$01,$00,$01,$00,$00
+    db $10,$80,$F4,$60,$18,$10,$18,$0E,$0E,$00,$22,$20,$D0,$E0,$C0,$20
+    db $80,$F0,$44,$BC,$88,$BC,$00,$1E,$00,$0E,$10,$76,$40,$B0,$00,$E0
+    db $07,$06,$07,$03,$05,$01,$06,$03,$01,$03,$04,$01,$05,$07,$02,$03
+    db $01,$07,$04,$07,$06,$07,$00,$07,$00,$03,$00,$07,$00,$07,$00,$03
+    db $00,$00,$80,$00,$C0,$C0,$40,$40,$3C,$58,$F8,$82,$C7,$DB,$EF,$D9
+    db $00,$00,$80,$80,$00,$C0,$30,$F0,$24,$FC,$5C,$FE,$24,$FF,$00,$FF
+    db $00,$00,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$01,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $5C,$B8,$D4,$FC,$0C,$CC,$57,$B0,$06,$08,$3B,$0C,$0D,$04,$0B,$05
+    db $00,$FF,$00,$FF,$90,$FF,$80,$FF,$00,$3F,$20,$3F,$00,$1F,$08,$0F
+    db $01,$00,$00,$00,$0D,$08,$07,$01,$0B,$02,$08,$02,$02,$1A,$10,$1C
+    db $01,$01,$00,$03,$05,$0B,$08,$0F,$00,$0F,$11,$1E,$08,$16,$0E,$12
+    db $00,$01,$03,$06,$00,$07,$00,$03,$00,$01,$01,$02,$00,$02,$00,$00
+    db $00,$01,$05,$07,$04,$07,$02,$03,$01,$01,$02,$03,$02,$03,$00,$00
+    db $04,$CC,$70,$43,$72,$F5,$81,$EA,$C6,$F5,$3E,$30,$F2,$7D,$7B,$1A
+    db $48,$FF,$80,$FF,$10,$EF,$44,$FF,$18,$FF,$00,$FF,$00,$FF,$81,$FF
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $04,$03,$00,$01,$02,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $04,$07,$00,$03,$02,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$1C,$0C,$06,$06,$08,$00,$01,$06,$03,$0E,$02,$0E
+    db $00,$00,$00,$00,$10,$1C,$08,$0E,$11,$1F,$10,$1F,$10,$1F,$08,$0F
+    db $00,$00,$00,$00,$00,$00,$00,$00,$80,$80,$A2,$C2,$7A,$B8,$93,$88
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$80,$20,$E2,$00,$FA,$00,$FF
+    db $00,$00,$00,$00,$00,$00,$10,$20,$08,$38,$50,$00,$58,$00,$D0,$80
+    db $00,$00,$00,$00,$00,$00,$30,$50,$30,$48,$28,$D0,$40,$B8,$08,$70
+    db $00,$00,$00,$00,$00,$00,$00,$00,$06,$41,$35,$1B,$35,$1C,$4E,$2A
+    db $00,$00,$00,$00,$00,$00,$00,$00,$17,$44,$19,$66,$1C,$63,$0E,$71
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $01,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $38,$08,$6D,$1F,$02,$25,$03,$03,$01,$02,$1D,$00,$00,$00,$23,$1C
+    db $08,$F7,$8F,$F0,$07,$78,$03,$3C,$03,$1C,$11,$1E,$04,$07,$23,$3F
+    db $5A,$08,$01,$01,$81,$41,$DF,$88,$F4,$2A,$64,$18,$21,$41,$3F,$04
+    db $0A,$F7,$01,$FE,$C5,$3E,$D7,$3E,$FD,$1E,$5B,$BE,$49,$BE,$01,$F8
+    db $C9,$0A,$60,$17,$63,$BE,$56,$8A,$FF,$40,$39,$08,$FB,$A0,$21,$27
+    db $08,$F7,$10,$EF,$30,$CF,$40,$BF,$C0,$3F,$09,$F5,$22,$5B,$C0,$27
+    db $00,$02,$08,$0F,$00,$38,$8A,$F8,$24,$A2,$EC,$E0,$E0,$E0,$DE,$12
+    db $03,$01,$07,$08,$3C,$06,$78,$96,$A0,$5E,$F0,$1C,$E0,$1E,$40,$BE
+    db $A0,$40,$20,$00,$40,$00,$10,$00,$4A,$4A,$58,$E8,$40,$80,$00,$00
+    db $00,$E0,$20,$E0,$40,$C0,$10,$18,$0A,$74,$18,$E6,$50,$D8,$00,$00
+    db $03,$0E,$02,$06,$06,$03,$01,$09,$03,$04,$06,$05,$02,$00,$00,$02
+    db $00,$0F,$08,$0F,$04,$07,$08,$0F,$04,$07,$00,$07,$00,$03,$02,$03
+    db $91,$BA,$E3,$14,$55,$15,$D2,$18,$8C,$80,$08,$91,$C2,$89,$4E,$08
+    db $82,$7D,$05,$FB,$94,$EB,$18,$E7,$00,$FF,$01,$FE,$01,$FE,$08,$F7
+    db $C0,$C8,$18,$00,$F8,$68,$41,$C0,$E1,$C0,$AA,$49,$36,$08,$BF,$8E
+    db $D8,$20,$18,$E0,$38,$D0,$01,$E1,$00,$F1,$08,$F3,$18,$F7,$B4,$53
+    db $1B,$53,$76,$08,$8C,$93,$A3,$4C,$00,$48,$63,$37,$84,$20,$A3,$3C
+    db $03,$7C,$00,$7F,$00,$FF,$40,$BF,$D0,$AF,$77,$88,$20,$DF,$3C,$C3
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $1A,$09,$E1,$B2,$91,$10,$20,$80,$00,$C0,$00,$00,$00,$00,$00,$00
+    db $88,$F7,$40,$B3,$21,$D1,$80,$60,$C0,$00,$00,$00,$00,$00,$00,$00
+    db $62,$00,$14,$39,$E1,$16,$E5,$07,$AF,$04,$50,$50,$6C,$54,$E0,$02
+    db $2B,$54,$27,$90,$1E,$E0,$15,$FA,$76,$9B,$51,$AF,$6C,$9B,$D3,$33
+    db $BE,$8A,$F9,$E0,$AA,$08,$F5,$C2,$8C,$48,$72,$D8,$E1,$D0,$A3,$11
+    db $80,$7E,$C9,$39,$88,$77,$80,$7F,$02,$FE,$82,$FE,$D0,$27,$82,$B3
+    db $F8,$84,$3C,$DC,$98,$48,$80,$7C,$80,$78,$18,$60,$A8,$D0,$80,$60
+    db $80,$7C,$00,$FC,$00,$F8,$00,$FC,$00,$F8,$00,$F8,$08,$F8,$10,$F0
+    db $00,$00,$00,$C0,$C0,$C0,$C8,$48,$38,$00,$10,$00,$E0,$40,$80,$40
+    db $00,$00,$20,$E0,$40,$B0,$40,$B8,$00,$38,$20,$78,$40,$A0,$00,$C0
+    db $00,$00,$C0,$C1,$24,$14,$0B,$C2,$23,$E7,$25,$8D,$61,$02,$49,$0A
+    db $00,$00,$01,$C0,$01,$F6,$01,$FC,$27,$D8,$8D,$F2,$02,$7D,$0B,$74
+    db $00,$00,$82,$03,$05,$03,$07,$0A,$0F,$06,$A6,$90,$D2,$87,$C1,$DC
+    db $00,$00,$81,$82,$8F,$10,$8F,$10,$86,$19,$90,$2F,$9E,$61,$5C,$23
+    db $80,$E0,$00,$80,$40,$00,$00,$00,$80,$40,$80,$40,$80,$00,$00,$80
+    db $60,$80,$80,$40,$00,$C0,$00,$C0,$00,$C0,$00,$C0,$00,$80,$00,$80
+    db $0A,$0E,$07,$00,$03,$04,$10,$09,$39,$28,$0B,$28,$00,$30,$03,$00
+    db $0E,$31,$07,$18,$07,$08,$11,$1E,$19,$26,$30,$0B,$31,$02,$03,$00
+    db $A0,$A8,$35,$08,$DA,$18,$6B,$24,$1C,$93,$29,$49,$E0,$C0,$73,$F9
+    db $A8,$57,$39,$C7,$B8,$C7,$11,$8F,$70,$0F,$C9,$16,$C0,$3D,$79,$86
+    db $00,$00,$00,$00,$C0,$40,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    db $00,$00,$00,$80,$C0,$00,$00,$80,$00,$00,$00,$80,$00,$80,$00,$00
+    db $07,$E7,$F7,$60,$16,$EF,$E7,$62,$16,$E7,$07,$64,$06,$EF,$07,$74
+    db $06,$F7,$F7,$65,$06,$F7,$FF,$75,$06,$F7,$07,$66,$06,$05,$E8,$F8
+    db $60,$16,$F0,$F0,$62,$16,$E8,$08,$64,$06,$F0,$08,$74,$06,$F8,$08
+    db $65,$06,$03,$EA,$F0,$60,$16,$EA,$00,$62,$16,$F2,$E8,$64,$06,$06
+    db $E7,$F7,$60,$16,$EF,$EF,$62,$16,$E7,$07,$64,$06,$EF,$07,$74,$06
+    db $F7,$FF,$65,$06,$F7,$07,$75,$06,$07,$E8,$F7,$60,$16,$E8,$07,$62
+    db $06,$F0,$EF,$72,$06,$F0,$07,$63,$06,$F8,$F7,$73,$06,$F8,$FF,$64
+    db $06,$F8,$07,$74,$06,$1A,$EA,$E9,$60,$16,$07,$FE,$62,$16,$E2,$E5
+    db $64,$06,$E3,$F5,$74,$06,$E4,$ED,$65,$06,$E7,$FD,$75,$06,$EB,$F9
+    db $66,$06,$EE,$09,$76,$06,$EF,$01,$67,$06,$F0,$10,$77,$06,$F3,$F9
+    db $68,$06,$F6,$09,$78,$06,$F7,$01,$69,$06,$F8,$10,$79,$06,$FA,$F1
+    db $6A,$06,$FB,$F9,$7A,$06,$FF,$FA,$6B,$06,$FF,$02,$7B,$06,$04,$F7
+    db $6C,$06,$0C,$F6,$7C,$06,$0F,$F3,$6D,$06,$14,$F8,$7D,$06,$17,$F0
+    db $6E,$06,$19,$E8,$7E,$06,$1D,$E0,$6F,$06,$1E,$D8,$7F,$06,$20,$E4
+    db $E6,$60,$06,$E5,$F0,$70,$06,$E5,$F6,$61,$06,$E6,$EC,$71,$06,$E9
+    db $FE,$62,$06,$ED,$EE,$72,$06,$ED,$F6,$63,$06,$EF,$0A,$73,$06,$F0
+    db $02,$64,$06,$F1,$FA,$74,$06,$F1,$10,$65,$06,$F4,$EA,$75,$06,$F5
+    db $F2,$66,$06,$F7,$0A,$76,$06,$F8,$02,$67,$06,$F9,$FA,$77,$06,$F9
+    db $10,$68,$06,$FD,$F2,$78,$06,$00,$02,$69,$06,$01,$FA,$79,$06,$04
+    db $06,$6A,$06,$05,$F7,$7A,$06,$08,$FE,$6B,$06,$0B,$06,$7B,$06,$0D
+    db $F6,$6C,$06,$10,$F3,$7C,$06,$10,$FE,$6D,$06,$15,$F8,$7D,$06,$18
+    db $F0,$6E,$06,$1A,$E8,$7E,$06,$1E,$E0,$6F,$06,$1F,$D8,$7F,$06,$11
+    db $EF,$E6,$60,$16,$EF,$F6,$62,$16,$EF,$06,$64,$16,$FF,$F6,$66,$16
+    db $0F,$EE,$68,$16,$F7,$16,$6A,$06,$FF,$06,$7A,$06,$FF,$0E,$6B,$06
+    db $07,$06,$7B,$06,$0F,$FE,$6C,$06,$0F,$06,$7C,$06,$17,$E6,$6D,$06
+    db $17,$FE,$7D,$06,$1F,$D6,$6E,$06,$1F,$DE,$7E,$06,$1F,$E6,$6F,$06
+    db $1F,$EE,$7F,$06,$0D,$EC,$00,$60,$16,$FC,$E8,$62,$16,$FC,$F8,$64
+    db $16,$FC,$08,$66,$16,$0C,$F0,$68,$16,$0C,$00,$6A,$16,$EC,$10,$6C
+    db $06,$F4,$10,$7C,$06,$1C,$D8,$6D,$06,$1C,$E0,$7D,$06,$1C,$E8,$6E
+    db $06,$1C,$F0,$7E,$06,$1C,$F8,$6F,$06,$0B,$EF,$FD,$60,$16,$EF,$0D
+    db $62,$16,$FF,$F5,$64,$16,$FF,$05,$66,$16,$0F,$F5,$68,$16,$17,$ED
+    db $6A,$16,$0F,$05,$6C,$06,$0F,$0D,$7C,$06,$1F,$D5,$6D,$06,$1F,$DD
+    db $7D,$06,$1F,$E5,$6E,$06,$0E,$F0,$04,$60,$16,$F8,$FC,$62,$16,$00
+    db $F4,$64,$16,$08,$04,$66,$16,$10,$F4,$68,$16,$18,$EC,$6A,$16,$F8
+    db $14,$6C,$06,$00,$0C,$7C,$06,$18,$04,$6D,$06,$18,$0C,$7D,$06,$20
+    db $D4,$6E,$06,$20,$DC,$7E,$06,$20,$E4,$6F,$06,$20,$0C,$7F,$06,$0E
+    db $F3,$00,$60,$16,$03,$F8,$62,$16,$03,$08,$64,$16,$0B,$F0,$66,$16
+    db $13,$00,$68,$16,$1B,$E8,$6A,$16,$F3,$10,$6C,$06,$FB,$10,$7C,$06
+    db $13,$10,$6D,$06,$1B,$F8,$7D,$06,$1B,$10,$6E,$06,$23,$D8,$7E,$06
+    db $23,$E0,$6F,$06,$23,$10,$7F,$06,$06,$D0,$0C,$60,$16,$E0,$0C,$62
+    db $16,$F0,$0C,$64,$16,$D8,$1C,$66,$06,$E0,$1C,$76,$06,$E8,$1C,$67
+    db $06,$16,$D8,$11,$60,$16,$D8,$21,$62,$16,$E0,$09,$64,$16,$E8,$19
+    db $66,$16,$F0,$01,$68,$16,$F0,$11,$6A,$16,$00,$01,$6C,$16,$D0,$29
+    db $6E,$06,$E8,$29,$7E,$06,$E8,$31,$6F,$06,$00,$19,$7F,$06,$D8,$DF
+    db $60,$56,$D8,$CF,$62,$56,$E0,$E7,$64,$56,$E8,$D7,$66,$56,$F0,$EF
+    db $68,$56,$F0,$DF,$6A,$56,$00,$EF,$6C,$56,$D0,$CF,$6E,$46,$E8,$CF
+    db $7E,$46,$E8,$C7,$6F,$46,$00,$DF,$7F,$46,$16,$D1,$1C,$60,$16,$E1
+    db $0C,$62,$16,$E1,$1C,$64,$16,$E9,$04,$66,$16,$F1,$14,$68,$16,$F9
+    db $04,$6A,$16,$D1,$2C,$6C,$06,$D9,$2C,$7C,$06,$E1,$2C,$6D,$06,$E9
+    db $2C,$7D,$06,$F1,$24,$6E,$06,$D1,$D4,$60,$56,$E1,$E4,$62,$56,$E1
+    db $D4,$64,$56,$E9,$EC,$66,$56,$F1,$DC,$68,$56,$F9,$EC,$6A,$56,$D1
+    db $CC,$6C,$46,$D9,$CC,$7C,$46,$E1,$CC,$6D,$46,$E9,$CC,$7D,$46,$F1
+    db $D4,$6E,$46,$1C,$D0,$24,$60,$16,$D8,$1C,$62,$16,$E0,$0C,$64,$16
+    db $E8,$1C,$66,$16,$F0,$04,$68,$16,$F0,$14,$6A,$16,$D0,$34,$6C,$06
+    db $D8,$34,$7C,$06,$E0,$2C,$6D,$06,$E8,$2C,$7D,$06,$00,$04,$6E,$06
+    db $00,$0C,$7E,$06,$00,$14,$6F,$06,$08,$04,$7F,$06,$D0,$CC,$60,$56
+    db $D8,$D4,$62,$56,$E0,$E4,$64,$56,$E8,$D4,$66,$56,$F0,$EC,$68,$56
+    db $F0,$DC,$6A,$56,$D0,$C4,$6C,$46,$D8,$C4,$7C,$46,$E0,$CC,$6D,$46
+    db $E8,$CC,$7D,$46,$00,$F4,$6E,$46,$00,$EC,$7E,$46,$00,$E4,$6F,$46
+    db $08,$F4,$7F,$46,$16,$D1,$1C,$60,$16,$D1,$2C,$62,$16,$E1,$0C,$64
+    db $16,$E1,$1C,$66,$16,$E9,$04,$68,$16,$F1,$14,$6A,$16,$F9,$04,$6C
+    db $16,$C9,$34,$6E,$06,$E1,$2C,$7E,$06,$E9,$2C,$6F,$06,$F1,$24,$7F
+    db $06,$D1,$D4,$60,$56,$D1,$C4,$62,$56,$E1,$E4,$64,$56,$E1,$D4,$66
+    db $56,$E9,$EC,$68,$56,$F1,$DC,$6A,$56,$F9,$EC,$6C,$56,$C9,$C4,$6E
+    db $46,$E1,$CC,$7E,$46,$E9,$CC,$6F,$46,$F1,$D4,$7F,$46,$1C,$CF,$2B
+    db $60,$16,$D7,$1B,$62,$16,$DF,$0B,$64,$16,$E7,$1B,$66,$16,$EF,$03
+    db $68,$16,$FF,$03,$6A,$16,$C7,$33,$6C,$06,$DF,$2B,$7C,$06,$E7,$03
+    db $6D,$06,$E7,$2B,$7D,$06,$EF,$13,$6E,$06,$F7,$13,$7E,$06,$F7,$1B
+    db $6F,$06,$FF,$13,$7F,$06,$CF,$C5,$60,$56,$D7,$D5,$62,$56,$DF,$E5
+    db $64,$56,$E7,$D5,$66,$56,$EF,$ED,$68,$56,$FF,$ED,$6A,$56,$C7,$C5
+    db $6C,$46,$DF,$CD,$7C,$46,$E7,$F5,$6D,$46,$E7,$CD,$7D,$46,$EF,$E5
+    db $6E,$46,$F7,$E5,$7E,$46,$F7,$DD,$6F,$46,$FF,$E5,$7F,$46,$16,$D1
+    db $1C,$60,$16,$D1,$2C,$62,$16,$E1,$0C,$64,$16,$E1,$1C,$66,$16,$E9
+    db $04,$68,$16,$F1,$14,$6A,$16,$F9,$04,$6C,$16,$C9,$34,$6E,$06,$E1
+    db $2C,$7E,$06,$E9,$2C,$6F,$06,$F1,$24,$7F,$06,$D1,$D4,$60,$56,$D1
+    db $C4,$62,$56,$E1,$E4,$64,$56,$E1,$D4,$66,$56,$E9,$EC,$68,$56,$F1
+    db $DC,$6A,$56,$F9,$EC,$6C,$56,$C9,$C4,$6E,$46,$E1,$CC,$7E,$46,$E9
+    db $CC,$6F,$46,$F1,$D4,$7F,$46,$04,$F8,$00,$60,$16,$F0,$08,$62,$06
+    db $F8,$F0,$60,$56,$F0,$F0,$62,$46,$08,$E8,$0A,$60,$16,$F0,$02,$62
+    db $16,$F8,$12,$64,$06,$00,$02,$74,$06,$E8,$E6,$60,$56,$F0,$EE,$62
+    db $56,$F8,$E6,$64,$46,$00,$F6,$74,$46,$12,$E1,$0F,$60,$16,$E9,$07
+    db $62,$16,$F9,$FF,$64,$16,$D9,$1F,$66,$06,$E1,$1F,$76,$06,$E9,$1F
+    db $67,$06,$F1,$17,$77,$06,$F1,$1F,$68,$06,$F9,$0F,$78,$06,$E1,$E1
+    db $60,$56,$E9,$E9,$62,$56,$F9,$F1,$64,$56,$D9,$D9,$66,$46,$E1,$D9
+    db $76,$46,$E9,$D9,$67,$46,$F1,$E1,$77,$46,$F1,$D9,$68,$46,$F9,$E9
+    db $78,$46,$06,$D1,$F1,$60,$16,$D1,$01,$62,$16,$E1,$F9,$64,$16,$F1
+    db $F1,$66,$16,$D1,$11,$68,$06,$D1,$19,$78,$06,$06,$D1,$F1,$60,$16
+    db $D1,$01,$62,$16,$E1,$F9,$64,$16,$F1,$F1,$66,$16,$D1,$11,$68,$06
+    db $D1,$19,$78,$06,$08,$D1,$EC,$60,$16,$D1,$FC,$62,$16,$E1,$FC,$64
+    db $16,$E9,$F4,$66,$16,$D9,$0C,$68,$06,$D9,$14,$78,$06,$D9,$1C,$69
+    db $06,$F9,$F4,$79,$06,$08,$D1,$EC,$60,$16,$D1,$FC,$62,$16,$E1,$FC
+    db $64,$16,$E9,$F4,$66,$16,$D9,$0C,$68,$06,$D9,$14,$78,$06,$D9,$1C
+    db $69,$06,$F9,$F4,$79,$06,$08,$D0,$F4,$60,$16,$D0,$04,$62,$16,$D8
+    db $14,$64,$16,$E0,$F4,$66,$16,$E0,$04,$68,$16,$F0,$F4,$6A,$16,$D0
+    db $14,$6C,$06,$F0,$04,$7C,$06,$08,$D2,$F4,$60,$16,$D2,$04,$62,$16
+    db $E2,$F4,$64,$16,$E2,$04,$66,$16,$F2,$F4,$68,$16,$D2,$14,$6A,$06
+    db $E2,$14,$7A,$06,$E2,$1C,$6B,$06,$07,$D1,$F1,$60,$16,$D9,$01,$62
+    db $16,$E1,$F1,$64,$16,$F1,$F1,$66,$16,$D1,$E9,$68,$06,$D1,$01,$78
+    db $06,$E9,$01,$69,$06,$06,$D1,$EB,$60,$16,$D1,$FB,$62,$16,$E1,$F3
+    db $64,$16,$F1,$F3,$66,$16,$E1,$03,$68,$06,$E9,$03,$78,$06,$07,$CB
+    db $FA,$60,$16,$D3,$F2,$62,$16,$DB,$02,$64,$16,$E3,$F2,$66,$16,$EB
+    db $02,$68,$06,$F3,$F2,$78,$06,$F3,$FA,$69,$06,$07,$CC,$F3,$60,$16
+    db $D4,$EB,$62,$16,$D4,$03,$64,$16,$DC,$FB,$66,$16,$EC,$F3,$68,$16
+    db $CC,$03,$6A,$06,$EC,$03,$7A,$06,$09,$C0,$FD,$60,$16,$C8,$ED,$62
+    db $16,$D0,$FD,$64,$16,$D8,$ED,$66,$16,$E0,$FD,$68,$16,$D8,$0D,$6A
+    db $06,$E8,$F5,$7A,$06,$F0,$F5,$6B,$06,$F8,$F5,$7B,$06,$1D,$C0,$D8
+    db $60,$16,$C8,$E8,$62,$16,$D0,$C8,$64,$16,$D0,$D8,$66,$16,$C0,$E8
+    db $68,$06,$C8,$B8,$78,$06,$C8,$D0,$69,$06,$D0,$B0,$79,$06,$D0,$B8
+    db $6A,$06,$D8,$B0,$7A,$06,$D8,$C0,$6B,$06,$D8,$E8,$7B,$06,$E0,$B0
+    db $6C,$06,$E0,$B8,$7C,$06,$E0,$C0,$6D,$06,$E0,$C8,$7D,$06,$E0,$D0
+    db $6E,$06,$E0,$D8,$7E,$06,$E0,$E0,$6F,$06,$E0,$E8,$7F,$06,$E8,$B0
+    db $20,$16,$E8,$C0,$22,$16,$E8,$D8,$24,$16,$E8,$D0,$26,$06,$E8,$E8
+    db $36,$06,$F8,$B0,$27,$06,$F8,$C8,$37,$06,$E8,$F0,$2C,$06,$E8,$F8
+    db $3C,$06,$18,$D8,$C0,$60,$16,$D8,$D0,$62,$16,$D8,$E0,$64,$16,$E0
+    db $B0,$66,$16,$E8,$C0,$68,$16,$E8,$D8,$6A,$16,$D8,$B0,$6C,$06,$E8
+    db $D0,$7C,$06,$E8,$E8,$6D,$06,$E8,$F0,$7D,$06,$E8,$F8,$6E,$06,$F0
+    db $B0,$7E,$06,$F0,$B8,$6F,$06,$F8,$B0,$7F,$06,$C0,$D8,$20,$16,$C8
+    db $E8,$22,$16,$C0,$E8,$24,$06,$C8,$B8,$34,$06,$C8,$D0,$25,$06,$D0
+    db $B8,$35,$06,$D0,$C8,$26,$06,$D0,$D0,$36,$06,$D0,$D8,$27,$06,$D0
+    db $E0,$37,$06,$18,$C8,$D0,$60,$16,$D8,$B0,$62,$16,$D8,$C0,$64,$16
+    db $D8,$D0,$66,$16,$E8,$B0,$68,$16,$E8,$C0,$6A,$16,$C0,$D8,$6C,$06
+    db $C8,$B8,$7C,$06,$D0,$B8,$6D,$06,$D0,$C8,$7D,$06,$E8,$D0,$6E,$06
+    db $E8,$D8,$7E,$06,$F0,$D8,$6F,$06,$F8,$B0,$7F,$06,$C8,$E0,$20,$16
+    db $D8,$E0,$22,$16,$E8,$E0,$24,$16,$C8,$F0,$26,$06,$D0,$F0,$36,$06
+    db $E8,$F0,$27,$06,$E8,$F8,$37,$06,$C0,$E0,$2C,$06,$C0,$E8,$3C,$06
+    db $C0,$F0,$2D,$06,$18,$D8,$C0,$60,$16,$D8,$D0,$62,$16,$D8,$E0,$64
+    db $16,$E0,$B0,$66,$16,$E8,$C0,$68,$16,$E8,$D8,$6A,$16,$D8,$B0,$6C
+    db $06,$E8,$D0,$7C,$06,$E8,$E8,$6D,$06,$E8,$F0,$7D,$06,$E8,$F8,$6E
+    db $06,$F0,$B0,$7E,$06,$F0,$B8,$6F,$06,$F8,$B0,$7F,$06,$C0,$D8,$20
+    db $16,$C8,$E8,$22,$16,$C0,$E8,$24,$06,$C8,$B8,$34,$06,$C8,$D0,$25
+    db $06,$D0,$B8,$35,$06,$D0,$C8,$26,$06,$D0,$D0,$36,$06,$D0,$D8,$27
+    db $06,$D0,$E0,$37,$06,$16,$C8,$D0,$60,$16,$D8,$B0,$62,$16,$D8,$C0
+    db $64,$16,$D8,$D0,$66,$16,$E8,$B0,$68,$16,$E8,$C0,$6A,$16,$C0,$D8
+    db $6C,$06,$C8,$B8,$7C,$06,$D0,$B8,$6D,$06,$D0,$C8,$7D,$06,$E8,$D0
+    db $6E,$06,$E8,$D8,$7E,$06,$F0,$D8,$6F,$06,$F8,$B0,$7F,$06,$C0,$E0
+    db $20,$16,$D0,$E0,$22,$16,$E0,$E0,$24,$16,$C8,$F0,$26,$06,$D0,$F0
+    db $36,$06,$E8,$F0,$27,$06,$F0,$E0,$37,$06,$E8,$F8,$2C,$06,$18,$D8
+    db $C0,$60,$16,$D8,$D0,$62,$16,$D8,$E0,$64,$16,$E0,$B0,$66,$16,$E8
+    db $C0,$68,$16,$E8,$D8,$6A,$16,$D8,$B0,$6C,$06,$E8,$D0,$7C,$06,$E8
+    db $E8,$6D,$06,$E8,$F0,$7D,$06,$E8,$F8,$6E,$06,$F0,$B0,$7E,$06,$F0
+    db $B8,$6F,$06,$F8,$B0,$7F,$06,$C0,$D8,$20,$16,$C8,$E8,$22,$16,$C0
+    db $E8,$24,$06,$C8,$B8,$34,$06,$C8,$D0,$25,$06,$D0,$B8,$35,$06,$D0
+    db $C8,$26,$06,$D0,$D0,$36,$06,$D0,$D8,$27,$06,$D0,$E0,$37,$06,$0C
+    db $C8,$10,$28,$06,$C9,$18,$38,$06,$CC,$1F,$29,$06,$CF,$27,$39,$06
+    db $D4,$23,$2A,$06,$D5,$2B,$3A,$06,$DA,$2F,$2B,$06,$DC,$28,$3B,$06
+    db $E2,$30,$2C,$06,$E4,$2B,$3C,$06,$EA,$2F,$2D,$06,$ED,$2B,$3D,$06
+    db $0C,$D3,$2D,$28,$06,$D8,$32,$38,$06,$DA,$2E,$29,$06,$E0,$32,$39
+    db $06,$E2,$2B,$2A,$06,$E8,$28,$3A,$06,$E8,$30,$2B,$06,$EF,$2C,$3B
+    db $06,$F0,$24,$2C,$06,$F4,$22,$3C,$06,$F7,$1A,$2D,$06,$FC,$12,$3D
+    db $06,$0C,$C8,$14,$28,$06,$C9,$1C,$38,$06,$CC,$23,$29,$06,$CF,$2B
+    db $39,$06,$D4,$27,$2A,$06,$D5,$2F,$3A,$06,$DA,$33,$2B,$06,$DC,$2C
+    db $3B,$06,$E2,$34,$2C,$06,$E4,$2F,$3C,$06,$EA,$33,$2D,$06,$ED,$2F
+    db $3D,$06,$02,$D1,$31,$28,$16,$E1,$39,$2A,$16,$02,$DE,$3B,$28,$16
+    db $EE,$33,$2A,$16,$02,$E0,$40,$28,$06,$E8,$40,$38,$06,$02,$E0,$40
+    db $28,$06,$E8,$40,$38,$06,$19,$B6,$C6,$60,$16,$B7,$D6,$62,$16,$C5
+    db $E8,$64,$16,$C7,$D8,$66,$16,$D5,$E5,$68,$16,$E6,$D0,$6A,$16,$EB
+    db $E7,$6C,$16,$A0,$CC,$6E,$06,$A1,$E8,$7E,$06,$A6,$C9,$20,$06,$A9
+    db $E6,$30,$06,$AE,$CA,$21,$06,$AF,$CF,$31,$06,$B1,$E2,$22,$06,$B8
+    db $E3,$32,$06,$BF,$E5,$23,$06,$C5,$CA,$33,$06,$C5,$D1,$24,$06,$CF
+    db $D2,$34,$06,$DA,$DE,$25,$06,$DE,$D6,$35,$06,$E2,$DD,$26,$06,$E5
+    db $E3,$36,$06,$E5,$EA,$27,$06,$EA,$DF,$37,$06,$28,$BE,$D0,$60,$16
+    db $C2,$E0,$62,$16,$A0,$CC,$64,$06,$A2,$E9,$74,$06,$A8,$C9,$65,$06
+    db $AA,$E7,$75,$06,$AE,$CA,$66,$06,$AF,$D0,$76,$06,$B2,$E3,$67,$06
+    db $B5,$CF,$77,$06,$B6,$D4,$68,$06,$B7,$C7,$78,$06,$B9,$E1,$69,$06
+    db $BA,$E4,$79,$06,$BB,$C9,$6A,$06,$C3,$CA,$7A,$06,$C6,$F0,$6B,$06
+    db $CE,$DA,$7B,$06,$CE,$F0,$6C,$06,$D0,$D2,$7C,$06,$D2,$E0,$6D,$06
+    db $D2,$E8,$7D,$06,$D6,$ED,$6E,$06,$DA,$E5,$7E,$06,$DB,$DD,$20,$06
+    db $DC,$DE,$30,$06,$DE,$E9,$21,$06,$DF,$D5,$31,$06,$E2,$DD,$22,$06
+    db $E4,$E3,$32,$06,$E4,$EB,$23,$06,$E6,$D7,$33,$06,$E9,$CF,$24,$06
+    db $EA,$DF,$34,$06,$EC,$E7,$25,$06,$EC,$EF,$35,$06,$EE,$D7,$26,$06
+    db $EF,$CF,$36,$06,$F4,$E8,$27,$06,$F4,$F0,$37,$06,$1F,$B7,$D0,$60
+    db $16,$BA,$E0,$62,$16,$C7,$D2,$64,$16,$CA,$E2,$66,$16,$E7,$CF,$68
+    db $16,$A1,$CC,$6A,$06,$A3,$E9,$7A,$06,$A9,$C9,$6B,$06,$AB,$E7,$7B
+    db $06,$AF,$D0,$6C,$06,$B1,$CB,$7C,$06,$B3,$E3,$6D,$06,$B8,$C7,$7D
+    db $06,$BE,$C9,$6E,$06,$C6,$CA,$7E,$06,$C7,$F0,$20,$06,$CF,$F0,$30
+    db $06,$D7,$ED,$21,$06,$DA,$E5,$31,$06,$DC,$DD,$22,$06,$DF,$D6,$32
+    db $06,$DF,$E9,$23,$06,$E2,$DE,$33,$06,$E5,$D1,$24,$06,$E7,$E6,$34
+    db $06,$E7,$EB,$25,$06,$EA,$DF,$35,$06,$EE,$E7,$26,$06,$EF,$EF,$36
+    db $06,$F4,$F0,$27,$06,$F5,$E8,$37,$06,$1C,$B8,$D0,$60,$16,$C4,$E0
+    db $62,$16,$C8,$D2,$64,$16,$DC,$DD,$66,$16,$E8,$CF,$68,$16,$ED,$E8
+    db $6A,$16,$A2,$CC,$6C,$06,$A4,$EA,$7C,$06,$A9,$C9,$6D,$06,$AC,$E8
+    db $7D,$06,$B0,$D0,$6E,$06,$B1,$CB,$7E,$06,$B4,$E4,$20,$06,$B9,$C7
+    db $30,$06,$BA,$E2,$21,$06,$BC,$E5,$31,$06,$BF,$C8,$22,$06,$C7,$CA
+    db $32,$06,$C8,$F0,$23,$06,$D0,$F0,$33,$06,$D4,$E2,$24,$06,$D4,$EA
+    db $34,$06,$D8,$ED,$25,$06,$E0,$D5,$35,$06,$E0,$E9,$26,$06,$E7,$EB
+    db $36,$06,$EC,$DE,$27,$06,$EC,$E6,$37,$06,$1C,$BA,$DD,$60,$16,$BF
+    db $C8,$62,$16,$C7,$E8,$64,$16,$C9,$D8,$66,$16,$D7,$E5,$68,$16,$E8
+    db $CF,$6A,$16,$A2,$CB,$6C,$06,$A3,$EA,$7C,$06,$AA,$C8,$6D,$06,$AA
+    db $E8,$7D,$06,$B0,$CA,$6E,$06,$B1,$D0,$7E,$06,$B2,$E3,$20,$06,$B7
+    db $CD,$30,$06,$B8,$C7,$21,$06,$B9,$D5,$31,$06,$C1,$D8,$22,$06,$D0
+    db $D2,$32,$06,$DC,$DD,$23,$06,$E0,$D5,$33,$06,$E3,$DD,$24,$06,$E6
+    db $E3,$34,$06,$E6,$EB,$25,$06,$EB,$DF,$35,$06,$ED,$EF,$26,$06,$EE
+    db $E7,$36,$06,$F5,$E8,$27,$06,$F5,$F0,$37,$06,$1F,$B9,$E0,$60,$16
+    db $BE,$D0,$62,$16,$C9,$E0,$64,$16,$DD,$E3,$66,$16,$E7,$CF,$68,$16
+    db $A0,$CB,$6A,$06,$A2,$E9,$7A,$06,$A8,$C8,$6B,$06,$AA,$E7,$7B,$06
+    db $AC,$C8,$6C,$06,$AE,$D0,$7C,$06,$B1,$E3,$6D,$06,$B4,$CC,$7D,$06
+    db $B6,$D4,$6E,$06,$B7,$C7,$7E,$06,$BB,$C9,$20,$06,$C3,$CA,$30,$06
+    db $C6,$F0,$21,$06,$CE,$D9,$31,$06,$CE,$F0,$22,$06,$D0,$D2,$32,$06
+    db $D5,$ED,$23,$06,$D9,$E5,$33,$06,$DB,$DD,$24,$06,$DF,$D5,$34,$06
+    db $E3,$DC,$25,$06,$EA,$DF,$35,$06,$EC,$E7,$26,$06,$ED,$EF,$36,$06
+    db $F4,$E8,$27,$06,$F4,$F0,$37,$06,$0D,$E6,$F4,$60,$16,$E6,$04,$62
+    db $16,$F6,$EC,$64,$16,$F6,$FC,$66,$16,$FE,$0C,$68,$16,$EE,$EC,$6A
+    db $06,$F6,$E4,$7A,$06,$F6,$0C,$6B,$06,$06,$EC,$7B,$06,$06,$F4,$6C
+    db $06,$06,$FC,$7C,$06,$06,$04,$6D,$06,$0E,$0C,$7D,$06,$0D,$E8,$EC
+    db $60,$16,$E8,$FC,$62,$16,$F8,$EC,$64,$16,$F8,$FC,$66,$16,$00,$0C
+    db $68,$16,$E8,$0C,$6A,$06,$F0,$E4,$7A,$06,$F0,$0C,$6B,$06,$F8,$E4
+    db $7B,$06,$F8,$0C,$6C,$06,$08,$EC,$7C,$06,$08,$F4,$6D,$06,$08,$04
+    db $7D,$06,$0D,$E6,$F4,$60,$16,$E6,$04,$62,$16,$F6,$EC,$64,$16,$F6
+    db $FC,$66,$16,$FE,$0C,$68,$16,$EE,$EC,$6A,$06,$F6,$E4,$7A,$06,$F6
+    db $0C,$6B,$06,$06,$EC,$7B,$06,$06,$F4,$6C,$06,$06,$FC,$7C,$06,$06
+    db $04,$6D,$06,$0E,$0C,$7D,$06,$0D,$E7,$F4,$60,$16,$E7,$04,$62,$16
+    db $F7,$EC,$64,$16,$F7,$FC,$66,$16,$FF,$0C,$68,$16,$EF,$EC,$6A,$06
+    db $F7,$E4,$7A,$06,$F7,$0C,$6B,$06,$07,$EC,$7B,$06,$07,$F4,$6C,$06
+    db $07,$FC,$7C,$06,$07,$04,$6D,$06,$0F,$0C,$7D,$06,$04,$F8,$F8,$20
+    db $06,$F8,$00,$30,$06,$00,$00,$20,$C6,$00,$F8,$30,$C6,$08,$F0,$F5
+    db $20,$16,$F0,$05,$22,$06,$F8,$ED,$32,$06,$F8,$05,$23,$06,$00,$FB
+    db $20,$D6,$08,$F3,$22,$C6,$00,$0B,$32,$C6,$00,$F3,$23,$C6,$0C,$E8
+    db $F4,$20,$16,$E8,$04,$22,$16,$F0,$EC,$24,$16,$F8,$FC,$26,$06,$F8
+    db $04,$36,$06,$F8,$0C,$27,$06,$08,$FC,$20,$D6,$08,$EC,$22,$D6,$00
+    db $04,$24,$D6,$00,$FC,$26,$C6,$00,$F4,$36,$C6,$00,$EC,$27,$C6,$1A
+    db $F0,$E6,$20,$16,$F0,$F6,$22,$16,$F0,$06,$24,$16,$F0,$16,$26,$06
+    db $F8,$16,$36,$06,$E0,$00,$2C,$06,$E8,$00,$3C,$06,$E8,$08,$2D,$06
+    db $E8,$10,$3D,$06,$E0,$F8,$6E,$06,$E8,$E8,$7E,$06,$E8,$F0,$6F,$06
+    db $E8,$F8,$7F,$06,$00,$0A,$20,$D6,$00,$FA,$22,$D6,$00,$EA,$24,$D6
+    db $08,$E2,$26,$C6,$00,$E2,$36,$C6,$18,$F8,$2C,$C6,$10,$F8,$3C,$C6
+    db $10,$F0,$2D,$C6,$10,$E8,$3D,$C6,$18,$00,$6E,$C6,$10,$10,$7E,$C6
+    db $10,$08,$6F,$C6,$10,$00,$7F,$C6,$0B,$D7,$F6,$60,$16,$E7,$F6,$62
+    db $16,$EF,$EE,$64,$16,$F7,$FE,$66,$16,$FF,$EE,$68,$16,$D7,$06,$6A
+    db $06,$DF,$06,$7A,$06,$E7,$06,$6B,$06,$EF,$06,$7B,$06,$FF,$E6,$6C
+    db $06,$07,$FE,$7C,$06,$0E,$DD,$FB,$60,$16,$ED,$F3,$62,$16,$ED,$03
+    db $64,$16,$FD,$F3,$66,$16,$D5,$03,$68,$06,$DD,$0B,$78,$06,$E5,$F3
+    db $69,$06,$E5,$0B,$79,$06,$F5,$EB,$6A,$06,$FD,$E3,$7A,$06,$FD,$EB
+    db $6B,$06,$FD,$03,$7B,$06,$FD,$0B,$6C,$06,$05,$03,$7C,$06,$0E,$DE
+    db $02,$60,$16,$EE,$F2,$62,$16,$EE,$02,$64,$16,$FE,$F2,$66,$16,$D6
+    db $0A,$68,$06,$DE,$12,$78,$06,$E6,$FA,$69,$06,$E6,$12,$79,$06,$EE
+    db $12,$6A,$06,$F6,$EA,$7A,$06,$F6,$12,$6B,$06,$FE,$02,$7B,$06,$FE
+    db $0A,$6C,$06,$06,$02,$7C,$06,$0B,$DC,$0A,$60,$16,$EC,$F2,$62,$16
+    db $EC,$02,$64,$16,$FC,$F2,$66,$16,$FC,$02,$68,$16,$E4,$02,$6A,$06
+    db $E4,$1A,$7A,$06,$EC,$12,$6B,$06,$EC,$1A,$7B,$06,$F4,$EA,$6C,$06
+    db $F4,$12,$7C,$06,$0B,$E2,$0A,$60,$16,$EA,$F2,$62,$16,$EA,$02,$64
+    db $16,$FA,$F2,$66,$16,$FA,$02,$68,$16,$E2,$1A,$6A,$06,$EA,$1A,$7A
+    db $06,$F2,$EA,$6B,$06,$F2,$12,$7B,$06,$F2,$1A,$6C,$06,$FA,$12,$7C
+    db $06,$0B,$EA,$EC,$60,$16,$EA,$FC,$62,$16,$EA,$0C,$64,$16,$FA,$F4
+    db $66,$16,$FA,$04,$68,$16,$E2,$1C,$6A,$06,$EA,$1C,$7A,$06,$F2,$1C
+    db $6B,$06,$FA,$EC,$7B,$06,$FA,$14,$6C,$06,$FA,$1C,$7C,$06,$0B,$E6
+    db $F3,$60,$16,$EE,$03,$62,$16,$EE,$13,$64,$16,$F6,$F3,$66,$16,$FE
+    db $03,$68,$16,$EE,$23,$6A,$06,$F6,$23,$7A,$06,$FE,$13,$6B,$06,$FE
+    db $1B,$7B,$06,$06,$FB,$6C,$06,$06,$13,$7C,$06,$0B,$ED,$F4,$60,$16
+    db $ED,$04,$62,$16,$F5,$14,$64,$16,$FD,$F4,$66,$16,$FD,$04,$68,$16
+    db $E5,$F4,$6A,$06,$ED,$14,$7A,$06,$F5,$24,$6B,$06,$FD,$24,$7B,$06
+    db $05,$14,$6C,$06,$05,$1C,$7C,$06,$0E,$E6,$FA,$60,$16,$F6,$F2,$62
+    db $16,$F6,$02,$64,$16,$F6,$12,$66,$16,$EE,$F2,$68,$06,$EE,$0A,$78
+    db $06,$F6,$22,$69,$06,$FE,$22,$79,$06,$06,$FA,$6A,$06,$06,$02,$7A
+    db $06,$06,$0A,$6B,$06,$06,$12,$7B,$06,$06,$1A,$6C,$06,$06,$22,$7C
+    db $06,$0B,$F0,$F6,$60,$16,$F0,$06,$62,$16,$00,$FE,$64,$16,$00,$0E
+    db $66,$16,$00,$1E,$68,$16,$E8,$FE,$6A,$06,$F8,$16,$7A,$06,$00,$F6
+    db $6B,$06,$10,$06,$7B,$06,$10,$16,$6C,$06,$10,$1E,$7C,$06,$0E,$F2
+    db $F3,$60,$16,$F2,$03,$62,$16,$02,$FB,$64,$16,$02,$0B,$66,$16,$EA
+    db $03,$68,$06,$FA,$13,$78,$06,$02,$F3,$69,$06,$02,$1B,$79,$06,$0A
+    db $1B,$6A,$06,$0A,$23,$7A,$06,$12,$03,$6B,$06,$12,$0B,$7B,$06,$12
+    db $13,$6C,$06,$12,$1B,$7C,$06,$0E,$F0,$F7,$60,$16,$F8,$07,$62,$16
+    db $00,$F7,$64,$16,$08,$07,$66,$16,$E8,$07,$68,$06,$F0,$07,$78,$06
+    db $00,$17,$69,$06,$08,$17,$79,$06,$10,$FF,$6A,$06,$10,$17,$7A,$06
+    db $10,$1F,$6B,$06,$18,$07,$7B,$06,$18,$0F,$6C,$06,$18,$17,$7C,$06
+    db $0B,$EA,$07,$60,$16,$F2,$F7,$62,$16,$FA,$07,$64,$16,$02,$F7,$66
+    db $16,$0A,$07,$68,$16,$0A,$17,$6A,$06,$12,$FF,$7A,$06,$12,$17,$6B
+    db $06,$1A,$07,$7B,$06,$1A,$0F,$6C,$06,$1A,$17,$7C,$06,$0E,$EC,$FF
+    db $60,$16,$FC,$F7,$62,$16,$FC,$07,$64,$16,$0C,$FF,$66,$16,$EC,$0F
+    db $68,$06,$F4,$F7,$78,$06,$F4,$0F,$69,$06,$0C,$F7,$79,$06,$0C,$0F
+    db $6A,$06,$14,$0F,$7A,$06,$1C,$FF,$6B,$06,$1C,$07,$7B,$06,$1C,$0F
+    db $6C,$06,$1C,$17,$7C,$06,$0B,$EF,$FD,$60,$16,$F7,$F5,$62,$16,$FF
+    db $05,$64,$16,$07,$F5,$66,$16,$0F,$05,$68,$16,$EF,$0D,$6A,$06,$F7
+    db $0D,$7A,$06,$17,$FD,$6B,$06,$1F,$FD,$7B,$06,$1F,$05,$6C,$06,$1F
+    db $0D,$7C,$06,$0B,$F4,$F4,$60,$16,$F4,$04,$62,$16,$04,$F4,$64,$16
+    db $04,$04,$66,$16,$14,$F4,$68,$16,$F4,$14,$6A,$06,$14,$04,$7A,$06
+    db $14,$0C,$6B,$06,$1C,$04,$7B,$06,$24,$FC,$6C,$06,$24,$04,$7C,$06
+    db $0B,$F2,$FB,$60,$16,$F2,$0B,$62,$16,$02,$F3,$64,$16,$02,$03,$66
+    db $16,$12,$F3,$68,$16,$FA,$F3,$6A,$06,$12,$03,$7A,$06,$1A,$03,$6B
+    db $06,$22,$F3,$7B,$06,$22,$FB,$6C,$06,$22,$03,$7C,$06,$06,$F0,$F0
+    db $6D,$16,$00,$F0,$6F,$06,$00,$F8,$7F,$06,$F0,$00,$6D,$16,$00,$00
+    db $6F,$06,$00,$08,$7F,$06,$07,$F0,$F5,$22,$16,$F0,$05,$24,$16,$F0
+    db $ED,$2D,$06,$F8,$ED,$3D,$06,$00,$F5,$20,$16,$00,$05,$22,$16,$00
+    db $15,$24,$06,$06,$F0,$F9,$26,$16,$F0,$09,$2C,$06,$F8,$09,$3C,$06
+    db $00,$F9,$26,$16,$00,$09,$2C,$06,$08,$09,$3C,$06,$07,$00,$F5,$22
+    db $96,$00,$05,$24,$96,$08,$ED,$2D,$86,$00,$ED,$3D,$86,$F0,$F5,$20
+    db $96,$F0,$05,$22,$96,$F8,$15,$24,$86,$06,$00,$00,$6D,$D6,$F8,$08
+    db $6F,$C6,$F8,$00,$7F,$C6,$00,$F0,$6D,$D6,$F8,$F8,$6F,$C6,$F8,$F0
+    db $7F,$C6,$07,$00,$FB,$22,$D6,$00,$EB,$24,$D6,$08,$0B,$2D,$C6,$00
+    db $0B,$3D,$C6,$F0,$FB,$20,$D6,$F0,$EB,$22,$D6,$F8,$E3,$24,$C6,$06
+    db $00,$F7,$26,$D6,$08,$EF,$2C,$C6,$00,$EF,$3C,$C6,$F0,$F7,$26,$D6
+    db $F8,$EF,$2C,$C6,$F0,$EF,$3C,$C6,$07,$F0,$FB,$22,$56,$F0,$EB,$24
+    db $56,$F0,$0B,$2D,$46,$F8,$0B,$3D,$46,$00,$FB,$20,$56,$00,$EB,$22
+    db $56,$00,$E3,$24,$46,$1A,$00,$D8,$60,$16,$00,$E8,$62,$16,$00,$F8
+    db $64,$16,$00,$08,$66,$16,$10,$E8,$68,$16,$10,$F8,$6A,$16,$00,$18
+    db $6C,$06,$08,$18,$7C,$06,$10,$08,$6D,$06,$10,$10,$7D,$06,$18,$E0
+    db $6E,$06,$18,$08,$7E,$06,$20,$E0,$6F,$06,$20,$00,$7F,$06,$E0,$00
+    db $20,$16,$E0,$20,$22,$16,$F0,$00,$24,$16,$E8,$18,$26,$06,$F0,$10
+    db $36,$06,$F0,$18,$27,$06,$F8,$10,$37,$06,$F0,$E0,$28,$16,$F0,$F0
+    db $2A,$16,$E0,$F8,$2C,$06,$E8,$F8,$3C,$06,$F8,$D8,$2D,$06,$11,$E7
+    db $F8,$60,$16,$EF,$E8,$62,$16,$EF,$08,$64,$16,$F7,$F8,$66,$16,$FF
+    db $E0,$68,$16,$FF,$08,$6A,$16,$DF,$00,$6C,$06,$E7,$18,$7C,$06,$EF
+    db $18,$6D,$06,$F7,$E0,$7D,$06,$FF,$F0,$6E,$06,$07,$F0,$7E,$06,$07
+    db $F8,$6F,$06,$07,$00,$7F,$06,$0F,$E0,$20,$16,$0F,$F0,$22,$16,$0F
+    db $00,$24,$16,$08,$EE,$F7,$60,$16,$F6,$EF,$62,$16,$F6,$07,$64,$16
+    db $FE,$FF,$66,$16,$06,$EF,$68,$16,$EE,$0F,$6A,$06,$FE,$E7,$7A,$06
+    db $0E,$FF,$6B,$06,$05,$F7,$F7,$60,$16,$F7,$07,$62,$06,$FF,$EF,$72
+    db $06,$07,$F7,$63,$06,$07,$FF,$73,$06,$18,$E8,$00,$60,$16,$F0,$10
+    db $62,$16,$F8,$00,$64,$16,$00,$10,$66,$16,$08,$00,$68,$16,$10,$10
+    db $6A,$16,$E0,$00,$6C,$06,$E8,$10,$7C,$06,$00,$20,$6D,$06,$08,$20
+    db $7D,$06,$18,$00,$6E,$06,$18,$08,$7E,$06,$18,$20,$6F,$06,$20,$00
+    db $7F,$06,$01,$E0,$20,$16,$01,$F0,$22,$16,$11,$E0,$24,$16,$11,$F0
+    db $26,$16,$E9,$F0,$28,$16,$F1,$E0,$2A,$16,$E1,$F8,$2C,$06,$F1,$D8
+    db $3C,$06,$F9,$F0,$2D,$06,$F9,$F8,$3D,$06,$0E,$E9,$F0,$60,$16,$F1
+    db $E0,$62,$16,$F1,$00,$64,$16,$F9,$F0,$66,$16,$01,$E0,$68,$16,$01
+    db $00,$6A,$16,$09,$F0,$6C,$16,$E9,$00,$6E,$06,$11,$E8,$7E,$06,$11
+    db $00,$6F,$06,$11,$08,$7F,$06,$F8,$10,$20,$16,$08,$10,$22,$16,$F0
+    db $10,$24,$06,$09,$EB,$FC,$60,$16,$F3,$EC,$62,$16,$FB,$FC,$64,$16
+    db $03,$EC,$66,$16,$FB,$0C,$68,$06,$03,$0C,$78,$06,$0B,$FC,$69,$06
+    db $0B,$04,$79,$06,$0B,$0C,$6A,$06,$03,$F8,$F6,$60,$16,$F8,$06,$62
+    db $06,$00,$06,$72,$06,$21,$E8,$10,$60,$16,$F8,$00,$62,$16,$F8,$10
+    db $64,$16,$08,$00,$66,$16,$08,$10,$68,$16,$E0,$18,$6A,$06,$F0,$00
+    db $7A,$06,$F0,$20,$6B,$06,$F8,$20,$7B,$06,$00,$20,$6C,$06,$08,$20
+    db $7C,$06,$10,$20,$6D,$06,$18,$00,$7D,$06,$18,$08,$6E,$06,$18,$10
+    db $7E,$06,$18,$18,$6F,$06,$18,$20,$7F,$06,$DD,$DB,$20,$16,$ED,$E3
+    db $22,$16,$DD,$EB,$24,$06,$E5,$D3,$34,$06,$E5,$EB,$25,$06,$ED,$DB
+    db $35,$06,$FD,$EB,$26,$06,$05,$EB,$36,$06,$0D,$EB,$27,$06,$15,$EB
+    db $37,$06,$F6,$F0,$28,$16,$06,$F0,$2A,$16,$E6,$F0,$2C,$06,$EE,$F0
+    db $3C,$06,$16,$F0,$2D,$06,$16,$F8,$3D,$06,$11,$EF,$F0,$60,$16,$F7
+    db $00,$62,$16,$F7,$10,$64,$16,$FF,$F0,$66,$16,$07,$00,$68,$16,$07
+    db $10,$6A,$16,$E7,$F0,$6C,$06,$E7,$10,$7C,$06,$EF,$10,$6D,$06,$0F
+    db $F0,$7D,$06,$0F,$F8,$6E,$06,$17,$00,$7E,$06,$17,$08,$6F,$06,$17
+    db $10,$7F,$06,$E8,$E0,$20,$16,$E0,$E8,$22,$06,$F8,$E8,$32,$06,$0A
+    db $EB,$EB,$60,$16,$F3,$0B,$62,$16,$FB,$EB,$64,$16,$FB,$FB,$66,$16
+    db $EB,$0B,$68,$06,$03,$0B,$78,$06,$0B,$F3,$69,$06,$0B,$FB,$79,$06
+    db $0B,$03,$6A,$06,$0B,$0B,$7A,$06,$05,$F7,$F2,$60,$16,$F7,$02,$62
+    db $06,$FF,$02,$72,$06,$07,$FA,$63,$06,$07,$02,$73,$06,$17,$00,$E0
+    db $60,$16,$00,$F0,$62,$16,$00,$00,$64,$16,$00,$10,$66,$16,$10,$E8
+    db $68,$16,$10,$F8,$6A,$16,$10,$08,$6C,$16,$10,$E0,$6E,$06,$10,$18
+    db $7E,$06,$18,$18,$6F,$06,$E8,$D8,$20,$16,$E8,$E8,$22,$16,$F0,$F8
+    db $24,$16,$E8,$F8,$26,$06,$F8,$E0,$36,$06,$F8,$E8,$27,$06,$F8,$F0
+    db $37,$06,$E0,$18,$28,$16,$E8,$08,$2A,$16,$F0,$18,$2C,$06,$F8,$08
+    db $3C,$06,$F8,$10,$2D,$06,$F8,$18,$3D,$06,$11,$E8,$08,$60,$16,$F0
+    db $F0,$62,$16,$F8,$00,$64,$16,$00,$F0,$66,$16,$00,$10,$68,$16,$08
+    db $00,$6A,$16,$E8,$F8,$6C,$06,$E8,$18,$7C,$06,$F0,$00,$6D,$06,$F0
+    db $18,$7D,$06,$F8,$10,$6E,$06,$10,$F0,$7E,$06,$10,$F8,$6F,$06,$10
+    db $10,$7F,$06,$EC,$E0,$20,$16,$FC,$E0,$22,$16,$0C,$E8,$24,$06,$08
+    db $F0,$EA,$60,$16,$F0,$FA,$62,$16,$00,$EA,$64,$16,$00,$FA,$66,$16
+    db $F0,$0A,$68,$06,$F8,$0A,$78,$06,$00,$0A,$69,$06,$08,$0A,$79,$06
+    db $03,$F8,$F7,$60,$16,$F8,$07,$62,$06,$00,$07,$72,$06
+    db $01,$00,$00,$00,$00,$00,$00,$00,$03,$00,$06,$01,$0D,$03,$8B,$07
+    db $03,$03,$0C,$0C,$00,$00,$13,$13,$4E,$4E,$4D,$4D,$9B,$9B,$96,$96
+    db $80,$00,$00,$00,$00,$00,$00,$00,$C0,$00,$60,$80,$B0,$C0,$D1,$E0
+    db $C0,$C0,$30,$30,$00,$00,$C8,$C8,$72,$72,$B2,$B2,$D9,$D9,$69,$69
+    db $8B,$07,$0D,$03,$06,$01,$03,$00,$00,$00,$00,$00,$00,$00,$01,$00
+    db $96,$96,$9B,$9B,$4D,$4D,$4E,$4E,$13,$13,$00,$00,$0C,$0C,$03,$03
+    db $D1,$E0,$B0,$C0,$60,$80,$C0,$00,$00,$00,$00,$00,$00,$00,$80,$00
+    db $69,$69,$D9,$D9,$B2,$B2,$72,$72,$C8,$C8,$00,$00,$30,$30,$C0,$C0
+    db $00,$00,$00,$80,$6E,$45,$4B,$31,$50,$6E,$3A,$77,$07,$2D,$6C,$4D
+    db $73,$5E,$1F,$00,$A5,$24,$4A,$3D,$EF,$4D,$F7,$5E,$FF,$7F,$DF,$2B
+    db $00,$00,$00,$80,$07,$00,$1F,$00,$A0,$30,$A4,$24,$E8,$44,$ED,$69
+    db $8E,$20,$17,$21,$DA,$15,$DD,$32,$E7,$1C,$10,$42,$18,$67,$4A,$51
+    db $00,$00,$27,$19,$44,$00,$6A,$25,$08,$00,$8C,$29,$AE,$2D,$7F,$00
+    db $F1,$35,$33,$42,$D8,$4E,$D0,$7D,$4C,$6D,$E8,$60,$64,$50,$00,$40
+    db $00,$00,$DF,$15,$DF,$1A,$5F,$53,$9F,$67,$87,$00,$4E,$15,$D6,$1D
+    db $24,$18,$12,$00,$0D,$24,$71,$14,$58,$04,$1F,$09,$5F,$1A,$1F,$3B
+    db $00,$00,$A6,$0C,$2A,$31,$D2,$45,$BD,$73,$E7,$38,$6D,$45,$B1,$5D
+    db $5E,$0D,$7F,$0E,$48,$31,$3F,$2F,$2E,$4A,$D8,$6A,$F6,$4E,$FF,$7F
+    db $00,$00,$27,$19,$44,$00,$6A,$25,$08,$00,$8C,$29,$AE,$2D,$7F,$00
+    db $F1,$35,$33,$42,$D8,$4E,$E8,$60,$8C,$29,$AE,$2D,$D0,$7D,$D8,$4E
+    db $00,$00,$00,$80,$A9,$00,$32,$01,$FB,$15,$0D,$00,$00,$14,$A0,$14
+    db $A5,$3C,$4A,$4D,$10,$5E,$B5,$6E,$7B,$7F,$10,$56,$18,$63,$1F,$00
+    db $00,$00,$BD,$7B,$7B,$73,$5A,$6F,$18,$67,$F7,$62,$D6,$5A,$94,$56
+    db $73,$4E,$31,$4A,$10,$42,$CE,$3D,$AD,$35,$6B,$2D,$4A,$29,$08,$21
+    db $00,$00,$10,$7E,$EF,$75,$CE,$71,$AD,$69,$AD,$65,$8C,$5D,$6B,$55
+    db $4A,$51,$29,$49,$08,$45,$08,$3D,$E7,$38,$C6,$30,$A5,$28,$84,$24
+    db $00,$00,$30,$57,$0F,$53,$EE,$4E,$AD,$4A,$8D,$46,$6C,$3E,$2B,$3A
+    db $0A,$36,$E9,$31,$C8,$2D,$88,$29,$67,$25,$46,$21,$05,$1D,$E4,$18
+    db $00,$00,$BD,$3D,$9B,$39,$7A,$35,$78,$31,$57,$31,$36,$2D,$34,$29
+    db $13,$25,$F1,$24,$F0,$20,$CE,$1C,$AD,$18,$AB,$14,$8A,$14,$68,$10
+    db $00,$00,$00,$80,$CA,$28,$6D,$35,$96,$4E,$BE,$77,$2B,$29,$8C,$35
+    db $F1,$3D,$F8,$5A,$FF,$7F,$59,$21,$DD,$02,$02,$00,$F3,$00,$5B,$6B
+    db $00,$00,$00,$00,$00,$00,$00,$00,$41,$02,$E3,$47,$77,$2F,$3F,$6F
+    db $00,$44,$64,$DE,$7C,$FE,$FC,$7E,$FE,$DB,$FF,$DA,$FF,$F6,$FE,$FF
+    db $3F,$6F,$7F,$2F,$7F,$2F,$7F,$17,$39,$0F,$1F,$00,$08,$07,$00,$00
+    db $CE,$78,$DC,$B2,$FE,$C8,$F6,$F8,$EC,$F0,$F0,$08,$70,$80,$00,$00
+    db $00,$00,$00,$00,$02,$05,$07,$04,$07,$09,$1F,$3B,$1F,$3F,$3F,$17
+    db $00,$00,$00,$30,$70,$E0,$E6,$C0,$E7,$DE,$F8,$F4,$F0,$E8,$F8,$E6
+    db $7F,$D7,$7F,$9F,$3F,$6F,$3F,$1D,$3F,$13,$3F,$0A,$1B,$04,$00,$0B
+    db $FC,$E2,$FC,$D0,$FC,$7A,$FC,$FE,$FC,$78,$FC,$38,$00,$78,$00,$00
+    db $00,$00,$01,$00,$05,$03,$0F,$07,$1F,$0F,$1F,$3F,$5F,$3F,$FF,$4F
+    db $00,$00,$00,$80,$E0,$80,$F0,$E0,$F8,$F0,$F0,$F8,$FC,$F0,$FC,$E0
+    db $BF,$5F,$7F,$BC,$7F,$0F,$7F,$10,$EF,$35,$7F,$01,$33,$0C,$00,$00
+    db $FE,$B8,$FE,$D8,$FB,$2C,$FF,$5C,$FE,$00,$F4,$88,$C0,$00,$00,$00
+    db $00,$C0,$E0,$50,$F0,$3C,$FC,$0E,$46,$BF,$3A,$47,$12,$2F,$0F,$12
+    db $04,$08,$06,$18,$14,$0A,$3C,$10,$70,$2C,$2C,$70,$18,$E0,$70,$E8
+    db $1E,$01,$18,$2F,$0A,$17,$0C,$03,$02,$05,$07,$00,$05,$0B,$06,$01
+    db $E8,$B0,$54,$F8,$1C,$E0,$10,$E8,$20,$D0,$B0,$40,$D8,$20,$30,$C0
+    db $00,$00,$07,$00,$07,$0B,$03,$1D,$0B,$07,$0F,$07,$0E,$07,$0F,$04
+    db $60,$00,$80,$70,$D8,$E0,$F8,$E0,$F0,$A8,$F0,$48,$F8,$E0,$58,$E0
+    db $06,$1F,$0B,$1E,$0C,$03,$08,$07,$18,$0F,$0C,$03,$07,$0B,$0B,$04
+    db $10,$E8,$10,$E0,$B0,$E0,$50,$E8,$48,$B0,$08,$F0,$D8,$E0,$D0,$28
 namespace off
 
 if !ptbr
