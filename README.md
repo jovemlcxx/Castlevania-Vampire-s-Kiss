@@ -4,7 +4,7 @@
 
 ![Platform](https://img.shields.io/badge/Platform-SNES-8A2BE2?style=flat-square) ![ROM](https://img.shields.io/badge/ROM-Vampire's_Kiss_(Europe)-B22222?style=flat-square) [![License](https://img.shields.io/badge/License-CC_BY--NC_4.0-lightgrey?style=flat-square)](LICENSE) [![Reddit](https://img.shields.io/badge/Reddit-u%2Fjovemlcxx-FF4500?style=flat-square&logo=reddit&logoColor=white)](https://www.reddit.com/user/jovemlcxx/) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support_me-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/jovemlcxx)
 
-IPS patches for the European release of *Castlevania: Vampire's Kiss* (SNES): every western censorship removed, 60 Hz, Brazilian Portuguese translation, and Richter, Maria and Alucard from *Symphony of the Night*: their graphics, animations, moves and physics. Start with [**Ultimate**](#ultimate), the original game improved in a single patch, or pick a [character](#characters): one patch already brings everything.
+Play *Castlevania: Vampire's Kiss* (SNES, European release) as Richter, Maria or Alucard from *Symphony of the Night*, each with their own graphics, animations, moves and physics. Pick a [character](#characters), or start with [**Ultimate**](#ultimate), the original game improved. There are also separate patches for the censorship, 60 Hz and Brazilian Portuguese. New to patches? See [how to apply](#how-to-apply): it takes a minute, in your browser.
 
 <p align="center">
   <img src="images/logo.png" alt="Castlevania: Vampire's Kiss">
@@ -57,7 +57,7 @@ The title logo stays "Vampire's Kiss", since that is the name of the game in Eur
 
 ## Characters
 
-**Richter SOTN**, **Maria SOTN** and **Alucard SOTN** are ready to play: apply **one** `.ips` to the clean European ROM and it already brings everything in [Ultimate](#ultimate) (uncensored, 60 Hz, straight boot, subweapon on R and the SOTN physics).
+Three heroes from *Symphony of the Night*, each one a complete patch: choose **one**, apply it to the clean European ROM and play. As a bonus, they also bring what is in [Ultimate](#ultimate).
 
 | Patch | Character | Physics | New moves | Afterimage | Weapon effect | |
 |---|---|---|---|---|---|---|
@@ -66,18 +66,20 @@ The title logo stays "Vampire's Kiss", since that is the name of the game in Eur
 | `Maria SOTN/` | Maria from SOTN (PSP) | SOTN | [moves](#maria-sotn) | ✅ | — | <img src="images/maria-sotn/maria-owl.gif" width="320"> |
 | `Alucard SOTN/` | Alucard from SOTN (PS1) | SOTN | [moves](#alucard-sotn) | ✅ | — | <img src="images/alucard-sotn/alucard-sword.gif" width="320"> |
 
-Each character `.zip` has four patches. Pick **one**:
+Each character `.zip` has four versions. Pick **one**:
 
 | File | Language | Afterimage |
 |---|---|---|
-| `... [EN-US].ips` | English | ✅ |
-| `... No Afterimage [EN-US].ips` | English | — |
-| `... [PT-BR].ips` | Brazilian Portuguese | ✅ |
-| `... No Afterimage [PT-BR].ips` | Brazilian Portuguese | — |
+| `... [EN-US]` | English | ✅ |
+| `... No Afterimage [EN-US]` | English | — |
+| `... [PT-BR]` | Brazilian Portuguese | ✅ |
+| `... No Afterimage [PT-BR]` | Brazilian Portuguese | — |
+
+Every version comes as `.bps` and `.ips`, and both give the same game. Prefer the `.bps`: it can tell when the ROM is not the right one.
 
 No Afterimage removes the afterimages and the color flash on the whip. Alucard's sword stays blue in both: the blue is the blade itself, not an effect. SOTN Physics also has a No Afterimage version, which only removes the whip color.
 
-**SOTN Physics** is the original game with *Symphony of the Night* physics (jump, fall and air control) and Richter's *Symphony of the Night* graphics and animations. It adds no moves: walking keeps the original speed. Jump cuts a whip swing, and jump or attack gets him up from a hard landing.
+**SOTN Physics** is the original game with *Symphony of the Night* physics (jump, fall and air control) and Richter's *Symphony of the Night* graphics and animations. It adds no moves: walking is 25% faster than in the original game. Jump cuts a whip swing, and jump or attack gets him up from a hard landing.
 
 ## Richter SOTN
 
@@ -93,11 +95,13 @@ Richter with his *Symphony of the Night* graphics, animations (body and whip), m
 | Backflip | jump twice quickly (original move) | — | — | <img src="images/richter-sotn/move-backflip.gif" width="320"> |
 | Item crash | **X** | as in the original game | ✅ | <img src="images/richter-sotn/richter-crash.gif" width="320"> |
 
+- **Subweapon** on **R**.
+- He walks 25% faster than in the original game.
 - Jump or attack gets him up from a hard landing.
 
 ## Maria SOTN
 
-Maria Renard from *Symphony of the Night* (the PSP version), playable in Richter's place: graphics, animations, moves, voices and physics. Instead of the whip she sends out her owl, which flies forward and hits from a distance (12 damage, a little less than the whip's 16).
+Maria Renard from *Symphony of the Night* (the PSP version), playable in Richter's place: graphics, animations, moves, voices and physics. Instead of the whip she sends out her owl, which hits from a distance (12 damage, a little less than the whip's 16), and she calls her [animals](#her-animals) to fight with her.
 
 | Move | Input | Hearts | Invulnerable | |
 |---|---|---|---|---|
@@ -108,14 +112,34 @@ Maria Renard from *Symphony of the Night* (the PSP version), playable in Richter
 | High jump | ↓, ↑, jump | 8 | at the start of the rise | <img src="images/maria-sotn/maria-high-jump.gif" width="320"> |
 | Glide | hold jump after the high jump | — | — | <img src="images/maria-sotn/maria-glide.gif" width="320"> |
 | Lunge | ↑, ↓, → or ↘ (forward), attack | 8 | while advancing | <img src="images/maria-sotn/maria-lunge.gif" width="320"> |
-| Item crash | **X** | as in the original game | ✅ | <img src="images/maria-sotn/maria-crash.gif" width="320"> |
+| Animals | **X** ([see below](#her-animals)) | 1 to 30 | — | <img src="images/maria-sotn/maria-crash.gif" width="320"> |
 
-- **Subweapon** on **A** and **item crash** on **X** (default button layout). UP + attack is a plain attack.
+- **Subweapon** on **A** (default button layout), thrown as in the original game. UP + attack is a plain attack.
 - A dash away from the side she faces is a backdash, on the ground only. In the air, the dash and the lunge use up the double jump.
 - ↓ + jump pressed in the air, shortly before landing, comes out as a slide when she lands.
-- She walks at the original game's speed and does not run. The slide has no flying kick.
+- She walks 50% faster than Richter in the original game and does not run. The slide has no flying kick.
 - On stairs she uses her walking animation: *Symphony of the Night* has no stairs.
 - Jump or attack gets her up from a hard landing.
+
+### Her animals
+
+The animal next to the life bar is the one that answers. **Select** changes it, **holding X** for a moment calls the big one and a **quick tap on X** calls the small one. Her animals take the place of the item crashes.
+
+| Animal | Hold **X** | Hearts | |
+|---|---|---|---|
+| Tiger | stays behind her for 5 seconds; attack becomes its claw, a blade that cuts everything in front of her | 15 | <img src="images/maria-sotn/maria-tiger.gif" width="320"> |
+| Dragon | flies around the screen chasing the enemies | 30 | <img src="images/maria-sotn/maria-dragon.gif" width="320"> |
+| Turtle | opens a whirlpool in front of her; half of the damage comes back as health, up to half of the bar | 20 | <img src="images/maria-sotn/maria-turtle.gif" width="320"> |
+| Phoenix | stays behind her and shoots fireballs that look for the enemies | 25 | <img src="images/maria-sotn/maria-phoenix.gif" width="320"> |
+| Doll | a doll of her walks ahead and fights; also in the air | 8 | <img src="images/maria-sotn/maria-doll.gif" width="320"> |
+
+| Animal | Tap **X** | Hearts | |
+|---|---|---|---|
+| Kitten | runs along the floor and bounces on the enemies | 1 | <img src="images/maria-sotn/maria-kitten.gif" width="320"> |
+| Little dragon | flies straight ahead | 3 | <img src="images/maria-sotn/maria-little-dragon.gif" width="320"> |
+| Turtle shell | covers her for 3 seconds: enemies that touch her do no damage | 1 | <img src="images/maria-sotn/maria-shell.gif" width="320"> |
+| Phoenix wings | open around her and hurt whoever is close; on the ground only | 2 | <img src="images/maria-sotn/maria-wings.gif" width="320"> |
+| Doll | the same as holding | 8 | |
 
 ## Alucard SOTN
 
@@ -142,7 +166,7 @@ Alucard from *Symphony of the Night* (PS1), playable in Richter's place: graphic
 - **Hellfire** throws three fireballs; **Summon Spirit** sends one spirit and **Tetra Spirit** four; **Soul Steal** hits everything on screen and gives health back.
 - The **Sword Familiar** flies at his side and attacks by itself for 20 seconds (8 damage per hit). **Sword Brothers** turns it into a spinning ring of four swords around him.
 - On stairs he uses his walking animation: *Symphony of the Night* has no stairs.
-- He walks 25% faster than in the original game, as in *Symphony of the Night*.
+- He walks 25% faster than Richter in the original game.
 - Jump cuts a sword swing, and jump or attack gets him up from a hard landing.
 
 ## Hearts
@@ -161,18 +185,28 @@ The new moves cost hearts, measured against the original game so that none of th
 | Tetra Spirit | — | — | 12 |
 | Soul Steal | — | — | 30 |
 | Sword Brothers | — | — | 10 |
+| Tiger / kitten | — | 15 / 1 | — |
+| Dragon / little dragon | — | 30 / 3 | — |
+| Turtle / shell | — | 20 / 1 | — |
+| Phoenix / wings | — | 25 / 2 | — |
+| Doll | — | 8 | — |
 
 - Moves that only move the character are free: run, double jump, glide, dash, backdash and shield.
-- Health (64), the damage the player takes, subweapons and item crashes are the same as in the original game.
+- Health (64), the damage the player takes and the subweapons are the same as in the original game, and so are Richter's and Alucard's item crashes.
 
 ## How to apply
 
-1. Get a **clean, unheadered** ROM of *Castlevania - Vampire's Kiss (Europe)*.
-2. Use [Floating IPS (FLIPS)](https://www.romhacking.net/utilities/1040/) or [Lunar IPS](https://www.romhacking.net/utilities/240/).
-3. To play as a character, apply **one** `.ips` from the Richter SOTN, Maria SOTN or Alucard SOTN `.zip`. Nothing else.
+You do not need to install anything: the patch is applied in your browser.
 
-   Otherwise apply **Ultimate**, or the separate patches you want, in this order: Uncensored → PT-BR → NTSC 60Hz → Skip Splash → Subweapon On R → SOTN Physics.
-4. Play on an accurate emulator (Mesen, bsnes, Snes9x) or on a flashcart.
+1. Get your own copy of *Castlevania - Vampire's Kiss (Europe)*, clean and unheadered (CRC32 `4EE9EE99`).
+2. Download the patch. For a character, download the `.zip` from its folder in [`releases/`](releases), extract it and choose **one** of the four versions.
+3. Open [**Rom Patcher JS**](https://www.marcrobledo.com/RomPatcher.js/).
+4. In **ROM file**, choose the game. In **Patch file**, choose the patch.
+5. Click **Apply patch**. The browser saves a new file: that is the game, ready to play in an emulator (Mesen, bsnes, Snes9x) or on a flashcart.
+
+**`.bps` or `.ips`?** Both give the same game. The `.bps` can tell when the ROM is not the right one, so prefer it for a single patch.
+
+**More than one patch?** Apply the first one, then use the file you got as the **ROM file** of the next one. Use the `.ips` files for that, since a `.bps` only accepts the untouched game. Order: Uncensored → PT-BR → NTSC 60Hz → Skip Splash → Subweapon On R → SOTN Physics, or Ultimate → PT-BR. The characters need no other patch.
 
 No ROMs are distributed here.
 
@@ -188,7 +222,7 @@ No ROMs are distributed here.
 - **Maria SOTN** uses her own buttons: **R** is her dash and the subweapon is on **A**.
 - Not tested on real hardware yet.
 
-The [`docs/`](docs) folder has the full documentation: [censorship](docs/UNCENSORED.md). Every patch in `releases/` also comes with its assembly source (`.asm`).
+The [`docs/`](docs) folder has the full documentation: [censorship](docs/UNCENSORED.md). Every patch in `releases/` comes as `.bps` and `.ips`, with its assembly source (`.asm`).
 
 ## Credits and license
 
