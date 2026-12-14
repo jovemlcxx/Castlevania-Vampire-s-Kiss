@@ -127,19 +127,19 @@ O bicho ao lado da barra de vida é o que atende. O **Select** troca, **segurar 
 
 | Bicho | Segurar **X** | Corações | |
 |---|---|---|---|
-| Tigre | fica atrás dela por 5 segundos; o ataque vira a garra dele, uma lâmina que corta tudo à frente dela | 15 | <img src="images/maria-sotn/maria-tiger.gif" width="320"> |
-| Dragão | voa pela tela atrás dos inimigos | 30 | <img src="images/maria-sotn/maria-dragon.gif" width="320"> |
+| Tigre | fica atrás dela por 5 segundos; o ataque vira a garra dele, uma lâmina que corta tudo à frente dela | 20 | <img src="images/maria-sotn/maria-tiger.gif" width="320"> |
+| Dragão | voa pela tela atrás dos inimigos | 35 | <img src="images/maria-sotn/maria-dragon.gif" width="320"> |
 | Tartaruga | abre um redemoinho à frente dela; metade do dano volta em vida, até meia barra | 20 | <img src="images/maria-sotn/maria-turtle.gif" width="320"> |
-| Fênix | fica atrás dela e solta bolas de fogo que procuram os inimigos | 25 | <img src="images/maria-sotn/maria-phoenix.gif" width="320"> |
-| Boneca | uma boneca dela avança e luta; também no ar | 8 | <img src="images/maria-sotn/maria-doll.gif" width="320"> |
+| Fênix | fica atrás dela e solta bolas de fogo que procuram os inimigos | 30 | <img src="images/maria-sotn/maria-phoenix.gif" width="320"> |
+| Boneca | uma boneca dela avança e luta; também no ar | 12 | <img src="images/maria-sotn/maria-doll.gif" width="320"> |
 
 | Bicho | Toque no **X** | Corações | |
 |---|---|---|---|
-| Gatinho | corre pelo chão e quica nos inimigos | 1 | <img src="images/maria-sotn/maria-kitten.gif" width="320"> |
-| Dragãozinho | voa reto para a frente | 3 | <img src="images/maria-sotn/maria-little-dragon.gif" width="320"> |
-| Casco da tartaruga | cobre a Maria por 3 segundos: inimigo que encosta nela não tira vida | 1 | <img src="images/maria-sotn/maria-shell.gif" width="320"> |
-| Asas da fênix | abrem em volta dela e ferem quem está perto; só no chão | 2 | <img src="images/maria-sotn/maria-wings.gif" width="320"> |
-| Boneca | igual a segurar | 8 | |
+| Gatinho | corre pelo chão e quica nos inimigos | 3 | <img src="images/maria-sotn/maria-kitten.gif" width="320"> |
+| Dragãozinho | voa reto para a frente | 5 | <img src="images/maria-sotn/maria-little-dragon.gif" width="320"> |
+| Casco da tartaruga | cobre a Maria por 3 segundos: inimigo que encosta nela não tira vida | 5 | <img src="images/maria-sotn/maria-shell.gif" width="320"> |
+| Asas da fênix | abrem em volta dela e ferem quem está perto; só no chão | 8 | <img src="images/maria-sotn/maria-wings.gif" width="320"> |
+| Boneca | igual a segurar | 12 | |
 
 ## Alucard SOTN
 
@@ -153,8 +153,8 @@ O Alucard do *Symphony of the Night* (PS1), jogável no lugar do Richter: gráfi
 | Pulo alto | ↓, ↑, pulo | 8 | na subida | <img src="images/alucard-sotn/alucard-high-jump.gif" width="320"> |
 | Investida | ↓, → ou ↘ (para a frente), ataque | 8 | no avanço | <img src="images/alucard-sotn/alucard-lunge.gif" width="320"> |
 | Hellfire | ↑, ↓, → (para a frente), ataque | 8 | — | <img src="images/alucard-sotn/alucard-hellfire.gif" width="320"> |
-| Summon Spirit | ← (para trás), → (para a frente), ↑, ↓, ataque | 5 | — | <img src="images/alucard-sotn/alucard-summon-spirit.gif" width="320"> |
-| Tetra Spirit | ↑, → (para a frente), ↓, ataque | 12 | — | <img src="images/alucard-sotn/alucard-tetra-spirit.gif" width="320"> |
+| Summon Spirit | ← (para trás), → (para a frente), ↑, ↓, ataque | 12 | — | <img src="images/alucard-sotn/alucard-summon-spirit.gif" width="320"> |
+| Tetra Spirit | ↑, → (para a frente), ↓, ataque | 20 | — | <img src="images/alucard-sotn/alucard-tetra-spirit.gif" width="320"> |
 | Soul Steal | ← (para trás), → (para a frente), ↓, ← (para trás), → (para a frente), ataque | 30 | — | <img src="images/alucard-sotn/alucard-soul-steal.gif" width="320"> |
 | Espada familiar | ← (para trás), ↑, → (para a frente), ataque | 30 | — | <img src="images/alucard-sotn/alucard-familiar.gif" width="320"> |
 | Sword Brothers | ↓, ↑, ataque (com a Espada em campo) | 10 | — | <img src="images/alucard-sotn/alucard-sword-brothers.gif" width="320"> |
@@ -181,16 +181,17 @@ Os golpes novos custam corações, medidos contra o jogo original para que nenhu
 | Avançada / investida | 8 | 8 | 8 |
 | Espada familiar | — | — | 30 |
 | Hellfire | — | — | 8 |
-| Summon Spirit | — | — | 5 |
-| Tetra Spirit | — | — | 12 |
+| Summon Spirit | — | — | 12 |
+| Tetra Spirit | — | — | 20 |
 | Soul Steal | — | — | 30 |
 | Sword Brothers | — | — | 10 |
-| Tigre / gatinho | — | 15 / 1 | — |
-| Dragão / dragãozinho | — | 30 / 3 | — |
-| Tartaruga / casco | — | 20 / 1 | — |
-| Fênix / asas | — | 25 / 2 | — |
-| Boneca | — | 8 | — |
+| Tigre / gatinho | — | 20 / 3 | — |
+| Dragão / dragãozinho | — | 35 / 5 | — |
+| Tartaruga / casco | — | 20 / 5 | — |
+| Fênix / asas | — | 30 / 8 | — |
+| Boneca | — | 12 | — |
 
+- Nenhum bicho da Maria nem magia do Alucard bate mais forte que o chicote (16 de dano).
 - Golpes que só deslocam o personagem são de graça: corrida, pulo duplo, planeio, avanço, esquiva e escudo.
 - Vida (64), dano recebido e subarmas são os mesmos do jogo original, assim como o item crash do Richter e do Alucard.
 

@@ -12315,12 +12315,12 @@ custo:
     RTS
 tcusto:
     db $00,$00
-    ORA.b $00,x
+    db $20,$00
+    AND.b $00,x
+    db $20,$00
     BMI tcusto_1
 tcusto_1:
-    db $20,$00
-    AND.b $00
-    db $08,$00
+    ORA ($00)
 podeh:
     JSR custo
     LDA.b $00
@@ -12534,11 +12534,11 @@ mi9:
     RTS
 tcpeq:
     db $00,$00
-    ORA ($00,x)
-    ORA $00,s
-    ORA ($00,x)
-    db $02,$00
+    db $03,$00
+    db $05,$00
+    db $05,$00
     db $08,$00
+    db $12,$00
 ttipo:
     db $00,$00
     ASL.b $00
@@ -12763,7 +12763,7 @@ nadrag:
     STA.b $1C
     LDA.w #$0040
     STA.b $1E
-    LDA.w #$002A
+    LDA.w #$0010
     JSR bate
     JSR fora
     BNE d9
@@ -12852,7 +12852,7 @@ w3:
     STA.b $1C
     LDA.w #$0050
     STA.b $1E
-    LDA.w #$0020
+    LDA.w #$000C
     JSR bate
     JMP sai
 bone:
@@ -12955,7 +12955,7 @@ b23:
     LDA.w #$0030
     STA.b $1C
     STA.b $1E
-    LDA.w #$0012
+    LDA.w #$000C
     JSR bate
     LDA.b $1C,x
     CMP.w #$004C
@@ -13117,7 +13117,7 @@ j9:
     STA.b $1C
     STA.b $1E
     STZ.w $0D0A
-    LDA.w #$000F
+    LDA.w #$000C
     JSR bate
     LDA.w $0D0A
     BNE gbate
@@ -14042,7 +14042,7 @@ dr6:
     LDA.w #$0030
     STA.b $1C
     STA.b $1E
-    LDA.w #$0018
+    LDA.w #$0010
     JSR bate
     JMP saic
 drf:
@@ -14401,7 +14401,7 @@ lamina:
     LDA.w #$0040
     STA.b $1C
     STA.b $1E
-    LDA.w #$0018
+    LDA.w #$0010
     JSR bate
     RTS
 la1:
@@ -14607,7 +14607,7 @@ fg6:
     LDA.w #$0020
     STA.b $1C
     STA.b $1E
-    LDA.w #$0014
+    LDA.w #$000C
     JSR bate
     RTS
 rastro:

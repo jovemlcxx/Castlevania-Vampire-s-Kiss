@@ -127,19 +127,19 @@ The animal next to the life bar is the one that answers. **Select** changes it, 
 
 | Animal | Hold **X** | Hearts | |
 |---|---|---|---|
-| Tiger | stays behind her for 5 seconds; attack becomes its claw, a blade that cuts everything in front of her | 15 | <img src="images/maria-sotn/maria-tiger.gif" width="320"> |
-| Dragon | flies around the screen chasing the enemies | 30 | <img src="images/maria-sotn/maria-dragon.gif" width="320"> |
+| Tiger | stays behind her for 5 seconds; attack becomes its claw, a blade that cuts everything in front of her | 20 | <img src="images/maria-sotn/maria-tiger.gif" width="320"> |
+| Dragon | flies around the screen chasing the enemies | 35 | <img src="images/maria-sotn/maria-dragon.gif" width="320"> |
 | Turtle | opens a whirlpool in front of her; half of the damage comes back as health, up to half of the bar | 20 | <img src="images/maria-sotn/maria-turtle.gif" width="320"> |
-| Phoenix | stays behind her and shoots fireballs that look for the enemies | 25 | <img src="images/maria-sotn/maria-phoenix.gif" width="320"> |
-| Doll | a doll of her walks ahead and fights; also in the air | 8 | <img src="images/maria-sotn/maria-doll.gif" width="320"> |
+| Phoenix | stays behind her and shoots fireballs that look for the enemies | 30 | <img src="images/maria-sotn/maria-phoenix.gif" width="320"> |
+| Doll | a doll of her walks ahead and fights; also in the air | 12 | <img src="images/maria-sotn/maria-doll.gif" width="320"> |
 
 | Animal | Tap **X** | Hearts | |
 |---|---|---|---|
-| Kitten | runs along the floor and bounces on the enemies | 1 | <img src="images/maria-sotn/maria-kitten.gif" width="320"> |
-| Little dragon | flies straight ahead | 3 | <img src="images/maria-sotn/maria-little-dragon.gif" width="320"> |
-| Turtle shell | covers her for 3 seconds: enemies that touch her do no damage | 1 | <img src="images/maria-sotn/maria-shell.gif" width="320"> |
-| Phoenix wings | open around her and hurt whoever is close; on the ground only | 2 | <img src="images/maria-sotn/maria-wings.gif" width="320"> |
-| Doll | the same as holding | 8 | |
+| Kitten | runs along the floor and bounces on the enemies | 3 | <img src="images/maria-sotn/maria-kitten.gif" width="320"> |
+| Little dragon | flies straight ahead | 5 | <img src="images/maria-sotn/maria-little-dragon.gif" width="320"> |
+| Turtle shell | covers her for 3 seconds: enemies that touch her do no damage | 5 | <img src="images/maria-sotn/maria-shell.gif" width="320"> |
+| Phoenix wings | open around her and hurt whoever is close; on the ground only | 8 | <img src="images/maria-sotn/maria-wings.gif" width="320"> |
+| Doll | the same as holding | 12 | |
 
 ## Alucard SOTN
 
@@ -153,8 +153,8 @@ Alucard from *Symphony of the Night* (PS1), playable in Richter's place: graphic
 | High jump | ↓, ↑, jump | 8 | while rising | <img src="images/alucard-sotn/alucard-high-jump.gif" width="320"> |
 | Lunge | ↓, → or ↘ (forward), attack | 8 | while advancing | <img src="images/alucard-sotn/alucard-lunge.gif" width="320"> |
 | Hellfire | ↑, ↓, → (forward), attack | 8 | — | <img src="images/alucard-sotn/alucard-hellfire.gif" width="320"> |
-| Summon Spirit | ← (back), → (forward), ↑, ↓, attack | 5 | — | <img src="images/alucard-sotn/alucard-summon-spirit.gif" width="320"> |
-| Tetra Spirit | ↑, → (forward), ↓, attack | 12 | — | <img src="images/alucard-sotn/alucard-tetra-spirit.gif" width="320"> |
+| Summon Spirit | ← (back), → (forward), ↑, ↓, attack | 12 | — | <img src="images/alucard-sotn/alucard-summon-spirit.gif" width="320"> |
+| Tetra Spirit | ↑, → (forward), ↓, attack | 20 | — | <img src="images/alucard-sotn/alucard-tetra-spirit.gif" width="320"> |
 | Soul Steal | ← (back), → (forward), ↓, ← (back), → (forward), attack | 30 | — | <img src="images/alucard-sotn/alucard-soul-steal.gif" width="320"> |
 | Sword Familiar | ← (back), ↑, → (forward), attack | 30 | — | <img src="images/alucard-sotn/alucard-familiar.gif" width="320"> |
 | Sword Brothers | ↓, ↑, attack (Familiar out) | 10 | — | <img src="images/alucard-sotn/alucard-sword-brothers.gif" width="320"> |
@@ -181,16 +181,17 @@ The new moves cost hearts, measured against the original game so that none of th
 | Blade dash / lunge | 8 | 8 | 8 |
 | Sword Familiar | — | — | 30 |
 | Hellfire | — | — | 8 |
-| Summon Spirit | — | — | 5 |
-| Tetra Spirit | — | — | 12 |
+| Summon Spirit | — | — | 12 |
+| Tetra Spirit | — | — | 20 |
 | Soul Steal | — | — | 30 |
 | Sword Brothers | — | — | 10 |
-| Tiger / kitten | — | 15 / 1 | — |
-| Dragon / little dragon | — | 30 / 3 | — |
-| Turtle / shell | — | 20 / 1 | — |
-| Phoenix / wings | — | 25 / 2 | — |
-| Doll | — | 8 | — |
+| Tiger / kitten | — | 20 / 3 | — |
+| Dragon / little dragon | — | 35 / 5 | — |
+| Turtle / shell | — | 20 / 5 | — |
+| Phoenix / wings | — | 30 / 8 | — |
+| Doll | — | 12 | — |
 
+- None of Maria's animals or Alucard's spells hits harder than the whip (16 damage).
 - Moves that only move the character are free: run, double jump, glide, dash, backdash and shield.
 - Health (64), the damage the player takes and the subweapons are the same as in the original game, and so are Richter's and Alucard's item crashes.
 
