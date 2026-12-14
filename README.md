@@ -166,7 +166,7 @@ Alucard from *Symphony of the Night* (PS1), playable in Richter's place: graphic
 - **Hellfire** throws three fireballs; **Summon Spirit** sends one spirit and **Tetra Spirit** four; **Soul Steal** hits everything on screen and gives health back.
 - The **Sword Familiar** flies at his side and attacks by itself for 20 seconds (8 damage per hit). **Sword Brothers** turns it into a spinning ring of four swords around him.
 - On stairs he uses his walking animation: *Symphony of the Night* has no stairs.
-- He walks 25% faster than Richter in the original game.
+- He walks 50% faster than Richter in the original game.
 - Jump cuts a sword swing, and jump or attack gets him up from a hard landing.
 
 ## Hearts

@@ -166,7 +166,7 @@ O Alucard do *Symphony of the Night* (PS1), jogável no lugar do Richter: gráfi
 - O **Hellfire** lança três bolas de fogo; o **Summon Spirit** manda um espírito e o **Tetra Spirit**, quatro; o **Soul Steal** acerta tudo o que está na tela e devolve vida.
 - A **Espada familiar** voa ao lado dele e ataca sozinha por 20 segundos (8 de dano por acerto). O **Sword Brothers** a transforma num círculo giratório de quatro espadas em volta dele.
 - Nas escadas ele usa a animação de caminhada: o *Symphony of the Night* não tem escadas.
-- Ele anda 25% mais rápido que o Richter do jogo original.
+- Ele anda 50% mais rápido que o Richter do jogo original.
 - O pulo corta o golpe de espada, e pulo ou ataque o levantam do pouso forte.
 
 ## Corações
